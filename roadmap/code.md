@@ -519,6 +519,12 @@ but unevenly. Proposals to review, not rules:
   a small goal, reached any way, before the open challenge with no checks at all.
 - **Review later lessons that still lead with a clip** for moves students have already made several times; turn those
   steps into checks only.
+- **Tell students when support steps back** (Matthew, 30 Nov 2026, like Dune Imperium's "now you're ready"): make the
+  release explicit and a bit game-like, not silent. For example a small label on each step (*Watch and build*, *Checks
+  only*, *On your own*) and one line where it changes: "You're ready: no video this time. Build it any way you like;
+  the checks tick when it works." and, at the challenge, "You've got the tools. This one's yours." Guided mode's card
+  could say the same when a step has no clip. Students then read less guidance as progress, not as the lesson getting
+  harder for no reason.
 - **Fading per student, later:** today support is set by how a lesson is written, the same for everyone. App Builder
   could fade guided mode for blocks a student has already added by hand (full highlight, then the card only, then the
   goal). Try the first two in class before building this.
