@@ -508,6 +508,27 @@ Built from the Project doc data-apps-and-tables-plan (Part B), on App Builder's 
 
 - **A journal with drawings** (26 Nov 2026, built; continues App Builder apps › Draw how you showed it): lesson 5 in *Saving*, between Saving between visits and Search (Search, the challenge and Two tables that link renumbered 6–8; order only). Start = Draw how you showed it's done app at Level 4 (read from its `app.json` by `experiments/data-apps-projects.mjs`, so the two stay in step). Build 1 a table Entries with a picture field (clip); Build 2 Add a row with value, note, drawing; Build 3 a Table on Journal, count(Entries), row click → ClickedItem.drawing (clip; Shows chosen with click, ArrowDown, Enter); Build 4 remember Entries and delete the old list and LastDrawing; Check: Nib's row click still reads LastDrawing (misconception `one-variable-for-all-rows`) and what a Share link carries (the app, not what it kept); hand in with Save including what the app kept (.zip). Sheet text doesn't show field types, so no check sees Picture (a text field shows thumbnails too). Clips on port 8764. Not yet tried with a class.
 
+## Proposed (30 Nov 2026, Matthew agreed to track): gradual release in App Builder apps and Data apps
+
+Matthew likes the Dune Imperium model: guided at first, then only checks (reach the goal any way), then open. The courses
+already have the three levels: a step with a clip (guided mode leads each click), a Make step with code checks only
+(the checks read the finished sheet, so any route passes), and the challenge (no clips; partner or teacher judges).
+Clips per lesson do thin out (App Builder apps 4, 6, 3, then 1–2, challenge 0; Data apps 1, 4, then 1–2, challenge 0),
+but unevenly. Proposals to review, not rules:
+- **A missing middle rung before each challenge:** one or two lessons (or a final unit) that are all checks, no clips:
+  a small goal, reached any way, before the open challenge with no checks at all.
+- **Review later lessons that still lead with a clip** for moves students have already made several times; turn those
+  steps into checks only.
+- **Fading per student, later:** today support is set by how a lesson is written, the same for everyone. App Builder
+  could fade guided mode for blocks a student has already added by hand (full highlight, then the card only, then the
+  goal). Try the first two in class before building this.
+
+Related (critical review with Matthew, 30 Nov 2026): help that points (auto-save, "Did you mean…?", "Nothing happens
+when…", false-condition marks, slip recovery) is low risk; the risk of unhelpful offloading grows when help decides what
+to build, especially AI. Matthew's view: if AI is used, a teacher drafting hints for students is the better use; open
+student AI access is harder to keep on the right side. App Builder's AI plan stays in waypoints-tools
+`app-builder/ROADMAP.md` › 9, to be decided after watching a class.
+
 ## Design note: three loads of learning to program (24 Nov 2026, for every Code pathway)
 
 From a discussion with Matthew while building App Builder: beginners carry three loads at once. **Notation** (syntax, or blocks, or event rows: how you write it), **algorithmic** (sequence, selection, iteration, state: what the steps are) and **systems** (an app or game as parts that respond to events over time: what happens when, and to what). Courses that lean algorithmic (IGCSE-style console programs) drop the systems load; event-sheet tools drop most of the notation load; HTML/JS carries all three. Matthew's view: intro lessons can be systems-first with light algorithms, but later lessons should carry both, as game engines do. Not a rule (roadmap/rules.md stays the list); a lens for reviewing lessons.
