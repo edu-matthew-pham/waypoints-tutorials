@@ -1,0 +1,138 @@
+---
+order: 7
+unit: ready
+title: "On your own: the playlist, your way"
+summary: "Add five things to the playlist from Search, filter and sort, with no videos: count the songs over 4 minutes, filter by a typed artist, total and find the longest of the songs found, and remember the last artist between visits. Every algorithm is one from the earlier lessons; the checks tick when it works, however it's built."
+language: maths
+shape: build
+hook: "It's the same playlist you've built all course. This time there are no videos: you've got every algorithm it needs."
+---
+**You're ready: no video this time.** Build it any way you like; the checks tick when it works.
+
+This is your playlist from *Search, filter and sort*, with a few new buttons and texts placed and named for you. Each goal uses an algorithm you've already built: a running total, a best so far, a filter that copies matching rows into a second table, and a value remembered between visits.
+
+Have a go first. Help's there if you need it: under each goal, the hints go from the idea, to where you did it before (with that lesson's video), to part of the answer.
+
+## Try the finished app
+
+```step
+stage: info
+insight: "Using the finished app first gives a clear target for each goal before any building."
+try: { playground: appbuilder, starter: "app.json#done", tab: run, level: 4, height: 640 }
+check: { type: reflect, text: "I counted the songs over 4 minutes, typed Mo and clicked By artist, read the summary, then restarted and saw it remember Mo." }
+```
+
+Click **Songs over 4 min**. Type *Mo* in the search box and click **By artist**, then read the line under the tables. Press **↻ Restart**: the app should remember who you looked for.
+
+## Goal 1: songs over 4 minutes
+
+```step
+stage: run
+insight: "Counting the rows that pass a test is a running total that adds 1 instead of a field: two earlier moves joined."
+try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 660 }
+check:
+  type: code
+  text: "Songs over 4 min goes through every song, counts the ones longer than 4 minutes, and shows the count in CountText."
+  rules: { event: [["when CountButton is clicked", "For each row in table Songs", "LoopItem.length", "Add 1 to variable"], ["when CountButton is clicked", "Set CountText text to"]] }
+hint:
+  - "Start a count at 0, go through every song, and add 1 for each one that's longer than 4 minutes. Show the count when the loop's done."
+  - "You added up lengths with For each in [Records and fields, Build 2](../records-and-fields/#step-3) (there's a video there), and tested each row in [Search, filter and sort, Build 3](../search-filter-sort/#step-4)."
+  - "A variable *over*. On click: **Set variable over to 0**, a sub-event **For each row in table** Songs with **Compare** `LoopItem.length` **>** 4 that adds 1 to over, then a sub-event with no condition that sets CountText."
+```
+
+Make **Songs over 4 min** count the songs longer than 4 minutes and show it in **CountText**, such as *Over 4 min: 2*. Click it twice: the count should stay the same.
+
+## Goal 2: songs by one artist
+
+```step
+stage: run
+insight: "Filtering by an exact field value is the same copy-the-matching-rows algorithm as the search, with a different test."
+try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 660 }
+check:
+  type: code
+  text: "By artist empties Results, then copies every song whose artist is what's typed in SearchInput into Results."
+  rules: { event: [["when ArtistButton is clicked", "Clear table Results"], ["when ArtistButton is clicked", "For each row in table Songs", "LoopItem.artist", "Add a row to table Results"]] }
+hint:
+  - "Go through every song and copy the ones whose artist matches what's typed into Results. Empty Results first, so old finds don't stay."
+  - "You did this in [Search, filter and sort, Build 2](../search-filter-sort/#step-3): the search copied every matching song into Results. There's a video there."
+  - "The same shape as the Search event, with the test **Compare** `LoopItem.artist` **=** `SearchInput.text`. `lower(...)` on both sides means *mo* finds *Mo*."
+```
+
+Type an artist's name in the search box and click **By artist**. Results should show only that artist's songs, and the songs table stays as it is.
+
+## Goal 3: how many minutes?
+
+```step
+stage: run
+insight: "A running total over the second table, or inside the filter loop, is the same algorithm; either route passes."
+try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 660 }
+check:
+  type: code
+  text: "After By artist fills Results, SummaryText says how many songs were found and their total minutes."
+  rules: { event: [["when ArtistButton is clicked", "Add LoopItem.length to variable"], ["when ArtistButton is clicked", "Set SummaryText text to"]] }
+hint:
+  - "Add up the lengths of the songs that were found, then show it with how many there are."
+  - "You did this in [Records and fields, Build 2](../records-and-fields/#step-3): a total that starts at 0 and adds each row's length."
+  - "In the By artist event: **Set variable minutes to 0**, then add `LoopItem.length` for each song found. `count(Results)` is how many. SummaryText: `count(Results) & \" songs, \" & minutes & \" min\"`."
+```
+
+When **By artist** has filled Results, make **SummaryText** say how many songs were found and how long they are altogether, such as *2 songs, 8 min* for Mo.
+
+## Goal 4: the longest one found
+
+```step
+stage: run
+insight: "Best so far over the found songs: the running maximum from Records and fields, with a starting value that works even when nothing is found."
+try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, level: 4, height: 660 }
+check:
+  type: code
+  text: "By artist also keeps the longest song found so far, swapping in any longer one, and SummaryText ends with Longest: and its title."
+  rules: { event: [["when ArtistButton is clicked", "LoopItem.length >", "Set variable"], ["when ArtistButton is clicked", "Set SummaryText text to", "Longest"]] }
+smaller:
+  check:
+    type: question
+    q: "You type an artist with no songs and click By artist. Results is empty. Which way of starting the best so far still works?"
+    options: ["Start the length at 0 and the title at \"none\"", "Start with item(Results, 1)", "Start with item(Songs, 1)", "Don't start it at all"]
+    answer: 0
+    feedback: [null, "Results has no row 1 when nothing was found, so App Builder stops with an error.", "That's the first song in the whole playlist, which might not be by this artist at all.", "Then it keeps whatever was left from the last click."]
+    explain: "A length of 0 is beaten by any real song, and \"none\" is a sensible answer when nothing is found. item(Results, 1) only works when there's at least one row."
+hint:
+  - "Keep the best so far: go through the songs found, and whenever one is longer than the best, it becomes the best."
+  - "You did this in [Records and fields, Build 3](../records-and-fields/#step-4): the longest song. Here, think about what happens when nothing is found."
+  - "Variables *best* (0) and *bestTitle*. For each row in Results with **Compare** `LoopItem.length` **>** best: set best to `LoopItem.length` and bestTitle to `LoopItem.title`. Add `& \" Longest: \" & bestTitle` to SummaryText."
+```
+
+Make the summary end with the longest song found: *2 songs, 8 min. Longest: Arc*. Then try an artist with no songs at all: the app shouldn't stop with an error.
+
+## Goal 5: remember who you looked for
+
+```step
+stage: run
+insight: "Remembering one value between visits and telling a first visit from a return visit, the Saving lesson's two moves, used on a new value."
+try: { playground: appbuilder, starter: "app.json#sol-step-5", keep: build, level: 4, height: 660 }
+check:
+  type: code
+  text: "By artist keeps what was typed in a variable that's remembered between visits, and when the screen starts WelcomeText greets a first visit and names the last artist on a return visit."
+  rules: { contains: ["(remembered)"], event: [["when ArtistButton is clicked", "to SearchInput.text"], ["when On start of screen", "Set WelcomeText text to"]] }
+hint:
+  - "Keep the artist typed in a variable that's still there after the app closes. When the screen starts, the app can tell whether it's empty."
+  - "You did this in [Saving between visits](../saving/#step-2): one tick remembered the table (there's a video there), and Build 2 told a first visit from a return visit."
+  - "A variable *LastArtist* (\"\") with its 💾 on. In By artist: **Set variable LastArtist to** `SearchInput.text`. **On start of screen**: a sub-event Compare LastArtist = \"\" for *Welcome!*, and an Else for `\"Last time: \" & LastArtist`."
+```
+
+Make the app remember the last artist you looked for, even after it's closed. **WelcomeText** at the top says *Welcome!* the first time, and *Last time: Mo* when you come back. Test it with **↻ Restart**, then **Forget saved data**.
+
+## Look back
+
+```step
+stage: make
+insight: "Naming the goals done unaided, and the help used, makes the release visible as progress before the open challenge."
+check: { type: reflect, text: "I can name the goals I did on my own, and for any I used help on, which hint was enough." }
+```
+
+Every goal used an algorithm you'd built before: a count, a filter, a total, a best so far and a remembered value.
+
+- Which goals did you do with no hints?
+- For any you used help on, which hint was enough? That's the one to try without next time.
+
+You've got the tools for the challenge: a data app of your own.

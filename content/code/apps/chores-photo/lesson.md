@@ -132,18 +132,22 @@ clip:
   - wait: 1200
 insight: "One photo event serves all three chores; its sub-events check ForChore, so only the matching chore's picture changes."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 3, height: 680 }
+reveal: "Show me how"
+hint:
+  - "One photo event, and inside it, one sub-event for each chore that checks ForChore. Only the matching sub-event's actions run."
+  - "You checked a variable in a sub-event in [the chores checklist, Build 4](../chores-checklist/#step-5), and in [the water tracker](../water-tracker/#step-3)."
+  - "The event is **A photo is taken with Camera**. Its first sub-event: **Variable** ForChore **=** `\"Bed\"`, with **Set BedPic picture to the one in** `Camera.picture` and **Show BedPic**."
 check:
   type: code
   text: "When a photo is taken, the chore ForChore names shows it: BedPic for \"Bed\", FeedPic for \"Feed\", HomeworkPic for \"Homework\"."
   rules: { event: [["A photo is taken with Camera", "ForChore = \"Bed\"", "Set BedPic picture to the one in Camera.picture", "Show BedPic"], ["A photo is taken with Camera", "ForChore = \"Feed\"", "Set FeedPic picture to the one in Camera.picture", "Show FeedPic"], ["A photo is taken with Camera", "ForChore = \"Homework\"", "Set HomeworkPic picture to the one in Camera.picture", "Show HomeworkPic"]] }
 ```
 
-1. Add an event: **Camera**, **A photo is taken with Camera**.
-2. From its **⋯** menu, **Add a sub-event**: **Variables**, **Variable** ForChore **=** `"Bed"`, with two actions:
-   - **BedPic**, **Set BedPic picture to the one in** `Camera.picture`
-   - **BedPic**, **Show BedPic**
-3. Add two more sub-events under the photo event, the same way, for `"Feed"` (FeedPic) and `"Homework"` (HomeworkPic).
-4. Run it: tick a chore, add a photo, then another chore and another photo.
+**No video first this time:** you've built an event with a sub-event for each case before. Have a go; the hints and a video are there if you need them.
+
+When a photo is taken, it should appear beside the chore *ForChore* names, and only that one: *BedPic* for `"Bed"`, *FeedPic* for `"Feed"`, *HomeworkPic* for `"Homework"`. Each picture starts hidden, so show it too.
+
+Run it: tick a chore, add a photo, then another chore and another photo.
 
 ## Check: which chore gets it?
 

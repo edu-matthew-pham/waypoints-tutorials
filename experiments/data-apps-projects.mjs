@@ -166,6 +166,7 @@ const addSong = (id = 'e1') => ev(id, [clicked('AddButton')], [addRow('Songs', {
 }
 
 // ---------- 5. Search, filter and sort (level 4) ----------
+let searchBuilt; // the finished app, which "The playlist, your way" starts from
 {
   const objs = () => [
     heading('Find a song'),
@@ -205,7 +206,64 @@ const addSong = (id = 'e1') => ev(id, [clicked('AddButton')], [addRow('Songs', {
   for (const e of sound.screens[0].events) for (const c of e.children) for (const a of c.actions) if (a.type === 'tableAdd') a.values.sound = 'LoopItem.sound';
   const play = clone(sound);
   play.screens[0].events.push(ev('e6', [itemClicked('SongTable')], [{ type: 'setSoundNamed', target: 'Music', name: 'ClickedItem.sound' }, { type: 'playSound', target: 'Music' }]));
+  searchBuilt = clone(built);
   write('search-filter-sort', 'Search, filter and sort', { try: s4, start, 'sol-step-2': s2, 'sol-step-3': s3, 'sol-step-4': s4, built, 'sol-artist': artist, 'sol-show-all': all, sound, 'sol-sound': play });
+}
+
+// ---------- 5b. On your own: the playlist, your way (level 4; after Search, before the challenge) ----------
+// Checks only, no clips. Starts from Search, filter and sort's finished app, with the new objects named and placed.
+{
+  const base = clone(searchBuilt);
+  base.name = 'Playlist, your way';
+  base.screens[0].objects.push(
+    o('WelcomeText', 'text', 'w1', 540, 22, 240, 30, ''),
+    o('ArtistButton', 'button', 'b6', 590, 166, 190, 34, 'By artist'),
+    o('CountButton', 'button', 'b7', 24, 462, 200, 44, 'Songs over 4 min'),
+    o('CountText', 'text', 't3', 236, 468, 148, 32, ''),
+    o('SummaryText', 'text', 't4', 400, 462, 380, 56, ''),
+  );
+  const step = (fn) => { const p = clone(base); fn(p); return p; };
+  const ev0 = (p) => p.screens[0].events;
+  const copyRow = () => addRow('Results', { title: 'LoopItem.title', artist: 'LoopItem.artist', length: 'LoopItem.length' });
+  const count = () => ev('c1', [clicked('CountButton')], [setVar('over', '0')], [
+    ev('c1a', [eachRow('Songs'), compare('LoopItem.length', '>', '4')], [addTo('over', '1')]),
+    ev('c1b', [], [setText('CountText', '"Over 4 min: " & over')]),
+  ]);
+  const artist = (n) => {
+    const e = ev('a1', [clicked('ArtistButton')], [clear('Results')], [ev('a1a', [eachRow('Songs'), compare('lower(LoopItem.artist)', '=', 'lower(SearchInput.text)')], [copyRow()])]);
+    if (n >= 4) {
+      e.actions.push(setVar('minutes', '0'));
+      e.children.push(ev('a1b', [eachRow('Results')], [addTo('minutes', 'LoopItem.length')]));
+    }
+    if (n >= 5) {
+      e.actions.push(setVar('best', '0'), setVar('bestTitle', '"none"'));
+      e.children.push(ev('a1c', [eachRow('Results'), compare('LoopItem.length', '>', 'best')], [setVar('best', 'LoopItem.length'), setVar('bestTitle', 'LoopItem.title')]));
+    }
+    if (n >= 4) e.children.push(ev('a1d', [], [setText('SummaryText', n >= 5 ? 'count(Results) & " songs, " & minutes & " min. Longest: " & bestTitle' : 'count(Results) & " songs, " & minutes & " min"')]));
+    if (n >= 6) e.actions.push(setVar('LastArtist', 'SearchInput.text'));
+    return e;
+  };
+  const welcome = () => ev('w1', [{ type: 'onStart' }], [], [
+    ev('w1a', [compare('LastArtist', '=', '""')], [setText('WelcomeText', '"Welcome!"')]),
+    ev('w1b', [], [setText('WelcomeText', '"Last time: " & LastArtist')], [], { else: true }),
+  ]);
+  const vars = (n) => [...(n >= 2 ? [{ name: 'over', value: 0 }] : []), ...(n >= 4 ? [{ name: 'minutes', value: 0 }] : []),
+    ...(n >= 5 ? [{ name: 'best', value: 0 }, { name: 'bestTitle', value: '' }] : []), ...(n >= 6 ? [{ name: 'LastArtist', value: '', remember: true }] : [])];
+  const build = (n) => step((p) => {
+    p.variables.push(...vars(n));
+    if (n >= 2) ev0(p).push(count());
+    if (n >= 3) ev0(p).push(artist(n));
+    if (n >= 6) ev0(p).push(welcome());
+  });
+  // another route to Goal 3: the minutes added up in the same loop that copies the rows
+  const oneLoop = step((p) => {
+    p.variables.push(...vars(3), { name: 'minutes', value: 0 });
+    ev0(p).push(count());
+    const e = artist(3); e.actions.push(setVar('minutes', '0')); e.children[0].actions.push(addTo('minutes', 'LoopItem.length'));
+    e.children.push(ev('a1d', [], [setText('SummaryText', 'count(Results) & " songs, " & minutes & " min"')]));
+    ev0(p).push(e);
+  });
+  write('playlist-your-way', 'On your own: the playlist, your way', { start: build(1), done: build(6), 'sol-step-2': build(2), 'sol-step-3': build(3), 'sol-step-4': build(4), 'other-step-4': oneLoop, 'sol-step-5': build(5), 'sol-step-6': build(6) });
 }
 
 // ---------- 6. Challenge: your own data app (level 4) ----------

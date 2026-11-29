@@ -1,0 +1,14 @@
+inquiry:
+  q: "A game shows you a level with no tutorial, just the goal. How do you know you're ready for that?"
+  prompts:
+    - "What have you already done that this needs?"
+    - "Where would you look if you got stuck?"
+  notes: "Needing less help is a sign of progress, not the lesson getting harder for no reason. Every goal today uses a move they've built before, and the hints point back to where."
+activities:
+  - at: run
+    kind: discussion
+    title: "Is it ever exactly 100?"
+    minutes: 5
+    do: |
+      Before Goal 3, write 90 on the board, then + 25. Ask: is Pages = 100 true now? Was it ever? Then ask which comparison would catch 115.
+    notes: "= only works when the number lands exactly on the goal, as one glass at a time did in the water tracker. ≥ catches any jump past it."

@@ -1,0 +1,14 @@
+inquiry:
+  q: "Your app finds the longest song by one artist. What should it say if that artist has no songs in the playlist?"
+  prompts:
+    - "What would the app do if it looked for row 1 and there wasn't one?"
+    - "What answer would make sense to the user?"
+  notes: "Testing the empty case is part of building an algorithm, not an extra. A starting value of 0 and \"none\" works whether or not anything is found."
+activities:
+  - at: run
+    kind: discussion
+    title: "Where does the best start?"
+    minutes: 5
+    do: |
+      Before Goal 4, write two starting values on the board: item(Results, 1), and 0 with "none". Ask students to try each in their heads with Mo, then with an artist who isn't in the playlist.
+    notes: "Both work for Mo. Only the second works when Results is empty."

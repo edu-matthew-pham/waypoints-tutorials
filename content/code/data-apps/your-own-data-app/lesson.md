@@ -1,5 +1,5 @@
 ---
-order: 7
+order: 8
 unit: challenge
 title: "Challenge: your own data app"
 summary: "Plan, build and test a data app of your own for a real user: a reading log, sport stats, a collection, a practice log. It keeps records in a table that's remembered between visits, and helps the user find what they need with search, a filter, a sort or a total."
@@ -7,6 +7,8 @@ language: maths
 shape: build
 hook: "Most useful apps are a table underneath: a reading log, a team's scores, a shop's stock. Now you can build one that someone will actually use."
 ---
+**You've got the tools. This one's yours.** No videos, and nothing checks your code: you plan it, build it and test it with someone.
+
 Build a **data app** for a real person: someone you can ask, such as a classmate, a family member or a club. It keeps records in a table and helps them find something out.
 
 Your app needs:

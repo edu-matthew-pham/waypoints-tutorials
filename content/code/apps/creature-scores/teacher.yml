@@ -32,7 +32,7 @@ stuck:
     fix: "Wrap it: round((power + speed + defence) / 3)."
 stretch: "A function Stars(score) that gives back a row of stars: \"★\" for a score under 50, \"★★\" under 70, \"★★★\" otherwise (If, Else if, Else inside the function). Which is easier to read: Stars(Overall(…)) in the text, or the Ifs written out in the click event?"
 support: "Do Build 1 together for PowerBar on the board; pairs change the other two bars and do Build 2."
-leads: "Next: the challenge, a prototype of their own. A function that gives back a value is worth reaching for whenever the same calculation appears twice."
+leads: "Next: two On your own lessons (a reading tracker, then team cards), goals and checks with no videos, then the challenge, a prototype of their own. A function that gives back a value is worth reaching for whenever the same calculation appears twice."
 exit:
   q: "A canteen app works out price × quantity for every item on an order. What function would you make, what would it give back, and how would you use it?"
   a: "Total(price, qty) gives back price * qty. Each item's line uses Total(item price, item quantity) in a value box, and the order total adds them up."

@@ -1,0 +1,47 @@
+summary: "The first of two \"On your own\" lessons before the challenge. Students build a reading tracker from a ready-made screen, with no videos: add typed pages to a variable, show the total (Every tick or in each event), a progress bar and a goal message, a cheer that plays once, and a dark mode switch. Every move was taught in Apps that respond and Keep track. The checks read the finished event sheet, so any route that works passes. Each goal has three hints: the idea, a link to the lesson step where they built it (with its video), then part of the answer."
+time: 60
+timing: "Try 5 min · Goals 1–2 15 min · Goal 3 15 min · Goals 4–5 20 min · Look back 5 min"
+goals:
+  - I can build a small app from goals alone, using moves I've learned.
+  - I can choose ≥ instead of = when a number can jump past the goal.
+  - I can tell which help I needed, and try with less next time.
+struggle: "No video can feel like being dropped. Say at the start that every goal is something they've already built, that hints are there and fine to use, and that the aim is one more step on their own than last time, not zero help."
+before: |
+  The point of the lesson is the step back in support (gradual release: guided lessons, then checks only, then the open challenge). Say so: "No video today. You've got every move. Build it any way you like; the checks tick when it works."
+
+  The checks read the finished sheet text, so there's more than one way through. Goal 2 passes with one Every tick event (the water tracker's way) or with Set text in the Add and Reset events (the practice tracker's way). The second needs Set text in both, which is a good talking point: Every tick is the version you can't forget.
+
+  The new thinking is in Goal 3: pages arrive in jumps, so Pages = Goal is usually never true (90 then 25 is 115). The fold above the hints asks about exactly this; students who used = in the water tracker often copy it here. The bar can also pass 300 wide after 100 pages: `min(Pages / Goal * 300, 300)` caps it (mentioned on the page, not checked).
+
+  Hints link back to the earlier lesson's step, which still has its video. That's the last rung on purpose: help never goes away, it just comes later.
+
+  If reading doesn't suit your class, any counting goal works (laps, minutes outside, questions practised). The app is about counting towards a goal.
+running:
+  - "Start: read the first line on the page aloud together. Ask who'd like to try Goal 1 with no hints at all."
+  - "Goal 3: before anyone builds the message, ask: 90 pages, then 25. Is Pages = 100 ever true?"
+  - "Look back: pairs tell each other one goal that was all theirs."
+stuck:
+  - see: "Adding pages joins them on like text (Pages: 03025)."
+    ask: "What kind of thing does a text input give you?"
+    fix: "Text. int(PagesInput.text) turns it into a number first."
+  - see: "Goal reached! never appears, or flickers."
+    ask: "Is Pages ever exactly 100? Try 90, then 25."
+    fix: "Use ≥ in the condition, so 115 counts too."
+  - see: "The cheer plays over and over."
+    ask: "How often is the condition checked?"
+    fix: "Every tick. Add Trigger once while true as its last condition."
+  - see: "Dark mode switches but comes straight back."
+    ask: "How many events say ThemeButton is clicked?"
+    fix: "Make it one event, with a sub-event and an Else."
+stretch: "Let the user set their own goal: a second input and a Set goal button that sets Goal from int(...). Check the bar and the cheer still work."
+support: "Point to the hint links first: each opens the step where they built that move, with its video. For a student who needs more, pair them with someone on the same goal, not someone who's finished."
+leads: "Next: Team cards, the second On your own lesson, where students make the objects as well as the events."
+exit:
+  q: "Your tracker adds pages in jumps of 25 from 90. Why does Pages = Goal never show the message?"
+  a: "90 + 25 is 115, which isn't 100, so = is never true. Pages ≥ Goal is true at 115."
+explain: |
+  This lesson has no new ideas: it puts together moves from the earlier lessons.
+
+  **≥** (at least) is the safer comparison when a number can jump past the goal: 115 ≥ 100 is true, but 115 = 100 never is.
+
+  **Trigger once while true** after a condition that's checked every tick makes its actions run once, then wait until the condition is false again.

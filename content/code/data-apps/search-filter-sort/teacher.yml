@@ -28,7 +28,7 @@ stuck:
     fix: "Make length a Number field (click its name in the sidebar)."
 stretch: "Search with a minimum length too: two conditions in the same sub-event."
 support: "Build Search together; pairs build Short songs by changing only the test."
-leads: "Next: the challenge, a data app of their own."
+leads: "Next: On your own: the playlist, your way (goals and checks, no videos), then the challenge, a data app of their own."
 exit:
   q: "Describe, in steps, how to show only the books with more than 300 pages, without losing any books."
   a: "Clear a results table; for each row of Books, if pages > 300, add that row to the results table; show the results table. Books itself isn't changed."

@@ -535,6 +535,24 @@ to build, especially AI. Matthew's view: if AI is used, a teacher drafting hints
 student AI access is harder to keep on the right side. App Builder's AI plan stays in waypoints-tools
 `app-builder/ROADMAP.md` › 9, to be decided after watching a class.
 
+**Built (30 Nov 2026, Matthew chose the options; plan in Project doc `claude/gradual-release-middle-rung-proposal.md`; rule T25):**
+- **On your own unit** (`unit: ready`, before each challenge; no clips, every step a goal with code checks, any route passes):
+  App Builder apps 12 *On your own: a reading tracker* (level 2; the screen is given, students write every event: add typed
+  pages, show the total, bar and ≥-goal message, cheer once, dark mode) and 13 *On your own: team cards* (level 4; three
+  copies given, students add object variables, Details and Team objects, carry the clicked player in variables, a Rating
+  function that gives back a value, a Team list, one All screens Home). Data apps 7 *On your own: the playlist, your way*
+  (from Search, filter and sort's finished app with new objects named: count over 4 min, filter by artist, total and longest
+  of the found songs with a best-so-far that survives an empty result, a remembered last artist). Challenges moved to 14 and
+  8 (linked tables 9, simulation 10). Projects: `experiments/apps-ready-projects.mjs` (new) and
+  `experiments/data-apps-projects.mjs` (section 5b); each lesson keeps an `other-step-N` region for a second route that also passes.
+- **Help ladder:** three hints per goal (idea, link to the earlier lesson's step with its video, part of the answer), a
+  `smaller:` question on the hard goal (≥ vs =, what Details can read, the empty-result start), a release line at the top, a
+  Look back reflect (which goals were all theirs, which hint was enough). The "4 of 5 on your own" tally waits for a class trial (needs `lesson-view.mjs`).
+- **Clip last, not removed:** chores-photo Build 3, draw-journal Build 3, journal-drawings Build 3 keep their clips behind
+  `reveal: "Show me how"`, after three hints; their numbered click lists became a goal. Clip actions unchanged.
+- **Challenges** open with "You've got the tools. This one's yours."
+- Not yet tried with a class. Later: per-step labels (lesson-view), guided mode's card for no-clip steps, per-student fading.
+
 ## Design note: three loads of learning to program (24 Nov 2026, for every Code pathway)
 
 From a discussion with Matthew while building App Builder: beginners carry three loads at once. **Notation** (syntax, or blocks, or event rows: how you write it), **algorithmic** (sequence, selection, iteration, state: what the steps are) and **systems** (an app or game as parts that respond to events over time: what happens when, and to what). Courses that lean algorithmic (IGCSE-style console programs) drop the systems load; event-sheet tools drop most of the notation load; HTML/JS carries all three. Matthew's view: intro lessons can be systems-first with light algorithms, but later lessons should carry both, as game engines do. Not a rule (roadmap/rules.md stays the list); a lens for reviewing lessons.

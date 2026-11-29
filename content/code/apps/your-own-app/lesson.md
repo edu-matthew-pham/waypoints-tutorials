@@ -1,14 +1,16 @@
 ---
-order: 12
+order: 14
 unit: challenge
 title: "Challenge: your own app"
 summary: "Plan, build and test a prototype of an app for a real person. Choose a problem, sketch the screens and how they connect, decide which variables and events it needs, build it in milestones, then watch someone use it and improve one thing."
 language: maths
 hook: "Real apps start as a sketch and a rough prototype that someone tries. The first version is never the last."
 ---
+**You've got the tools. This one's yours.** No videos, and nothing checks your code: you plan it, build it and test it with someone.
+
 This time you choose the app. It should help a real person you can ask: a friend, someone in your family, a club, or your class.
 
-Good prototypes are **small**. Pick one job the app does well. You have everything you need from the last five lessons: screens and buttons, variables, events, sub-events and Else, Every tick, arrays and lists, and copies of one object with their own values.
+Good prototypes are **small**. Pick one job the app does well. You have everything you need from the course: screens and buttons, variables, events, sub-events and Else, Every tick, arrays and lists, and copies of one object with their own values.
 
 Some ideas, if you need one:
 

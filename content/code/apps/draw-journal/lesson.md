@@ -140,16 +140,22 @@ clip:
   - wait: 1200
 insight: "\"Set picture to the one in\" works out the picture while the app runs, so it can show something the user made, not just a picture chosen in Design."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 3, height: 680 }
+reveal: "Show me how"
+hint:
+  - "The Journal screen needs somewhere to show the drawing, and something that puts the drawing there when the screen opens."
+  - "You set things up when a screen starts in [the values journal, Build 2](../values-journal/#step-3): On start of screen set the question's text."
+  - "The action is **LastImage**, **Set LastImage picture to the one in**, with the value `LastDrawing`, in **On start of screen**."
 check:
   type: code
   text: "The Journal screen has an Image called LastImage, and when the screen starts it shows the picture in LastDrawing."
   rules: { contains: ["object LastImage (image)"], event: [["when On start of screen", "Set LastImage picture to the one in LastDrawing"]] }
 ```
 
-1. Open the **Journal** screen. We've made the list shorter to make room.
-2. **+ Add object**, **Image**. Rename it *LastImage*, and place it under the list: x 335, y 335, width 130, height 130.
-3. On the **Events** tab, add an action to **On start of screen**: **LastImage**, **Set LastImage picture to the one in**, value `LastDrawing`
-4. Run it from Choose: pick, type, draw, Add. Your drawing is on the Journal.
+**No video first this time:** adding an object and an On start action is something you've done before. Have a go; the hints and a video are there if you need them.
+
+On the **Journal** screen (we've made the list shorter to make room), add an Image called *LastImage* under the list: x 335, y 335, width 130, height 130. When the screen starts, it should show the picture kept in *LastDrawing*.
+
+Run it from Choose: pick, type, draw, Add. Your drawing is on the Journal.
 
 There are two "set picture" actions. *Set picture to* picks one of the app's pictures while you design it. *Set picture to the one in* works it out while the app runs, from a variable or `Drawing.picture`.
 

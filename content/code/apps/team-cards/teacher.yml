@@ -1,0 +1,50 @@
+summary: "The second \"On your own\" lesson before the challenge. Students build team cards with no videos and less set up: the three screens and three copies of a Player picture are given; students add the object variables, the Details and Team objects, variables that carry the clicked player to Details, a Rating function that gives back goals × 2 + assists, a Team list, and one All screens Home event. Every move was taught in the screens, characters and tidy units. Checks read the finished sheet, so any route that works passes; objects are named on the page so the checks can find them."
+time: 60
+timing: "Try 5 min · Goals 1–2 20 min · Goal 3 10 min · Goals 4–5 20 min · Hand in and look back 5 min"
+goals:
+  - I can build an app across three screens from goals alone.
+  - I can carry what was clicked to another screen with variables.
+  - I can write a function that gives back a value and use it.
+struggle: "Goal 2 is the hard one: Details can't read Player.name, because the Player is on Home. Students who try it get an error that names the object; the fold above the hints asks the question that unlocks it."
+before: |
+  This lesson steps support back further than the reading tracker: the screens exist, but students add most objects themselves, using the names on the page (NameText, StatsText, RatingText, AddButton, TeamList, HomeButton) so the checks can find them.
+
+  Goal 2 joins two earlier moves: picking (the clicked copy is Player in that event only) and carrying (a variable keeps its value across screens). The click event sets Name, Goals and Assists, then goes to Details; On start of screen there sets the text. Setting the Details texts from the Home click won't work: an action can only reach objects on its own screen.
+
+  Goal 5 passes only with an All screens event. A student who writes a Home event on each screen has a working app; that's a good moment to ask what they'd change if a third screen needed Home.
+
+  Hints link back to the earlier lesson's step, which still has its video. Help never goes away, it just comes later.
+
+  Any set of things with two numbers works instead of players (books: pages and stars; pets: age and tricks). Keep the formula small.
+running:
+  - "Start: ask who can say which earlier lesson each goal comes from, before anyone opens App Builder."
+  - "Goal 2: if several are stuck, ask the fold's question to the class: on Details, what can the app still read?"
+  - "Goal 3: work out Bea's rating together (21) before students check their function."
+  - "End: pairs say one goal that was all theirs."
+stuck:
+  - see: "Details shows nothing, or an error about Player."
+    ask: "Is there a Player on the Details screen?"
+    fix: "No. Set variables from Player.name and the rest in the click event, then read the variables on Details."
+  - see: "Every player shows the same name."
+    ask: "Did each copy get its own values, or only the first?"
+    fix: "Click each copy in Design and type its own name, goals and assists."
+  - see: "The rating is blank or 0."
+    ask: "What does the function give back?"
+    fix: "It needs Set return value to goals * 2 + assists, and the call needs two values: Rating(Goals, Assists)."
+  - see: "Home works on one screen but not the other."
+    ask: "Are both buttons called HomeButton exactly?"
+    fix: "An All screens event matches objects by name, so both need the same name."
+stretch: "Sort the team: a second list, or only add a name if it isn't on the list already (the List … contains condition)."
+support: "Point to the hint links first. For Goal 2, draw the three screens as boxes and the variables as a box outside them all, with arrows in and out."
+leads: "Next: the challenge, a prototype of their own for a real person. They've now built two apps with no videos; the challenge has no checks either."
+exit:
+  q: "Why can't the Details screen use Player.name?"
+  a: "Player is an object on Home, and each screen has only its own objects. A variable belongs to the whole app, so the click event copies the values into variables for Details to read."
+explain: |
+  This lesson has no new ideas: it puts together moves from the earlier lessons.
+
+  Each screen has its **own objects**, but **variables** belong to the whole app, so they carry values from one screen to the next.
+
+  A **function that gives back a value** works something out from its parameters; `Rating(Goals, Assists)` is the number it gives back.
+
+  An **All screens** event runs on every screen, for any object with that name.

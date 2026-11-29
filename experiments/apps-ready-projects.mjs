@@ -1,0 +1,112 @@
+// Writes the App Builder projects (app.json regions) for the "On your own" lessons of App Builder apps
+// (content/code/apps/reading-tracker/ and team-cards/). Each step's solution builds on the one before, so a change to
+// a starter carries through. Run after editing: node experiments/apps-ready-projects.mjs  (then npm run check-appbuilder code/apps)
+import { writeFileSync } from 'node:fs';
+
+const DIR = new URL('../content/code/apps/', import.meta.url);
+const clone = (x) => structuredClone(x);
+
+const inst = (id, x, y, w, h, text = '', extra = {}) => ({ id, x, y, w, h, text, visible: true, vars: {}, ...extra });
+const o = (name, kind, id, x, y, w, h, text = '', extra = {}) => ({ name, kind, instanceVars: [], instances: [inst(id, x, y, w, h, text, extra)] });
+const ev = (id, conds, actions, children = [], extra = {}) => ({ id, else: false, conds, actions, children, ...extra });
+const els = (id, actions) => ev(id, [], actions, [], { else: true });
+const clicked = (target) => ({ type: 'onClicked', target });
+const onStart = () => ({ type: 'onStart' });
+const cmpVar = (v, op, value) => ({ type: 'compareVar', var: v, op, value });
+const setText = (target, value) => ({ type: 'setText', target, value });
+const setVar = (v, value) => ({ type: 'setVar', var: v, value });
+const addTo = (v, value) => ({ type: 'addTo', var: v, value });
+const goTo = (screen) => ({ type: 'goToScreen', screen });
+
+function write(slug, title, regions) {
+  const names = Object.keys(regions);
+  const body = [`// Projects for "${title}". Made by experiments/apps-ready-projects.mjs: edit that, not this file.`,
+    `// One App Builder project per region, as JSON (playground-appbuilder/README.md). Regions: ${names.join(', ')}.`, ''];
+  for (const [k, p] of Object.entries(regions)) body.push(`// region: ${k}`, JSON.stringify(p), '// endregion', '');
+  writeFileSync(new URL(`${slug}/app.json`, DIR), body.join('\n'));
+}
+
+// ---------- 12. A reading tracker (level 2): every move from Apps that respond and Keep track ----------
+{
+  const objects = () => [
+    o('Title', 'text', 'r0', 229, 20, 342, 36, 'Reading tracker'),
+    o('PagesInput', 'input', 'r1', 229, 70, 160, 46),
+    o('AddButton', 'button', 'r2', 401, 70, 170, 46, 'Add pages'),
+    o('TotalText', 'text', 'r3', 229, 132, 342, 34, 'Pages: 0 of 100'),
+    o('BarBack', 'shape', 'r4', 229, 178, 300, 24, '', { color: '#d5dae3' }),
+    o('BarFill', 'shape', 'r5', 229, 178, 0, 24, '', { color: '#2f8fdd' }),
+    o('Message', 'text', 'r6', 229, 216, 342, 32, ''),
+    o('Cheer', 'sound', 'r7', 229, 260, 342, 52, '', { sound: 'win' }),
+    o('ResetButton', 'button', 'r8', 229, 326, 165, 46, 'Reset'),
+    o('ThemeButton', 'button', 'r9', 406, 326, 165, 46, '🌙 Dark'),
+  ];
+  const P = (variables, events) => ({ version: 1, name: 'Reading tracker', features: { level: 2 }, variables, screens: [{ id: 'main', name: 'Reading', objects: objects(), events }], device: 'web' });
+  const vars = () => [{ name: 'Pages', value: 0 }, { name: 'Goal', value: 100 }];
+  const add = () => ev('a', [clicked('AddButton')], [addTo('Pages', 'int(PagesInput.text)')]);
+  const tick = (bar) => ev('t', [{ type: 'everyTick' }], [setText('TotalText', '"Pages: " & Pages & " of " & Goal'), ...(bar ? [{ type: 'setSize', target: 'BarFill', prop: 'w', value: 'min(Pages / Goal * 300, 300)' }] : [])]);
+  const reset = () => ev('r', [clicked('ResetButton')], [setVar('Pages', '0')]);
+  const message = () => [ev('m', [cmpVar('Pages', '≥', 'Goal')], [setText('Message', '"Goal reached!"')]), els('me', [setText('Message', '"Keep going"')])];
+  const cheer = () => ev('c', [cmpVar('Pages', '≥', 'Goal'), { type: 'triggerOnce' }], [{ type: 'playSound', target: 'Cheer' }]);
+  const theme = () => ev('d', [clicked('ThemeButton')], [], [
+    ev('d1', [cmpVar('Dark', '=', 'false')], [setVar('Dark', 'true'), { type: 'setBackground', value: '"#1c2333"' }, { type: 'setColour', target: 'Title', value: '"white"' }, { type: 'setText', target: 'ThemeButton', value: '"☀️ Light"' }]),
+    els('d2', [setVar('Dark', 'false'), { type: 'setBackground', value: '"white"' }, { type: 'setColour', target: 'Title', value: '"black"' }, { type: 'setText', target: 'ThemeButton', value: '"🌙 Dark"' }]),
+  ]);
+  const start = P([], []);
+  const s2 = P(vars(), [add()]);
+  const s3 = P(vars(), [add(), tick(false), reset()]);
+  const s4 = P(vars(), [add(), tick(true), reset(), ...message()]);
+  const s5 = P(vars(), [add(), tick(true), reset(), ...message(), cheer()]);
+  const done = P([...vars(), { name: 'Dark', value: false }], [add(), tick(true), reset(), ...message(), cheer(), theme()]);
+  // Another route to Build 2: the total shown by the Add event itself (no Every tick), with Reset setting it too.
+  const s3b = P(vars(), [ev('a', [clicked('AddButton')], [addTo('Pages', 'int(PagesInput.text)'), setText('TotalText', '"Pages: " & Pages & " of 100"')]),
+    ev('r', [clicked('ResetButton')], [setVar('Pages', '0'), setText('TotalText', '"Pages: 0 of 100"')])]);
+  write('reading-tracker', 'A reading tracker', { start, done, 'sol-step-2': s2, 'sol-step-3': s3, 'other-step-3': s3b, 'sol-step-4': s4, 'sol-step-5': s5, 'sol-step-6': done });
+}
+
+// ---------- 13. Team cards (level 4): screens, copies, a function that gives back a value, All screens ----------
+{
+  const PLAYERS = [['Ari', 12, 4, 'star'], ['Bea', 5, 11, 'heart'], ['Cy', 8, 8, 'smile']];
+  const player = (withVars) => ({
+    name: 'Player', kind: 'image',
+    instanceVars: withVars ? [{ name: 'name', value: '' }, { name: 'goals', value: 0 }, { name: 'assists', value: 0 }] : [],
+    instances: PLAYERS.map(([n, g, a, img], i) => inst('p' + i, 235 + i * 115, 80, 100, 100, n, { image: img, vars: withVars ? { name: n, goals: g, assists: a } : {} })),
+  });
+  const home = (withVars) => ({ id: 'home', name: 'Home', objects: [
+    o('Title', 'text', 'h0', 229, 20, 342, 36, 'Our team: click a player'), player(withVars),
+    o('TeamButton', 'button', 'h1', 229, 220, 342, 48, 'My team'),
+  ], events: [] });
+  // Details and Team start empty; students add each object in the step that needs it.
+  const details = (n) => ({ id: 'details', name: 'Details', objects: [
+    ...(n >= 3 ? [o('NameText', 'text', 'd0', 229, 30, 342, 36, ''), o('StatsText', 'text', 'd1', 229, 76, 342, 30, '')] : []),
+    ...(n >= 4 ? [o('RatingText', 'text', 'd2', 229, 116, 342, 30, '')] : []),
+    ...(n >= 5 ? [o('AddButton', 'button', 'd3', 229, 170, 342, 48, 'Add to my team')] : []),
+    ...(n >= 6 ? [o('HomeButton', 'button', 'd4', 229, 490, 342, 48, 'Home')] : []),
+  ], events: [] });
+  const team = (n) => ({ id: 'team', name: 'Team', objects: [
+    ...(n >= 5 ? [o('Heading', 'text', 'm0', 229, 30, 342, 36, 'My team'), o('TeamList', 'list', 'm1', 229, 80, 342, 380, '', { source: 'Team' })] : []),
+    ...(n >= 6 ? [o('HomeButton', 'button', 'm2', 229, 490, 342, 48, 'Home')] : []),
+  ], events: [] });
+  const P = (variables, screens, extra = {}) => ({ version: 1, name: 'Team cards', features: { level: 4 }, variables, screens, device: 'web', ...extra });
+  const carry = () => [{ name: 'Name', value: '' }, { name: 'Goals', value: 0 }, { name: 'Assists', value: 0 }];
+  const pick = () => ev('k', [clicked('Player')], [setVar('Name', 'Player.name'), setVar('Goals', 'Player.goals'), setVar('Assists', 'Player.assists'), goTo('details')]);
+  const show = (rating) => ev('s', [onStart()], [setText('NameText', 'Name'), setText('StatsText', '"Goals: " & Goals & "   Assists: " & Assists'), ...(rating ? [setText('RatingText', '"Rating: " & Rating(Goals, Assists)')] : [])]);
+  const ratingFn = () => [{ id: 'fr', name: 'Rating', params: ['goals', 'assists'], events: [ev('fr1', [], [{ type: 'setReturn', value: 'goals * 2 + assists' }])] }];
+  const build = (n) => {
+    const h = home(n >= 2), d = details(n), t = team(n);
+    if (n >= 3) h.events.push(pick());
+    if (n >= 3) d.events.push(show(n >= 4));
+    const vars = n >= 3 ? carry() : [];
+    if (n >= 5) {
+      vars.push({ name: 'Team', value: [] });
+      h.events.push(ev('g', [clicked('TeamButton')], [goTo('team')]));
+      d.events.push(ev('add', [clicked('AddButton')], [{ type: 'listAdd', list: 'Team', value: 'Name' }, goTo('team')]));
+    }
+    const extra = {};
+    if (n >= 4) extra.functions = ratingFn();
+    if (n >= 6) extra.allScreens = { events: [ev('ah', [clicked('HomeButton')], [goTo('home')])] };
+    return P(vars, [h, d, t], extra);
+  };
+  // the starter: three screens, three copies of Player with no values yet, nothing on Details or Team
+  const start = build(1);
+  write('team-cards', 'Team cards', { start, done: build(6), 'sol-step-2': build(2), 'sol-step-3': build(3), 'sol-step-4': build(4), 'sol-step-5': build(5), 'sol-step-6': build(6) });
+}

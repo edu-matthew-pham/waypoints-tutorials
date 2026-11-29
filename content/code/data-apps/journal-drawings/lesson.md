@@ -145,17 +145,22 @@ clip:
   - wait: 1500
 insight: "ClickedItem is the row that was clicked, so ClickedItem.drawing is that entry's own picture, whichever row it is."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 680 }
+reveal: "Show me how"
+hint:
+  - "A Table shows every row of Entries. When a row is clicked, the app knows which row it was, and so which drawing."
+  - "You did both in the playlist: a Table in [One table instead, Build 2](../one-table/#step-3), and a click on a row in [Records and fields, Build 1](../records-and-fields/#step-2)."
+  - "The event is **An item in EntriesTable is clicked**, and its action is **Set LastImage picture to the one in** `ClickedItem.drawing`. The count is `\"Entries: \" & count(Entries)`."
 check:
   type: code
   text: "The Journal shows Entries in a Table, counts Entries, and clicking a row shows that row's drawing in LastImage."
   rules: { contains: ["object EntriesTable (table) text \"\" shows Entries"], event: [["when On start of screen", "count(Entries)"], ["An item in EntriesTable is clicked", "Set LastImage picture to the one in ClickedItem.drawing"]] }
 ```
 
-1. Open the **Journal** screen. Click the **List** and delete it.
-2. **+ Add object**, **Table**. Rename it *EntriesTable*, put it where the list was (x 229, y 110, width 342, height 210), and set **Shows** to Entries.
-3. In **On start of screen**, change the Count to `"Entries: " & count(Entries)` and delete *Set LastImage picture to the one in LastDrawing*.
-4. Add an event: **EntriesTable**, **An item in EntriesTable is clicked** → **LastImage**, **Set LastImage picture to the one in** `ClickedItem.drawing`
-5. Run it, add two entries, and click each row.
+**No video first this time:** a Table and a click on a row are things you built in the playlist. Have a go; the hints and a video are there if you need them.
+
+On the **Journal** screen, swap the List for a Table called *EntriesTable* that shows *Entries*, in the same place (x 229, y 110, width 342, height 210). The count should count Entries, and the old *Set LastImage picture to the one in LastDrawing* action goes. Clicking a row shows that entry's own drawing in *LastImage*.
+
+Run it, add two entries, and click each row.
 
 ## Build 4: remember it, then tidy up
 

@@ -1,0 +1,14 @@
+inquiry:
+  q: "You click a player on one screen and their card opens on another. How does the second screen know who you clicked?"
+  prompts:
+    - "What does each screen have of its own?"
+    - "What belongs to the whole app?"
+  notes: "Objects belong to one screen; variables belong to the whole app. The click event copies what it needs into variables before changing screen."
+activities:
+  - at: run
+    kind: discussion
+    title: "What can Details still read?"
+    minutes: 5
+    do: |
+      Draw three boxes for Home, Details and Team, and a box outside them labelled Variables. Put Player in Home. Ask: when the app is on Details, which of these can it read? Then draw the arrow from the click event into Variables, and from Variables into Details.
+    notes: "Details can't see Player. Variables set in the click event can."
