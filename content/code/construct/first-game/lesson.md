@@ -46,7 +46,7 @@ Open Construct at [editor.construct.net](https://editor.construct.net). It runs 
 Choose one way to build the same game:
 
 - **The guided tour.** When Construct opens, choose **Take a guided tour**. It points to each thing to click, one step at a time. Best if this is your first time.
-- **The Beginner's guide.** The [Beginner's guide to Construct 3](https://www.construct.net/en/tutorials/beginners-guide-to-construct-3-1) is the same game as a written tutorial. Good if you'd rather read, want to go back over a step, or missed a lesson.
+- **The Beginner's guide.** The [Beginner's guide to Construct 3](https://www.construct.net/en/tutorials/beginners-guide-construct-1) is the same game as a written tutorial. Good if you'd rather read, want to go back over a step, or missed a lesson.
 
 When you're done, press **Preview** (the play button) and play. Shoot some goblins. Try the arrow keys.
 

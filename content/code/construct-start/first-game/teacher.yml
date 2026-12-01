@@ -1,0 +1,42 @@
+summary: "Students start Spell Caster by following the first three pages of Scirra's Beginner's guide to Construct 3 (Getting started, Adding objects, Adding behaviors). By the end the player moves and goblins walk with an empty event sheet. The page names the ideas first (objects on a layout, behaviours, events to come), then checks the two common slips: one object type with many instances, and adding an event for movement a behaviour already does."
+time: 60
+timing: "Predict 3 min · Build 1 15 min · Build 2 20 min · Investigate 8 min · Modify 10 min"
+goals:
+  - I can add objects to a layout and give them behaviours in Construct.
+  - I can explain why the player moves with no events.
+  - I can tell an object type from its instances.
+struggle: "The guide is long and well illustrated, so fast builders click through without reading what each step is for. Stop the class after Build 1 and ask why the sprites were renamed; stop again after Preview and ask what moved the player."
+before: |
+  **Not yet checked in the real editor (1 Dec 2026).** The guide's page names and order were checked against the live guide by search; the steps on this page have not been followed click by click. Before class, run through Build 1, Build 2 and the Modify step, and check: the behaviour list the guide gives each object, that changing one goblin's Bullet speed in the Properties panel changes only that instance, and that dragging a box selects every goblin.
+
+  Try Construct first on a student laptop: open editor.construct.net. Construct needs WebGL (graphics support in the browser); without it the editor loads but can't open any layout views. Locked-down or old laptops are the usual cause; try another or an updated browser.
+
+  The free edition is enough, with no sign-in: guests get 25 events and 2 layers. Spell Caster ends the Construct start at about 11 events and 2 layers (count them in lesson 4). Students must save the project file to their device each lesson (Menu › Project › Save as), because Construct keeps nothing for a guest; they open the same file next lesson.
+
+  The guide is by Scirra, licensed CC BY 4.0, and supplies its own pictures for the game. This lesson links to it and doesn't copy it. Construct's in-editor guided tour builds the whole game in one go, so it doesn't fit four lessons; students who did it can still answer these pages' checks. The Foundations lesson A first game in Construct (code/construct) uses the tour.
+running:
+  - "Predict: most say nothing happens because no event uses the keys. Leave it open until they press Preview."
+  - "Build 1: ask why the sprites are renamed. (Events refer to objects by name.)"
+  - "Build 2: after Preview, ask what moved the player, and why the goblins never come back."
+  - "Modify: insist on a prediction before they change the speed."
+stuck:
+  - see: "The editor says it failed to initialise WebGL, or the layout is blank."
+    ask: "Which browser are you using?"
+    fix: "Try an up-to-date Chrome or Edge, or another laptop. If none work, pair the student with someone whose laptop does."
+  - see: "A student's project is gone next lesson."
+    ask: "Where did you save it?"
+    fix: "Guests' projects aren't kept by Construct. Rebuild from the guide (about 15 minutes for these pages) and save to the device with Save as."
+  - see: "A student thinks each goblin is a separate object."
+    ask: "How many Goblins are in the Project bar?"
+    fix: "One object type, many instances. Click two goblins in turn and compare their Properties."
+stretch: "Make one goblin twice as fast and twice the size of the others without making a new object type. What does that tell you about instances?"
+support: "Pair students for the build: one reads the guide's step, one clicks, swapping each page."
+leads: |
+  Next: How the sheet runs, the guide's Your first event block, where students write their first event and meet Every tick and triggers.
+exit:
+  q: "In Spell Caster, the player moves with the arrow keys but the event sheet is empty. What's making it move?"
+  a: "The 8 Direction behaviour on the Player object. The engine moves it every moment; no event is needed."
+explain: |
+  A **behaviour** is something the engine does for an object every moment, such as moving it with the arrow keys (8 Direction) or flying it forward (Bullet). No event is needed for it.
+
+  **Goblin** is one **object type**. Each goblin on the layout is an **instance** of it: they share the type's behaviours, but each has its own position, angle and settings.

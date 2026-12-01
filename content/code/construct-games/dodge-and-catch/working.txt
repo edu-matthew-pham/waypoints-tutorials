@@ -1,0 +1,8 @@
+# Nib's event sheet for the "find the mistake" task. Plain text: students click the wrong line, nothing runs.
+
+# region: nib
+Nib wants one new faller every second.
+Event: System: every tick → System: wait 1 second
+(same event, next action) System: create Faller at a random X along the top
+Nib plays: nothing for a second, then fallers pour in, about 60 every second.
+# endregion

@@ -1,0 +1,40 @@
+summary: "Students finish Spell Caster with the guide's last four pages (Using instance variables, Keeping score, Displaying the score, Finishing touches), then make one change the guide doesn't teach: the health check moves into a sub-event of the hit event, with an Else that fades a hurt goblin. Checks: each goblin keeps its own health (instance variable), an action on the parent doesn't wait for the sub-event, and a sub-event and its Else run only for what the parent picked. Students count their events against the free edition's 25."
+time: 70
+timing: "Predict 3 min · Build 1 15 min · Build 2 20 min · Build 3 15 min · Investigate 10 min · Count 5 min. Many classes need a second lesson: stop after Build 2 and start the next lesson with Build 3."
+goals:
+  - I can give each instance its own value with an instance variable, and the whole game one value with a global variable.
+  - I can put an if inside an if with a sub-event, and add an Else.
+  - I can explain which instances a sub-event works on.
+struggle: "Four guide pages plus an extension is a lot for one lesson; the sub-event step is the part students haven't seen in the guide, so it's where to slow down. Split the lesson after Build 2 if the class is behind."
+before: |
+  **Not yet checked in the real editor (1 Dec 2026).** Run through the guide's pages 6 to 9, then Build 3. Check: that page 6 adds a separate Goblin health ≤ 0 event (Build 3 moves its actions); the Add sub-event and Add "Else" menu names and the S and X shortcuts; that Set opacity takes 0 to 100; and the final event and layer count (expected about 10 or 11 events, 2 layers). Take a screenshot of the finished sheet for this page (credit: Spell Caster, from Scirra's Beginner's guide to Construct 3, CC BY 4.0).
+
+  The sub-event and Else are our addition; the guide doesn't teach them. The game plays the same either way, except that hurt goblins now fade.
+
+  Free edition: 25 events and 2 layers as a guest. The HUD layer is the second and last layer.
+running:
+  - "Predict: ask who chose 2, and why. It's the belief that health is one shared number."
+  - "Build 1: read the guide's reason for a global Score aloud; it's a good one."
+  - "Build 3: draw the parent and sub-event as nested boxes on the board before students build it."
+  - "Investigate: for Nib's bug, ask what the parent's actions wait for. (Nothing.)"
+stuck:
+  - see: "Every goblin disappears on the first hit."
+    ask: "Which event is Goblin: destroy in?"
+    fix: "It's on the parent. Drag it into the health ≤ 0 sub-event."
+  - see: "Goblins never disappear after Build 3."
+    ask: "Is the sub-event indented under the collision event, and is its condition ≤ 0?"
+    fix: "A sub-event that isn't indented is a separate event. Check it's attached to the parent and compares health ≤ 0."
+  - see: "The score shows but moves off screen."
+    ask: "Which layer is the Text on?"
+    fix: "Move it to the HUD layer and check the layer's parallax is 0, 0 as the guide says."
+stretch: "Give goblins a second instance variable, speed, starting at a random value, and use a sub-event so that a hit goblin also slows down. How many events did that cost?"
+support: "Give students the finished Build 3 table printed, to compare row by row."
+leads: |
+  Next: one quick game in Construct games, such as Dodge and catch, then your own game. Spell Caster comes back in the Top-down shooter tutorial.
+exit:
+  q: "Why is a goblin's health an instance variable but the score a global variable?"
+  a: "Each goblin needs its own health, so it's on each instance. There's one score for the whole game, so it's global (and it isn't lost when an object is destroyed)."
+explain: |
+  An **instance variable** belongs to each instance: every goblin keeps its own health. A **global variable** belongs to the whole game: one Score.
+
+  A **sub-event** is an if inside an if: it's checked only when its parent is true, and only for the instances the parent picked. **Else** runs when the event just above it wasn't true. Actions on the parent always run when the parent does.

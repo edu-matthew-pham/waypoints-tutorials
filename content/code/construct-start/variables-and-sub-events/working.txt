@@ -1,0 +1,8 @@
+# Nib's event sheet for the "find the mistake" task. Plain text: students click the wrong line, nothing runs.
+
+# region: nib
+Spell: on collision with Goblin → Goblin: subtract 1 from health · Spell: destroy
+(same event, one more action) Goblin: destroy
+  ↳ sub-event: Goblin: health ≤ 0 → System: add 1 to Score
+  ↳ Else → Goblin: set opacity to Goblin.health × 20
+# endregion

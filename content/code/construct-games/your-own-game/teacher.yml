@@ -1,0 +1,37 @@
+summary: "Students plan, build and test a Construct game of their own: a one-line pitch and core loop, the smallest playable version, the features the teacher requires, a test with a classmate, and one improvement. Help is a ladder of hints on each step. What the game must include is the teacher's call."
+time: 180
+timing: "About three lessons: plan and core loop (1), features (1), test, improve and show (1)."
+goals:
+  - I can plan a small game as a pitch, a core loop, objects and events.
+  - I can build a playable game from start to game over and play again.
+  - I can test my game with someone and improve it from what I saw.
+struggle: "Scope. Students plan games far bigger than three lessons allow. Hold them to a playable core loop first; features come after it works."
+before: |
+  **Decide what the own game must include** before students plan (decision 21 in the plan): for example, a polished quick game; or a quick game plus one key feature; or a longer game. Say it at the start. Example routes are on the planned teacher page.
+
+  The ideas list comes from this year's research lesson (coin collector, target clicker, endless scroller, platformer sprint), plus "your quick game, changed". Free edition: 25 events and 2 layers as a guest; with the school's seats there's no limit, so scope by the brief instead.
+
+  Check-in points: the plan (before building), a playable core loop, and the final show. The reflect ticks are self-reported; the real check is the project and the student explaining one event.
+running:
+  - "Plan: approve each plan before building. Cut anything past 6 objects or 15 events for a first game."
+  - "Core loop: ask 'can I play it from start to game over and again?' before any feature."
+  - "Show: ask which instances one of their events picks."
+stuck:
+  - see: "A student has no idea what to make."
+    ask: "Which quick game did you enjoy? What one rule would you change?"
+    fix: "Start from 'your quick game, changed' in the ideas list."
+  - see: "A student's game has lots of art and no rules."
+    ask: "How do you score, and how do you lose?"
+    fix: "Shapes first; get the core loop working, then art."
+  - see: "A student runs out of events on the free edition."
+    ask: "Which events do nearly the same thing?"
+    fix: "Combine them with a variable and a sub-event (one Faller type with a Kind, not three object types)."
+stretch: "Add a second level or a title screen, and keep the event count within the free edition's 25 by reusing events."
+support: "Start from a quick game's starter file and change one rule, one kind of object and the art."
+leads: |
+  After this: longer games (part 2s), more features, or Events to JavaScript (planned, needs seats).
+exit:
+  q: "Pick one event in your game. When does it happen, what does it do, and which instances does it affect?"
+  a: "Answers vary: the student names the condition, the actions, and which instances the condition picks."
+explain: |
+  A game's **core loop** is what the player does again and again: move, score, lose, play again. Build that first, test it, then add features.

@@ -1,0 +1,37 @@
+summary: "Key feature. Students build a reference version in its own project (one enemy with a health bar whose width is 50 × Health / MaxHealth, the bar's origin on its left edge), then a player bar on a HUD layer with no parallax, then see what goes wrong with two enemies and one bar (with nothing picking an enemy, Enemy.Health reads the first) and fix it with a container and For each. Finally they add health bars to their own game, with a help ladder of hints."
+time: 60
+timing: "Predict 3 min · Reference version 20 min · Modify 5 min · HUD bar 10 min · Investigate and containers 10 min · On your own: the rest, or homework"
+goals:
+  - I can make a bar whose width shows health as a fraction.
+  - I can keep a bar on screen with a HUD layer.
+  - I can give each enemy its own bar and explain which bar an event changes.
+struggle: "The two-enemies question: students expect the bar to 'know' which enemy it belongs to. Nothing connects them until a container does, and an event still has to pick an enemy."
+before: |
+  **Not yet checked in the real editor (1 Dec 2026).** Build the reference version from this page and check: moving the origin in the image editor, Mouse › On object clicked, Set width, the HUD layer's parallax property, and especially that **containers are available in the free edition** (families aren't) and that For each Enemy sets each enemy's own bar. If containers turn out to need seats, the free-edition fallback is a Bar with an EnemyUID instance variable and For each Bar → pick Enemy by UID; tell Matthew so the page can change. Save the finished project as **health-bars-reference.c3p** (with two or three enemies and containers) for students who need the last rung. Take a screenshot of the running reference version for the top of the page.
+
+  Fits the free edition: about 6 events and 2 layers. Prerequisite: the Construct start (instance variables, picking, HUD layer). No particular game is assumed.
+running:
+  - "Predict: ask for the fraction before the pixels."
+  - "Investigate: let the class argue about the bar before anyone tries it."
+  - "On your own: ask each student which objects in their game have health before they copy anything."
+stuck:
+  - see: "The bar shrinks from both ends."
+    ask: "Where's the bar's origin?"
+    fix: "Move it to the middle of the left edge in the image editor."
+  - see: "The player bar moves away when the view scrolls."
+    ask: "Which layer is it on, and what's that layer's parallax?"
+    fix: "Put it on the HUD layer with parallax 0, 0."
+  - see: "With several enemies, all bars show the same health."
+    ask: "Which enemy does Enemy.Health mean in that event?"
+    fix: "Put the bars in the enemy's container and use System: for each Enemy as the condition."
+stretch: "Make the bar change colour (two animation frames) when health drops below a third, using a sub-event."
+support: "Give students the reference version's event table printed, and have them build it before reading the why lines."
+leads: |
+  Other key features (planned): Inventory, Keys and locked doors, Game states and menus, Saving, Enemies, Power-ups.
+exit:
+  q: "An enemy has Health 2 and MaxHealth 8, and a full bar is 40 wide. How wide is its bar, and why does it need its own bar?"
+  a: "10 pixels (2/8 of 40). With several enemies, an event must pick each enemy with its own bar (a container and For each), or every bar reads the first enemy."
+explain: |
+  A **health bar** is a rectangle whose width is the full width × Health ÷ MaxHealth, set every tick. Put its **origin on the left** so it shrinks from the right.
+
+  A **HUD layer** with parallax 0, 0 stays put when the view scrolls. With several enemies, a **container** gives each enemy its own bar, and **For each Enemy** sets each bar from its own enemy.

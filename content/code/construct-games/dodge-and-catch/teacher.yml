@@ -1,0 +1,43 @@
+summary: "Students build Dodge and catch from scratch with plain shapes: a player sliding left and right, fallers created on a timer at random along the top, one Faller object with a Kind instance variable and two frames for good and bad, a collision event whose sub-event and Else decide by the touched faller's Kind, a HUD layer, game over and restart, then a speed-up. New ideas: creating on a timer (Every X seconds), creating an object picks it, and Wait delays only the actions after it. Three checks: Wait doesn't freeze the game, the sub-event sees only the touched faller, and Nib's Every tick + Wait timer. Ends with the finished part 1, which becomes the starter file for part 2."
+time: 100
+timing: "Two lessons. Lesson 1: Build 1 10 min · Build 2 25 min · Predict 3 min · Build 3 15 min. Lesson 2: Investigate 8 min · Build 4 20 min · Modify 8 min · Make 15 min."
+goals:
+  - I can make objects appear on a timer and set up each new one as it's created.
+  - I can use one object type with an instance variable for different kinds of thing, and a sub-event to tell them apart.
+  - I can choose between Every X seconds and Wait.
+struggle: "The first build from scratch, with no guide's screenshots. Students who followed the guide closely now have to find menus themselves; the 'why' lines are the support. The other trap is Wait: students who've used a 'pause' block elsewhere expect it to freeze everything."
+before: |
+  **Not yet checked in the real editor (1 Dec 2026).** Build the whole game from this page before class and check every step: the image editor and animation frames, the Directions property, that creating at Y 20 isn't destroyed by Destroy Outside Layout, that an off-layout Faller is destroyed at start and creating still works, Reset global variables and Restart layout, and the event and layer count (expected 9 events, 2 layers). Then save it as **dodge-and-catch-part-1.c3p**: that's the starter file for part 2 and for students whose game is broken. Take two screenshots for this page: the running game, and the finished event sheet.
+
+  Free edition: fits as a guest (9 events of 25, 2 layers of 2, no families, no effects). Art is plain shapes on purpose; students can draw their own. For nicer art, point students to Construct's built-in asset packs rather than putting pack art in starter files (whether the packs can be redistributed isn't stated).
+
+  Assumes the Construct start (lessons 1–4). The game is our own; nothing is taken from Scirra's tutorials.
+running:
+  - "Build 2: ask what 'creating an object picks it' means for the three actions after create."
+  - "Predict: take a show of hands on 'the whole game freezes'. Build 3 settles it."
+  - "Build 4: ask why the game-over event comes after the every-tick text event."
+  - "Make: ask each student to say what their change does for the player, not just what they changed."
+stuck:
+  - see: "Fallers go sideways or up."
+    ask: "Which way do fallers face when they're created?"
+    fix: "Bullet moves the way the object faces. Check the create event sets the angle to 90."
+  - see: "Every faller turns red."
+    ask: "Which event sets frame 1, and what does it pick?"
+    fix: "It needs the condition Faller: Kind = \"bad\". Without it, every faller is picked."
+  - see: "The new game starts with 0 lives, or the old score."
+    ask: "What does Restart layout put back, and what doesn't it?"
+    fix: "Add System: reset global variables before restart layout."
+  - see: "Fallers flicker between green and red."
+    ask: "What's the animation speed?"
+    fix: "Set the Faller's animation speed to 0."
+stretch: "Add a third kind: a gold faller worth 3 points, rarer than the others. What do you change in choose(), the frames and the sub-events? How many events did it cost?"
+support: "Print the finished event table for students who need it, and have them build one row at a time, ticking it off."
+leads: |
+  Part 2 (planned): a visual novel where this game is a scene, and the story branches on the player's choices and the score together. Other quick games: Endless runner, Top-down shooter, Rhythm game. Then Your own game.
+exit:
+  q: "You want a new enemy every 2 seconds. Do you use Every 2 seconds or Wait 2 seconds, and why?"
+  a: "Every 2 seconds: it's a condition that makes the event happen again and again on a timer. Wait only delays the actions after it in one event, once."
+explain: |
+  **Every X seconds** is a condition: the event happens again and again, on a timer. **Wait** is an action: it delays only the actions after it in that event. The rest of the sheet keeps running every tick.
+
+  **Creating an object picks it**, so the actions after *create* apply only to the new one. One object type with a **Kind** instance variable can be several kinds of thing; a sub-event checks the Kind of the one the parent picked.
