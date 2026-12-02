@@ -828,6 +828,10 @@ export function validateLessonCore(lesson, read, known, shared = {}) {
       }
     }
     if (c.insight !== undefined && !(typeof c.insight === 'string' && c.insight.trim())) err(where, 'insight must be a short text: what this step should help students see');
+    // App Builder guided tutorials (2 Dec 2026): how the guide leads this step; on a step or a task
+    const guideOk = (g, w) => { if (g !== undefined && !['locked', 'open'].includes(g)) err(w, 'guide must be locked (the highlight leads, only it works) or open (one instruction at a time, Show me on request)'); };
+    guideOk(c.guide, where);
+    if (c.guide !== undefined && c.try?.playground !== 'appbuilder') err(where, 'guide is for App Builder steps (try: { playground: appbuilder })');
     if (c.tasks !== undefined) {
       if (!Array.isArray(c.tasks)) err(where, 'tasks must be a list, one entry per ### heading in the step');
       else if (c.tasks.length !== s.tasks.length) err(where, `tasks has ${c.tasks.length} entries but the step has ${s.tasks.length} ### headings (they must match, in order)`);
@@ -844,6 +848,7 @@ export function validateLessonCore(lesson, read, known, shared = {}) {
         else { try { snip(tc.starter); } catch (e) { err(tw, `starter: ${e.message}`); } }
       }
       if (tc.insight !== undefined && !(typeof tc.insight === 'string' && tc.insight.trim())) err(tw, 'insight must be a short text');
+      guideOk(tc.guide, tw);
       validateExpected(tc.expected, tw, c);
       validatePicture(tc.picture, tw, c.stage);
       if (tc.check !== undefined) validateCheck(tc.check, tw, c);

@@ -557,6 +557,16 @@ first step is "Purpose and audience", not a prediction. In Create it is the **Sp
 
 A step or a task can have `insight: "..."`: one sentence on what students should come to see. It is shown to teachers only, in **For teachers › What each step is for**.
 
+### `guide:` (App Builder guided tutorials)
+
+App Builder can open an App Builder lesson as a guided tutorial (`tools.learningwaypoints.com/app-builder/?lesson=<slug>`): one tutorial step per build step (or per task), led by the step's clip and ticked by its code check. `guide:` on a step (or a task) says how the guide leads it (added 2 Dec 2026, App Builder 1.18):
+
+- `guide: locked`: the clip's highlight leads the whole step, and only the highlighted control works (typing must match exactly; the bubble offers Copy). Use it when the clip does everything the check asks. App Builder's lesson audit (`tools/lesson-audit.mjs` in waypoints-tools) flags a locked step whose clip stops before the check is met.
+- `guide: open`: no highlight and nothing locked: the card gives one instruction at a time from the check, and **Show me** shows the highlight when the student wants it. Use it when students should work from the words, for example once a move has been shown in an earlier step.
+- Not set (the default): worked out from the clip: locked while the clip leads, then the student's turn for anything the step's text asks beyond the clip.
+
+Either way the step is shown a part at a time, split at the clip's `caption:` lines, so a caption per part is worth writing. The setting does nothing on the lesson page itself. The table of every step's setting and what a student gets is the audit's `--table` output.
+
 ### Units, optional lessons and pathways
 
 A course folder's `index.md` can group its lessons into units:
