@@ -64,6 +64,7 @@ clip:
   - wait: 1500
 insight: "A Recorder is an object like any other, but the microphone stays off unless the app allows it and the user agrees, because a microphone is private."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 3, height: 680 }
+guide: locked
 check:
   type: code
   text: "A Recorder called Mic."
@@ -117,6 +118,7 @@ clip:
   - wait: 1200
 insight: "The recording exists only once the user stops, so the event that runs then is where the app can use Mic.sound."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 3, height: 680 }
+guide: locked
 check:
   type: code
   text: "When Mic finishes a recording, Playback gets it (the one named Mic.sound) and is shown."
@@ -137,6 +139,7 @@ There are two "set sound" actions. *Set sound to* picks one of the app's sounds 
 stage: run
 insight: "Mic.length is worked out from the recording, so like Mic.sound it has a value only once recording has finished."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 3, height: 680 }
+guide: open
 check:
   type: code
   text: "A text LengthText says how many seconds were recorded, when the recording finishes."
@@ -184,6 +187,7 @@ Try it on the recorder before you answer.
 stage: modify
 insight: "Adding Play to the same event makes the app react the moment the recording is ready, with no extra click."
 try: { playground: appbuilder, starter: "app.json#done", keep: build, level: 3, height: 680 }
+guide: open
 check:
   type: code
   text: "The recording plays by itself as soon as recording finishes."

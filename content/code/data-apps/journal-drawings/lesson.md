@@ -67,6 +67,7 @@ clip:
   - wait: 1200
 insight: "A field's type says what each row holds there; a picture field is how a table keeps a drawing with every row."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 680 }
+guide: locked
 check:
   type: code
   text: "A table Entries with fields value, note and drawing (drawing set to Picture: it shows 🖼)."
@@ -86,6 +87,7 @@ No rows yet: the app will add them.
 stage: run
 insight: "One Add a row action keeps the value, the words and the drawing together, so they can't get out of step."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 680 }
+guide: open
 check:
   type: code
   text: "When Add is clicked, a row is added to Entries with the value, the note and the drawing."
@@ -145,6 +147,7 @@ clip:
   - wait: 1500
 insight: "ClickedItem is the row that was clicked, so ClickedItem.drawing is that entry's own picture, whichever row it is."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 680 }
+guide: guided
 reveal: "Show me how"
 hint:
   - "A Table shows every row of Entries. When a row is clicked, the app knows which row it was, and so which drawing."
@@ -168,6 +171,7 @@ Run it, add two entries, and click each row.
 stage: run
 insight: "Remembering the table keeps every entry and drawing between visits; deleting the old list and variable leaves one place for each entry, so nothing can get out of step."
 try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, level: 4, height: 680 }
+guide: open
 check:
   type: code
   text: "Entries is remembered between visits, and the old Journal list and LastDrawing are gone."

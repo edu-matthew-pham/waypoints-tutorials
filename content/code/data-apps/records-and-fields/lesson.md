@@ -41,6 +41,7 @@ This is the app you'll build, open on the **Run** tab. Click a song, then the tw
 stage: run
 insight: "ClickedItem is the whole clicked row, so a dot and a field name pick out the one detail the screen needs."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 640 }
+guide: open
 check:
   type: code
   text: "Clicking a song sets NowText to its title and artist."
@@ -88,6 +89,7 @@ clip:
   - wait: 900
 insight: "Starting the total at 0, adding one length per row, then showing it after the loop is the accumulator pattern; For each row makes the event run once per song."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }
+guide: guided
 check:
   type: code
   text: "Total length sets total to 0, adds LoopItem.length for each row, then shows the total."
@@ -107,6 +109,7 @@ The variable *total* is made for you.
 stage: run
 insight: "Keeping the best row so far and swapping it when a longer one comes along is the running maximum; a variable can hold one whole row."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 640 }
+guide: open
 check:
   type: code
   text: "Longest song starts with row 1, swaps in any longer row inside For each row, then shows its title."
@@ -153,6 +156,7 @@ tasks:
 stage: modify
 insight: "The average reuses the total with count(), and the shortest song flips one comparison in the running-maximum pattern, so both test the patterns rather than the steps."
 try: { playground: appbuilder, starter: "app.json#built", keep: build, level: 4, height: 640 }
+guide: open
 tasks:
   - check:
       type: code

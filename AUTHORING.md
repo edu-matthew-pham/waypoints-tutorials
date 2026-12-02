@@ -559,11 +559,13 @@ A step or a task can have `insight: "..."`: one sentence on what students should
 
 ### `guide:` (App Builder guided tutorials)
 
-App Builder can open an App Builder lesson as a guided tutorial (`tools.learningwaypoints.com/app-builder/?lesson=<slug>`): one tutorial step per build step (or per task), led by the step's clip and ticked by its code check. `guide:` on a step (or a task) says how the guide leads it (added 2 Dec 2026, App Builder 1.18):
+App Builder can open an App Builder lesson as a guided tutorial (`tools.learningwaypoints.com/app-builder/?lesson=<slug>`): one tutorial step per build step (or per task), led by the step's clip and ticked by its code check. `guide:` on a step (or a task) says how the guide leads it (added 2 Dec 2026, App Builder 1.18; `guided` 1.19):
 
 - `guide: locked`: the clip's highlight leads the whole step, and only the highlighted control works (typing must match exactly; the bubble offers Copy). Use it when the clip does everything the check asks. App Builder's lesson audit (`tools/lesson-audit.mjs` in waypoints-tools) flags a locked step whose clip stops before the check is met.
+- `guide: guided`: the highlight leads (locked) for what the clip shows, then the student's turn: one instruction at a time for what the step's text asks beyond it. For a clip that demonstrates one example and a text that asks for more.
 - `guide: open`: no highlight and nothing locked: the card gives one instruction at a time from the check, and **Show me** shows the highlight when the student wants it. Use it when students should work from the words, for example once a move has been shown in an earlier step.
-- Not set (the default): worked out from the clip: locked while the clip leads, then the student's turn for anything the step's text asks beyond the clip.
+- Every App Builder build step with a code check must say which (validate fails without it, 3 Dec 2026); a task can override its step. Not set is only App Builder's fallback, treated as `guided`.
+- The check drives the guide: what the check doesn't ask for, the guide never leads, and the step ticks without it. If the step's text says to set an object's text, put it in the check (`object SaveButton (button) text "Save"`, or `(text) text "Practice tracker"` for an unnamed one) and the guide leads selecting it and typing it.
 
 Either way the step is shown a part at a time, split at the clip's `caption:` lines, so a caption per part is worth writing. The setting does nothing on the lesson page itself. The table of every step's setting and what a student gets is the audit's `--table` output.
 

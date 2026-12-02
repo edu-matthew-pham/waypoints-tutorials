@@ -72,6 +72,7 @@ clip:
   - wait: 800
 insight: "Laying out the screen first, with names that say what each thing is, makes the events in the next steps easy to read."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 2, height: 640 }
+guide: locked
 check:
   type: code
   text: "The screen has a text input called MinutesInput, a button called SaveButton and a text called TotalText."
@@ -114,6 +115,7 @@ clip:
   - wait: 800
 insight: "Students hit the lesson's idea themselves: the variable changes but the screen doesn't, because nothing sets the text."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 2, height: 640 }
+guide: locked
 check:
   type: code
   text: "A variable called Minutes, and an event: when SaveButton is clicked, add to Minutes."
@@ -152,6 +154,7 @@ clip:
   - wait: 900
 insight: "Adding Set text fixes what students just saw, and int() makes the typed number count."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 2, height: 640 }
+guide: guided
 check:
   type: code
   text: "The same event sets TotalText to show the total, and adds what was typed: int(MinutesInput.text)."
@@ -197,6 +200,7 @@ tasks:
 stage: modify
 insight: "A Reset button and a second counter need both moves again: change a variable, then set the text. Doing them without steps is the check that the move has stuck."
 try: { playground: appbuilder, starter: "app.json#done", keep: build, level: 2, height: 640 }
+guide: open
 tasks:
   - check:
       type: code

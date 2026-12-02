@@ -77,6 +77,7 @@ clip:
   - wait: 900
 insight: "A variable in the sidebar belongs to the whole app, so the choice made here can be read on the next screen."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 3, height: 640 }
+guide: guided
 check:
   type: code
   text: "A variable Chosen, and each value button sets it and goes to the Describe screen."
@@ -114,6 +115,7 @@ clip:
   - wait: 900
 insight: "Seeing the chosen value appear on the next screen shows a whole-app variable keeps its value across screens."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 3, height: 640 }
+guide: locked
 check:
   type: code
   text: "On start of the Describe screen, the question shows Chosen."
@@ -153,6 +155,7 @@ clip:
   - wait: 900
 insight: "A list variable keeps every entry, and a List object shows it, one row per entry."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 3, height: 640 }
+guide: guided
 check:
   type: code
   text: "A list Journal; AddButton adds an entry to it and goes to the Journal screen; the List shows Journal."
@@ -171,6 +174,7 @@ check:
 stage: run
 insight: "Closing the loop between screens makes it a whole app a user can move through."
 try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, level: 3, height: 640 }
+guide: open
 check:
   type: code
   text: "Add another goes back to the Choose screen."
@@ -213,6 +217,7 @@ tasks:
 stage: modify
 insight: "Showing the count reuses the list itself with count(), then watching a user move through three screens is the design half of a prototype."
 try: { playground: appbuilder, starter: "app.json#built", keep: build, level: 3, height: 640 }
+guide: open
 tasks:
   - check:
       type: code

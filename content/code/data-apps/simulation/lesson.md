@@ -60,6 +60,7 @@ clip:
   - wait: 900
 insight: "A message from the page is a trigger with a value, so it's handled exactly like a click: an event, then actions that use the value."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 680 }
+guide: locked
 check:
   type: code
   text: "When Sim sends period, PeriodText shows the period."
@@ -76,6 +77,7 @@ check:
 stage: run
 insight: "Sending gravity in, and keeping a copy in a variable, shows that the app decides the inputs and the simulation does the physics."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 680 }
+guide: open
 check:
   type: code
   text: "Clicking a planet sets Gravity to its g, sends gravity to Sim and shows it in GravityText."
@@ -97,6 +99,7 @@ Run it. Does the pendulum swing faster or slower on the Moon?
 stage: run
 insight: "Recording Sim.length and Sim.period into a table turns a live simulation into data the student can compare, which is the point of the lab."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 680 }
+guide: open
 check:
   type: code
   text: "Record adds a row to Readings with the length, gravity and period."
@@ -139,6 +142,7 @@ Record two lengths on Earth, then the same two lengths on the Moon. Look at your
 stage: modify
 insight: "Adding Clear reuses a table action from earlier lessons on data that came from the simulation."
 try: { playground: appbuilder, starter: "app.json#mine", keep: build, level: 4, height: 680 }
+guide: open
 tasks:
   - check:
       type: code

@@ -30,6 +30,7 @@ Click **Songs over 4 min**. Type *Mo* in the search box and click **By artist**,
 stage: run
 insight: "Counting the rows that pass a test is a running total that adds 1 instead of a field: two earlier moves joined."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 660 }
+guide: open
 check:
   type: code
   text: "Songs over 4 min goes through every song, counts the ones longer than 4 minutes, and shows the count in CountText."
@@ -48,6 +49,7 @@ Make **Songs over 4 min** count the songs longer than 4 minutes and show it in *
 stage: run
 insight: "Filtering by an exact field value is the same copy-the-matching-rows algorithm as the search, with a different test."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 660 }
+guide: open
 check:
   type: code
   text: "By artist empties Results, then copies every song whose artist is what's typed in SearchInput into Results."
@@ -66,6 +68,7 @@ Type an artist's name in the search box and click **By artist**. Results should 
 stage: run
 insight: "A running total over the second table, or inside the filter loop, is the same algorithm; either route passes."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 660 }
+guide: open
 check:
   type: code
   text: "After By artist fills Results, SummaryText says how many songs were found and their total minutes."
@@ -84,6 +87,7 @@ When **By artist** has filled Results, make **SummaryText** say how many songs w
 stage: run
 insight: "Best so far over the found songs: the running maximum from Records and fields, with a starting value that works even when nothing is found."
 try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, level: 4, height: 660 }
+guide: open
 check:
   type: code
   text: "By artist also keeps the longest song found so far, swapping in any longer one, and SummaryText ends with Longest: and its title."
@@ -110,6 +114,7 @@ Make the summary end with the longest song found: *2 songs, 8 min. Longest: Arc*
 stage: run
 insight: "Remembering one value between visits and telling a first visit from a return visit, the Saving lesson's two moves, used on a new value."
 try: { playground: appbuilder, starter: "app.json#sol-step-5", keep: build, level: 4, height: 660 }
+guide: open
 check:
   type: code
   text: "By artist keeps what was typed in a variable that's remembered between visits, and when the screen starts WelcomeText greets a first visit and names the last artist on a return visit."

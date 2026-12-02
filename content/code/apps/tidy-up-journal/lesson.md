@@ -95,6 +95,7 @@ clip:
   - wait: 1200
 insight: "The same actions go in the function once; the one thing that changed becomes a parameter the call fills in."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 640 }
+guide: guided
 check:
   type: code
   text: "A function Pick(value) sets Chosen to value and goes to Describe, and each value button just calls Pick with its value."
@@ -131,6 +132,7 @@ check:
 stage: modify
 insight: "Writing the same Home event on two screens first makes the repetition real; one All screens event then replaces both, and any new screen with a HomeButton gets it for free."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 640 }
+guide: open
 tasks:
   - check:
       type: code

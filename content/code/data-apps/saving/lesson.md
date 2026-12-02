@@ -54,6 +54,7 @@ clip:
   - wait: 1200
 insight: "One tick makes the table persist; testing with Restart, then Forget saved data, is how to check a saving app without waiting for tomorrow."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 640 }
+guide: locked
 check:
   type: code
   text: "The Songs table is remembered between visits."
@@ -71,6 +72,7 @@ check:
 stage: run
 insight: "Checking count(Songs) when the screen starts lets the app tell a first visit from a return visit, using a sub-event and Else."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }
+guide: open
 check:
   type: code
   text: "When the screen starts: with no songs, WelcomeText says to add the first one; otherwise it welcomes the user back with the number of songs."
@@ -116,6 +118,7 @@ tasks:
 stage: modify
 insight: "Remembering a plain variable too shows Remember works on any value, and the welcome line puts it to use on a return visit."
 try: { playground: appbuilder, starter: "app.json#built", keep: build, level: 4, height: 640 }
+guide: open
 tasks:
   - check:
       type: code

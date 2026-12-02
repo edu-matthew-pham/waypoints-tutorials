@@ -95,6 +95,7 @@ clip:
   - wait: 900
 insight: "Remembering the clicked name, then copying the songs whose playlist field matches it, joins the two tables with the filter pattern."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 640 }
+guide: guided
 check:
   type: code
   text: "Clicking a playlist sets Chosen to its name, clears Shown, and copies every song whose playlist is Chosen into Shown."
@@ -112,6 +113,7 @@ check:
 stage: run
 insight: "Counting the copied rows after the loop reuses count() on the result, so the heading always matches what's shown."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }
+guide: open
 check:
   type: code
   text: "After the loop, Heading shows the playlist's name and how many songs it has."
@@ -153,6 +155,7 @@ You can't edit this view: App Builder builds it from the two flat tables each ti
 stage: modify
 insight: "Adding a song with Chosen in its playlist field writes the link, so the new song appears in the playlist that's open."
 try: { playground: appbuilder, starter: "app.json#built", keep: build, level: 4, height: 640 }
+guide: open
 tasks:
   - check:
       type: code

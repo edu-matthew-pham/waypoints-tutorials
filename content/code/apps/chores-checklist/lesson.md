@@ -76,6 +76,7 @@ clip:
   - wait: 800
 insight: "A tick box that switches itself is the goal in miniature: the rest of the lesson builds the same on-and-off by hand, to see how it works."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 2, height: 640 }
+guide: locked
 check:
   type: code
   text: "All three jobs are Toggles with the Tick box look."
@@ -131,6 +132,7 @@ clip:
   - wait: 1000
 insight: "A switch that can't switch back is the first working piece, and it shows the next problem: clicking again should go light."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 2, height: 640 }
+guide: locked
 check:
   type: code
   text: "ModeButton is clicked sets Dark to true, the screen background to \"#1c2333\", Title's colour to \"white\" and its own text to \"☀️ Light\"."
@@ -162,6 +164,7 @@ clip:
   - wait: 900
 insight: "Building the obvious fix and watching it fail is the lesson's surprise: on one click, every event whose conditions are true runs."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 2, height: 640 }
+guide: guided
 check:
   type: code
   text: "Two separate events for ModeButton: one checks Dark = false and goes dark, one checks Dark = true and goes light."
@@ -208,6 +211,7 @@ clip:
   - wait: 900
 insight: "A sub-event runs only when its own condition is true, inside the one click event."
 try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, level: 2, height: 640 }
+guide: guided
 check:
   type: code
   text: "One ModeButton click event with a sub-event: if Dark = false, go dark (all four actions). The two flat events are gone."
@@ -248,6 +252,7 @@ clip:
   - wait: 900
 insight: "One trigger with a sub-event and an Else: exactly one branch runs on each click."
 try: { playground: appbuilder, starter: "app.json#sol-step-5", keep: build, level: 2, height: 640 }
+guide: guided
 check:
   type: code
   text: "The click event has a sub-event (Dark = false: go dark) and an Else (go light, all four actions), and the two flat events are gone."
@@ -301,6 +306,7 @@ tasks:
 stage: modify
 insight: "Counting jobs done uses the same shape again with the tick boxes' own trigger, is switched, and condition, is on; then a checklist for a real person moves it to design."
 try: { playground: appbuilder, starter: "app.json#done", keep: build, level: 2, height: 640 }
+guide: open
 tasks:
   - check:
       type: code

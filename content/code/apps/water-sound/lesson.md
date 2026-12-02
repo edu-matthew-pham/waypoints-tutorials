@@ -77,6 +77,7 @@ clip:
   - wait: 1200
 insight: "A Sound object is like any object: it has its own properties, and an action plays it."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 2, height: 680 }
+guide: locked
 check:
   type: code
   text: "A Sound called Cheer, and an event: Variable Glasses = Goal → Play Cheer."
@@ -109,6 +110,7 @@ Think back to the water tracker lesson: which events run every tick?
 stage: run
 insight: "Trigger once while true turns a condition that's checked every tick into a single moment: it runs when the condition becomes true, then waits until it's false again."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 2, height: 680 }
+guide: open
 check:
   type: code
   text: "The cheer event has Trigger once while true, so it plays once when the goal is reached."
@@ -158,6 +160,7 @@ Nib skipped Trigger once and put the sound somewhere else.
 stage: run
 insight: "A Video object plays a file from a link, in the browser's own player, with its source shown; nothing is uploaded."
 try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, level: 2, height: 680 }
+guide: open
 check:
   type: code
   text: "A Video under the cheer plays NASA's The Water Cycle."
@@ -177,6 +180,7 @@ The video is *The Water Cycle* by NASA/Goddard Space Flight Center: public domai
 stage: modify
 insight: "Stop is the other half of Play: an action on the sound from any event, here the Reset button's."
 try: { playground: appbuilder, starter: "app.json#done", keep: build, level: 2, height: 680 }
+guide: open
 check:
   type: code
   text: "Clicking Reset also stops the cheer."

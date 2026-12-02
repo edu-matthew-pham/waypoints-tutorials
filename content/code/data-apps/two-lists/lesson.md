@@ -62,6 +62,7 @@ clip:
   - wait: 900
 insight: "Adding to both lists in one event is how the two stay in step: the new title and artist both land at the end, at the same place."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 3, height: 600 }
+guide: locked
 check:
   type: code
   text: "When AddButton is clicked, the title goes on the end of Titles and the artist on the end of Artists."
@@ -81,6 +82,7 @@ The lists *Titles* and *Artists* are made for you (left side, under Lists), and 
 stage: run
 insight: "Removing the same place from both lists keeps every pair together; ClickedIndex is the place of the clicked title."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 3, height: 600 }
+guide: open
 check:
   type: code
   text: "When a title is clicked, item ClickedIndex is removed from Titles and from Artists."
@@ -125,6 +127,7 @@ tasks:
 stage: modify
 insight: "Adding a third list makes the cost of keeping parallel lists in step visible: every change now has to touch three places."
 try: { playground: appbuilder, starter: "app.json#built", keep: build, level: 3, height: 600 }
+guide: open
 tasks:
   - check:
       type: code

@@ -68,6 +68,7 @@ clip:
   - wait: 800
 insight: "Adding a variable to the object once, then filling it in on each copy, is what lets one event show different values later."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 3, height: 640 }
+guide: guided
 check:
   type: code
   text: "Creature has the object variables name, power, speed, defence and ability."
@@ -106,6 +107,7 @@ clip:
   - wait: 900
 insight: "One click event shows whichever copy was clicked: the click picks that copy, so Creature.name means its name."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 3, height: 640 }
+guide: guided
 check:
   type: code
   text: "Creature is clicked shows the clicked copy's name, power, speed, defence and ability."
@@ -124,6 +126,7 @@ check:
 stage: run
 insight: "Bars reuse the same picked values, turned into a width."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 3, height: 640 }
+guide: open
 check:
   type: code
   text: "The same event sets each bar's width from the stat."
@@ -165,6 +168,7 @@ tasks:
 stage: modify
 insight: "Adding a creature without touching the events shows the payoff of object variables and picking; a set of their own uses the whole pattern in a new context."
 try: { playground: appbuilder, starter: "app.json#done", keep: build, level: 3, height: 640 }
+guide: open
 tasks:
   - check:
       type: code

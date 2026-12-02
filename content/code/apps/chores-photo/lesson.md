@@ -62,6 +62,7 @@ clip:
   - wait: 1500
 insight: "A Photo is an object like any other, but the camera stays off unless the app allows it and the user agrees, because a camera is private."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 3, height: 680 }
+guide: locked
 check:
   type: code
   text: "A Photo object called Camera."
@@ -80,6 +81,7 @@ We've made room beside each chore for its photo: *BedPic*, *FeedPic* and *Homewo
 stage: run
 insight: "The tick and the photo are two separate events, so a variable carries the chore from the first to the second, as Chosen carried the value between screens in the journal."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 3, height: 680 }
+guide: open
 check:
   type: code
   text: "A variable ForChore, set to \"Bed\", \"Feed\" or \"Homework\" when that chore is ticked."
@@ -132,6 +134,7 @@ clip:
   - wait: 1200
 insight: "One photo event serves all three chores; its sub-events check ForChore, so only the matching chore's picture changes."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 3, height: 680 }
+guide: guided
 reveal: "Show me how"
 hint:
   - "One photo event, and inside it, one sub-event for each chore that checks ForChore. Only the matching sub-event's actions run."
@@ -186,6 +189,7 @@ Nib set ForChore when ticking, just like you.
 stage: modify
 insight: "Hiding the photo in the untick branch keeps what the app shows true to what's done."
 try: { playground: appbuilder, starter: "app.json#done", keep: build, level: 3, height: 680 }
+guide: open
 check:
   type: code
   text: "Unticking a chore hides its photo."

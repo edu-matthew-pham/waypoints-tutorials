@@ -92,6 +92,7 @@ clip:
   - wait: 1200
 insight: "Set return value is the answer the function hands back; BarWidth(Creature.power) asks for it with this creature's power."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 640 }
+guide: guided
 check:
   type: code
   text: "A function BarWidth(stat) gives back stat / 100 * 200, and all three bars use it."
@@ -127,6 +128,7 @@ check:
 stage: run
 insight: "A function can take several parameters and give back one answer; the call fills them in order."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 640 }
+guide: open
 check:
   type: code
   text: "A function Overall(power, speed, defence) gives back the rounded average, and OverallText shows it for the clicked creature."
@@ -177,6 +179,7 @@ Work it out before you click Blaze.
 stage: modify
 insight: "A function can decide what to give back, with an If inside it, and one function's answer can go straight into another."
 try: { playground: appbuilder, starter: "app.json#done", keep: build, level: 4, height: 640 }
+guide: open
 check:
   type: code
   text: "A function Rank(score) gives back one word when the score is high and another otherwise (an If and an Else), and the creature's rank is shown."

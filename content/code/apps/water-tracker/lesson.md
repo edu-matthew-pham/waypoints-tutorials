@@ -82,6 +82,7 @@ clip:
   - wait: 900
 insight: "An Every tick event keeps the display in step with the variables on its own, whatever changes them."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 2, height: 640 }
+guide: locked
 check:
   type: code
   text: "Variables Glasses (0) and Goal (8), and an Every tick event that sets GlassText from them."
@@ -121,6 +122,7 @@ clip:
   - wait: 800
 insight: "The build includes the cap exactly as many beginners write it, so the next steps can test it and find why it doesn't stop at the goal."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 2, height: 640 }
+guide: guided
 check:
   type: code
   text: "AddButton is clicked adds 1 to Glasses, with a sub-event that checks Glasses < Goal (built as set out, slip and all)."
@@ -136,6 +138,7 @@ check:
 stage: run
 insight: "Testing past the goal shows the cap doesn't hold, which the Check step explains."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 2, height: 640 }
+guide: open
 check:
   type: code
   text: "ResetButton is clicked sets Glasses to 0."
@@ -178,6 +181,7 @@ tasks:
 stage: run
 insight: "Moving the action into the sub-event is the fix, and testing at the goal confirms students now know which actions a condition controls."
 try: { playground: appbuilder, starter: "app.json#built", keep: build, level: 2, height: 640 }
+guide: open
 check:
   type: code
   text: "Add 1 to Glasses is inside the sub-event, and no longer on the AddButton event itself."
@@ -197,6 +201,7 @@ Move **Add 1** into the sub-event: click the action on the AddButton event and c
 stage: modify
 insight: "The message and progress bar use the every-tick idea twice, plus an Else from last lesson, so the move is used in a new place."
 try: { playground: appbuilder, starter: "app.json#sol-step-6", keep: build, level: 2, height: 640 }
+guide: open
 tasks:
   - check:
       type: question

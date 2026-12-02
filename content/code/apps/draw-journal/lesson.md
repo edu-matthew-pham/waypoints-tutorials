@@ -72,6 +72,7 @@ clip:
   - wait: 1200
 insight: "A Drawing is an object like a button, but what it holds is made by the user while the app runs."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 3, height: 680 }
+guide: locked
 check:
   type: code
   text: "The Describe screen has a Drawing, and it's cleared each time the screen starts."
@@ -90,6 +91,7 @@ check:
 stage: run
 insight: "Drawing.picture turns what's on the page into a picture the app keeps, and a variable carries it to the next screen, as Chosen carries the value."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 3, height: 680 }
+guide: open
 check:
   type: code
   text: "A variable LastDrawing, and Add sets it to Drawing.picture (and still adds the entry and goes to Journal)."
@@ -140,6 +142,7 @@ clip:
   - wait: 1200
 insight: "\"Set picture to the one in\" works out the picture while the app runs, so it can show something the user made, not just a picture chosen in Design."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 3, height: 680 }
+guide: locked
 reveal: "Show me how"
 hint:
   - "The Journal screen needs somewhere to show the drawing, and something that puts the drawing there when the screen opens."
@@ -196,6 +199,7 @@ The journal keeps every entry you write. Does it keep every drawing?
 stage: modify
 insight: "Clear and Undo are ordinary button events with Drawing actions, so a user can fix a drawing without starting the entry again."
 try: { playground: appbuilder, starter: "app.json#done", keep: build, level: 3, height: 680 }
+guide: open
 tasks:
   - check:
       type: code

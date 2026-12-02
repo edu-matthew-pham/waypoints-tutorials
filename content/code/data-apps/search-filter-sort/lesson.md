@@ -57,6 +57,7 @@ clip:
   - wait: 900
 insight: "Sort by a field moves whole rows; a number field sorts by size, which is why length was made a number."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 640 }
+guide: guided
 check:
   type: code
   text: "Sort by title sorts Songs by title A to Z; Longest first sorts Songs by length, biggest first."
@@ -117,6 +118,7 @@ clip:
   - wait: 900
 insight: "Clearing Results, then copying every row whose title contains the search text, is the linear search: one test per row, the matches kept."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }
+guide: locked
 check:
   type: code
   text: "Search clears Results, then for each row of Songs whose title contains the typed text, adds that row to Results."
@@ -136,6 +138,7 @@ The *Results* table has the same fields as Songs, and *ResultsTable* shows it.
 stage: run
 insight: "Filtering is the same algorithm with a different test, so the build checks students can reuse the pattern rather than copy steps."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 640 }
+guide: open
 check:
   type: code
   text: "Short songs clears Results, then adds every row of Songs with a length of 3 or less."
@@ -179,6 +182,7 @@ tasks:
 stage: modify
 insight: "Searching two fields changes only the test, and Show all removes the test altogether, so both confirm the loop-and-copy pattern."
 try: { playground: appbuilder, starter: "app.json#built", keep: build, level: 4, height: 640 }
+guide: open
 tasks:
   - check:
       type: code
@@ -205,6 +209,7 @@ stage: modify
 tier: typical
 insight: "A field can hold the name of something to use, so the clicked row's sound field chooses which sound plays: the same ClickedItem read as before, put to a new job."
 try: { playground: appbuilder, starter: "app.json#sound", keep: sound, level: 4, height: 680 }
+guide: open
 check:
   type: code
   text: "Clicking a song in SongTable sets Music's sound to that row's sound field, then plays it."

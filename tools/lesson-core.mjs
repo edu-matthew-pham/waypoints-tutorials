@@ -829,8 +829,13 @@ export function validateLessonCore(lesson, read, known, shared = {}) {
     }
     if (c.insight !== undefined && !(typeof c.insight === 'string' && c.insight.trim())) err(where, 'insight must be a short text: what this step should help students see');
     // App Builder guided tutorials (2 Dec 2026): how the guide leads this step; on a step or a task
-    const guideOk = (g, w) => { if (g !== undefined && !['locked', 'open'].includes(g)) err(w, 'guide must be locked (the highlight leads, only it works) or open (one instruction at a time, Show me on request)'); };
+    const guideOk = (g, w) => { if (g !== undefined && !['locked', 'guided', 'open'].includes(g)) err(w, 'guide must be locked (the highlight leads it all, only it works), guided (locked while the clip leads, then the student\'s turn) or open (one instruction at a time, Show me on request)'); };
     guideOk(c.guide, where);
+    // every App Builder build step with a code check says how it's guided (Matthew, 3 Dec 2026: not set is a fallback only)
+    if (c.try?.playground === 'appbuilder' && c.try.keep && c.guide === undefined) {
+      const coded = (x) => x?.check?.type === 'code' || (Array.isArray(x?.check) && x.check.some((k) => k?.type === 'code'));
+      if (coded(c) || (Array.isArray(c.tasks) && c.tasks.some((t) => coded(t) && t.guide === undefined))) err(where, 'App Builder build step without guide: say locked, guided or open (AUTHORING › guide:)');
+    }
     if (c.guide !== undefined && c.try?.playground !== 'appbuilder') err(where, 'guide is for App Builder steps (try: { playground: appbuilder })');
     if (c.tasks !== undefined) {
       if (!Array.isArray(c.tasks)) err(where, 'tasks must be a list, one entry per ### heading in the step');

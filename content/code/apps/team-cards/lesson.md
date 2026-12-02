@@ -32,6 +32,7 @@ This is the app you'll build. Click a player, read their card, add them to your 
 stage: run
 insight: "Object variables give each copy its own values: the first move from Creature stats, used without a lead."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 640 }
+guide: open
 check:
   type: code
   text: "Player has object variables name, goals and assists, and each copy has its own values."
@@ -56,6 +57,7 @@ Give **Player** three object variables: *name*, *goals* and *assists*. Then give
 stage: run
 insight: "The Details screen can't see which copy was clicked, so the click event copies its values into variables first: picking from Creature stats plus carrying between screens from the values journal."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }
+guide: open
 check:
   type: code
   text: "Clicking a Player keeps that player's name (and stats) and goes to Details, where NameText and StatsText show them when the screen starts."
@@ -82,6 +84,7 @@ On **Details**, add two Texts: *NameText* and *StatsText*. When you click a play
 stage: run
 insight: "A function that gives back a value keeps the rating's sum in one place: the move from Creature scores, now chosen and named by the student."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 640 }
+guide: open
 check:
   type: code
   text: "A function Rating gives back goals × 2 + assists, and RatingText on Details shows it for the player you clicked."
@@ -106,6 +109,7 @@ On Details, add a Text called *RatingText*. Make a function **Rating** that take
 stage: run
 insight: "Adding to a list and showing it on another screen is the values journal's move; here the student decides where each event goes."
 try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, level: 4, height: 640 }
+guide: open
 check:
   type: code
   text: "A list Team; Add to my team (on Details) adds the player's name to it; the Team screen's List shows it; and My team on Home goes there."
@@ -124,6 +128,7 @@ Add a button *AddButton* to Details, labelled *Add to my team*. Clicking it adds
 stage: run
 insight: "One All screens event, matched by object name, replaces a copy on each screen: the tidy-up move, built straight in rather than refactored."
 try: { playground: appbuilder, starter: "app.json#sol-step-5", keep: build, level: 4, height: 640 }
+guide: open
 check:
   type: code
   text: "A button called HomeButton on Details and on Team, and one All screens event that goes Home when it's clicked."

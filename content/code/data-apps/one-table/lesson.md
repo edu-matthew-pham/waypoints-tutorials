@@ -71,6 +71,7 @@ clip:
   - wait: 900
 insight: "Making the table by hand, field by field, shows its shape before any event touches it: the same fields in every row, each with a type."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 640 }
+guide: locked
 check:
   type: code
   text: "A table Songs with the fields title, artist and length."
@@ -101,6 +102,7 @@ clip:
   - wait: 900
 insight: "The Table object shows a table by itself, a column per field, so the screen keeps up with the table with no extra events."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }
+guide: locked
 check:
   type: code
   text: "SongTable shows the Songs table."
@@ -136,6 +138,7 @@ clip:
   - wait: 900
 insight: "Add a row takes one value for each field, so a new song arrives as a whole record and lands at the end of the table."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 640 }
+guide: locked
 check:
   type: code
   text: "When AddButton is clicked, a row is added to Songs with the title, artist and length that were typed."
@@ -172,6 +175,7 @@ clip:
   - wait: 900
 insight: "Removing row ClickedIndex takes the whole record away, so one action does what needed two in the parallel lists."
 try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, level: 4, height: 640 }
+guide: locked
 check:
   type: code
   text: "When a row of SongTable is clicked, that row is removed from Songs."
@@ -214,6 +218,7 @@ tasks:
 stage: modify
 insight: "Adding a field shows how a table grows: one new column, and Add a row gets one more box, instead of a whole new list to keep in step."
 try: { playground: appbuilder, starter: "app.json#built", keep: build, level: 4, height: 640 }
+guide: open
 tasks:
   - check:
       type: code

@@ -32,6 +32,7 @@ The screen is ready for you: every object is there and named. There are no varia
 stage: run
 insight: "Adding a typed number to a variable on a click is the first move of the course, used again with no lead."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 2, height: 640 }
+guide: open
 check:
   type: code
   text: "Variables Pages (starting at 0) and Goal (100); clicking AddButton adds the number typed in PagesInput to Pages."
@@ -52,6 +53,7 @@ You can't see it working yet: watch *Pages* in the sidebar while you run it.
 stage: run
 insight: "Keeping the display in step whatever changed the number, including Reset, is the reason for Every tick; either route passes, and the hints point to the simpler one."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 2, height: 640 }
+guide: open
 check:
   type: code
   text: "TotalText shows the pages read (Pages: 30 of 100), and Reset sets Pages back to 0 so the screen shows 0 again."
@@ -70,6 +72,7 @@ TotalText should always show how many pages you've read, such as *Pages: 30 of 1
 stage: run
 insight: "The goal check uses ≥ rather than =, because pages arrive in jumps and can pass 100 without ever equalling it: a reason to choose the comparison, not just copy it."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 2, height: 640 }
+guide: open
 check:
   type: code
   text: "BarFill's width follows Pages, and Message says \"Goal reached!\" once Pages is 100 or more (\"Keep going\" before that)."
@@ -100,6 +103,7 @@ If the bar runs off the end past 100, `min(…, 300)` keeps it at 300 at most.
 stage: run
 insight: "A condition checked every tick plays a sound every tick; Trigger once while true is the move from the sound lesson, applied without a lead."
 try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, level: 2, height: 640 }
+guide: open
 check:
   type: code
   text: "Cheer plays once when Pages reaches the goal, and again after Reset and reaching it a second time."
@@ -118,6 +122,7 @@ hint:
 stage: run
 insight: "One click event with two branches, a sub-event and an Else, is the chores checklist's switch, now built from the goal alone."
 try: { playground: appbuilder, starter: "app.json#sol-step-5", keep: build, level: 2, height: 640 }
+guide: open
 check:
   type: code
   text: "One click on ThemeButton switches the screen dark (and the button to ☀️ Light); the next click switches it back."
