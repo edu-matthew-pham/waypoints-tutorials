@@ -113,7 +113,7 @@ guide: open
 check:
   type: code
   text: "A list Team; Add to my team (on Details) adds the player's name to it; the Team screen's List shows it; and My team on Home goes there."
-  rules: { contains: ["list Team", "shows Team"], event: [["when AddButton is clicked", "to the end of list Team"], ["when TeamButton is clicked", "Go to screen Team"]] }
+  rules: { contains: ["list Team", "shows Team", "object AddButton (button) text \"Add to my team\""], event: [["when AddButton is clicked", "to the end of list Team"], ["when TeamButton is clicked", "Go to screen Team"]] }
 hint:
   - "The app has to remember every name you add, and the Team screen shows them all."
   - "You did this in [the values journal, Build 3](../values-journal/#step-4): each entry was added to the end of a list, and a List object showed it."

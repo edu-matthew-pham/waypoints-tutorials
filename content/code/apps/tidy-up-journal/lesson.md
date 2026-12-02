@@ -137,7 +137,7 @@ tasks:
   - check:
       type: code
       text: "Describe has a HomeButton, and its own event takes you back to Choose."
-      rules: { contains: ["object HomeButton (button)"], event: [["when HomeButton is clicked", "Go to screen Choose"]] }
+      rules: { contains: ["object HomeButton (button) text \"Home\""], event: [["when HomeButton is clicked", "Go to screen Choose"]] }
   - check:
       type: code
       text: "AnotherButton is now called HomeButton, and one All screens event, HomeButton is clicked, goes to Choose (with no Home events left on the screens)."

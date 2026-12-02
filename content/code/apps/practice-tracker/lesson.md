@@ -75,8 +75,8 @@ try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 2,
 guide: locked
 check:
   type: code
-  text: "The screen has a text input called MinutesInput, a button called SaveButton and a text called TotalText."
-  rules: { contains: ["object MinutesInput (text input)", "object SaveButton (button)", "object TotalText (text)"] }
+  text: "The screen has a title saying Practice tracker, a text input called MinutesInput, a Save button called SaveButton and a text called TotalText saying You've practised 0 minutes."
+  rules: { contains: ["(text) text \"Practice tracker\"", "object MinutesInput (text input)", "object SaveButton (button) text \"Save\"", "object TotalText (text) text \"You've practised 0 minutes\""] }
 ```
 
 1. On the **Design** tab, choose **+ Add object**, then **Text**. In **Properties**, change its text to *Practice tracker*.
@@ -205,7 +205,7 @@ tasks:
   - check:
       type: code
       text: "A button called ResetButton whose event sets Minutes to 0 and sets TotalText's text."
-      rules: { contains: ["object ResetButton (button)"], event: [["when ResetButton is clicked", "Set variable Minutes to 0", "Set TotalText text to"]] }
+      rules: { contains: ["object ResetButton (button) text \"Reset\""], event: [["when ResetButton is clicked", "Set variable Minutes to 0", "Set TotalText text to"]] }
   - check:
       type: code
       text: "A second variable, Sessions, goes up by 1 on each Save and is shown on the screen, and Reset sets it back to 0."
