@@ -347,6 +347,7 @@ Question: is full PRIMM on every small snippet the best use of it? Research behi
 
 ## Parked
 
+- **A check-coverage rule for App Builder steps (flagged and parked 3 Dec 2026, Matthew).** Guided mode only leads and ticks what a step's check asks for, and nothing ensures the check covers everything the step asks for: on 3 Dec practice tracker Build 1 ticked with no texts set (fixed by hand, with 5 other texts in 3 steps; see `claude/guided-tutorial-modes.md`). The proposal: validate compares each code-checked step's starter with its solution (objects added or renamed, texts and other settings, variables, events and actions; position and size ignored) and fails unless every change is matched by the check or listed in a new optional `free:` line (the student's own choices, such as wording in On your own goals). A softer warning flags wording in the step text ("set its text to *Save*") found in neither the solution nor the check. A few hours plus fixing what it flags; first step when picked up: run the comparison on every App Builder lesson and review the list with Matthew before building the rule. Not yet covered by App Builder either: a part of the clip whose result is already there is skipped only for variables, object names, tables, fields and events (1.19.1), not for actions added early.
 - Pygame: only after a prototype proves the in-browser runtime. microStudio covers games for now.
 - Blockly.
 - Auto-closing tags in the HTML playground; a student view link for unpublished lessons.
