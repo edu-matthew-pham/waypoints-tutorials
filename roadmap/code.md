@@ -519,6 +519,11 @@ Newly created events can still be addressed with `.ev.sel`. Practice tracker Bui
 `guide: guided`: the clip shows Set text and tests Save, then hands over for the independent Add 15 edit to
 `int(MinutesInput.text)`. All code checks and the locked/guided/open settings are unchanged.
 
+**Practice tracker (3 Dec, Matthew agreed, supersedes the guided handover above):** split display and typed input
+into two locked build steps, each with its own check. All four builds are locked as this is the first tutorial.
+Reset, session counting and displaying the count are optional free practice without checks or a completion gate;
+later lessons can gradually reduce guidance.
+
 Matthew likes the Dune Imperium model: guided at first, then only checks (reach the goal any way), then open. The courses
 already have the three levels: a step with a clip (guided mode leads each click), a Make step with code checks only
 (the checks read the finished sheet, so any route passes), and the challenge (no clips; partner or teacher judges).

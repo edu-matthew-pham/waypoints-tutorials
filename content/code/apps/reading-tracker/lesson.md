@@ -39,7 +39,7 @@ check:
   rules: { contains: ["variable Pages = 0", "variable Goal = 100"], event: [["when AddButton is clicked", "int(PagesInput.text)", "variable Pages"]] }
 hint:
   - "The app has to remember the total, and clicking **Add pages** should add the typed number to it."
-  - "You did this in [the practice tracker, Build 2](../practice-tracker/#step-3): Save added the typed minutes to a total. There's a video there if you'd like to watch it again."
+  - "You did this in [the practice tracker, Build 4](../practice-tracker/#step-5): Save added the typed minutes to a total. There's a video there if you'd like to watch it again."
   - "The event is **AddButton is clicked**, and its action starts **Add … to variable** Pages. What's typed is text, so the value needs `int(...)` round it."
 ```
 
