@@ -171,7 +171,7 @@ check:
   rules: { event: [["when ModeButton is clicked and when Variable Dark = false", "Set variable Dark to true", "Set screen background to \"#1c2333\""], ["when ModeButton is clicked and when Variable Dark = true", "Set variable Dark to false", "Set screen background to \"white\"", "Set Title colour to \"black\"", "Set ModeButton text to \"🌙 Dark\""]] }
 ```
 
-1. Click the event to select it, choose **+ Condition**, **Variables**, **Variable … …**, and type `false`. Now it only goes dark when Dark is false.
+1. In the ModeButton event, choose **+ Condition**, **Variables**, **Variable … …**, and type `false`. Now it only goes dark when Dark is false.
 2. Add a second event: **ModeButton is clicked**, and **Variable Dark =** `true`. Give it the opposite actions: Dark to `false`, background `"white"`, Title colour `"black"`, text `"🌙 Dark"`.
 3. Click the button in the preview. Nothing seems to happen. Watch the events beside the preview: both light up on the one click. The first goes dark and sets Dark to true, then the second sees Dark is true and goes straight back.
 
@@ -186,9 +186,8 @@ clip:
   - click: { selector: "[data-ab='tab:events']" }
   - caption: { text: "One click event, nothing in it yet. It needs two branches.", say: "One click event, with nothing in it yet. It needs two branches." }
   - wait: 800
-  - caption: { text: "Select the event, then ⋯, Add a sub-event.", say: "Select the event, then the three dots, then Add a sub-event." }
-  - click: { selector: ".view-events .ev-acts >> nth=0" }
-  - click: { selector: ".view-events .ev.sel [data-ab='event-menu']" }
+  - caption: { text: "In the ModeButton event, choose ⋯, Add a sub-event.", say: "In the ModeButton event, choose the three dots, then Add a sub-event." }
+  - click: { selector: ".view-events .ev:has(> .ev-main > .ev-conds > [data-ab='item:onClicked'][data-ab-target='ModeButton']) > .ev-main [data-ab='event-menu']" }
   - click: { selector: "[data-ab='menu:add-a-sub-event']" }
   - caption: { text: "The sub-event checks: Variable Dark = false.", say: "The sub-event checks. Is Dark false?" }
   - click: { selector: ".view-events .ev.sel [data-ab='add-condition']" }
@@ -218,9 +217,9 @@ check:
   rules: { event: [["when ModeButton is clicked > when Variable Dark = false", "Set variable Dark to true", "Set screen background to \"#1c2333\"", "Set Title colour to \"white\"", "Set ModeButton text to \"☀️ Light\""]], lacks: ["when ModeButton is clicked and when Variable Dark"] }
 ```
 
-1. Delete both events: click each, then **⋯**, **Delete this event**.
+1. Delete both events using each event's **⋯** menu, **Delete this event**.
 2. Add one event: **ModeButton is clicked**, with no other condition and no action.
-3. With it selected, choose **⋯**, **Add a sub-event**.
+3. In that event, choose **⋯**, **Add a sub-event**.
 4. Give the sub-event the condition **Variable Dark =** `false` and the four dark actions from Build 2.
 
 ## Build 5: an Else
@@ -232,10 +231,8 @@ query: { code: "@app.json#sol-step-5", level: 2, id: build-5 }
 caption: "Otherwise, go light"
 clip:
   - click: { selector: "[data-ab='tab:events']" }
-  - click: { selector: ".view-events [data-ab='item:compareVar'] >> nth=0" }
-  - click: { selector: "dialog[open] [data-ab='cancel']" }
   - caption: { text: "Then ⋯, Add an Else below: it sets everything back.", say: "Then the three dots, Add an Else below. It sets everything back." }
-  - click: { selector: ".view-events .ev.sel [data-ab='event-menu']" }
+  - click: { selector: ".view-events .ev:has(> .ev-main > .ev-conds > [data-ab='item:compareVar']) > .ev-main [data-ab='event-menu']" }
   - click: { selector: "[data-ab='menu:add-an-else-below']" }
   - click: { selector: ".view-events .ev.sel [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:Variables']" }
@@ -259,7 +256,7 @@ check:
   rules: { event: [["when ModeButton is clicked > when Variable Dark = false", "Set variable Dark to true", "Set ModeButton text to \"☀️ Light\""], ["when ModeButton is clicked > else", "Set variable Dark to false", "Set screen background to \"white\"", "Set Title colour to \"black\"", "Set ModeButton text to \"🌙 Dark\""]], lacks: ["when ModeButton is clicked and when Variable Dark"] }
 ```
 
-1. With the sub-event selected, choose **⋯**, **Add an Else below**.
+1. In the Dark = false sub-event, choose **⋯**, **Add an Else below**.
 2. Give the Else the four light actions: Dark to `false`, background `"white"`, Title colour `"black"`, text `"🌙 Dark"`.
 3. Click to go dark, click again to go light.
 

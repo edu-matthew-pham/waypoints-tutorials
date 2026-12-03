@@ -512,6 +512,13 @@ Built from the Project doc data-apps-and-tables-plan (Part B), on App Builder's 
 
 ## Proposed (30 Nov 2026, Matthew agreed to track): gradual release in App Builder apps and Data apps
 
+**Event sheet controls (3 Dec 2026, Matthew agreed).** App Builder 1.19.3 keeps + Condition and + Action on every
+editable event, with selection and the contextual menu still available. Existing-event clips in practice-tracker,
+chores-checklist and draw-journal now target the event's own control; no edit-and-cancel selection clicks are needed.
+Newly created events can still be addressed with `.ev.sel`. Practice tracker Build 3 (tutorial step 4 of 6) stays
+`guide: guided`: the clip shows Set text and tests Save, then hands over for the independent Add 15 edit to
+`int(MinutesInput.text)`. All code checks and the locked/guided/open settings are unchanged.
+
 Matthew likes the Dune Imperium model: guided at first, then only checks (reach the goal any way), then open. The courses
 already have the three levels: a step with a clip (guided mode leads each click), a Make step with code checks only
 (the checks read the finished sheet, so any route passes), and the challenge (no clips; partner or teacher judges).

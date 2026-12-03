@@ -62,9 +62,7 @@ clip:
   - press: Tab
   - caption: { text: "Each visit should start with a clean page: On start of screen, Clear Drawing.", say: "Each visit should start with a clean page. On start of screen, Clear Drawing." }
   - click: { selector: "[data-ab='tab:events']" }
-  - click: { selector: ".view-events [data-ab='item:onStart']" }
-  - press: Escape
-  - click: { selector: ".view-events [data-ab='add-action']" }
+  - click: { selector: ".view-events .ev:has(> .ev-main > .ev-conds > [data-ab='item:onStart']) > .ev-main > .ev-acts > [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:object:Drawing']" }
   - click: { selector: "[data-ab='entry:clearDrawing']" }
   - click: { selector: "dialog[open] [data-ab='done']" }
@@ -131,9 +129,7 @@ clip:
   - press: Tab
   - caption: { text: "On start of screen: Set LastImage picture to the one in LastDrawing.", say: "On start of screen, set LastImage's picture to the one in LastDrawing." }
   - click: { selector: "[data-ab='tab:events']" }
-  - click: { selector: ".view-events [data-ab='item:onStart']" }
-  - press: Escape
-  - click: { selector: ".view-events [data-ab='add-action']" }
+  - click: { selector: ".view-events .ev:has(> .ev-main > .ev-conds > [data-ab='item:onStart']) > .ev-main > .ev-acts > [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:object:LastImage']" }
   - click: { selector: "[data-ab='entry:setImageFrom']" }
   - type: { selector: "dialog[open] [data-ab='param:value']", text: "LastDrawing" }
