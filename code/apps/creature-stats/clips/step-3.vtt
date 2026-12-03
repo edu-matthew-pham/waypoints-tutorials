@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.525
+Creature.name means the clicked copy
+
+2
+00:00:03.252 --> 00:00:05.677
+One event. Creature is clicked.
+
+3
+00:00:10.911 --> 00:00:15.161
+Set NameText's text to Creature dot name: the clicked copy's name.
+
+4
+00:00:22.914 --> 00:00:25.989
+Click Zip in the preview. NameText shows Zip.

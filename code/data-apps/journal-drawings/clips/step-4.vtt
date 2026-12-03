@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.175
+A Table, and a click on a row
+
+2
+00:00:02.799 --> 00:00:06.999
+On the Journal screen, the List goes. A Table shows every field.
+
+3
+00:00:15.384 --> 00:00:18.184
+Put it where the list was. It shows Entries.
+
+4
+00:00:23.404 --> 00:00:27.454
+When a row is clicked, show its drawing. ClickedItem dot drawing.
+
+5
+00:00:41.066 --> 00:00:45.866
+Next, in On start, count Entries, and delete the old LastDrawing action.

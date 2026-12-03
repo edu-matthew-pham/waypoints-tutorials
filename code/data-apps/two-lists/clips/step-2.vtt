@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:01.725
+Add to both lists
+
+2
+00:00:02.325 --> 00:00:06.075
+When AddButton is clicked, two actions. One for each list.
+
+3
+00:00:17.027 --> 00:00:20.652
+The artist goes on the end of Artists, at the same place.

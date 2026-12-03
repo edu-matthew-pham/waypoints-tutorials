@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:01.825
+Join two tables
+
+2
+00:00:02.374 --> 00:00:05.749
+When a playlist is clicked, remember its name in Chosen.
+
+3
+00:00:24.046 --> 00:00:27.821
+For each song whose playlist is Chosen, copy it into Shown.
