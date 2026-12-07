@@ -112,7 +112,12 @@ clip:
   - type: { selector: "dialog[open] [data-ab='param:value']", text: "15" }
   - click: { selector: "dialog[open] [data-ab='done']" }
   - expect: { selector: ".view-events event-sheet", contains: "Minutes" }
-  - wait: 800
+  - wait: 600
+  - caption: { text: "Click Save and watch Minutes on the left…", say: "Click Save, and watch Minutes on the left." }
+  - click: { selector: ".view-events .preview-col [data-ab='widget:SaveButton']" }
+  - expect: { selector: "[data-now='Minutes']", contains: "15" }
+  - caption: { text: "…Minutes went up to 15, but the screen still says 0 minutes.", say: "Minutes went up to fifteen, but the screen still says zero minutes." }
+  - wait: 1200
 insight: "Students hit the lesson's idea themselves: the variable changes but the screen doesn't, because nothing sets the text."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 2, height: 640 }
 guide: locked
@@ -126,9 +131,11 @@ check:
 2. Open the **Events** tab and choose **+ Add event**.
 3. Choose **+ Condition**, then **SaveButton**, then **SaveButton is clicked**.
 4. Choose **+ Action**, then **Variables**, then **Add … to variable**. Type 15, check it says Minutes, and choose **Done**.
-5. Click **Save** in the preview a few times. Does the screen change?
+5. Now click **Save** in the app's preview, a few times, and watch two places:
+   - *Minutes* on the left, under **Variables**: its **now** value goes up by 15 each click.
+   - The app's screen: it still says *You've practised 0 minutes*.
 
-It doesn't. On the left, beside *Minutes*, its value now goes up, but nothing has told the text to change. The screen only shows something new when an event sets the text.
+The variable changes, but the screen doesn't. Nothing has told the text to change: the screen only shows something new when an event sets the text.
 
 ## Build 3: show the total
 
