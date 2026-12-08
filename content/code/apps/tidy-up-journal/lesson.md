@@ -102,6 +102,8 @@ check:
   rules: { contains: ["function Pick(value)"], event: [["Set variable Chosen to value", "Go to screen Describe"], ["when KindnessButton is clicked", "Call Pick with value = \"Kindness\""], ["when CourageButton is clicked", "Call Pick with value = \"Courage\""], ["when HonestyButton is clicked", "Call Pick with value = \"Honesty\""], ["when RespectButton is clicked", "Call Pick with value = \"Respect\""]], lacks: ["Set variable Chosen to \"Kindness\"", "Set variable Chosen to \"Courage\"", "Set variable Chosen to \"Honesty\"", "Set variable Chosen to \"Respect\""] }
 ```
 
+Why a function? The four button events did the same two things. A function keeps them in one place, so a change is made once, and the parameter carries the one part that differs.
+
 1. In the sidebar, under **Functions**, click **+ Function** and name it *Pick*.
 2. Click **+ Parameter** and call it *value*. Inside the function, *value* is whatever the call gives it.
 3. Add the function's actions: **Variables**, **Set variable Chosen to** `value` (no quote marks: it's the parameter's name, not the word "value"), then **Screen**, **Go to screen** Describe.

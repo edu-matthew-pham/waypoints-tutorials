@@ -20,9 +20,9 @@ running:
   - "Check: draw the event and its sub-event on the board; circle which actions belong to which."
   - "Make it yours: work out one bar width together before students build it."
 stuck:
-  - see: "The count shows the word Glasses or the & signs."
+  - see: "The count shows {Glasses} or the word Glasses instead of a number."
     ask: "Which parts are inside the quote marks?"
-    fix: "Only the words to show go in quotes; the variables and & go outside."
+    fix: "The whole thing goes in one pair of quotes, with each variable in curly brackets: \"Glasses: {Glasses} of {Goal}\"."
   - see: "The bar doesn't move."
     ask: "Which event sets its width, and is it on BarFill?"
     fix: "The Set BarFill width action goes in the Every tick event."

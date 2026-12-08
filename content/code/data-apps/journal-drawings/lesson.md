@@ -147,12 +147,12 @@ clip:
   - wait: 1500
 insight: "ClickedItem is the row that was clicked, so ClickedItem.drawing is that entry's own picture, whichever row it is."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 680 }
-guide: guided
+guide: open
 reveal: "Show me how"
 hint:
   - "A Table shows every row of Entries. When a row is clicked, the app knows which row it was, and so which drawing."
   - "You did both in the playlist: a Table in [One table instead, Build 2](../one-table/#step-3), and a click on a row in [Records and fields, Build 1](../records-and-fields/#step-2)."
-  - "The event is **An item in EntriesTable is clicked**, and its action is **Set LastImage picture to the one in** `ClickedItem.drawing`. The count is `\"Entries: \" & count(Entries)`."
+  - "The event is **An item in EntriesTable is clicked**, and its action is **Set LastImage picture to the one in** `ClickedItem.drawing`. The count is `\"Entries: {count(Entries)}\"`."
 check:
   type: code
   text: "The Journal shows Entries in a Table, counts Entries, and clicking a row shows that row's drawing in LastImage."

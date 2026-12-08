@@ -34,7 +34,7 @@ Pick a value, type what you did, then draw it in the box with the mouse (or your
 
 Watch **LastDrawing** under the variables on the left. When you click Add, it changes from `""` to something like `media:7f3a09c2`: that's the app's name for the picture it kept.
 
-## Build 1: a space to draw
+## Build 1a: a space to draw
 
 ```step
 stage: run
@@ -60,7 +60,31 @@ clip:
   - press: Tab
   - type: { selector: "[data-ab='prop:h']", text: "280" }
   - press: Tab
+  - wait: 800
+insight: "A Drawing is an object like a button, but what it holds is made by the user while the app runs."
+try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 3, height: 680 }
+guide: locked
+check:
+  type: code
+  text: "The Describe screen has a Drawing called Drawing."
+  rules: { contains: ["object Drawing (drawing)"] }
+```
+
+1. Open the **Describe** screen. We've moved *Add to my journal* down to make room.
+2. Click **+ Add object**, then **Drawing**. It's called *Drawing1*: rename it *Drawing* (double-click its name in the sidebar, or its **⋯** menu, **Rename**).
+3. In **Properties**, place it under the typing box: x 229, y 184, width 342, height 280 (or drag it there).
+4. Run it from Choose and draw something.
+
+## Build 1b: a clean page each time
+
+```step
+stage: run
+app: true
+query: { code: "@app.json#sol-step-2", level: 3, id: draw-1-b }
+caption: "Clear Drawing"
+clip:
   - caption: { text: "Each visit should start with a clean page: On start of screen, Clear Drawing.", say: "Each visit should start with a clean page. On start of screen, Clear Drawing." }
+  - click: { selector: "[data-ab='screen:Describe']" }
   - click: { selector: "[data-ab='tab:events']" }
   - click: { selector: ".view-events .ev:has(> .ev-main > .ev-conds > [data-ab='item:onStart']) > .ev-main > .ev-acts > [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:object:Drawing']" }
@@ -68,27 +92,26 @@ clip:
   - click: { selector: "dialog[open] [data-ab='done']" }
   - expect: { selector: ".view-events event-sheet", contains: "Clear" }
   - wait: 1200
-insight: "A Drawing is an object like a button, but what it holds is made by the user while the app runs."
-try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 3, height: 680 }
+insight: "A Drawing keeps its lines until something clears them, so a clean page for each entry is an action in On start of screen."
+try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 3, height: 680 }
 guide: locked
 check:
   type: code
-  text: "The Describe screen has a Drawing, and it's cleared each time the screen starts."
-  rules: { contains: ["object Drawing (drawing)"], event: [["when On start of screen", "Clear Drawing"]] }
+  text: "When the Describe screen starts, the Drawing is cleared."
+  rules: { event: [["when On start of screen", "Clear Drawing"]] }
 ```
 
-1. Open the **Describe** screen. We've moved *Add to my journal* down to make room.
-2. Click **+ Add object**, then **Drawing**. It's called *Drawing1*: rename it *Drawing* (double-click its name in the sidebar, or its **⋯** menu, **Rename**).
-3. In **Properties**, place it under the typing box: x 229, y 184, width 342, height 280 (or drag it there).
-4. On the **Events** tab, add an action to **On start of screen**: **Drawing**, **Clear Drawing**.
-5. Run it from Choose and draw something. Go back to Choose and pick again: the page is clean.
+Why clear it at the start? A Drawing keeps its lines, so without Clear the next entry would start on top of the last one.
+
+1. On the **Describe** screen's **Events** tab, add an action to **On start of screen**: **Drawing**, **Clear Drawing**.
+2. Run it from Choose and draw something. Go back to Choose and pick again: the page is clean.
 
 ## Build 2: keep the drawing
 
 ```step
 stage: run
 insight: "Drawing.picture turns what's on the page into a picture the app keeps, and a variable carries it to the next screen, as Chosen carries the value."
-try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 3, height: 680 }
+try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 3, height: 680 }
 guide: open
 check:
   type: code
@@ -107,7 +130,7 @@ check:
 ```step
 stage: run
 app: true
-query: { code: "@app.json#sol-step-3", level: 3, id: draw-3 }
+query: { code: "@app.json#sol-step-4", level: 3, id: draw-3 }
 caption: "Show a picture the app made"
 clip:
   - click: { selector: "[data-ab='screen:Journal']" }
@@ -137,8 +160,8 @@ clip:
   - expect: { selector: ".view-events event-sheet", contains: "LastDrawing" }
   - wait: 1200
 insight: "\"Set picture to the one in\" works out the picture while the app runs, so it can show something the user made, not just a picture chosen in Design."
-try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 3, height: 680 }
-guide: locked
+try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, level: 3, height: 680 }
+guide: open
 reveal: "Show me how"
 hint:
   - "The Journal screen needs somewhere to show the drawing, and something that puts the drawing there when the screen opens."

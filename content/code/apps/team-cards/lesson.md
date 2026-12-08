@@ -98,7 +98,7 @@ smaller:
 hint:
   - "A player's rating is goals × 2 + assists. Write it once, as a function that gives the number back, and use it in the text."
   - "You did this in [Creature scores, Build 1](../creature-scores/#step-3): BarWidth(stat) gave back a width."
-  - "Make a function *Rating* with two parameters, goals and assists, and the action **Set return value to** `goals * 2 + assists`. On Details: `\"Rating: \" & Rating(Goals, Assists)`."
+  - "Make a function *Rating* with two parameters, goals and assists, and the action **Set return value to** `goals * 2 + assists`. On Details: `\"Rating: {Rating(Goals, Assists)}\"`."
 ```
 
 On Details, add a Text called *RatingText*. Make a function **Rating** that takes a player's goals and assists and gives back their rating: goals × 2 + assists. Use it so RatingText shows the rating of the player you clicked. Ari's is 28.

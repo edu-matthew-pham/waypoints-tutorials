@@ -257,6 +257,44 @@ await pictures({
   },
 });
 
+// ---- App Builder steps with no video (9 Dec 2026, Matthew): what the step looks like when it's done, for App Builder's
+// Hint panel ("When this step is done, it looks like this"). The step's solution app (teacher.yml solutions, else
+// app.json#sol-<step id>, as check-appbuilder finds them), opened in the playground's Run tab, cropped to the stage.
+// _pictures/appbuilder/<lesson>/<step-N[-tK]>.png. Steps with a video use the video's last frame instead.
+{
+  const { unlockKind } = await import('./lesson-core.mjs');
+  const abItems = (l) => l.steps.flatMap((s) => (s.tasks.length ? s.tasks.map((t) => ({ id: t.id, step: s, task: t, check: t.config.check })) : [{ id: s.id, step: s, task: null, check: s.config.check }]));
+  const jobs = [];
+  for (const l of loadLessons()) {
+    if (!l.steps.some((s) => s.config.try?.playground === 'appbuilder')) continue;
+    const sol = l.teacher?.solutions || {};
+    for (const w of abItems(l)) {
+      if (w.check?.type !== 'code' || !w.check.rules || unlockKind(l, w.step) !== 'appbuilder') continue;
+      if ((Array.isArray(w.step.config.clip) && w.step.config.clip.length) || (Array.isArray(w.task?.config.clip) && w.task.config.clip.length)) continue;
+      const ref = sol[w.id] || (['modify', 'make'].includes(w.step.config.stage) ? null : 'app.json#sol-' + w.id.replace('#', '-'));
+      let code = null; try { code = ref && getSnippet(l.dir, ref); } catch { code = null; }
+      if (code) jobs.push({ id: `${l.slug}/${w.id.replace('#', '-')}`, code });
+    }
+  }
+  await pictures({
+    name: 'appbuilder', dir: join(DIR, 'appbuilder'), viewport: { width: 1200, height: 900 },
+    base: hashDir('playground-appbuilder', 'appbuilder-v1'),
+    jobs,
+    async draw(page, j) {
+      await page.goto(`http://localhost:${port}/_playground-appbuilder/index.html?id=${encodeURIComponent('pictures/' + j.id)}&code=${encodeURIComponent(j.code)}`);
+      await page.waitForSelector("[data-ab='tab:run']", { timeout: 15000 });
+      await page.click("[data-ab='tab:run']");
+      await page.waitForTimeout(1200);
+      const stage = page.locator('.view-run .stage-host').first();
+      if (!(await stage.count())) return null;
+      const box = await stage.boundingBox();
+      if (!box || !box.width) return null;
+      const buf = await page.screenshot({ clip: { x: box.x, y: box.y, width: box.width, height: box.height } });
+      return { data: `data:image/png;base64,${buf.toString('base64')}`, w: Math.round(box.width * 2), h: Math.round(box.height * 2), div: 2 };
+    },
+  });
+}
+
 // ---- "What this code makes": picture: on steps and tasks, and explainPicture, drawn by the HTML playground itself
 // (so the Boxes view looks exactly as students see it), cropped to the page's content.
 const { pictureItems, usesBoardPictures, pictureBoard } = await import('./lesson.mjs');

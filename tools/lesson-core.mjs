@@ -107,6 +107,39 @@ export const APPBUILDER_RULES = ['contains', 'event', 'lacks']; // App Builder's
  * loops (for/while lines), returns (return lines), params (one function with this many parameters),
  * imports (list of module names), uses (list of names that must appear, such as pencolor). Returns [{ label, ok }].
  */
+// Check my work (9 Dec 2026, Matthew): an App Builder check's missing parts in plain words, from the same rules as
+// evalRules and the app's sheet text. Self-contained: lesson-view.mjs puts its source in the page.
+export function appMissing(rules, text) {
+  var flat = function (x) { return String(x).toLowerCase().replace(/\s+/g, ''); };
+  var all = flat(text), out = [];
+  var lines = String(text).split('\n').filter(function (l) { return l.indexOf('event:') === 0; }).map(flat);
+  (rules.contains || []).forEach(function (frag) {
+    if (all.indexOf(flat(frag)) >= 0) return;
+    var f = String(frag), m = /^object (\S+) \(([^)]+)\)\s*(.*)$/.exec(f);
+    if (m) {
+      var kind = m[2].charAt(0).toUpperCase() + m[2].slice(1);
+      out.push(all.indexOf(flat('object ' + m[1] + ' (')) >= 0 ? m[1] + ' is there, but check it has ' + (m[3] || 'the right settings') + '.' : 'Add a ' + kind + ' called ' + m[1] + (m[3] ? ' (' + m[3] + ')' : '') + '.');
+      return;
+    }
+    if ((m = /^\(([^)]+)\)\s*(.*)$/.exec(f))) { out.push('Add a ' + m[1].charAt(0).toUpperCase() + m[1].slice(1) + (m[2] ? ' with ' + m[2] : '') + '.'); return; }
+    if ((m = /^(variable|table|list) (\S+)/.exec(f))) { out.push(all.indexOf(flat(m[1] + ' ' + m[2])) >= 0 ? m[2] + ' is there, but check it: ' + f + '.' : 'Make a ' + m[1] + ' called ' + m[2] + '.'); return; }
+    if (/^\(remembered\)$/.test(f.trim())) { out.push('Turn on \u{1F4BE} (remember between visits) where the step says.'); return; }
+    out.push('Your app needs: ' + f + '.');
+  });
+  (rules.event || []).forEach(function (frags) {
+    var fs = [].concat(frags);
+    if (lines.some(function (l) { return fs.every(function (x) { return l.indexOf(flat(x)) >= 0; }); })) return;
+    var best = null, bestN = 0;
+    lines.forEach(function (l) { var n = fs.filter(function (x) { return l.indexOf(flat(x)) >= 0; }).length; if (n > bestN) { best = l; bestN = n; } });
+    if (!best) { out.push('There\u2019s no event yet for \u201C' + fs[0].replace(/^when /, '') + '\u201D.'); return; }
+    var has = fs.filter(function (x) { return best.indexOf(flat(x)) >= 0; })[0];
+    var miss = fs.filter(function (x) { return best.indexOf(flat(x)) < 0; });
+    out.push('Your event with \u201C' + has + '\u201D still needs: ' + miss.map(function (x) { return '\u201C' + x + '\u201D'; }).join(', then ') + '. Check the spelling and the order.');
+  });
+  (rules.lacks || []).forEach(function (frag) { if (all.indexOf(flat(frag)) >= 0) out.push('Take this out: ' + frag + '.'); });
+  return out;
+}
+
 export function evalRules(rules, text, kind, output) {
   // kind 'sql': the query text and the result table. Case and spacing never matter; comments (-- and /* */) are ignored.
   //   contains: fragments the query must have   rows: how many rows come back   columns: the column names, in order

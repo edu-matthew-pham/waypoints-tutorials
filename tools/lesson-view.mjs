@@ -1,7 +1,7 @@
 import { PLAYGROUNDS } from './playground-registry.mjs';
 // Lesson page rendering shared by the Node build and the in-browser /create/ preview.
 // Pure: Marked and highlightCode are injected; no fs, no DOM.
-import { unlockKind, evalRules, parseTrace, splitFiles, bugKeys, makecodePackage, makecodeExtensions, sourceList } from './lesson-core.mjs';
+import { unlockKind, evalRules, appMissing, parseTrace, splitFiles, bugKeys, makecodePackage, makecodeExtensions, sourceList } from './lesson-core.mjs';
 import { MATH_JS } from './math-expr.mjs';
 import { refresherUse, refresherView, yearFromNodes } from './refreshers.mjs';
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -155,7 +155,7 @@ section.step{scroll-margin-top:calc(var(--nav,0px) + var(--cb,0px) + 64px)}
 .nextcard small{display:block;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}.nextcard b{display:block;font-size:1.15rem}.nextcard span{color:var(--muted);font-size:15px}
 .nextcard:hover{border-color:var(--accent)}
 .nowcan{margin:34px 0 0;padding:16px 22px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 14px 14px 0}.nowcan small{display:block;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}.nowcan ul{margin:6px 0 0;padding-left:20px}.nowcan+.nextcard{margin-top:14px}.practicecard+.nextcard{margin-top:14px}.practicecard{border-left:4px solid var(--accent)}
-.rules{list-style:none;margin:6px 0 0;padding:0}.rules li{display:flex;gap:8px;align-items:center;margin:3px 0}.rules li::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none}.rules li.ok::before{background:var(--run);border-color:var(--run)}
+.wpt-checkwork{margin:8px 0 0;font:inherit;font-size:13px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card,#fff);color:inherit;cursor:pointer}.wpt-gaps:not(:empty){margin:6px 0 0;padding:6px 10px;border-radius:8px;background:rgba(245,158,11,.12);font-size:14px}.wpt-gaps p{margin:0 0 4px;font-weight:600}.wpt-gaps ul{margin:0;padding-left:18px}.rules{list-style:none;margin:6px 0 0;padding:0}.rules li{display:flex;gap:8px;align-items:center;margin:3px 0}.rules li::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none}.rules li.ok::before{background:var(--run);border-color:var(--run)}
 
 nav.steps a{font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);padding:5px 11px;border-radius:99px}
 nav.steps a i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--c)}
@@ -406,7 +406,7 @@ var b=n.querySelector('.sn-back'),f=null;try{f=JSON.parse(sessionStorage.getItem
 if(f&&f.href){b.href=f.href;b.textContent='\\u2190 Back to '+f.title+(f.step?' \\u203a '+f.step:'');b.title=b.textContent;b.hidden=false;return}
 if(here==='playground'||here==='reference'){try{var l=JSON.parse(localStorage.getItem('wp-last-lesson'));if(l&&l.href){b.href=l.href;b.textContent='Continue: '+(l.title||'your lesson');b.hidden=false}}catch(e){}}})();/*wp-nav-js-end*/`;
 
-export const JS = `var evalRules=${evalRules.toString()};
+export const JS = `var evalRules=${evalRules.toString()};var appMissing=${appMissing.toString()};
 ${MATH_JS}
 (function(){var t=document.querySelector('.cb-toggle'),m=document.getElementById('cb-menu');if(!t||!m)return;
 t.addEventListener('click',function(){var o=m.hidden;m.hidden=!o;t.setAttribute('aria-expanded',String(o))});
@@ -452,10 +452,16 @@ if(box.dataset.type==='code'){var rules=JSON.parse(box.dataset.rules),ul=box.que
 if(!window.wpLast){window.wpLast={};window.addEventListener('message',function(e){var m=e.data;if(e.origin===location.origin&&m&&m.wp==='run'&&m.id)window.wpLast[m.id]=m})}
 function paint(res){ul.replaceChildren();res.forEach(function(r){var li=document.createElement('li');li.textContent=r.label;if(r.ok)li.className='ok';ul.appendChild(li)})}
 var done0=(load().done||{})[key];paint(evalRules(rules,'',kind).map(function(r){return {label:r.label,ok:!!done0}}));
+// Check my work (App Builder): what's still missing, in plain words, from the app's last report
+var lastApp=null,gaps=null;if(kind==='appbuilder'){var cw=document.createElement('button');cw.type='button';cw.className='wpt-checkwork';cw.textContent='Check my work';gaps=document.createElement('div');gaps.className='wpt-gaps';gaps.setAttribute('role','status');ul.after(cw,gaps);
+cw.addEventListener('click',function(){var t=lastApp===null?null:appMissing(rules,lastApp);gaps.replaceChildren();var p=document.createElement('p');
+if(t===null){p.textContent='Build in the app below first: this checks what it has so far.';gaps.appendChild(p);return}
+if(!t.length){p.textContent='\u2713 Everything this asks for is there.';gaps.appendChild(p);return}
+p.textContent=t.length===1?'Nearly. One thing to fix:':'Not there yet. '+t.length+' things to fix:';var l=document.createElement('ul');t.forEach(function(x){var li=document.createElement('li');li.textContent=x;l.appendChild(li)});gaps.append(p,l)})}
 window.addEventListener('message',function(e){var m=e.data;if(e.origin!==location.origin||!m||m.wp!=='run'||m.id!==(box.dataset.play||key))return;var pn=box.closest('.tpanel'),stp=box.closest('.step');
 // Only the open task listens. MakeCode in full screen is the exception: the bar shows every task of the step and pills cannot be switched.
 if(pn&&!pn.classList.contains('active')&&!((m.kind==='microbit'||m.kind==='arcade')&&stp&&stp.querySelector('.try.full')))return;
-var res=evalRules(rules,m.code||'',kind,m.output);paint(res);
+var res=evalRules(rules,m.code||'',kind,m.output);paint(res);if(kind==='appbuilder'){lastApp=m.code||'';if(gaps&&gaps.childNodes.length){var t2=appMissing(rules,lastApp);gaps.querySelector('ul')&&!t2.length&&gaps.replaceChildren()}}
 if(m.quiet&&!(load().done||{})[key]){}
 else if(res.every(function(r){return r.ok})&&(m.status==='done'||m.status==='stopped')){pass()}
 else if(m.kind==='html'){if(!m.quiet){msg.className='msg';msg.textContent='Not quite yet. Keep going: the list shows what your page still needs.'}}

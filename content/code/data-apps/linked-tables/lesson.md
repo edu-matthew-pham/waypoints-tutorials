@@ -102,6 +102,8 @@ check:
   rules: { event: [["when An item in PlaylistTable is clicked", "Set variable Chosen to ClickedItem.name", "Clear table Shown"], ["when An item in PlaylistTable is clicked > when For each row in table Songs", "LoopItem.playlist = Chosen", "Add a row to table Shown"]] }
 ```
 
+Why clear *Shown* first? It should hold only the clicked playlist's songs, so the last playlist's songs have to go before the new ones are copied in.
+
 1. Add an event: **An item in PlaylistTable is clicked** → **Set variable Chosen to** `ClickedItem.name`, then **Clear table** *Shown*.
 2. Give it a sub-event: **For each row in table** *Songs*, and **Compare** `LoopItem.playlist` **=** `Chosen`.
 3. Its action: **Add a row to table** *Shown*, with each field from `LoopItem`.
@@ -120,7 +122,7 @@ check:
   rules: { event: [["when An item in PlaylistTable is clicked > always", "Set Heading text to", "Chosen", "count(Shown)"]] }
 ```
 
-Add a sub-event with no condition, below the loop: **Set Heading text to** `Chosen & " (" & count(Shown) & " songs)"`
+Add a sub-event with no condition, below the loop: **Set Heading text to** `"{Chosen} ({count(Shown)} songs)"`
 
 ## Check: what links them?
 

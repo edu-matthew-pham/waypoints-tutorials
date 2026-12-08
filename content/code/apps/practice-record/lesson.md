@@ -75,13 +75,13 @@ check:
 2. In its **Properties**, tick **Allow microphone in this app**.
 3. Run it, click **●**, record a few seconds, then **■** (or **🎵 Choose** a sound file). The recorder can play it back itself, but nothing else in the app knows about it yet.
 
-## Build 2: play it back
+## Build 2a: a Sound to play it
 
 ```step
 stage: run
 app: true
 query: { code: "@app.json#sol-step-2", level: 3, id: practice-record-2 }
-caption: "Use the recording when it's finished"
+caption: "A hidden Sound"
 clip:
   - caption: { text: "A Sound, Playback, hidden until there's a recording.", say: "A Sound called Playback, hidden until there's a recording." }
   - click: { selector: "[data-ab='add-object']" }
@@ -97,6 +97,26 @@ clip:
   - type: { selector: "[data-ab='prop:w']", text: "342" }
   - press: Tab
   - click: { selector: "label:has-text('Visible at start') input" }
+  - wait: 800
+insight: "A Sound object can play a recording, but a new one starts with a built-in tune, so it stays hidden until there is a recording to give it."
+try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 3, height: 680 }
+guide: locked
+check:
+  type: code
+  text: "A Sound called Playback, hidden at the start."
+  rules: { contains: ["object Playback (sound)"] }
+```
+
+1. **+ Add object**, **Sound**. Rename it *Playback*, put it under the recorder (x 229, y 350, width 342) and untick **Visible at start**. A new Sound starts with a built-in tune, so it stays hidden until there's a recording.
+
+## Build 2b: use the recording
+
+```step
+stage: run
+app: true
+query: { code: "@app.json#sol-step-3", level: 3, id: practice-record-2-b }
+caption: "Use the recording when it's finished"
+clip:
   - caption: { text: "A new event: Mic finishes a recording.", say: "A new event. Mic finishes a recording." }
   - click: { selector: "[data-ab='tab:events']" }
   - click: { selector: ".view-events [data-ab='add-event']" }
@@ -117,19 +137,20 @@ clip:
   - expect: { selector: ".view-events event-sheet", contains: "Mic.sound" }
   - wait: 1200
 insight: "The recording exists only once the user stops, so the event that runs then is where the app can use Mic.sound."
-try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 3, height: 680 }
+try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 3, height: 680 }
 guide: locked
 check:
   type: code
   text: "When Mic finishes a recording, Playback gets it (the one named Mic.sound) and is shown."
-  rules: { contains: ["object Playback (sound)"], event: [["when Mic finishes a recording", "Set Playback sound to the one named Mic.sound", "Show Playback"]] }
+  rules: { event: [["when Mic finishes a recording", "Set Playback sound to the one named Mic.sound", "Show Playback"]] }
 ```
 
-1. **+ Add object**, **Sound**. Rename it *Playback*, put it under the recorder (x 229, y 350, width 342) and untick **Visible at start**. A new Sound starts with a built-in tune, so it stays hidden until there's a recording.
-2. Add an event: **Mic**, **Mic finishes a recording**, with two actions:
+Why wait for the end? The recording only exists once the user stops, so *Mic finishes a recording* is the moment the app can use it.
+
+1. Add an event: **Mic**, **Mic finishes a recording**, with two actions:
    - **Playback**, **Set Playback sound to the one named** `Mic.sound`
    - **Playback**, **Show Playback**
-3. Run it, record, stop, and press ▶ on Playback.
+2. Run it, record, stop, and press ▶ on Playback.
 
 There are two "set sound" actions. *Set sound to* picks one of the app's sounds while you design. *Set sound to the one named* works it out while the app runs, from a recording or a name, just like the two picture actions in *Draw how you showed it*.
 
@@ -138,7 +159,7 @@ There are two "set sound" actions. *Set sound to* picks one of the app's sounds 
 ```step
 stage: run
 insight: "Mic.length is worked out from the recording, so like Mic.sound it has a value only once recording has finished."
-try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 3, height: 680 }
+try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, level: 3, height: 680 }
 guide: open
 check:
   type: code
@@ -147,7 +168,7 @@ check:
 ```
 
 1. Add a **Text** called *LengthText* under Playback (x 229, y 412, width 342), with no text.
-2. In **Mic finishes a recording**, add **Set LengthText text to** `"Recorded " & round(Mic.length) & " seconds"`
+2. In **Mic finishes a recording**, add **Set LengthText text to** `"Recorded {round(Mic.length)} seconds"`
 3. Run it and record twice, once short and once long.
 
 ## Check: when does the recording exist?

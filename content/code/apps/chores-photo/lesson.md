@@ -134,7 +134,7 @@ clip:
   - wait: 1200
 insight: "One photo event serves all three chores; its sub-events check ForChore, so only the matching chore's picture changes."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 3, height: 680 }
-guide: guided
+guide: open
 reveal: "Show me how"
 hint:
   - "One photo event, and inside it, one sub-event for each chore that checks ForChore. Only the matching sub-event's actions run."

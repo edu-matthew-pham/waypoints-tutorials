@@ -139,6 +139,8 @@ check:
   rules: { event: [["when ModeButton is clicked", "Set variable Dark to true", "Set screen background to \"#1c2333\"", "Set Title colour to \"white\"", "Set ModeButton text to \"☀️ Light\""]] }
 ```
 
+Why the quotes this time? Colours and button text are words to use exactly as typed, so they go in quotes. `true` has none: it's a value, like a number, not words to show.
+
 The app has a variable, *Dark*, made for you on the left. It starts at `false`: the screen isn't dark yet. A variable that is only ever `true` or `false` is a **true/false** variable.
 
 1. On the **Events** tab, choose **+ Add event**, **+ Condition**, **ModeButton**, **ModeButton is clicked**.
@@ -216,6 +218,8 @@ check:
   text: "One ModeButton click event with a sub-event: if Dark = false, go dark (all four actions). The two flat events are gone."
   rules: { event: [["when ModeButton is clicked > when Variable Dark = false", "Set variable Dark to true", "Set screen background to \"#1c2333\"", "Set Title colour to \"white\"", "Set ModeButton text to \"☀️ Light\""]], lacks: ["when ModeButton is clicked and when Variable Dark"] }
 ```
+
+Why a sub-event? It only runs when its parent event does, then checks its own condition. One click, one decision, so the two branches can't both run.
 
 1. Delete both events using each event's **⋯** menu, **Delete this event**.
 2. Add one event: **ModeButton is clicked**, with no other condition and no action.
@@ -314,7 +318,7 @@ tasks:
 
 ### Count what's done
 
-Add a variable *Done* (starting at 0) and a Text called *DoneText* on the card, under the jobs. A tick box has its own trigger, **BedJob is switched**, and its own condition, **BedJob is on**. Use the same shape you just built: one event **BedJob is switched**, a sub-event **BedJob is on** that adds 1 to Done, and an Else that subtracts 1. In both branches, set DoneText to `"Done: " & Done & " of 3"`. Then do the same for the other jobs.
+Add a variable *Done* (starting at 0) and a Text called *DoneText* on the card, under the jobs. A tick box has its own trigger, **BedJob is switched**, and its own condition, **BedJob is on**. Use the same shape you just built: one event **BedJob is switched**, a sub-event **BedJob is on** that adds 1 to Done, and an Else that subtracts 1. In both branches, set DoneText to `"Done: {Done} of 3"`. Then do the same for the other jobs.
 
 ### A checklist for someone
 

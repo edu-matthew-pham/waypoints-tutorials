@@ -187,7 +187,7 @@ tasks:
   - check:
       type: code
       text: "Search also finds songs whose artist contains the typed text."
-      rules: { event: [["when SearchButton is clicked > when For each row in table Songs", "LoopItem.artist)", "SearchInput.text", "Add a row to table Results"]] }
+      rules: { event: [["when SearchButton is clicked > when For each row in table Songs", "{LoopItem.artist}", "SearchInput.text", "Add a row to table Results"]] }
   - check:
       type: code
       text: "Show all clears Results and copies every row of Songs into it."
@@ -196,7 +196,7 @@ tasks:
 
 ### Search artists too
 
-Change Search's test so it looks in the title and the artist. One way: `contains(lower(LoopItem.title & " " & LoopItem.artist), lower(SearchInput.text))`
+Change Search's test so it looks in the title and the artist. One way: `contains(lower("{LoopItem.title} {LoopItem.artist}"), lower(SearchInput.text))`
 
 ### Show all
 

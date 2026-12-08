@@ -78,6 +78,8 @@ check:
   rules: { contains: ["table Songs = [title, artist, length]"] }
 ```
 
+Why a table? Each row keeps one song's title, artist and length together, so they can't get out of step the way two lists did.
+
 1. On the left, under **Tables**, type *Songs* and press **+**. A new table has one field, *name*.
 2. Click **name** at the top of its column, choose **Rename**, and call it *title*.
 3. Press **+** at the end of the field names to add a field. Call it *artist*. Add one more called *length*.

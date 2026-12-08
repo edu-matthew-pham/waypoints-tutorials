@@ -75,6 +75,8 @@ check:
   rules: { contains: ["object variable Creature.name =", "object variable Creature.power =", "object variable Creature.speed =", "object variable Creature.defence =", "object variable Creature.ability ="] }
 ```
 
+Why object variables? One object with three copies stands for three creatures, and each copy keeps its own values. One set of events then works for all of them.
+
 The screen is made for you: three copies of one Image called *Creature*, Texts for the stats, and three Boxes for the bars (*PowerBar*, *SpeedBar*, *DefenceBar*). Click any copy: the sidebar says *Creature*, with *3 copies*.
 
 1. Click a creature. In Properties, under **Object variables**, add *name* and *ability* (start them empty), then *power*, *speed* and *defence* (start them at 0).
@@ -111,13 +113,15 @@ guide: guided
 check:
   type: code
   text: "Creature is clicked shows the clicked copy's name, power, speed, defence and ability."
-  rules: { event: [["when Creature is clicked", "Set NameText text to Creature.name", "Set PowerText text to", "& Creature.power", "Set SpeedText text to", "& Creature.speed", "Set DefenceText text to", "& Creature.defence", "Set AbilityText text to", "& Creature.ability"]] }
+  rules: { event: [["when Creature is clicked", "Set NameText text to Creature.name", "Set PowerText text to", "{Creature.power}", "Set SpeedText text to", "{Creature.speed}", "Set DefenceText text to", "{Creature.defence}", "Set AbilityText text to", "{Creature.ability}"]] }
 ```
+
+Why does `Creature.name` give the right name? In a *Creature is clicked* event, *Creature* means the copy that was clicked.
 
 1. On the Events tab: **Creature is clicked**.
 2. Add **Set NameText text to** `Creature.name`
-3. Add **Set PowerText text to** `"Power: " & Creature.power`, and the same for speed and defence.
-4. Add **Set AbilityText text to** `"Special: " & Creature.ability`
+3. Add **Set PowerText text to** `"Power: {Creature.power}"`, and the same for speed and defence.
+4. Add **Set AbilityText text to** `"Special: {Creature.ability}"`
 5. Click each creature in the preview.
 
 ## Build 3: bars

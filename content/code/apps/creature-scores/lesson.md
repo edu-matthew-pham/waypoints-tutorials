@@ -99,6 +99,8 @@ check:
   rules: { contains: ["function BarWidth(stat)"], event: [["Set return value to stat / 100 * 200"], ["when Creature is clicked", "BarWidth(Creature.power)", "BarWidth(Creature.speed)", "BarWidth(Creature.defence)"]], lacks: ["Creature.power / 100 * 200", "Creature.speed / 100 * 200", "Creature.defence / 100 * 200"] }
 ```
 
+Why give back a value? *BarWidth* works out a number and hands it back, so the call can go anywhere a value goes: a width, a text or a sum.
+
 1. In the sidebar, under **Functions**, click **+ Function** and name it *BarWidth*.
 2. **+ Parameter**: *stat*.
 3. Click **+ Give back a value**. It adds **Set return value to**: fill in `stat / 100 * 200`
@@ -137,7 +139,7 @@ check:
 
 1. **+ Function**: *Overall*, with three parameters: *power*, *speed*, *defence* (in that order).
 2. **+ Give back a value**: `round((power + speed + defence) / 3)` (the average, rounded to a whole number).
-3. In **Creature is clicked**, add **Set OverallText text to** `"Overall: " & Overall(Creature.power, Creature.speed, Creature.defence)`
+3. In **Creature is clicked**, add **Set OverallText text to** `"Overall: {Overall(Creature.power, Creature.speed, Creature.defence)}"`
 4. Run it. Which creature scores highest?
 
 The call fills the parameters in order: the first value goes into *power*, the second into *speed*, the third into *defence*.
@@ -191,6 +193,6 @@ Make a function *Rank(score)* that gives back a word for a score, such as *Stron
 1. **+ Function** *Rank*, parameter *score*.
 2. In its event, a condition: **Compare** `score` **≥** `60`, then **Set return value to** `"Strong"`.
 3. From the event's **⋯** menu, **Add an Else below**, with **Set return value to** `"Still training"`.
-4. Show it beside the score: add `& " (" & Rank(Overall(Creature.power, Creature.speed, Creature.defence)) & ")"` to the end of the OverallText value.
+4. Show it beside the score: inside the quotes at the end of the OverallText value, add ` ({Rank(Overall(Creature.power, Creature.speed, Creature.defence))})`, so it reads `"Overall: {…} ({Rank(…)})"`.
 
 `Rank(Overall(…))` asks Overall first, then hands its answer straight to Rank.

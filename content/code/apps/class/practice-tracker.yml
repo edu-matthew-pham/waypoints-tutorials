@@ -16,7 +16,7 @@ questions:
   - at: investigate
     title: "Read the text"
     type: question
-    q: "Minutes is 20. The text is set to \"Total: \" & Minutes. What shows?"
-    options: ["Total: 20", "Total: Minutes", "Total: & 20", "20"]
+    q: "Minutes is 20. The text is set to \"Total: {Minutes}\". What shows?"
+    options: ["Total: 20", "Total: {Minutes}", "Total: Minutes", "20"]
     answer: 0
-    explain: "Quoted words are shown as they are; Minutes is replaced by its value; & joins them."
+    explain: "Quoted words are shown as they are; {Minutes} inside them is replaced by its value."

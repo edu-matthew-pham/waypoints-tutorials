@@ -84,6 +84,8 @@ check:
   rules: { contains: ["variable Chosen ="], event: [["when KindnessButton is clicked", "Set variable Chosen to \"Kindness\"", "Go to screen Describe"], ["when CourageButton is clicked", "Set variable Chosen to \"Courage\"", "Go to screen Describe"], ["when HonestyButton is clicked", "Set variable Chosen to \"Honesty\"", "Go to screen Describe"], ["when RespectButton is clicked", "Set variable Chosen to \"Respect\"", "Go to screen Describe"]] }
 ```
 
+Why a variable for the choice? *Chosen* remembers which button was clicked, so a different screen can use it later.
+
 The three screens are made for you: **Choose**, **Describe** and **Journal**. Click a screen's name in the sidebar to open it.
 
 1. In the sidebar, add a variable *Chosen* with an empty starting value (delete the 0).
@@ -108,7 +110,7 @@ clip:
   - click: { selector: ".view-events .ev.sel [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:object:Question']" }
   - click: { selector: "[data-ab='entry:setText']" }
-  - type: { selector: "dialog[open] [data-ab='param:value']", text: "\"What did you do to show \" & Chosen & \"?\"" }
+  - type: { selector: "dialog[open] [data-ab='param:value']", text: "\"What did you do to show {Chosen}?\"" }
   - click: { selector: "dialog[open] [data-ab='done']" }
   - expect: { selector: ".view-events event-sheet", contains: "Chosen" }
   - caption: { text: "Chosen still holds the value from screen 1.", say: "Chosen still holds the value from screen one." }
@@ -119,10 +121,12 @@ guide: locked
 check:
   type: code
   text: "On start of the Describe screen, the question shows Chosen."
-  rules: { event: [["when On start of screen", "Set Question text to", "& Chosen &"]] }
+  rules: { event: [["when On start of screen", "Set Question text to", "{Chosen}?"]] }
 ```
 
-1. Open the **Describe** screen. Add an event: **Screen**, **On start of screen** → **Question**, **Set Question text to** `"What did you do to show " & Chosen & "?"`
+Why can Describe see *Chosen*? Variables belong to the whole app, not one screen, so what Choose set is still there.
+
+1. Open the **Describe** screen. Add an event: **Screen**, **On start of screen** → **Question**, **Set Question text to** `"What did you do to show {Chosen}?"`
 2. Open the Choose screen, then Run, and click a value. Does the question name it?
 
 ## Build 3: keep the entries
@@ -148,7 +152,7 @@ clip:
   - click: { selector: ".view-events .ev.sel [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:Lists']" }
   - click: { selector: "[data-ab='entry:listAdd']" }
-  - type: { selector: "dialog[open] [data-ab='param:value']", text: "uppercase(Chosen) & \": \" & NoteInput.text" }
+  - type: { selector: "dialog[open] [data-ab='param:value']", text: "\"{uppercase(Chosen)}: {NoteInput.text}\"" }
   - click: { selector: "dialog[open] [data-ab='done']" }
   - expect: { selector: ".view-events event-sheet", contains: "Journal" }
   - caption: { text: "Each click adds one entry at the end. Next: go to the Journal screen.", say: "Each click adds one entry at the end. Next, go to the Journal screen." }
@@ -162,9 +166,11 @@ check:
   rules: { contains: ["list Journal =", "object List (list) text \"\" shows Journal"], event: [["when AddButton is clicked", "to the end of list Journal", "Go to screen Journal"]] }
 ```
 
+Why a list? A variable holds one thing at a time. A list holds many, one entry after another, so every entry is kept.
+
 1. In the sidebar, under the variables, add a list called *Journal*.
 2. On the Describe screen, add an event: **AddButton is clicked**.
-3. Add the action **Lists**, **Add … to the end of list**, list Journal, value `uppercase(Chosen) & ": " & NoteInput.text`
+3. Add the action **Lists**, **Add … to the end of list**, list Journal, value `"{uppercase(Chosen)}: {NoteInput.text}"`
 4. Add a second action: **Go to screen** Journal.
 5. Open the **Journal** screen, click the **List** object, and in Properties set **Shows** to Journal.
 
@@ -228,7 +234,7 @@ tasks:
 
 ### Count the entries
 
-The Journal screen has an empty Text called *Count*. Add an event: **On start of screen** → **Set Count text to** `"Entries: " & count(Journal)`. The list grows by one each time you add an entry, so `count(Journal)` is how many there are.
+The Journal screen has an empty Text called *Count*. Add an event: **On start of screen** → **Set Count text to** `"Entries: {count(Journal)}"`. The list grows by one each time you add an entry, so `count(Journal)` is how many there are.
 
 ### Test the flow
 

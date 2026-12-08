@@ -54,7 +54,7 @@ clip:
   - click: { selector: ".view-events .ev.sel [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:object:PeriodText']" }
   - click: { selector: "[data-ab='entry:setText']" }
-  - type: { selector: "dialog[open] [data-ab='param:value']", text: "\"Period: \" & Sim.period & \" s\"" }
+  - type: { selector: "dialog[open] [data-ab='param:value']", text: "\"Period: {Sim.period} s\"" }
   - click: { selector: "dialog[open] [data-ab='done']" }
   - expect: { selector: ".view-events event-sheet", contains: "Sim.period" }
   - wait: 900
@@ -68,7 +68,7 @@ check:
 ```
 
 1. Add an event: **Sim sends period**. It's in Sim's group, with *period* already chosen.
-2. Its action: **Set PeriodText text to** `"Period: " & Sim.period & " s"`
+2. Its action: **Set PeriodText text to** `"Period: {Sim.period} s"`
 3. Run it and drag **Length**.
 
 ## Build 2: change gravity
@@ -89,7 +89,7 @@ The three planet buttons are copies of one object, *Planet*, and each copy has i
 1. Add an event: **Planet is clicked**.
 2. **Set variable Gravity to** `Planet.g`
 3. **Send gravity = Gravity to Sim** (in Sim's group).
-4. **Set GravityText text to** `"Gravity: " & Gravity & " m/s²"`
+4. **Set GravityText text to** `"Gravity: {Gravity} m/s²"`
 
 Run it. Does the pendulum swing faster or slower on the Moon?
 

@@ -57,11 +57,11 @@ guide: open
 check:
   type: code
   text: "TotalText shows the pages read (Pages: 30 of 100), and Reset sets Pages back to 0 so the screen shows 0 again."
-  rules: { event: [["Set TotalText text to", "Pages", "&"], ["when ResetButton is clicked", "Set variable Pages to 0"]] }
+  rules: { event: [["Set TotalText text to", "{Pages}"], ["when ResetButton is clicked", "Set variable Pages to 0"]] }
 hint:
   - "TotalText should say something like *Pages: 30 of 100*, and still be right after you press **Reset**."
   - "You did this in [the water tracker, Build 1](../water-tracker/#step-2): one Every tick event kept the text right, whichever button changed the number. There's a video there too."
-  - "In an **Every tick** event: **Set TotalText text to** `\"Pages: \" & Pages & \" of \" & Goal`. Reset only needs **Set variable Pages to 0**."
+  - "In an **Every tick** event: **Set TotalText text to** `\"Pages: {Pages} of {Goal}\"`. Reset only needs **Set variable Pages to 0**."
 ```
 
 TotalText should always show how many pages you've read, such as *Pages: 30 of 100*. Make **Reset** set *Pages* back to 0, and check the screen says 0 again after you press it.
@@ -110,7 +110,7 @@ check:
   rules: { event: [["Pages ≥", "Trigger once while true", "Play Cheer"]] }
 hint:
   - "The goal condition stays true every tick after you reach it. Playing the cheer from it plays it over and over."
-  - "You did this in [Goal reached: sound and video, Build 2](../water-sound/#step-4): one more condition made the cheer play once."
+  - "You did this in [Goal reached: sound and video, Build 2](../water-sound/#step-5): one more condition made the cheer play once."
   - "An event with the condition Pages **≥** Goal, then **System**, **Trigger once while true**, and the action **Play Cheer**."
 ```
 

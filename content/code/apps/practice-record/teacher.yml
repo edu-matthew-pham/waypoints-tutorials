@@ -43,4 +43,4 @@ explain: |
 
   A **Sound** can play it: **Set Playback sound to the one named Mic.sound**. **Mic.length** is how long it was, in seconds.
 solutions:
-  step-6: app.json#sol-play
+  step-7: app.json#sol-play

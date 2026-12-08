@@ -75,7 +75,7 @@ clip:
   - click: { selector: ".view-events .ev.sel [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:object:GlassText']" }
   - click: { selector: "[data-ab='entry:setText']" }
-  - type: { selector: "dialog[open] [data-ab='param:value']", text: "\"Glasses: \" & Glasses & \" of \" & Goal" }
+  - type: { selector: "dialog[open] [data-ab='param:value']", text: "\"Glasses: {Glasses} of {Goal}\"" }
   - click: { selector: "dialog[open] [data-ab='done']" }
   - expect: { selector: ".view-events .preview-col .stage", contains: "Glasses: 0 of 8" }
   - caption: { text: "The preview already shows it: Every tick set the text.", say: "The preview already shows it. Every tick set the text." }
@@ -89,11 +89,13 @@ check:
   rules: { contains: ["variable Glasses = 0", "variable Goal = 8"], event: [["when Every tick", "Set GlassText text to", "Glasses", "Goal"]] }
 ```
 
+Why every tick? The text keeps itself up to date many times a second, so the buttons only have to change the numbers. No other event needs to set the text.
+
 The screen is made for you: GlassText, AddButton and ResetButton.
 
 1. Under **Variables** on the left, add *Glasses* starting at 0, and *Goal* starting at 8.
 2. On the **Events** tab, choose **+ Add event**, **+ Condition**, **System**, **Every tick**.
-3. Add the action **GlassText**, **Set GlassText text to …**: `"Glasses: " & Glasses & " of " & Goal`
+3. Add the action **GlassText**, **Set GlassText text to …**: `"Glasses: {Glasses} of {Goal}"`
 
 ## Build 2: the Add button, with a cap
 

@@ -81,7 +81,7 @@ check:
 
 1. Add an event: **Screen**, **On start of screen**. Leave it with no actions.
 2. Give it a sub-event with the condition **Compare** `count(Songs)` **=** `0`, and the action **Set WelcomeText text to** `"Add your first song"`.
-3. Add an **Else** below the sub-event (its ⋯ menu), with **Set WelcomeText text to** `"Welcome back. Songs saved: " & count(Songs)`.
+3. Add an **Else** below the sub-event (its ⋯ menu), with **Set WelcomeText text to** `"Welcome back. Songs saved: {count(Songs)}"`.
 4. Test both visits: Restart with songs saved, then remove every song and Restart again.
 
 ## Check: where is it kept?
@@ -133,7 +133,7 @@ There's a variable *LastAdded*.
 
 1. Click its **💾** so it's remembered too.
 2. In the AddButton event, add **Set variable LastAdded to** `TitleInput.text`.
-3. Add it to the welcome back message, such as `& ". Last added: " & LastAdded`.
+3. Add it to the welcome back message, inside its quotes, such as `. Last added: {LastAdded}` at the end.
 
 ### On a shared computer
 

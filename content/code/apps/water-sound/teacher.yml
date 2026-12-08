@@ -47,4 +47,4 @@ explain: |
 
   A **Video** object plays a video file from a link, such as NASA's *The Water Cycle*.
 solutions:
-  step-7: app.json#sol-stop
+  step-8: app.json#sol-stop

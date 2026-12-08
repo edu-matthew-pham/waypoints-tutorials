@@ -33,13 +33,13 @@ Add glasses until you reach 8. The cheer plays **once**. Click **Reset** and do 
 
 The video under it is NASA's *The Water Cycle*, one water molecule's journey from the ocean and back. Press play on it whenever you like.
 
-## Build 1: a cheer
+## Build 1a: a Sound called Cheer
 
 ```step
 stage: run
 app: true
 query: { code: "@app.json#start", level: 2, id: water-sound-1 }
-caption: "A Sound object, and Play"
+caption: "A Sound object"
 clip:
   - caption: { text: "+ Add object, Sound. Rename it Cheer.", say: "Add a Sound object, and rename it Cheer." }
   - click: { selector: "[data-ab='add-object']" }
@@ -60,6 +60,26 @@ clip:
   - press: ArrowUp
   - press: ArrowUp
   - press: Enter
+  - wait: 800
+insight: "A Sound object is like any object: it has its own properties, set on the Design tab, before any event uses it."
+try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 2, height: 680 }
+guide: locked
+check:
+  type: code
+  text: "A Sound called Cheer."
+  rules: { contains: ["object Cheer (sound)"] }
+```
+
+1. **+ Add object**, **Sound**. Rename it *Cheer*, put it under the bar (x 229, y 330, width 342) and choose the sound **Win jingle**. Click its ▶ to hear it.
+
+## Build 1b: play it at the goal
+
+```step
+stage: run
+app: true
+query: { code: "@app.json#sol-step-2", level: 2, id: water-sound-1-b }
+caption: "Play"
+clip:
   - caption: { text: "A new event: Variable Glasses = Goal, then Play Cheer.", say: "A new event. Variable Glasses equals Goal, then Play Cheer." }
   - click: { selector: "[data-ab='tab:events']" }
   - click: { selector: ".view-events [data-ab='add-event']" }
@@ -75,18 +95,19 @@ clip:
   - expect: { selector: ".view-events event-sheet", contains: "Play" }
   - caption: { text: "Now run it, get to 8 and listen.", say: "Now run it, get to eight, and listen." }
   - wait: 1200
-insight: "A Sound object is like any object: it has its own properties, and an action plays it."
-try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 2, height: 680 }
+insight: "An action plays a Sound, and an event without a trigger runs its actions whenever its condition is true."
+try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 2, height: 680 }
 guide: locked
 check:
   type: code
-  text: "A Sound called Cheer, and an event: Variable Glasses = Goal → Play Cheer."
-  rules: { contains: ["object Cheer (sound)"], event: [["when Variable Glasses = Goal", "Play Cheer"]] }
+  text: "An event: Variable Glasses = Goal → Play Cheer."
+  rules: { event: [["when Variable Glasses = Goal", "Play Cheer"]] }
 ```
 
-1. **+ Add object**, **Sound**. Rename it *Cheer*, put it under the bar (x 229, y 330, width 342) and choose the sound **Win jingle**. Click its ▶ to hear it.
-2. On the **Events** tab, click **+ Add event**: **Variables**, **Variable** Glasses **=** `Goal`, with the action **Cheer**, **Play Cheer**.
-3. Run it, add glasses until you reach 8, and **listen**.
+Why no ⚡ this time? An event without a trigger is checked over and over while the app runs, so it notices the moment Glasses reaches the goal. Listen for what that means.
+
+1. On the **Events** tab, click **+ Add event**: **Variables**, **Variable** Glasses **=** `Goal`, with the action **Cheer**, **Play Cheer**.
+2. Run it, add glasses until you reach 8, and **listen**.
 
 ## Why does it sound like that?
 
@@ -109,7 +130,7 @@ Think back to the water tracker lesson: which events run every tick?
 ```step
 stage: run
 insight: "Trigger once while true turns a condition that's checked every tick into a single moment: it runs when the condition becomes true, then waits until it's false again."
-try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 2, height: 680 }
+try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 2, height: 680 }
 guide: open
 check:
   type: code
@@ -159,7 +180,7 @@ Nib skipped Trigger once and put the sound somewhere else.
 ```step
 stage: run
 insight: "A Video object plays a file from a link, in the browser's own player, with its source shown; nothing is uploaded."
-try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, level: 2, height: 680 }
+try: { playground: appbuilder, starter: "app.json#sol-step-5", keep: build, level: 2, height: 680 }
 guide: open
 check:
   type: code

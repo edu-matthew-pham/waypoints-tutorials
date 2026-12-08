@@ -49,7 +49,7 @@ check:
 ```
 
 1. Add an event: **An item in SongTable is clicked**.
-2. Add the action **NowText**, **Set NowText text to** `"Now playing: " & ClickedItem.title & " by " & ClickedItem.artist`
+2. Add the action **NowText**, **Set NowText text to** `"Now playing: {ClickedItem.title} by {ClickedItem.artist}"`
 3. Run it and click a few songs.
 
 ## Build 2: a running total
@@ -96,11 +96,13 @@ check:
   rules: { event: [["when TotalButton is clicked", "Set variable total to 0"], ["when TotalButton is clicked > when For each row in table Songs", "Add LoopItem.length to variable total"], ["when TotalButton is clicked > always", "Set TotalText text to", "total"]] }
 ```
 
+Why start at 0? The loop adds every length on each click, so total has to be emptied first or it keeps growing.
+
 The variable *total* is made for you.
 
 1. Add an event: **TotalButton is clicked** → **Set variable total to** `0`.
 2. Give it a **sub-event** (the event's ⋯ menu, **Add a sub-event**). Its condition: **Tables**, **For each row in table** *Songs*. Its action: **Add** `LoopItem.length` **to variable** *total*.
-3. Add a second sub-event below it, with **no condition** and the action **Set TotalText text to** `"Total: " & total & " min"`. It runs after the loop has finished.
+3. Add a second sub-event below it, with **no condition** and the action **Set TotalText text to** `"Total: {total} min"`. It runs after the loop has finished.
 4. Run it. Check the answer by adding up the lengths yourself.
 
 ## Build 3: the longest song
@@ -120,7 +122,7 @@ A variable can hold a whole row. *longest* will hold the longest song found so f
 
 1. Add an event: **LongestButton is clicked** → **Set variable longest to** `item(Songs, 1)` (the first song is the best so far, to begin with).
 2. Add a sub-event: **For each row in table** *Songs*, and a second condition **Compare** `LoopItem.length` **>** `longest.length`. Its action: **Set variable longest to** `LoopItem`.
-3. Add a sub-event with no condition: **Set LongestText text to** `"Longest: " & longest.title`
+3. Add a sub-event with no condition: **Set LongestText text to** `"Longest: {longest.title}"`
 4. Run it. Then add a song longer than all the others, and try again.
 
 ## Check: trace the loop
@@ -170,7 +172,7 @@ tasks:
 
 ### The average
 
-`count(Songs)` is how many rows there are. Change TotalText's text to also show `round(total / count(Songs))`, such as `"Total: " & total & " min, average " & round(total / count(Songs))`.
+`count(Songs)` is how many rows there are. Change TotalText's text to also show `round(total / count(Songs))`, such as `"Total: {total} min, average {round(total / count(Songs))}"`.
 
 ### The shortest song
 

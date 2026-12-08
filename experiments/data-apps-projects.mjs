@@ -119,14 +119,14 @@ const addSong = (id = 'e1') => ev(id, [clicked('AddButton')], [addRow('Songs', {
     o('LongestButton', 'button', 'b3', 600, 230, 180, 46, 'Longest song'), o('LongestText', 'text', 't3', 600, 282, 180, 50, ''),
   ];
   const vars = () => [table('Songs', SONG, clone(FOUR)), { name: 'total', value: 0 }, { name: 'longest', value: '' }];
-  const now = ev('e2', [itemClicked('SongTable')], [setText('NowText', '"Now playing: " & ClickedItem.title & " by " & ClickedItem.artist')]);
+  const now = ev('e2', [itemClicked('SongTable')], [setText('NowText', '"Now playing: {ClickedItem.title} by {ClickedItem.artist}"')]);
   const total = ev('e3', [clicked('TotalButton')], [setVar('total', '0')], [
     ev('e3a', [eachRow('Songs')], [addTo('total', 'LoopItem.length')]),
-    ev('e3b', [], [setText('TotalText', '"Total: " & total & " min"')]),
+    ev('e3b', [], [setText('TotalText', '"Total: {total} min"')]),
   ]);
   const longest = ev('e4', [clicked('LongestButton')], [setVar('longest', 'item(Songs, 1)')], [
     ev('e4a', [eachRow('Songs'), compare('LoopItem.length', '>', 'longest.length')], [setVar('longest', 'LoopItem')]),
-    ev('e4b', [], [setText('LongestText', '"Longest: " & longest.title')]),
+    ev('e4b', [], [setText('LongestText', '"Longest: {longest.title}"')]),
   ]);
   const P = (events, extraVars = [], extraObjs = []) => project('Playlist records', 4, [...vars(), ...extraVars], [...objs(), ...extraObjs], events);
   const start = P([addSong()]);
@@ -136,11 +136,11 @@ const addSong = (id = 'e1') => ev(id, [clicked('AddButton')], [addRow('Songs', {
   const built = P([addSong(), now, total, longest], [{ name: 'shortest', value: '' }],
     [o('ShortestButton', 'button', 'b4', 600, 340, 180, 46, 'Shortest song'), o('ShortestText', 'text', 't4', 600, 392, 180, 50, '')]);
   const avg = clone(built);
-  avg.screens[0].events[2].children[1].actions[0].value = '"Total: " & total & " min, average " & round(total / count(Songs))';
+  avg.screens[0].events[2].children[1].actions[0].value = '"Total: {total} min, average {round(total / count(Songs))}"';
   const shortest = clone(built);
   shortest.screens[0].events.push(ev('e5', [clicked('ShortestButton')], [setVar('shortest', 'item(Songs, 1)')], [
     ev('e5a', [eachRow('Songs'), compare('LoopItem.length', '<', 'shortest.length')], [setVar('shortest', 'LoopItem')]),
-    ev('e5b', [], [setText('ShortestText', '"Shortest: " & shortest.title')]),
+    ev('e5b', [], [setText('ShortestText', '"Shortest: {shortest.title}"')]),
   ]));
   write('records-and-fields', 'Records and fields', { try: s4, start, 'sol-step-2': s2, 'sol-step-3': s3, 'sol-step-4': s4, built, 'sol-average': avg, 'sol-shortest': shortest });
 }
@@ -151,7 +151,7 @@ const addSong = (id = 'e1') => ev(id, [clicked('AddButton')], [addRow('Songs', {
   const tbl = (remember) => table('Songs', SONG, songs([['Blue Sky', 'Kai', 3]]), remember ? { remember: true } : {});
   const welcome = ev('e2', [{ type: 'onStart' }], [], [
     ev('e2a', [compare('count(Songs)', '=', '0')], [setText('WelcomeText', '"Add your first song"')]),
-    ev('e2b', [], [setText('WelcomeText', '"Welcome back. Songs saved: " & count(Songs)')], [], { else: true }),
+    ev('e2b', [], [setText('WelcomeText', '"Welcome back. Songs saved: {count(Songs)}"')], [], { else: true }),
   ]);
   const start = project('Saved playlist', 4, [tbl(false)], objs(), [addSong()]);
   const s2 = project('Saved playlist', 4, [tbl(true)], objs(), [addSong()]);
@@ -161,7 +161,7 @@ const addSong = (id = 'e1') => ev(id, [clicked('AddButton')], [addRow('Songs', {
   const last = clone(built);
   last.variables[1].remember = true;
   last.screens[0].events[0].actions.push(setVar('LastAdded', 'TitleInput.text'));
-  last.screens[0].events[1].children[1].actions[0].value = '"Welcome back. Songs saved: " & count(Songs) & ". Last added: " & LastAdded';
+  last.screens[0].events[1].children[1].actions[0].value = '"Welcome back. Songs saved: {count(Songs)}. Last added: {LastAdded}"';
   write('saving', 'Saving between visits', { try: s3, start, 'sol-step-2': s2, 'sol-step-3': s3, built, 'sol-last-added': last });
 }
 
@@ -193,7 +193,7 @@ let searchBuilt; // the finished app, which "The playlist, your way" starts from
   const s4 = P([...clone(sorts), clone(search), clone(short)]);
   const built = P([...clone(sorts), clone(search), clone(short)], [o('AllButton', 'button', 'b5', 400, 114, 178, 46, 'Show all')]);
   const artist = clone(built);
-  artist.screens[0].events[2].children[0].conds[1].left = 'contains(lower(LoopItem.title & " " & LoopItem.artist), lower(SearchInput.text))';
+  artist.screens[0].events[2].children[0].conds[1].left = 'contains(lower("{LoopItem.title} {LoopItem.artist}"), lower(SearchInput.text))';
   const all = clone(built);
   all.screens[0].events.push(ev('e5', [clicked('AllButton')], [clear('Results')], [ev('e5a', [eachRow('Songs')], [copyRow()])]));
   // optional: a sound field per song, and clicking a song plays it (built-in sounds)
@@ -227,7 +227,7 @@ let searchBuilt; // the finished app, which "The playlist, your way" starts from
   const copyRow = () => addRow('Results', { title: 'LoopItem.title', artist: 'LoopItem.artist', length: 'LoopItem.length' });
   const count = () => ev('c1', [clicked('CountButton')], [setVar('over', '0')], [
     ev('c1a', [eachRow('Songs'), compare('LoopItem.length', '>', '4')], [addTo('over', '1')]),
-    ev('c1b', [], [setText('CountText', '"Over 4 min: " & over')]),
+    ev('c1b', [], [setText('CountText', '"Over 4 min: {over}"')]),
   ]);
   const artist = (n) => {
     const e = ev('a1', [clicked('ArtistButton')], [clear('Results')], [ev('a1a', [eachRow('Songs'), compare('lower(LoopItem.artist)', '=', 'lower(SearchInput.text)')], [copyRow()])]);
@@ -239,13 +239,13 @@ let searchBuilt; // the finished app, which "The playlist, your way" starts from
       e.actions.push(setVar('best', '0'), setVar('bestTitle', '"none"'));
       e.children.push(ev('a1c', [eachRow('Results'), compare('LoopItem.length', '>', 'best')], [setVar('best', 'LoopItem.length'), setVar('bestTitle', 'LoopItem.title')]));
     }
-    if (n >= 4) e.children.push(ev('a1d', [], [setText('SummaryText', n >= 5 ? 'count(Results) & " songs, " & minutes & " min. Longest: " & bestTitle' : 'count(Results) & " songs, " & minutes & " min"')]));
+    if (n >= 4) e.children.push(ev('a1d', [], [setText('SummaryText', n >= 5 ? '"{count(Results)} songs, {minutes} min. Longest: {bestTitle}"' : '"{count(Results)} songs, {minutes} min"')]));
     if (n >= 6) e.actions.push(setVar('LastArtist', 'SearchInput.text'));
     return e;
   };
   const welcome = () => ev('w1', [{ type: 'onStart' }], [], [
     ev('w1a', [compare('LastArtist', '=', '""')], [setText('WelcomeText', '"Welcome!"')]),
-    ev('w1b', [], [setText('WelcomeText', '"Last time: " & LastArtist')], [], { else: true }),
+    ev('w1b', [], [setText('WelcomeText', '"Last time: {LastArtist}"')], [], { else: true }),
   ]);
   const vars = (n) => [...(n >= 2 ? [{ name: 'over', value: 0 }] : []), ...(n >= 4 ? [{ name: 'minutes', value: 0 }] : []),
     ...(n >= 5 ? [{ name: 'best', value: 0 }, { name: 'bestTitle', value: '' }] : []), ...(n >= 6 ? [{ name: 'LastArtist', value: '', remember: true }] : [])];
@@ -260,7 +260,7 @@ let searchBuilt; // the finished app, which "The playlist, your way" starts from
     p.variables.push(...vars(3), { name: 'minutes', value: 0 });
     ev0(p).push(count());
     const e = artist(3); e.actions.push(setVar('minutes', '0')); e.children[0].actions.push(addTo('minutes', 'LoopItem.length'));
-    e.children.push(ev('a1d', [], [setText('SummaryText', 'count(Results) & " songs, " & minutes & " min"')]));
+    e.children.push(ev('a1d', [], [setText('SummaryText', '"{count(Results)} songs, {minutes} min"')]));
     ev0(p).push(e);
   });
   write('playlist-your-way', 'On your own: the playlist, your way', { start: build(1), done: build(6), 'sol-step-2': build(2), 'sol-step-3': build(3), 'sol-step-4': build(4), 'other-step-4': oneLoop, 'sol-step-5': build(5), 'sol-step-6': build(6) });
@@ -304,7 +304,7 @@ let searchBuilt; // the finished app, which "The playlist, your way" starts from
   const vars = () => [lists(), allSongs(), shown(), { name: 'Chosen', value: '' }];
   const pick = ev('e1', [itemClicked('PlaylistTable')], [setVar('Chosen', 'ClickedItem.name'), clear('Shown')], [
     ev('e1a', [eachRow('Songs'), compare('LoopItem.playlist', '=', 'Chosen')], [addRow('Shown', { title: 'LoopItem.title', artist: 'LoopItem.artist', playlist: 'LoopItem.playlist' })]),
-    ev('e1b', [], [setText('Heading', 'Chosen & " (" & count(Shown) & " songs)"')]),
+    ev('e1b', [], [setText('Heading', '"{Chosen} ({count(Shown)} songs)"')]),
   ]);
   const P = (events, extraObjs = []) => project('Linked playlists', 4, vars(), [...objs(), ...extraObjs], events);
   const start = P([]);
@@ -341,7 +341,7 @@ console.log('written');
   jo.objects = jo.objects.filter((x) => x.name !== 'List');
   jo.objects.splice(2, 0, o('EntriesTable', 'table', 'jt1', 229, 110, 342, 210, '', { source: 'Entries', columns: '' }));
   const jStart = evById(s4, 'journal', 'jj1');
-  jStart.actions = [setText('Count', '"Entries: " & count(Entries)')];
+  jStart.actions = [setText('Count', '"Entries: {count(Entries)}"')];
   jo.events.push(ev('jj3', [itemClicked('EntriesTable')], [{ type: 'setImageFrom', target: 'LastImage', value: 'ClickedItem.drawing' }]));
   // Build 4 (built): remembered, and the old list and LastDrawing tidied away
   const built = clone(s4);
@@ -373,8 +373,8 @@ console.log('written');
   ];
   const vars = () => [{ name: 'Gravity', value: 9.8 }, table('Readings', [['length', 'number'], ['gravity', 'number'], ['period', 'number']], [])];
   const P = (events) => ({ ...project('Pendulum lab', 4, vars(), objects(), events, 'Lab'), pages: [clone(page)] });
-  const period = ev('s1', [{ type: 'onEmbedSends', target: 'Sim', message: 'period' }], [setText('PeriodText', '"Period: " & Sim.period & " s"')]);
-  const planet = ev('s2', [clicked('Planet')], [setVar('Gravity', 'Planet.g'), { type: 'sendToEmbed', target: 'Sim', message: 'gravity', value: 'Gravity' }, setText('GravityText', '"Gravity: " & Gravity & " m/s²"')]);
+  const period = ev('s1', [{ type: 'onEmbedSends', target: 'Sim', message: 'period' }], [setText('PeriodText', '"Period: {Sim.period} s"')]);
+  const planet = ev('s2', [clicked('Planet')], [setVar('Gravity', 'Planet.g'), { type: 'sendToEmbed', target: 'Sim', message: 'gravity', value: 'Gravity' }, setText('GravityText', '"Gravity: {Gravity} m/s²"')]);
   const record = ev('s3', [clicked('Record')], [addRow('Readings', { length: 'Sim.length', gravity: 'Gravity', period: 'Sim.period' })]);
   const built = P([clone(period), clone(planet), clone(record)]);
   // Make it yours: a Clear button that empties the readings

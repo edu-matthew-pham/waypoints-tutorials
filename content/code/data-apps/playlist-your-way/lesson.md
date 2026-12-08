@@ -76,7 +76,7 @@ check:
 hint:
   - "Add up the lengths of the songs that were found, then show it with how many there are."
   - "You did this in [Records and fields, Build 2](../records-and-fields/#step-3): a total that starts at 0 and adds each row's length."
-  - "In the By artist event: **Set variable minutes to 0**, then add `LoopItem.length` for each song found. `count(Results)` is how many. SummaryText: `count(Results) & \" songs, \" & minutes & \" min\"`."
+  - "In the By artist event: **Set variable minutes to 0**, then add `LoopItem.length` for each song found. `count(Results)` is how many. SummaryText: `\"{count(Results)} songs, {minutes} min\"`."
 ```
 
 When **By artist** has filled Results, make **SummaryText** say how many songs were found and how long they are altogether, such as *2 songs, 8 min* for Mo.
@@ -103,7 +103,7 @@ smaller:
 hint:
   - "Keep the best so far: go through the songs found, and whenever one is longer than the best, it becomes the best."
   - "You did this in [Records and fields, Build 3](../records-and-fields/#step-4): the longest song. Here, think about what happens when nothing is found."
-  - "Variables *best* (0) and *bestTitle*. For each row in Results with **Compare** `LoopItem.length` **>** best: set best to `LoopItem.length` and bestTitle to `LoopItem.title`. Add `& \" Longest: \" & bestTitle` to SummaryText."
+  - "Variables *best* (0) and *bestTitle*. For each row in Results with **Compare** `LoopItem.length` **>** best: set best to `LoopItem.length` and bestTitle to `LoopItem.title`. Add ` Longest: {bestTitle}` inside the quotes at the end of SummaryText."
 ```
 
 Make the summary end with the longest song found: *2 songs, 8 min. Longest: Arc*. Then try an artist with no songs at all: the app shouldn't stop with an error.
@@ -122,7 +122,7 @@ check:
 hint:
   - "Keep the artist typed in a variable that's still there after the app closes. When the screen starts, the app can tell whether it's empty."
   - "You did this in [Saving between visits](../saving/#step-2): one tick remembered the table (there's a video there), and Build 2 told a first visit from a return visit."
-  - "A variable *LastArtist* (\"\") with its 💾 on. In By artist: **Set variable LastArtist to** `SearchInput.text`. **On start of screen**: a sub-event Compare LastArtist = \"\" for *Welcome!*, and an Else for `\"Last time: \" & LastArtist`."
+  - "A variable *LastArtist* (\"\") with its 💾 on. In By artist: **Set variable LastArtist to** `SearchInput.text`. **On start of screen**: a sub-event Compare LastArtist = \"\" for *Welcome!*, and an Else for `\"Last time: {LastArtist}\"`."
 ```
 
 Make the app remember the last artist you looked for, even after it's closed. **WelcomeText** at the top says *Welcome!* the first time, and *Last time: Mo* when you come back. Test it with **↻ Restart**, then **Forget saved data**.

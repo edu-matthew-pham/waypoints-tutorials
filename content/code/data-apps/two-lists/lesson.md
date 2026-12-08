@@ -62,12 +62,14 @@ clip:
   - wait: 900
 insight: "Adding to both lists in one event is how the two stay in step: the new title and artist both land at the end, at the same place."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 3, height: 600 }
-guide: locked
+guide: open
 check:
   type: code
   text: "When AddButton is clicked, the title goes on the end of Titles and the artist on the end of Artists."
   rules: { event: [["when AddButton is clicked", "Add TitleInput.text to the end of list Titles", "Add ArtistInput.text to the end of list Artists"]] }
 ```
+
+You've added to a list before, in the values journal: this time it's two lists at once. Have a go; Hint has the video if you need it.
 
 The lists *Titles* and *Artists* are made for you (left side, under Lists), and each List object on the screen shows one of them.
 

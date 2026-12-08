@@ -127,6 +127,8 @@ check:
   rules: { contains: ["variable Minutes ="], event: [["when SaveButton is clicked", "to variable Minutes"]] }
 ```
 
+Why a variable? The app needs somewhere to keep the total between clicks. A variable is a named box that remembers a value until something changes it.
+
 1. Under **Variables** on the left, type *Minutes* in the New variable box, keep its starting value 0, and press **Enter**.
 2. Open the **Events** tab and choose **+ Add event**.
 3. Choose **+ Condition**, then **SaveButton**, then **SaveButton is clicked**.

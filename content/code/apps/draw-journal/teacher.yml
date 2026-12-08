@@ -46,5 +46,5 @@ explain: |
 
   Actions run in order, so keep the picture *before* you clear the drawing. One variable holds one drawing: the next one replaces it.
 solutions:
-  step-6#t1: app.json#sol-mine-1
-  step-6#t2: app.json#sol-mine-2
+  step-7#t1: app.json#sol-mine-1
+  step-7#t2: app.json#sol-mine-2

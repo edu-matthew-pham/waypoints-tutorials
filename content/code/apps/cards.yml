@@ -42,11 +42,11 @@ cards:
     title: "Show a value on screen"
     unit: respond
     lesson: practice-tracker
-    idea: "The screen only changes when an event sets the text. Join words and values with &."
+    idea: "The screen only changes when an event sets the text. Put a value into words with curly brackets: { }."
     steps:
       - "Add the action: your Text object, Set text."
       - "Put words to show in quote marks: \"Total: \"."
-      - "Join a variable with &: \"Total: \" & Minutes."
+      - "Put a variable inside the quotes in curly brackets: \"Total: {Minutes}\"."
       - "Put it in the same event that changes the variable, or in Every tick."
     watch: "A Text input always holds text: use int(MinutesInput.text) (with your input's name) to add what was typed."
     apps:
