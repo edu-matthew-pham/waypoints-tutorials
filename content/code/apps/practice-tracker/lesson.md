@@ -147,10 +147,11 @@ caption: "Set the text"
 clip:
   - click: { selector: "[data-ab='tab:events']" }
   - caption: { text: "The same event: set TotalText's text to show Minutes.", say: "In the same event, set TotalText's text to show Minutes." }
+  - caption: { text: "Words in quotes show as typed. {Minutes} puts in Minutes' value.", say: "Words in quotes show as typed. Minutes in curly brackets puts in its value." }
   - click: { selector: ".view-events .ev:has(> .ev-main > .ev-conds > [data-ab='item:onClicked'][data-ab-target='SaveButton']) > .ev-main > .ev-acts > [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:object:TotalText']" }
   - click: { selector: "[data-ab='entry:setText']" }
-  - type: { selector: "dialog[open] [data-ab='param:value']", text: "\"You've practised \" & Minutes & \" minutes\"" }
+  - type: { selector: "dialog[open] [data-ab='param:value']", text: "\"You've practised {Minutes} minutes\"" }
   - click: { selector: "dialog[open] [data-ab='done']" }
   - wait: 600
   - click: { selector: ".view-events .preview-col [data-ab='widget:SaveButton']" }
@@ -163,10 +164,12 @@ guide: locked
 check:
   type: code
   text: "The Save event adds to Minutes and sets TotalText to show the total."
-  rules: { event: [["when SaveButton is clicked", "to variable Minutes", "Set TotalText text to \"You've practised \" & Minutes & \" minutes\""]] }
+  rules: { event: [["when SaveButton is clicked", "to variable Minutes", "Set TotalText text to \"You've practised {Minutes} minutes\""]] }
 ```
 
-1. In the SaveButton event, choose **+ Action**, then **TotalText**, then **Set TotalText text to …**. Type exactly: `"You've practised " & Minutes & " minutes"`
+Why the quotes and the curly brackets? Words in quotes are shown exactly as you type them. `{Minutes}` inside them means *put the value of Minutes here*, so the screen says 45, not the word Minutes. Earlier boxes (15, the name Minutes) had no quotes because they weren't words to show.
+
+1. In the SaveButton event, choose **+ Action**, then **TotalText**, then **Set TotalText text to …**. Type exactly: `"You've practised {Minutes} minutes"`
 2. Click Save in the preview. Now it changes.
 The total still goes up by 15 every time, no matter what you type. Let's fix that next.
 
@@ -194,7 +197,7 @@ guide: locked
 check:
   type: code
   text: "Save adds the entered minutes and displays the new total."
-  rules: { event: [["when SaveButton is clicked", "Add int(MinutesInput.text) to variable Minutes", "Set TotalText text to \"You've practised \" & Minutes & \" minutes\""]] }
+  rules: { event: [["when SaveButton is clicked", "Add int(MinutesInput.text) to variable Minutes", "Set TotalText text to \"You've practised {Minutes} minutes\""]] }
 ```
 
 1. In the SaveButton event, click the **Add 15** action. Change 15 to `int(MinutesInput.text)` and choose **Done**.
@@ -212,11 +215,11 @@ insight: "Reading the Set text expression and Nib's mistake both point at the mo
 tasks:
   - check:
       type: question
-      q: "Minutes is 45. The Set text action says \"You've practised \" & Minutes & \" minutes\". What does the screen show?"
-      options: ["You've practised 45 minutes", "You've practised Minutes minutes", "You've practised & 45 & minutes", "45"]
+      q: "Minutes is 45. The Set text action says \"You've practised {Minutes} minutes\". What does the screen show?"
+      options: ["You've practised 45 minutes", "You've practised {Minutes} minutes", "You've practised Minutes minutes", "45"]
       answer: 0
-      feedback: [null, "Minutes isn't inside the quote marks, so App Builder uses its value, not the word.", "The & signs join the pieces. They don't appear on the screen.", "The words inside the quote marks are shown too."]
-      explain: "Words in quote marks are shown as they are. Minutes, outside the quotes, is replaced by its value. The & signs join the pieces into one line."
+      feedback: [null, "The curly brackets aren't shown: App Builder puts the value of Minutes in their place.", "{Minutes} means the value of Minutes, not the word.", "The words inside the quote marks are shown too."]
+      explain: "Words in quote marks are shown as they are. {Minutes} inside them is replaced by the value of Minutes, so the screen says 45."
   - check:
       type: bug
       code: "working.txt#nib"
@@ -235,15 +238,36 @@ tasks:
 
 ```step
 stage: modify
-insight: "Optional free practice applies the moves students have already learned: change a variable, then set the text."
+insight: "A Reset button and a second counter need both moves again: change a variable, then set the text. Doing them with checks and hints, but no steps, shows whether the move has stuck."
 try: { playground: appbuilder, starter: "app.json#done", keep: build, level: 2, height: 640 }
 guide: open
+tasks:
+  - check:
+      type: code
+      text: "A button called ResetButton whose event sets Minutes to 0 and sets TotalText's text."
+      rules: { contains: ["object ResetButton (button) text \"Reset\""], event: [["when ResetButton is clicked", "Set variable Minutes to 0", "Set TotalText text to"]] }
+    hint:
+      - "Reset is a second button with its own click event, like Save's. What should happen to Minutes, and what does the screen need after that?"
+      - "Build 2 changed Minutes in a click event, and Build 3 showed why the text must be set again. The Reset event needs both moves."
+      - "Add a **Button** with the text *Reset* and rename it *ResetButton*. In its click event: **Variables › Set variable Minutes to 0**, then **TotalText › Set TotalText text to …** with the same text as Save's event."
+  - check:
+      type: code
+      text: "A second variable, Sessions, goes up by 1 on each Save and is shown on the screen, and Reset sets it back to 0."
+      rules: { contains: ["variable Sessions ="], event: [["when SaveButton is clicked", "Add 1 to variable Sessions", "Sessions"], ["when ResetButton is clicked", "Set variable Sessions to 0"]] }
+    hint:
+      - "Sessions counts saves, so it changes in the event that runs on each save. Where will it show?"
+      - "It works like Minutes: a variable, an Add action in Save's event, then a Set text so the screen shows it. Build 2 and Build 3 again."
+      - "Make a variable *Sessions* starting at 0. Add a Text called *SessionsText*. In Save's event: **Add 1 to variable Sessions**, then **Set SessionsText text to** `\"Sessions: {Sessions}\"`. In Reset's event: **Set variable Sessions to 0** and set SessionsText again."
 ```
 
-You've built the tracker. These are optional ideas to try on your own, with no checks to complete:
+You've built the tracker. These two are optional. Each ticks when your app has it, and there are hints if you need them.
 
-- Add a Reset button that clears the minutes and updates the display.
-- Track how many practice sessions have been saved in a new variable.
-- Display the session count on the screen. If you made a Reset button, try clearing both counters.
+### A Reset button
+
+Add a button that clears the minutes and updates the display.
+
+### Count the sessions
+
+Add a second variable, *Sessions*, that goes up by 1 each time you click Save. Show it on the screen, such as *Sessions: 3*, and make Reset clear it too.
 
 Then show your tracker to someone. Ask them to use it without help. What did they try that you didn't expect?

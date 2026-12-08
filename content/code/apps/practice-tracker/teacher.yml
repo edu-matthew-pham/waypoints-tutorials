@@ -23,9 +23,9 @@ stuck:
   - see: "Nothing happens when Save is clicked."
     ask: "Which object did you pick for the condition?"
     fix: "Check the condition says SaveButton is clicked, and that the button is the one named SaveButton."
-  - see: "The text shows the words Minutes or & on the screen."
+  - see: "The screen shows {Minutes} or the word Minutes instead of a number."
     ask: "Which parts are inside the quote marks?"
-    fix: "Only the words to show go in quotes. Minutes and the & signs go outside them."
+    fix: "Minutes goes inside curly brackets, inside the quotes: \"You've practised {Minutes} minutes\". Check both brackets are curly { }, not round ( )."
   - see: "Typing a number adds 0."
     ask: "What does the add action use?"
     fix: "It should be int(MinutesInput.text), with the text input's own name if it was called something else."
@@ -43,4 +43,7 @@ explain: |
 
   An **event** changes it: Save on clicked, add to Minutes.
 
-  The screen doesn't change by itself. It shows whatever the last **Set text** said, so the same event needs a Set text action to show the new total. Words in quote marks are shown as they are; a variable outside the quotes is replaced by its value; **&** joins the pieces.
+  The screen doesn't change by itself. It shows whatever the last **Set text** said, so the same event needs a Set text action to show the new total. Words in quote marks are shown as they are; a variable in curly brackets inside them, such as **{Minutes}**, is replaced by its value.
+solutions:
+  step-7#t1: app.json#sol-reset
+  step-7#t2: app.json#sol-sessions
