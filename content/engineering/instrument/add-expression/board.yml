@@ -1,0 +1,14 @@
+# Boards for "Add expression": the pretend keypad (C major) and its joystick: X sends pitch bend, Y sends control 1.
+
+# region: try
+widget: midi
+tools: sound, pretend
+pretend: keypad
+keys: C4-E6
+notes: 60 62 64 65 67 69 71 72 74 76 77 79 81 83 84 86
+# endregion
+
+# region: pico
+widget: midi
+tools: sound
+# endregion

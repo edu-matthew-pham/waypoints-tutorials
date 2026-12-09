@@ -1,0 +1,41 @@
+summary: Students learn how a 4×4 keypad uses 8 wires for 16 keys (rows and columns, scanned one row at a time), number the keys row by row (key = row × 4 + column), play a pretend keypad on the midi board, find a program that sends note on for every event, order the event loop, wire a real keypad, and meet ghost keys.
+time: 50
+timing: "Predict 3 min · Try 7 min · Worked example 10 min · Vary 7 min · On your Pico 15 min · Practise and Make 8 min"
+goals:
+  - I can explain how 8 wires can read 16 keys.
+  - I can work out a key's number from its row and column.
+  - I can use key events to send note on and note off.
+struggle: "Counting from 0 trips students up: row 2 is the third row. Keep the table on the board, and have them say the sum aloud (2 × 4 + 1)."
+before: |
+  Kit: a 4×4 membrane keypad (8-pin ribbon; cheap, about $3), the Pico, and 8 male–female jumper wires (the keypad's ribbon ends in a female socket on most models, so check). Take the lesson 2 button off GP2 first; the joystick (lesson 6) stays on GP26, GP27 and GP16.
+
+  Pin order varies between keypads. Most have rows on the first four pins, but run the key-finder program first: if key 0 isn't top left, swap the row and column lists in the code, or turn the connector round.
+
+  CircuitPython's keypad module is built in (no library to copy); it scans in the background and debounces for you. Membrane keypads have no diodes, so three keys held at the corners of a rectangle make a ghost fourth key.
+running:
+  - "Predict: most say 16. Ask how many keys share each wire."
+  - "Worked example: say the sums aloud, row first."
+  - "On your Pico: key-finder first, notes second. A swapped connector is the common fault."
+stuck:
+  - see: "The keys come out in the wrong order."
+    ask: "Which key gives key 0?"
+    fix: "Swap row_pins and column_pins, or turn the connector round."
+  - see: "Notes never stop."
+    ask: "What does the program send when a key comes up?"
+    fix: "Check event.pressed: note off when it is False."
+  - see: "One row or column does nothing."
+    ask: "Which wire goes to that row's pin?"
+    fix: "Reseat that jumper; check it is on the right GP pin by its printed label."
+stretch: "Light the Pico's onboard LED while any key is held (count the keys held: add 1 on press, take 1 on release)."
+support: "A printed 4×4 table with key numbers, row and column labels, to keep beside the keypad."
+leads: |
+  Next: Keys to notes (a scale, a key to play in, and a sharp lever).
+
+  Digital systems › Inside a computer: a computer keyboard is a key matrix too.
+exit:
+  q: "How many wires does a 4×4 keypad need, and which key number is row 1, column 3 (counting from 0)?"
+  a: "8 wires (4 rows + 4 columns); key 1 × 4 + 3 = 7."
+explain: |
+  A **4×4 keypad** has 16 keys on **8 wires**: 4 **rows** and 4 **columns**. Pressing a key joins its row to its column, and the Pico finds it by **scanning**: switching on one row at a time and reading the columns. CircuitPython's `keypad.KeyMatrix` does this and numbers the keys **0 to 15**, row by row: **key = row × 4 + column**, counting from 0. Its **events** say when each key goes down (`pressed`) and comes up.
+sources:
+  - { title: "CircuitPython keypad module (KeyMatrix, events)", url: "https://docs.circuitpython.org/en/latest/shared-bindings/keypad/", checked: 2026-12-10 }

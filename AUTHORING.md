@@ -1489,7 +1489,9 @@ Vary, Practise, Make).
     **Download MIDI** (a `.mid` for GarageBand, MuseScore, BandLab…) and, with sound, **Download sound** (`.webm`),
     `pretend` adds a pretend instrument that sends the same messages (no hardware; the student's code does not run):
     `pretend: pico` (default; 8 buttons on GP2–GP9, keys A to K, a joystick: X bends, Y adds vibrato, Stick press
-    holds a sharp), `notes: 60 62 64…` for its buttons. Pretend instruments are data (`PROFILES` in `midi.js`), so
+    holds a sharp) or `pretend: keypad` (a 4×4 keypad, rows GP2–GP5, columns GP6–GP9, keys numbered 0 to 15 row by
+    row as CircuitPython's `keypad.KeyMatrix` does, computer keys 1234 / QWER / ASDF / ZXCV, notes 60 to 75 by
+    default; and the joystick), `notes: 60 62 64…` for its buttons. Pretend instruments are data (`PROFILES` in `midi.js`), so
     another board is another entry. `keys: 48-72` or `C3-C5` (the keyboard drawn). Values (every name has an
     underscore or is one word): `connected`, `n_inputs`, `n_msgs`, `n_device` (from a real instrument), `n_pretend`,
     `n_on`, `n_off`, `n_notes` (different notes), `last_note`, `last_vel`, `low_note`, `high_note`, `held`,

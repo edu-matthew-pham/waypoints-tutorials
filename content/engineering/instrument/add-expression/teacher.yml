@@ -1,0 +1,42 @@
+summary: Students add continuous expression to the keypad instrument. A joystick read on two analog pins (0 to 65535) becomes pitch bend (0 to 16383, middle 8192) and control 1, the mod wheel (0 to 127), with a dead zone near the middle and messages sent only when a value changes. They match music gear to its MIDI messages (drum pad, sustain pedal, volume), sort inputs into discrete and continuous, and build the whole instrument on a Pico.
+time: 55
+timing: "Predict 3 min · Try 6 min · Worked example 10 min · Vary 8 min · On your Pico 15 min · Practise and Make 13 min"
+goals:
+  - I can explain the difference between a discrete and a continuous input.
+  - I can turn a joystick reading into pitch bend and control messages.
+  - I can explain why a dead zone and sending only on change are needed.
+struggle: "Three ranges in one lesson (65535, 16383, 127) blur together. Keep a three-row table on the board, and let the meters on the board show each range as students move the stick."
+before: |
+  Kit: the keypad and lever from lessons 4–5, plus the joystick's other wires: VCC to 3V3 (pin 36, not VBUS or 5V: the analog pins must not see more than 3.3 V), GND to GND, VRx to GP26 (pin 31), VRy to GP27 (pin 32). Joystick modules label X and Y differently; if left and right bend vibrato, swap the two wires or the pins in the code.
+
+  The program measures the middle when it starts, so students must not touch the stick while saving. The dead zone of 2500 suits the module we tried; a looser stick may need 4000.
+
+  The board's sound bends by 2 notes at the ends (the usual MIDI range); music apps let you choose it. Vibrato (control 1) is the board's choice; another app may map control 1 to something else, which is the point: the instrument sends instructions, the app decides.
+running:
+  - "Predict: have a student hold a stick still and watch the numbers wobble (print(x.value))."
+  - "Vary, pretend to be: a button sending control 64 makes a sustain pedal in any music app."
+  - "On your Pico: the common fault is a stick touched while saving, so the middle is off."
+stuck:
+  - see: "Notes bend by themselves."
+    ask: "Was the stick touched when you saved?"
+    fix: "Save again without touching it, or make DEAD bigger."
+  - see: "Left and right do vibrato, up and down bend."
+    ask: "Which pin is VRx on?"
+    fix: "Swap the GP26 and GP27 wires (or the names in the code)."
+  - see: "ImportError for pitch_bend or control_change."
+    ask: "Is the whole adafruit_midi folder in lib?"
+    fix: "Copy the full folder from the bundle, not just one file."
+stretch: "Make velocity continuous: read a third knob on GP28 and use it for how hard each note is (0 to 127)."
+support: "A table with the three ranges (reading, pitch bend, control) and where the middle is."
+leads: |
+  Next: Sound from the Pico (optional), then the challenge: an instrument for a player.
+
+  Science: waves, for why bending changes pitch (link only).
+exit:
+  q: "Why does the instrument need a dead zone, and why send only when a value changes?"
+  a: "The reading wobbles near the middle, so without a dead zone held notes waver; sending every loop floods the app with thousands of messages a second."
+explain: |
+  A key is **discrete** (on or off); a joystick is **continuous**: two knobs read on **analog pins** as 0 to 65535. Sideways becomes **pitch bend** (0 to 16383, middle 8192); up and down becomes **control 1**, the mod wheel (0 to 127). A **dead zone** treats the wobble near the middle as the middle, and the program **sends only when a value changes**. MIDI has standard messages for other gear too: a sustain pedal is control 64, drums are notes on channel 10.
+sources:
+  - { title: "CircuitPython analogio (AnalogIn)", url: "https://docs.circuitpython.org/en/latest/shared-bindings/analogio/", checked: 2026-12-10 }
+  - { title: "Adafruit CircuitPython MIDI library (PitchBend, ControlChange)", url: "https://docs.circuitpython.org/projects/midi/en/latest/", checked: 2026-12-10 }

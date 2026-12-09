@@ -8,7 +8,9 @@
 //                          pretend: a pretend instrument on the board that sends the same messages (no hardware needed;
 //                          the student's own code does not run)
 //   keys: 48-72            the keyboard drawn (note numbers or names such as C3-C5; default 48-72, two octaves)
-//   pretend: pico          which pretend instrument (a profile below; default pico: 8 buttons and a joystick)
+//   pretend: pico          which pretend instrument (a profile below): pico (default: 8 buttons on GP2–GP9 and a
+//                          joystick) or keypad (a 4×4 keypad, rows GP2–GP5 and columns GP6–GP9, keys numbered 0 to 15
+//                          row by row, notes 60 to 75 unless notes: says otherwise; and the joystick)
 //   notes: 60 62 64 65 67 69 71 72    the notes the pretend buttons play (default the profile's: C major from 60)
 //   wave: triangle         sine | triangle | square | sawtooth (sound)
 //   bend: 2                pitch bend range in semitones (default 2, the usual MIDI range)
@@ -35,7 +37,24 @@
       stick: { x: 'GP26', y: 'GP27', press: 'GP16' },
       keyboard: 'asdfghjk',
     },
+    // A 4×4 keypad: rows on GP2–GP5, columns on GP6–GP9 (CircuitPython's keypad.KeyMatrix numbers keys row by row,
+    // so key = row × 4 + column, counting from 0), plus the same joystick.
+    keypad: {
+      label: 'Pretend Pico with a 4×4 keypad',
+      rows: ['GP2', 'GP3', 'GP4', 'GP5'],
+      cols: ['GP6', 'GP7', 'GP8', 'GP9'],
+      notes: [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75],
+      stick: { x: 'GP26', y: 'GP27', press: 'GP16' },
+      keyboard: '1234qwerasdfzxcv',
+    },
   };
+  /** A profile's buttons: { small (under the note name), title } each. A grid profile numbers its keys row by row. */
+  function buttonsOf(p) {
+    if (p.buttons) return p.buttons.map(function (pin) { return { small: pin, title: 'Button on ' + pin }; });
+    var out = [];
+    p.rows.forEach(function (r, ri) { p.cols.forEach(function (c, ci) { out.push({ small: 'key ' + out.length, title: 'Key ' + out.length + ': row ' + (ri + 1) + ' (' + r + '), column ' + (ci + 1) + ' (' + c + ')' }); }); });
+    return out;
+  }
   var NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
   var CC_NAMES = { 1: 'mod wheel', 7: 'volume', 10: 'pan', 11: 'expression', 64: 'sustain pedal' };
   var spec = null, st = null, ui = {}, queued = false;
@@ -61,7 +80,7 @@
     '.mdlog{margin:0;padding-left:1.2em;font-size:14px;max-height:190px;overflow:auto}.mdlog li{margin:1px 0}' +
     '.mdlog code{font:13px ui-monospace,Menlo,Consolas,monospace;color:var(--muted);margin-left:.5em}' +
     '.mdpico{border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}' +
-    '.mdpico>b{width:100%;font-size:14px}.mdbtns{display:flex;flex-wrap:wrap;gap:6px}' +
+    '.mdpico>b{width:100%;font-size:14px}.mdbtns{display:flex;flex-wrap:wrap;gap:6px}.mdbtns.mdgrid{display:grid}' +
     '.mdbtns button{min-width:52px;padding:8px 6px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 14px/1.15 system-ui,sans-serif;cursor:pointer;touch-action:none;user-select:none}' +
     '.mdbtns button small{display:block;font-weight:400;font-size:11px;color:var(--muted)}' +
     '.mdbtns button.down{background:var(--accent);border-color:var(--accent);color:#fff}.mdbtns button.down small{color:#fff}' +
@@ -98,8 +117,9 @@
     if (s.hi - s.lo < 11 || s.hi - s.lo > 60) throw new Error('keys: show from one to five octaves (12 to 60 notes apart).');
     s.profile = PROFILES[String(s.pretend || 'pico').toLowerCase()];
     if (!s.profile) throw new Error('pretend: use ' + Object.keys(PROFILES).join(', ') + '.');
+    s.pbuttons = buttonsOf(s.profile);
     s.pnotes = s.notes ? list(s.notes).map(function (t) { return noteNum(t, 'notes'); }) : s.profile.notes.slice();
-    if (s.pnotes.length > s.profile.buttons.length) throw new Error('notes: the ' + s.profile.label + ' has ' + s.profile.buttons.length + ' buttons, so list at most ' + s.profile.buttons.length + ' notes.');
+    if (s.pnotes.length > s.pbuttons.length) throw new Error('notes: the ' + s.profile.label + ' has ' + s.pbuttons.length + ' buttons, so list at most ' + s.pbuttons.length + ' notes.');
     s.wave = String(s.wave || 'triangle').toLowerCase();
     if (['sine', 'triangle', 'square', 'sawtooth'].indexOf(s.wave) < 0) throw new Error('wave: use sine, triangle, square or sawtooth.');
     s.range = s.bend === undefined ? 2 : Number(s.bend);
@@ -300,13 +320,14 @@
   function pretendPanel() {
     var p = spec.profile, box = h('div', 'mdpico');
     box.appendChild(h('b', '', p.label + ': it sends the same messages a real one would'));
-    var btns = h('div', 'mdbtns');
+    var btns = h('div', 'mdbtns' + (p.cols ? ' mdgrid' : ''));
+    if (p.cols) btns.style.gridTemplateColumns = 'repeat(' + p.cols.length + ', auto)';
     spec.pnotes.forEach(function (n, i) {
-      var b = h('button', '', noteName(n)); b.type = 'button'; b.appendChild(h('small', '', p.buttons[i]));
-      b.title = 'Button on ' + p.buttons[i] + ': note ' + n + (p.keyboard ? ' (key ' + p.keyboard[i].toUpperCase() + ')' : '');
+      var pb = spec.pbuttons[i], b = h('button', '', noteName(n)); b.type = 'button'; b.appendChild(h('small', '', pb.small));
+      b.title = pb.title + ': note ' + n + (p.keyboard ? ' (computer key ' + p.keyboard[i].toUpperCase() + ')' : '');
       var down = function (e) { if (e) e.preventDefault(); if (b.dataset.n) return; wake(); var m = n + (st.sharp ? 1 : 0); b.dataset.n = m; b.classList.add('down'); message([0x90, m, 100], 'pretend'); };
       var up = function () { if (!b.dataset.n) return; var m = Number(b.dataset.n); delete b.dataset.n; b.classList.remove('down'); message([0x80, m, 0], 'pretend'); };
-      b.addEventListener('pointerdown', function (e) { b.setPointerCapture(e.pointerId); down(e); });
+      b.addEventListener('pointerdown', function (e) { try { b.setPointerCapture(e.pointerId); } catch (x) { /* synthetic events */ } down(e); });
       b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
       b.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) down(e); });
       b.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') up(); });
@@ -325,7 +346,7 @@
       stick.setAttribute('aria-valuetext', 'bend ' + Math.round(x * 100) + '%, vibrato ' + Math.round(Math.abs(y) * 100) + '%');
     }
     function at(e) { var r = stick.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1, d = Math.hypot(x, y); if (d > 1) { x /= d; y /= d; } move(x, y); }
-    stick.addEventListener('pointerdown', function (e) { wake(); stick.setPointerCapture(e.pointerId); stick.dataset.drag = '1'; at(e); });
+    stick.addEventListener('pointerdown', function (e) { wake(); try { stick.setPointerCapture(e.pointerId); } catch (x) { /* synthetic events */ } stick.dataset.drag = '1'; at(e); });
     stick.addEventListener('pointermove', function (e) { if (stick.dataset.drag) at(e); });
     var home = function () { delete stick.dataset.drag; move(0, 0); };
     stick.addEventListener('pointerup', home); stick.addEventListener('pointercancel', home);
@@ -341,10 +362,10 @@
     sharp.title = 'Press the stick (' + p.stick.press + '): hold it, then a button plays one note higher (a sharp)';
     var sdown = function (e) { if (e) e.preventDefault(); st.sharp = true; sharp.classList.add('down'); };
     var sup = function () { st.sharp = false; sharp.classList.remove('down'); };
-    sharp.addEventListener('pointerdown', function (e) { sharp.setPointerCapture(e.pointerId); sdown(e); });
+    sharp.addEventListener('pointerdown', function (e) { try { sharp.setPointerCapture(e.pointerId); } catch (x) { /* synthetic events */ } sdown(e); });
     sharp.addEventListener('pointerup', sup); sharp.addEventListener('pointercancel', sup);
     var sw = h('div', 'mdbtns'); sw.appendChild(sharp); side.appendChild(sw);
-    side.appendChild(h('p', 'mdhint', 'Stick: X on ' + p.stick.x + ' bends the pitch, Y on ' + p.stick.y + ' adds vibrato. Hold the stick press for a sharp.' + (p.keyboard ? ' Keys ' + p.keyboard.toUpperCase().split('').join(' ') + ' play the buttons.' : '')));
+    side.appendChild(h('p', 'mdhint', 'Stick: X on ' + p.stick.x + ' bends the pitch, Y on ' + p.stick.y + ' adds vibrato. Hold the stick press for a sharp.' + (p.keyboard ? (p.cols ? ' Computer keys ' + p.keyboard.toUpperCase().match(/.{1,4}/g).join(' / ') + ' play the rows.' : ' Keys ' + p.keyboard.toUpperCase().split('').join(' ') + ' play the buttons.') : '')));
     sb.appendChild(side); box.appendChild(sb);
     return box;
   }

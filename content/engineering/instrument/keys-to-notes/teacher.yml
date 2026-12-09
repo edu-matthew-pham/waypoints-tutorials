@@ -1,0 +1,41 @@
+summary: Students turn key numbers into notes with a list (a scale as steps up from a starting note), change key by changing one number (KEY), add a sharp lever on the joystick's press, find a note off that recalculates the note and so misses it, fix it by remembering each key's note, and choose a scale for a player.
+time: 50
+timing: "Predict 3 min · Try 6 min · Worked example 10 min · Vary 8 min · On your Pico 12 min · Practise and Make 11 min"
+goals:
+  - I can use a list to turn key numbers into notes.
+  - I can change the key of an instrument with one number.
+  - I can explain why the program remembers each key's note.
+struggle: "SCALE[k] is list indexing in a musical disguise. Students who did the Python lists lesson recognise it; others need the table of key, step and note on the board."
+before: |
+  Kit: the keypad from lesson 4, plus the joystick's SW pin on GP16 and its GND to GND (a lever). The whole joystick is wired in lesson 6.
+
+  Music: a major scale steps up 2, 2, 1, 2, 2, 2, 1 semitones (tone, tone, semitone…). A minor scale (natural) is 0, 2, 3, 5, 7, 8, 10. Pentatonic is 0, 2, 4, 7, 9. No music reading is needed; a music teacher may want to co-teach this lesson.
+
+  The sharp lever is our name, after a harpist's pedals and levers. A flat lever (−1) works the same way.
+running:
+  - "Predict: play the same tune in two keys on the board; ask what changed and what didn't."
+  - "Worked example: make a table on the board: key number, SCALE[k], note."
+  - "Find the mistake: act it out. Press, let go of the lever, let go of the key: which note does Sam stop?"
+stuck:
+  - see: "IndexError: list index out of range."
+    ask: "How many numbers are in SCALE, and how many keys are there?"
+    fix: "SCALE needs 16 numbers, one per key."
+  - see: "Notes stick after using the lever."
+    ask: "Which note does the note off name?"
+    fix: "Save it in playing[k] on press and stop that one."
+  - see: "Every note is one too high."
+    ask: "Is the lever's wire on GP16 and GND?"
+    fix: "With nothing on GP16 the pull-up reads True (not held); a wire to GND by mistake holds the lever down."
+stretch: "Add a second lever on another pin that plays a flat (−1), or a button that moves KEY up an octave (+12) while held."
+support: "A printed table: key number, step, note (KEY = 60), filled in for the first four keys."
+leads: |
+  Next: Add expression (the joystick's two directions).
+
+  Code: Python Foundations › lists, for lists and indexing.
+exit:
+  q: "KEY = 65 and SCALE[3] = 5. Which note does key 3 play, and with the lever held?"
+  a: "70, and 71 with the lever."
+explain: |
+  A **scale** is a list of steps up from a starting note: C major is 0, 2, 4, 5, 7, 9, 11, 12, … The **key** is the starting note, `KEY`, added to every step, so `note = KEY + SCALE[k]` and changing `KEY` moves the whole instrument (the same tune, higher or lower). A **sharp lever** adds 1 while it is held. Remember the note each key started (`playing[k]`), so the note off stops the right note even if the lever or the key changed.
+sources:
+  - { title: "CircuitPython keypad module (KeyMatrix, events)", url: "https://docs.circuitpython.org/en/latest/shared-bindings/keypad/", checked: 2026-12-10 }

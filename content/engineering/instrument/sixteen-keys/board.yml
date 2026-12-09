@@ -1,0 +1,13 @@
+# Boards for "Sixteen keys on eight wires": the midi board with a pretend 4×4 keypad (notes 60 + key number).
+
+# region: try
+widget: midi
+tools: sound, pretend
+pretend: keypad
+keys: C4-C6
+# endregion
+
+# region: pico
+widget: midi
+tools: sound
+# endregion

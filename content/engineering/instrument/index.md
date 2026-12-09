@@ -7,4 +7,5 @@ years: "9-10"
 keywords: [MIDI, Raspberry Pi Pico, CircuitPython, music, synth, instrument, GarageBand]
 units:
   - { id: start, title: Getting started, summary: "The Pico and CircuitPython, a button on a pin, and notes as numbers." }
+  - { id: play, title: Play it, summary: "Sixteen keys on a keypad, a scale and a key to play in, and a joystick for expression." }
 ---
