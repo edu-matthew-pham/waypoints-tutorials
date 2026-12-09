@@ -155,6 +155,8 @@ Matthew's 2027 Year 10 (Route B in the Project doc years-9-12-plan; detail in ye
 | 8 | Challenge: an instrument for a player | the brief (one discrete and one continuous input, a named player, "not just a row of keys") | own instrument; a 30-second performance recorded on the board |
 | 9 | Jam together (optional) | MIDI channels | several instruments on one board |
 
+Wireless (10 Dec, Matthew): USB for now. The jam is several Picos on one laptop through a USB hub and long cables (each is its own MIDI device). Wireless stays a later input option (movement or wearable instruments); not checked: Bluetooth in CircuitPython on the Pico W, Bluetooth MIDI on Windows, device-to-device traffic on school Wi-Fi.
+
 Each lesson keeps the idea separate from the code: the idea explained once, the Pico code in its own block, so another board's code can sit beside it later.
 
 **3. Build a web synth** (Code › Web pathway, Years 9–10)
