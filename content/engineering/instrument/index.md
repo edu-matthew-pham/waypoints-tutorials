@@ -5,7 +5,10 @@ tagline: "Turn buttons and a joystick into an instrument."
 order: 6
 years: "9-10"
 keywords: [MIDI, Raspberry Pi Pico, CircuitPython, music, synth, instrument, GarageBand]
+challenge: challenge
 units:
   - { id: start, title: Getting started, summary: "The Pico and CircuitPython, a button on a pin, and notes as numbers." }
   - { id: play, title: Play it, summary: "Sixteen keys on a keypad, a scale and a key to play in, and a joystick for expression." }
+  - { id: own, title: On its own, summary: "Sound from the Pico itself, with no laptop (optional: needs an audio jack)." }
+  - { id: challenge, title: Challenge, summary: "An instrument designed for a particular player, then a class jam (optional)." }
 ---

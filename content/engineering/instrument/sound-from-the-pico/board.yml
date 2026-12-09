@@ -1,0 +1,19 @@
+# Boards for "Sound from the Pico": the same pretend keypad with two different waveforms, to hear the difference.
+
+# region: square
+widget: midi
+tools: sound, pretend
+pretend: keypad
+keys: C4-E6
+notes: 60 62 64 65 67 69 71 72 74 76 77 79 81 83 84 86
+wave: square
+# endregion
+
+# region: sine
+widget: midi
+tools: sound, pretend
+pretend: keypad
+keys: C4-E6
+notes: 60 62 64 65 67 69 71 72 74 76 77 79 81 83 84 86
+wave: sine
+# endregion

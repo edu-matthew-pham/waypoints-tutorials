@@ -1,0 +1,9 @@
+# Sam's plan for the class jam. Plain text: students click the wrong line, nothing runs.
+
+# region: sam
+Four of us plug our Picos into one laptop through a USB hub.
+The board hears all four instruments at once.
+We all keep out_channel=0, because the code already works.
+In the music app, we give each channel its own sound.
+Then we record the jam and mute anyone who is too loud.
+# endregion

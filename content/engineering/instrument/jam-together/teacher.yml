@@ -1,0 +1,35 @@
+summary: An optional ensemble lesson. Students learn that MIDI's 16 channels keep instruments apart (out_channel counts from 0; channel 10 is drums), predict what goes wrong when two instruments share a channel, play the pretend instrument on two channels, find a jam plan where everyone stays on channel 1, plan a band, and record a jam of real instruments on one laptop.
+time: 50
+timing: "Predict 3 min · Try 5 min · Worked example 8 min · Vary 4 min · Jam 20 min · Practise and Make 10 min"
+goals:
+  - I can explain why each instrument in a jam needs its own MIDI channel.
+  - I can set an instrument's channel in code (out_channel counts from 0).
+  - I can record and mix a jam of several instruments.
+struggle: "Counting from 0 again: channel 10 is out_channel=9. Write the two rows side by side on the board."
+before: |
+  Kit: a USB hub (powered is safer with several Picos), longer USB cables (5 m at most for ordinary cables; active extension cables beyond that), and one laptop for the board, connected to a speaker. Each group of 2–4 sets channels first.
+
+  Wireless was considered and left for later: CircuitPython can't use the Pico W's Bluetooth (only an external AirLift board), and Wi-Fi depends on the school network letting devices talk to each other.
+
+  The board plays every channel with the same plain sound. A music app (GarageBand, BandLab, MuseScore) gives each channel its own instrument, and plays drums on channel 10. Download the recording's MIDI and open it there for the mix.
+running:
+  - "Predict: act it out with two students holding the same note."
+  - "Jam: agree a tempo first (a clap count-in); the board records whatever happens."
+stuck:
+  - see: "The board shows only one channel."
+    ask: "What is out_channel in each program?"
+    fix: "Give each a different number and save again."
+  - see: "One Pico isn't heard through the hub."
+    ask: "Does the board list it after Connect?"
+    fix: "Replug it; try another hub port or a powered hub."
+stretch: "Make a drum-pad instrument on channel 10: notes 36 (kick), 38 (snare) and 42 (hi-hat) play drums in most music apps."
+support: "A band card: instrument, player, channel, out_channel."
+leads: |
+  Engineering › CAD and fabrication, for bodies; Code: a web synth, to build your own sound page.
+exit:
+  q: "Two instruments share channel 1. What goes wrong, and how do you fix it?"
+  a: "The receiver can't tell them apart: one player's note off stops the other's note, and they can't have separate sounds or mutes. Give each its own out_channel."
+explain: |
+  MIDI has **16 channels**, so many instruments can share one connection and stay separate. Set an instrument's channel with `out_channel` (counting from **0**: channel 1 is 0). A music app gives each channel its own sound, volume and mute; **channel 10 is drums**. Two instruments on one channel can't be told apart.
+sources:
+  - { title: "Adafruit CircuitPython MIDI library (out_channel)", url: "https://docs.circuitpython.org/projects/midi/en/latest/", checked: 2026-12-10 }

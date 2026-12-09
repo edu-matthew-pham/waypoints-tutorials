@@ -1,0 +1,44 @@
+summary: The course challenge. Students design, build and test a digital instrument for one real player (a person they can test it with), with at least one input for notes and one for expression. They sort the brief into criteria and constraints, compare two ideas for their player, build on the Pico, test with the player (time to a known tune, a rating, a recorded 30-second performance) and evaluate against each criterion with one change.
+time: 200
+timing: "Over 3–5 lessons: Inquire and Develop 1 lesson · Create 1–2 lessons · Test 1 lesson · Evaluate half a lesson"
+goals:
+  - I can design an instrument for a particular player, starting from what they can do.
+  - I can build it with inputs for notes and for expression.
+  - I can test it against a brief and change one thing because of the results.
+struggle: "Students start from 'a keyboard, but cooler'. Push back to the player every time: who is it for, what can they do, what would they enjoy? The rule 'it can't just be a row of keys' is there to force that start."
+before: |
+  Players: a younger sibling, a grandparent, a friend who can't read music, a classmate with one free hand, a drummer, a child at a local primary school (with permission). A classmate in another group works if no one else is available. Name the player in the plan.
+
+  Parts students may want beyond the course: big arcade buttons (COM and NO, lesson 2), more knobs (only GP28 is a spare analog pin; more needs an ADC chip such as an MCP3008), a light or distance sensor, a pressure or flex sensor through a resistor, conductive tape or foil pads. Plan the kit before Create.
+
+  The board's recording keeps MIDI in the browser until it is downloaded; the .mid file is the evidence of the performance. If a player can't come to class, students record at home with the browser on their laptop, or the player tests in a lunchtime session.
+
+  Assessment: the four criteria in the brief, the reasoning in Develop and Evaluate, and the recording. A rubric can mark the design reasons (Develop), the build (Create), the testing with the player (Test) and the evaluation (Evaluate). Not MYP-specific; map to your school's design criteria if you use them.
+running:
+  - "Inquire: read the brief aloud, then have pairs sort it before discussing."
+  - "Develop: no one starts building until they've named a player and compared two ideas."
+  - "Create: a wiring list on paper saves a lesson of debugging."
+  - "Test: the builder watches and times; the player plays. Resist helping."
+stuck:
+  - see: "A student only has 'a keyboard' as an idea."
+    ask: "What does your player do with their hands, or their voice, or their feet, that a keyboard ignores?"
+    fix: "Start the second idea from that gesture."
+  - see: "The build stopped working after a change."
+    ask: "What was the last thing you changed?"
+    fix: "Undo it; change one thing at a time and test after each."
+  - see: "The player can't play a tune in 5 minutes."
+    ask: "Which part stopped them: finding notes, timing, or the expression?"
+    fix: "That's the evaluation's evidence, and the one change to make."
+stretch: "Add a second mode (a button switches scale or sound), a body built in CAD and printed, or the synth sound from lesson 7 so it plays with no laptop."
+support: "A planning sheet: player, what they can do, two sketches, which criterion each is strongest on, the choice and why."
+leads: |
+  Next: Jam together (optional): several instruments on one board.
+
+  Engineering › CAD and fabrication: a printed or laser-cut body for the instrument.
+exit:
+  q: "Name one thing your player's test changed about your instrument, and the evidence for it."
+  a: "Answers vary: a change tied to a timed result, the rating or the player's own words."
+explain: |
+  Design for **one player**: start from what they can do, not from a keyboard. The brief's **criteria** are what you test (a known tune within 5 minutes, notes and expression, a recorded 30-second performance, the player's rating); its **constraints** are what you build with. Compare **two ideas** before building, test with the **player**, and change one thing because of the results.
+sources:
+  - { title: "Adafruit CircuitPython MIDI library", url: "https://docs.circuitpython.org/projects/midi/en/latest/", checked: 2026-12-10 }

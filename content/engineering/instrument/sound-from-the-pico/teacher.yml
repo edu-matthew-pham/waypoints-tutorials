@@ -1,0 +1,45 @@
+summary: An optional lesson. Students make the Pico produce sound itself with synthio, CircuitPython's built-in synthesizer, out of the Maker Pi Pico base's audio jack. They separate pitch (how often a wave repeats) from tone (its shape), match envelopes (attack, decay, sustain, release) to instruments, find a release that names a new note, and design a sound for a listener.
+time: 50
+timing: "Predict 3 min · Try 5 min · Worked example 10 min · Vary 6 min · On your Pico 15 min · Practise and Make 11 min"
+goals:
+  - I can explain how a waveform's shape and how often it repeats make a sound.
+  - I can describe an envelope as attack, decay, sustain and release.
+  - I can make my instrument play from the Pico without a laptop.
+struggle: "Pitch and tone are easy to mix up. Play the two boards one after the other, same keys, and ask what stayed the same."
+before: |
+  Kit: the Maker Pi Pico base (Cytron), whose 3.5mm stereo jack is on GP18 and GP19 with filtering for PWM audio. Slide its audio switch away from the buzzer (the buzzer is also on GP18). Headphones or a small powered speaker: the jack is unamplified PWM and can be loud in headphones, so start with them away from ears. A USB power bank shows it working with no laptop.
+
+  The keypad and joystick wiring is unchanged (GP2–GP9, GP16, GP26, GP27); with the Pico seated in the base, the jumpers go into the base's header sockets. Its LEDs light on every pin used, which helps debugging.
+
+  Optional because it needs the base (or another board with an audio jack). PWM audio is lo-fi; an I2S DAC board (such as a PCM5102) sounds much cleaner and is an extension.
+
+  synthio is built into CircuitPython (no library needed). Sound as numbers in Digital systems covers samples; this lesson is the same idea running live.
+running:
+  - "Predict: play middle C on both boards before revealing; ask what is the same."
+  - "On your Pico: check the audio switch first if there's no sound."
+stuck:
+  - see: "No sound from the jack."
+    ask: "Which way is the audio switch?"
+    fix: "Away from the buzzer, towards the jack. Then check the headphones are fully in."
+  - see: "Notes never stop."
+    ask: "Which Note does release get?"
+    fix: "The one saved when it was pressed (playing[k]), not a new one."
+  - see: "The sound crackles or cuts out."
+    ask: "Is the loop doing anything slow, like printing every time?"
+    fix: "Remove prints from the loop; lower sample_rate if needed."
+stretch: "Make the joystick bend synthio notes too: each synthio.Note has a bend you can set (in octaves) from the stick's amount."
+support: "A sketch of an envelope as a line rising and falling, with A, D, S and R marked."
+leads: |
+  Next: Challenge: an instrument for a player.
+
+  Digital systems › Sound as numbers (samples); Science: waves (frequency and pitch).
+exit:
+  q: "Two notes have the same pitch but sound different. What is the same about their waves, and what is different?"
+  a: "They repeat the same number of times a second (same frequency); their shape (waveform) or envelope is different."
+explain: |
+  **synthio** makes the sound on the Pico itself. A **waveform** is the shape of one wave, repeated: how many times a second (**hertz**) is the **pitch**, and the shape is the **tone** (sine soft, square buzzy). Up an octave doubles the frequency. The **envelope** is how loud the note is over time: **attack, decay, sustain, release**. As with MIDI, a released note must be the same Note that was pressed.
+sources:
+  - { title: "Adafruit: Audio Synthesis with CircuitPython synthio", url: "https://learn.adafruit.com/audio-synthesis-with-circuitpython-synthio", checked: 2026-12-10 }
+  - { title: "todbot: CircuitPython synthio tutorial (Pico and Pico 2)", url: "https://github.com/todbot/CircuitPython_Synthio_Tutorial", checked: 2026-12-10 }
+  - { title: "CNX Software: Maker Pi Pico review (audio jack on GP18–19, buzzer on GP18 with a switch)", url: "https://www.cnx-software.com/2021/02/22/maker-pi-pico-stem-board-mini-review-with-circuitpython/", checked: 2026-12-10 }
+  - { title: "CircuitPython audiopwmio (PWMAudioOut)", url: "https://docs.circuitpython.org/en/stable/shared-bindings/audiopwmio/index.html", checked: 2026-12-10 }

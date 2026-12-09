@@ -1,0 +1,16 @@
+# Boards for "Jam together": one board hears every instrument on the laptop; the pretend one can change channel.
+
+# region: try
+widget: midi
+tools: sound, pretend
+pretend: keypad
+keys: C3-C6
+notes: 60 62 64 65 67 69 71 72 74 76 77 79 81 83 84 86
+channel: choose
+# endregion
+
+# region: jam
+widget: midi
+tools: sound, record
+keys: C2-C6
+# endregion

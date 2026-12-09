@@ -14,6 +14,7 @@
 //   notes: 60 62 64 65 67 69 71 72    the notes the pretend buttons play (default the profile's: C major from 60)
 //   wave: triangle         sine | triangle | square | sawtooth (sound)
 //   bend: 2                pitch bend range in semitones (default 2, the usual MIDI range)
+//   channel: choose        the pretend instrument gets a menu of channels 1 to 16 (default: it sends on channel 1)
 // Input: Web MIDI (Chrome or Edge; not Safari). Every input on the computer is heard, and one plugged in later joins.
 // The connection is kept when a task loads a new setup.
 // state: { scope: { vars } } (every name has an underscore or is one word):
@@ -21,6 +22,7 @@
 //   n_on (note ons), n_off (note offs, including note on with velocity 0), n_notes (different notes played),
 //   last_note, last_vel, low_note, high_note, held (notes held now), note_<n> (times note n was started),
 //   n_bend, bend (latest, −1 to 1), max_bend, min_bend, n_cc, cc_<n> (latest value of control n), max_cc_<n>,
+//   n_expr (pitch bends and controls together: any expression),
 //   ch (latest channel, 1 to 16), n_channels, ch_<c> (messages on channel c),
 //   rec (1 while recording), rec_notes (note ons in the last recording), rec_secs, n_playback, n_saved (downloads).
 // Checks: "note_60 >= 1", "n_device >= 1 and n_notes >= 8", "max_bend > 0.5 and min_bend < -0.5", "max_cc_1 >= 100",
@@ -122,6 +124,8 @@
     if (s.pnotes.length > s.pbuttons.length) throw new Error('notes: the ' + s.profile.label + ' has ' + s.pbuttons.length + ' buttons, so list at most ' + s.pbuttons.length + ' notes.');
     s.wave = String(s.wave || 'triangle').toLowerCase();
     if (['sine', 'triangle', 'square', 'sawtooth'].indexOf(s.wave) < 0) throw new Error('wave: use sine, triangle, square or sawtooth.');
+    s.chooseChannel = String(s.channel || '').toLowerCase() === 'choose';
+    if (s.channel !== undefined && !s.chooseChannel) throw new Error('channel: write "channel: choose" to let students pick the pretend instrument\'s channel.');
     s.range = s.bend === undefined ? 2 : Number(s.bend);
     if (!(s.range >= 1 && s.range <= 24)) throw new Error('bend: semitones from 1 to 24.');
   }
@@ -325,8 +329,8 @@
     spec.pnotes.forEach(function (n, i) {
       var pb = spec.pbuttons[i], b = h('button', '', noteName(n)); b.type = 'button'; b.appendChild(h('small', '', pb.small));
       b.title = pb.title + ': note ' + n + (p.keyboard ? ' (computer key ' + p.keyboard[i].toUpperCase() + ')' : '');
-      var down = function (e) { if (e) e.preventDefault(); if (b.dataset.n) return; wake(); var m = n + (st.sharp ? 1 : 0); b.dataset.n = m; b.classList.add('down'); message([0x90, m, 100], 'pretend'); };
-      var up = function () { if (!b.dataset.n) return; var m = Number(b.dataset.n); delete b.dataset.n; b.classList.remove('down'); message([0x80, m, 0], 'pretend'); };
+      var down = function (e) { if (e) e.preventDefault(); if (b.dataset.n) return; wake(); var m = n + (st.sharp ? 1 : 0); b.dataset.n = m; b.classList.add('down'); message([0x90 | st.pch, m, 100], 'pretend'); };
+      var up = function () { if (!b.dataset.n) return; var m = Number(b.dataset.n); delete b.dataset.n; b.classList.remove('down'); message([0x80 | st.pch, m, 0], 'pretend'); };
       b.addEventListener('pointerdown', function (e) { try { b.setPointerCapture(e.pointerId); } catch (x) { /* synthetic events */ } down(e); });
       b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
       b.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) down(e); });
@@ -341,8 +345,8 @@
     function move(x, y) {   // x, y from −1 to 1; y negative is up
       knob.style.left = 50 + x * 35 + '%'; knob.style.top = 50 + y * 35 + '%';
       var bend = Math.round(8192 + x * (x > 0 ? 8191 : 8192)), mod = Math.round(Math.abs(y) * 127);
-      if (bend !== st.pBend) { st.pBend = bend; message([0xe0, bend & 0x7f, bend >> 7], 'pretend'); }
-      if (mod !== st.pMod) { st.pMod = mod; message([0xb0, 1, mod], 'pretend'); }
+      if (bend !== st.pBend) { st.pBend = bend; message([0xe0 | st.pch, bend & 0x7f, bend >> 7], 'pretend'); }
+      if (mod !== st.pMod) { st.pMod = mod; message([0xb0 | st.pch, 1, mod], 'pretend'); }
       stick.setAttribute('aria-valuetext', 'bend ' + Math.round(x * 100) + '%, vibrato ' + Math.round(Math.abs(y) * 100) + '%');
     }
     function at(e) { var r = stick.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1, d = Math.hypot(x, y); if (d > 1) { x /= d; y /= d; } move(x, y); }
@@ -367,6 +371,12 @@
     var sw = h('div', 'mdbtns'); sw.appendChild(sharp); side.appendChild(sw);
     side.appendChild(h('p', 'mdhint', 'Stick: X on ' + p.stick.x + ' bends the pitch, Y on ' + p.stick.y + ' adds vibrato. Hold the stick press for a sharp.' + (p.keyboard ? (p.cols ? ' Computer keys ' + p.keyboard.toUpperCase().match(/.{1,4}/g).join(' / ') + ' play the rows.' : ' Keys ' + p.keyboard.toUpperCase().split('').join(' ') + ' play the buttons.') : '')));
     sb.appendChild(side); box.appendChild(sb);
+    if (spec.chooseChannel) {
+      var cl = h('label', 'mdhint', 'Sends on channel '), sel = h('select', '');
+      for (var c = 1; c <= 16; c++) { var o = h('option', '', String(c)); o.value = c - 1; if (c - 1 === st.pch) o.selected = true; sel.appendChild(o); }
+      sel.addEventListener('change', function () { st.pch = Number(sel.value); });
+      cl.appendChild(sel); box.appendChild(cl);
+    }
     return box;
   }
 
@@ -415,7 +425,7 @@
       connected: midi.access ? 1 : 0, n_inputs: midi.names.length, n_msgs: st.n, n_device: st.nDevice, n_pretend: st.nPretend,
       n_on: st.on, n_off: st.off, n_notes: Object.keys(st.played).length, held: Object.keys(st.held).length,
       n_bend: st.nBend, bend: Math.round(st.bend * 100) / 100, max_bend: Math.round(st.maxBend * 100) / 100, min_bend: Math.round(st.minBend * 100) / 100,
-      n_cc: st.nCc, ch: st.ch, n_channels: Object.keys(st.chans).length,
+      n_cc: st.nCc, n_expr: st.nBend + st.nCc, ch: st.ch, n_channels: Object.keys(st.chans).length,
       rec: st.recording ? 1 : 0, rec_notes: st.recNotes, rec_secs: st.recSecs, n_playback: st.nPlay, n_saved: st.saved,
     };
     if (st.on) { v.last_note = st.lastNote; v.last_vel = st.lastVel; v.low_note = st.low; v.high_note = st.high; }
@@ -443,7 +453,7 @@
       if (st && st.timers) st.timers.forEach(clearTimeout);
       st = { n: 0, nDevice: 0, nPretend: 0, on: 0, off: 0, played: {}, held: {}, low: 128, high: -1, lastNote: 0, lastVel: 0,
         bend: 0, nBend: 0, maxBend: 0, minBend: 0, cc: {}, maxCc: {}, nCc: 0, ch: 0, chans: {}, log: [], msg: '',
-        rec: [], recording: false, recNotes: 0, recSecs: 0, nPlay: 0, saved: 0, playing: false, sharp: false };
+        rec: [], recording: false, recNotes: 0, recSecs: 0, nPlay: 0, saved: 0, playing: false, sharp: false, pch: 0 };
       midi.handler = message;
       if (!B.midiKeys) { B.midiKeys = true; document.addEventListener('keydown', keys); document.addEventListener('keyup', keys); }
       paint(); report();

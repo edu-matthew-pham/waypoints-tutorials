@@ -360,6 +360,9 @@ for (const set of loadProjects(CONTENT_ROOT, () => 'turtle')) {
 
 // Paths with a playground, and reference (cheat sheet) pages generated from the snippet files the playgrounds use.
 const PLAY = { 'code/python-foundations': { kind: 'turtle', dir: '_playground', label: 'Python' }, 'code/python-functions': { kind: 'turtle', dir: '_playground', label: 'Python' }, 'code/html': { kind: 'html', dir: '_playground-html', label: 'HTML and CSS' }, 'code/css': { kind: 'html', dir: '_playground-html', label: 'HTML and CSS' }, 'code/microbit': { kind: 'microbit', dir: '_playground-makecode', label: 'micro:bit' }, 'code/microbit-play': { kind: 'microbit', dir: '_playground-makecode', label: 'micro:bit' }, 'code/arcade': { kind: 'arcade', dir: '_playground-makecode', label: 'Arcade' }, 'code/arcade-advanced': { kind: 'arcade', dir: '_playground-makecode', label: 'Arcade' }, 'code/robotics': { kind: 'microbit', dir: '_playground-makecode', label: 'Robot', pkg: makecodePackage({ extensions: ['robot'] }) }, 'code/microbit-computer': { kind: 'microbit', dir: '_playground-makecode', label: 'micro:bit' }, 'code/microbit-security': { kind: 'microbit', dir: '_playground-makecode', label: 'micro:bit' }, 'code/ai-robots': { kind: 'microbit', dir: '_playground-makecode', label: 'Robot', pkg: makecodePackage({ extensions: ['robot'] }) },
+  // Build an instrument: the midi board with everything on (a pretend Pico with a keypad and joystick, sound, record),
+  // for playing and recording outside a lesson (10 Dec 2026).
+  'engineering/instrument': { kind: 'board', dir: '_playground-board', label: 'Instrument', id: 'free/instrument', code: 'widget: midi\ntools: sound, record, pretend\npretend: keypad\nkeys: C4-E6\nnotes: 60 62 64 65 67 69 71 72 74 76 77 79 81 83 84 86\n' },
   // The console bridge: the turtle playground with its own saved program; a starter with no turtle opens it in console mode.
   'code/console': { kind: 'turtle', dir: '_playground', label: 'Python console', id: 'free/console', code: 'name = input("What is your name? ")\nprint("Hello, " + name + "!")\n' },
   'code/objects': { kind: 'turtle', dir: '_playground', label: 'Python', id: 'free/objects' },
@@ -608,13 +611,14 @@ for (const [path, pg] of Object.entries(PLAY)) {
   const depth = path.split('/').length + 1; // .../playground/ -> site root
   const up = '../'.repeat(depth);
   const mkPg = pg.kind === 'microbit' || pg.kind === 'arcade' || pg.kind === 'p5' || pg.kind === 'microstudio';
+  const noSnippets = mkPg || pg.kind === 'board'; // the board has no snippets to unlock
   const src = `${up}${pg.dir}/${pg.page || 'index.html'}?id=${pg.id || (mkPg ? `free/${pg.pkg ? path.split('/').pop() : pg.kind}` : 'free')}&free=1${pg.code ? `&code=${encodeURIComponent(pg.code)}` : ''}&v=${VERSIONS[pg.dir]}${mkPg && pg.kind !== 'microstudio' ? `&target=${pg.kind}` : ''}${pg.pkg ? `&pkg=${encodeURIComponent(pg.pkg)}` : ''}${pg.kind === 'turtle' && sharedModuleNames.length ? `&use=${sharedModuleNames.join(',')}` : ''}`;
   mkdirSync(join(OUT, path, 'playground'), { recursive: true });
   writeFileSync(join(OUT, path, 'playground', 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(pg.label)} playground</title><style>${PLAYGROUND_PAGE_CSS}${NAV_CSS}</style></head><body>
 ${navFor(`${path}/playground`, 'playground', path)}
 <header class="pgbar"><b>${esc(pg.label)} playground</b><span class="grow"></span>
-<button type="button" id="unlock" aria-pressed="false" title="Some snippets are for things you haven't learned yet."${mkPg ? ' hidden' : ''}>Unlock all snippets (use this if your progress was lost)</button>${mkPg ? '<span>Your program is saved in this browser.</span>' : ''}</header>
+<button type="button" id="unlock" aria-pressed="false" title="Some snippets are for things you haven't learned yet."${noSnippets ? ' hidden' : ''}>Unlock all snippets (use this if your progress was lost)</button>${mkPg ? '<span>Your program is saved in this browser.</span>' : pg.kind === 'board' ? '<span>Plug in your instrument and Connect, or play the pretend one. Recordings stay in this browser until you download them.</span>' : ''}</header>
 <iframe title="${esc(pg.label)} playground" src="${esc(src)}"></iframe>
 <script>
 (function(){var KEY='wp-progress',b=document.getElementById('unlock');
