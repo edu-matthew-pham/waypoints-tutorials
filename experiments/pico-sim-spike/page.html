@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><title>pico spike</title><pre id=log></pre><script>
+const log=(s)=>{document.getElementById('log').textContent+=s+'\n'; (window.lines=window.lines||[]).push(s);};
+(async()=>{ const [uf2,fat]=await Promise.all(['cp7.uf2','fat-l6.img'].map(u=>fetch(u).then(r=>r.arrayBuffer())));
+ const w=new Worker('worker.js'); window.w=w; const N={8:'NoteOff',9:'NoteOn',11:'CC',14:'PitchBend'};
+ w.onmessage=e=>{const m=e.data; if(m.type==='midi'){for(let i=0;i+3<m.bytes.length;i+=4) log(`MIDI ${N[m.bytes[i]&15]} ${m.bytes[i+2]} ${m.bytes[i+3]} +${(performance.now()-window.tAct).toFixed(0)}ms`);}
+  else if(m.type==='speed') log(`speed sim/wall=${(m.sim/m.wall).toFixed(2)} (sim ${m.sim.toFixed(0)}ms)`); else if(m.type==='serial'&&m.text.trim()) log('serial: '+m.text.trim().slice(0,80));};
+ window.act=(m)=>{window.tAct=performance.now(); w.postMessage(Object.assign({type:'input'},m));};
+ w.postMessage({type:'start',uf2,fat},[uf2,fat]); })();
+</script>

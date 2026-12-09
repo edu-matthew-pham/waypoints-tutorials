@@ -1,0 +1,17 @@
+import { Simulator } from '../src/simulator.js';
+import { USBCDC } from '../src/usb/cdc.js';
+import { ConsoleLogger, LogLevel } from '../src/utils/logging.js';
+import { bootromB1 } from './bootrom.js';
+import { loadUF2, loadCircuitpythonFlashImage } from './load-flash.js';
+const [img, fat] = process.argv.slice(2);
+const sim = new Simulator(); const mcu = sim.rp2040;
+mcu.loadBootrom(bootromB1); mcu.logger = new ConsoleLogger(LogLevel.Error);
+loadUF2(img, mcu); loadCircuitpythonFlashImage(fat, mcu);
+const cdc = new USBCDC(mcu.usbCtrl); cdc.onSerialData=()=>{};
+const core = mcu.core; const ex = core.executeInstruction.bind(core);
+let instr=0, waitNs=0; const clk=sim.clock; const tick=clk.tick.bind(clk);
+core.executeInstruction = () => { instr++; return ex(); };
+let last={instr:0,ns:0,t:Date.now()};
+setInterval(()=>{const ns=clk.nanos; console.log(`instr/s(wall)=${((instr-last.instr)/((Date.now()-last.t)/1000)/1e6).toFixed(1)}M  simMs=${((ns-last.ns)/1e6).toFixed(0)} per wallMs=${Date.now()-last.t} pc=0x${core.PC.toString(16)} waiting=${core.waiting}`); last={instr,ns,t:Date.now()};},4000);
+setTimeout(()=>process.exit(0),26000);
+core.PC = 0x10000000; sim.execute();
