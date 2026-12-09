@@ -167,7 +167,7 @@ Shared refreshers (`data/refreshers/`) for "notes are numbers" and "waveform and
 **Check before writing lessons (not checked yet)**
 - Wokwi: CircuitPython on the Pico, keypad and joystick parts, any MIDI out.
 - Web MIDI inside the sandboxed playground preview (may need `allow="midi"` on the iframe; else web lesson 6 runs as a downloaded page) and on the lesson board.
-- Matthew's Pico as a MIDI keyboard in GarageBand and a browser studio.
+- Done (10 Dec): Matthew's Pico played a browser piano page over USB MIDI (Web MIDI), so the Pico → browser route works. Still to try: GarageBand and a browser studio.
 - Web MIDI: Chrome and Edge, not Safari; an iPad would need a different route.
 - Free browser MIDI pages and studios: which work without an account.
 
