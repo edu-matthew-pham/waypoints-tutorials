@@ -165,6 +165,12 @@ Each lesson keeps the idea separate from the code: the idea explained once, the 
 
 Shared refreshers (`data/refreshers/`) for "notes are numbers" and "waveform and envelope": whichever course comes second shows a recap, not a repeat lesson.
 
+**Lessons 1–3 drafted (10 Dec 2026, not tried with a class or on Matthew's Pico):** `content/engineering/instrument/` (course `engineering/instrument`, Years 9–10, unit `start`): Meet the Pico, A button is a pin and GND, Notes are numbers (the first to use the `midi` board: pretend Pico checks, plus a `tier: typical` step whose check needs a real Pico's note). No clips, so no ports yet. Listed in the Physical computing pathway as a standalone extension. New misconceptions: `module-pin-labels`, `pullup-pressed-true`, `midi-note-off-other-note`. Whole-site publish (new widget and course): ask Matthew.
+
+**Wokwi's role (10 Dec, Matthew asked):** an outside tool we link to, not copied or built in. The "On your Pico" steps say *on a Pico, or in Wokwi* (CircuitPython on a Pico, keypad and joystick parts all supported, checked 10 Dec); page checks never depend on it. Its MIDI probably won't reach our board, so in Wokwi students print notes. Student accounts and terms still to check.
+
+**Open simulator: no (10 Dec, discussed).** A Tinkercad-style open simulator duplicates Wokwi and Tinkercad and is years of work. The only niche worth considering is narrow: a *Pico instrument simulator* (fixed parts: buttons, keypad, joystick, onboard light; the student's own CircuitPython; notes sent to the `midi` board). Wokwi's Pico emulator rp2040js and its CircuitPython runner (wokwi/rp2040js-circuitpython) are MIT-licensed, so it could run real CircuitPython rather than a fake (not tried). Decide after the pilot; until then the widget is enough (no separate tool site like robotsim or App Builder).
+
 **Simulators (three layers, real hardware is the main route)**: (1) the board's pretend Pico, in v1; (2) Wokwi to run the code with virtual wiring (the existing `arduino/pico` lesson already points there); its MIDI probably won't reach the board, so print notes there; (3) our own Pico simulator (student Python in the browser with a pretend `usb_midi`), only if the pilot shows (1) and (2) aren't enough. Tinkercad has no Pico, as far as we know.
 
 **Check before writing lessons (not checked yet)**

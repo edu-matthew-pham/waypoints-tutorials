@@ -25,12 +25,13 @@ pathways:
     title: Physical computing
     summary: Circuits, sensors and motors, from the micro:bit in Tinkercad to Arduino C++ on real hardware.
     fit: "Start here to wire real circuits and program a microcontroller in text code."
-    about: "Builds on micro:bit Foundations (Code). Circuits on the micro:bit in Tinkercad, then the same circuits on an Arduino Uno in C++ (Tinkercad shows the blocks beside the C++ in lesson 1), then on a breadboard. Power, motor drivers and batteries are a Years 9–10 extension. A Raspberry Pi Pico nod shows the same ideas in MicroPython."
+    about: "Builds on micro:bit Foundations (Code). Circuits on the micro:bit in Tinkercad, then the same circuits on an Arduino Uno in C++ (Tinkercad shows the blocks beside the C++ in lesson 1), then on a breadboard. Power, motor drivers and batteries are a Years 9–10 extension. A Raspberry Pi Pico nod shows the same ideas in MicroPython. Build an instrument (Years 9–10, standalone) turns a Pico into a MIDI instrument in CircuitPython."
     courses:
       - { path: engineering/circuits, id: circuits, stage: foundations, tagline: "Wire an LED, a button and a sensor." }
       - { path: engineering/arduino, id: arduino, stage: foundations, after: [circuits], tagline: "From the simulator to C++ on a real board." }
       - { path: engineering/power, id: power, stage: extensions, after: [arduino], tagline: "Make it move." }
       - { path: engineering/projects, id: projects, stage: extensions, after: [arduino], tagline: "Design, build and prove it." }
+      - { path: engineering/instrument, id: instrument, stage: extensions, tagline: "Turn buttons and a joystick into an instrument." }
   - id: cad
     title: CAD and fabrication
     summary: Design parts to size in Tinkercad and Onshape, then 3D print or laser cut them.

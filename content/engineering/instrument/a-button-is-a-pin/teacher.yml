@@ -1,0 +1,41 @@
+summary: Students wire a button from a pin to GND, predict that pressed reads False (the Pico's internal pull-up holds the pin at True), trace why the wire beats the pull-up, find two mistakes (a 3-pin module wired to 3V3, and a test that treats True as pressed), and order a program that prints pressed.
+time: 45
+timing: "Predict 3 min · Worked example 10 min · Vary 8 min · On your Pico 12 min · Practise and Make 12 min"
+goals:
+  - I can wire a button with two wires, a pin and GND.
+  - I can explain why a pressed button reads False with a pull-up.
+  - I can write the test for a press (if not button.value).
+struggle: "'Pressed is False' fights intuition. Let the prediction be wrong, then trace what the pin is joined to. And expect cheap button modules to be wired strangely: test before trusting the labels."
+before: |
+  Kit: the Pico from lesson 1, a pushbutton or button module, and two jumper wires (female–female straight onto the Pico's header pins, or male–female from a breadboard). No resistor is needed: the Pico's internal pull-up is about 50–80 kΩ.
+
+  Many 3-pin button modules (KY-004 style) have a built-in resistor and labels that vary between makers. On at least one common module the middle pin is the switch's other leg, so wiring it to 3V3 shorts 3V3 to GND on every press. Use only two wires: the pin and GND, onto whichever two pins the button joins (check with the program: True up, False pressed).
+
+  Simplification: we say the pull-up "holds" the pin at 3.3 V; a pin reading True means above about 2 V.
+running:
+  - "Predict: most choose True. Don't correct yet: let the Pico or the worked example do it."
+  - "Worked example: draw both joins on the board, and ask which is stronger."
+  - "On your Pico: count pins by their printed labels. With headers up you see the underside, so left and right swap."
+stuck:
+  - see: "It always reads True."
+    ask: "Which two pins of the button are joined when you press?"
+    fix: "Move the GND wire to the other leg (or test the module's pins one pair at a time)."
+  - see: "It prints pressed when nothing is pressed."
+    ask: "What does button.value give while the button is up?"
+    fix: "True, so test if not button.value:."
+  - see: "Nothing changes at all."
+    ask: "Which pin is GP2? Count from the printed labels."
+    fix: "GP2 is the fourth pin on the left (pin 4), next to a GND at pin 3."
+stretch: "Print only when the button changes (pressed, then released), not every tenth of a second. You need a variable that remembers the last reading."
+support: "A card with two pictures, up and down, and a highlighter for what GP2 is joined to."
+leads: |
+  Next: Notes are numbers (the button sends a note).
+
+  Circuits with the micro:bit, A button is an input: the same idea with a pull-down resistor and 1 for pressed.
+exit:
+  q: "A button joins GP2 to GND, with the pull-up on. What does button.value give, up and pressed, and why?"
+  a: "True up (the pull-up holds it at 3.3 V); False pressed (the button joins it straight to GND, which beats the weak pull-up)."
+explain: |
+  A button needs two wires: a **pin** and **GND**. `switch_to_input(pull=digitalio.Pull.UP)` turns on the Pico's built-in **pull-up**, which holds the pin at 3.3 V, so `button.value` is **True** while the button is up. Pressing joins the pin straight to GND, so it reads **False**. Test for a press with `if not button.value:`.
+sources:
+  - { title: "CircuitPython digitalio documentation", url: "https://docs.circuitpython.org/en/latest/shared-bindings/digitalio/", checked: 2026-12-10 }

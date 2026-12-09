@@ -1,0 +1,9 @@
+# Sam's reasoning for wiring a 3-pin button module. Plain text: students click the wrong line, nothing runs.
+
+# region: sam
+My button module has three pins, labelled S, (middle) and −.
+S means signal, so S goes to GP2.
+The middle pin must be power, so it goes to 3V3.
+− goes to GND.
+The Pico's pull-up is on, so it reads True until I press.
+# endregion

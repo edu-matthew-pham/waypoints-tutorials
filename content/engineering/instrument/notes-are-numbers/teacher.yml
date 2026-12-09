@@ -1,0 +1,44 @@
+summary: Students learn that MIDI sends instructions as numbers (note on 144, note 60, velocity 100; note off 128), not sound. They press the pretend Pico on the midi board and read each message, count note numbers (one per key, 12 an octave), find a note off that names the wrong note, order the loop that turns a press into note on and note off, and send middle C from a real Pico.
+time: 50
+timing: "Predict 3 min · Try 7 min · Worked example 10 min · Vary 8 min · On your Pico 12 min · Practise and Make 10 min"
+goals:
+  - I can explain that MIDI sends instructions as numbers, and the receiver makes the sound.
+  - I can work out a note's number from middle C (60).
+  - I can explain why every note on needs a matching note off.
+struggle: "The jump is from 'a cable carries sound' to 'a cable carries instructions'. The board's message list shows the numbers arriving: point at them while a note sounds."
+before: |
+  The midi board needs Chrome or Edge (Web MIDI; Safari has none). Every page check works with the pretend Pico on the board; the "On your Pico" step is optional.
+
+  Kit: the Pico and button from lesson 2, plus the adafruit_midi library: download the CircuitPython library bundle matching the Pico's CircuitPython version from circuitpython.org/libraries and copy the adafruit_midi folder into lib on CIRCUITPY. CircuitPython makes the Pico a USB MIDI device by itself (usb_midi), so the laptop needs no driver: tested with a Pico W on CircuitPython 10.3.2 playing a browser piano page.
+
+  Links: Digital systems › Sound as numbers (recordings store the wave as samples). MIDI against a recording is like a vector shape against a bitmap: instructions versus every pixel.
+
+  Simplification: a note on with velocity 0 also means note off; the board shows it as one. Channel 1 is sent as 0 in the code (out_channel=0) and shown as 1, as music apps do.
+running:
+  - "Predict: most pick the recording. Ask what would happen if the laptop chose a trumpet sound instead."
+  - "Try: have students read the numbers aloud: 144 60 100, then 128 60 0."
+  - "On your Pico: if nothing arrives, check adafruit_midi is in lib and the serial monitor shows no error."
+stuck:
+  - see: "The note never stops on the board."
+    ask: "Which note does the note off name?"
+    fix: "The same number as the note on."
+  - see: "The board shows no instrument after Connect."
+    ask: "Is the browser Chrome or Edge, and did it ask to use MIDI devices?"
+    fix: "Allow MIDI in the address bar's site settings, unplug and replug the Pico, then Connect."
+  - see: "ImportError: no module named adafruit_midi."
+    ask: "What is in the lib folder?"
+    fix: "Copy the adafruit_midi folder (from the bundle matching the CircuitPython version) into lib."
+stretch: "Make the button send velocity 30 for a soft note and 127 for a loud one, depending on a second button. Does the board's sound change?"
+support: "A strip of piano keys numbered from 60 to 72, to count along."
+leads: |
+  Next: Sixteen keys on eight wires (the keypad), then Keys to notes (scales and the sharp lever).
+
+  Digital systems › Sound as numbers, for recordings as samples.
+exit:
+  q: "What does the MIDI message 144 67 100 mean, and what stops it?"
+  a: "Note on, note 67 (G above middle C), velocity 100. A note off for the same note: 128 67 0."
+explain: |
+  **MIDI** sends **instructions**, not sound: **note on**, which note, how hard (**velocity**), and later **note off**. Whatever receives them makes the sound, so the same instrument can play a piano app or a drum kit. Notes are numbered one per key: **middle C is 60**, the next key is 61, and **an octave is 12** (72 is the next C). Every note on needs a note off for the same note, or it keeps sounding.
+sources:
+  - { title: "Adafruit CircuitPython MIDI library (adafruit_midi)", url: "https://docs.circuitpython.org/projects/midi/en/latest/", checked: 2026-12-10 }
+  - { title: "CircuitPython usb_midi documentation", url: "https://docs.circuitpython.org/en/latest/shared-bindings/usb_midi/", checked: 2026-12-10 }

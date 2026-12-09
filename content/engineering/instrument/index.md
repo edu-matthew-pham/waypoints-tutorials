@@ -1,0 +1,10 @@
+---
+title: Build an instrument
+summary: "Build a digital musical instrument on a Raspberry Pi Pico. Buttons and a joystick become notes and expression, sent over USB as MIDI, the standard language of music apps, so the same instrument plays the lesson board, GarageBand, MuseScore or a browser studio. Each idea is tried on the board first (with a pretend Pico if you have no kit), then built on a real Pico in CircuitPython. Ends with an instrument designed for a particular player."
+tagline: "Turn buttons and a joystick into an instrument."
+order: 6
+years: "9-10"
+keywords: [MIDI, Raspberry Pi Pico, CircuitPython, music, synth, instrument, GarageBand]
+units:
+  - { id: start, title: Getting started, summary: "The Pico and CircuitPython, a button on a pin, and notes as numbers." }
+---

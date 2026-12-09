@@ -1,0 +1,11 @@
+# Boards for "Notes are numbers": the midi board (playground-board/widgets/midi.js).
+
+# region: try
+widget: midi
+tools: sound, pretend
+# endregion
+
+# region: pico
+widget: midi
+tools: sound
+# endregion

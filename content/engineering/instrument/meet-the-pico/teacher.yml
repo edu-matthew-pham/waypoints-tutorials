@@ -1,0 +1,43 @@
+summary: Students meet the Raspberry Pi Pico and CircuitPython. They predict what saving code.py does, match the parts (CIRCUITPY, code.py, lib, serial monitor), find an indentation slip, order a blink program, and get hello back from a real Pico.
+time: 40
+timing: "Predict 3 min · Worked example 8 min · Order 5 min · On your Pico 15 min · Practise and Make 9 min"
+goals:
+  - I can put a program on a Pico by saving code.py.
+  - I can read what my program prints in the serial monitor.
+  - "I can name the parts of a Pico program: imports, set-up, then a loop."
+struggle: "The first setup is the hard part, not the code: installing CircuitPython and finding the serial monitor. Get every Pico saying hello before moving on, and pair students who finish with those who are stuck."
+before: |
+  Kit per student or pair: a Raspberry Pi Pico (H or WH, with headers; the W versions work the same here) and a USB cable that carries data (some only charge). CircuitPython for the Pico from circuitpython.org (the board page for Pico, Pico W, Pico 2 or Pico 2 W; pick the matching one). Install once per Pico: hold BOOTSEL while plugging in, copy the .uf2 onto the RPI-RP2 drive, and the Pico comes back as CIRCUITPY. Doing this before the lesson saves 10 minutes.
+
+  An editor with a serial monitor: Thonny (choose the CircuitPython interpreter), Mu, or the browser editor at code.circuitpython.org (Chrome or Edge). VS Code with a serial monitor extension works for confident students. Check school laptops allow the drive to mount and the editor to install.
+
+  No kit? Every page check works without a Pico; the "On your Pico" steps are optional, and later lessons have a pretend Pico on the board.
+running:
+  - "Predict: most expect a Run button. Saving is running."
+  - "Worked example: show the CIRCUITPY drive and the lib folder on the projector."
+  - "On your Pico: if hello doesn't appear, check the serial monitor is connected to the right port, then the cable."
+stuck:
+  - see: "The Pico doesn't show up as CIRCUITPY."
+    ask: "Does it show up as RPI-RP2 when you hold BOOTSEL?"
+    fix: "CircuitPython isn't installed yet: copy the .uf2 onto RPI-RP2. If neither appears, try another cable (charge-only cables carry no data)."
+  - see: "IndentationError in the serial monitor."
+    ask: "Which lines should repeat?"
+    fix: "Indent them by 4 spaces under while True:."
+  - see: "The serial monitor is blank."
+    ask: "Is it connected to the Pico's port?"
+    fix: "Pick the Pico's port (or click Connect in the browser editor), then save code.py again."
+stretch: "Print a counter that goes up each second (count = count + 1). What happens to it when you save?"
+support: "A card with the three steps: save code.py on CIRCUITPY, look in the serial monitor, read the error's line number."
+leads: |
+  Next: A button is a pin and GND.
+
+  Code: the Python pathway uses the same while loops and indentation.
+exit:
+  q: "How do you run a program on a Pico with CircuitPython, and where does print's text appear?"
+  a: "Save it as code.py on the CIRCUITPY drive; it runs at once. print's text appears in the serial monitor on the laptop."
+explain: |
+  A **Raspberry Pi Pico** with **CircuitPython** shows up on your laptop as a drive called **CIRCUITPY**. The program is the file **code.py**: each time you save it, the Pico restarts and runs it. `print` sends text back along the USB cable to a **serial monitor**. Programs repeat inside `while True:`, with the repeated lines indented.
+sources:
+  - { title: "CircuitPython: downloads for the Raspberry Pi Pico boards", url: "https://circuitpython.org/board/raspberry_pi_pico/", checked: 2026-12-10 }
+  - { title: "Adafruit: Getting started with Raspberry Pi Pico and CircuitPython (link)", url: "https://learn.adafruit.com/getting-started-with-raspberry-pi-pico-circuitpython", checked: 2026-12-10 }
+  - { title: "CircuitPython browser editor (code.circuitpython.org)", url: "https://code.circuitpython.org/", checked: 2026-12-10 }
