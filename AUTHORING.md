@@ -1479,6 +1479,25 @@ Vary, Practise, Make).
     that sends the line happy; any number), `text: on` (a box to send any line). Values: `n_lines`, `n_sent`,
     `n_names`, and per value `in_`, `min_`, `max_`, `n_<name>`; per word sent `sent_<word>`. The connection is shared
     by all of a board's widgets (`B.serial` in `core.js`) and survives a task's new setup.
+  - `widget: midi` (a MIDI instrument on USB, first for Engineering › Build an instrument, 10 Dec 2026): **Connect an
+    instrument** (Web MIDI: Chrome or Edge, not Safari; every input on the computer is heard, one plugged in later
+    joins, and the connection survives a task's new setup), then a keyboard that lights the keys held (a dot on keys
+    played), pitch bend and mod wheel meters, and each message in words beside its numbers (`Note on: 60 (C4),
+    velocity 100 on channel 1 [144 60 100]`). Built for a Pico running CircuitPython's `usb_midi`; any USB MIDI
+    keyboard works. `tools: sound, record, pretend` switches parts on (default none): `sound` plays what arrives (a
+    plain synth; `wave: sine | triangle | square | sawtooth`, `bend: 2` semitones), `record` adds Record, Play back,
+    **Download MIDI** (a `.mid` for GarageBand, MuseScore, BandLab…) and, with sound, **Download sound** (`.webm`),
+    `pretend` adds a pretend instrument that sends the same messages (no hardware; the student's code does not run):
+    `pretend: pico` (default; 8 buttons on GP2–GP9, keys A to K, a joystick: X bends, Y adds vibrato, Stick press
+    holds a sharp), `notes: 60 62 64…` for its buttons. Pretend instruments are data (`PROFILES` in `midi.js`), so
+    another board is another entry. `keys: 48-72` or `C3-C5` (the keyboard drawn). Values (every name has an
+    underscore or is one word): `connected`, `n_inputs`, `n_msgs`, `n_device` (from a real instrument), `n_pretend`,
+    `n_on`, `n_off`, `n_notes` (different notes), `last_note`, `last_vel`, `low_note`, `high_note`, `held`,
+    `note_<n>`, `n_bend`, `bend`, `max_bend`, `min_bend` (−1 to 1), `n_cc`, `cc_<n>`, `max_cc_<n>`, `ch`,
+    `n_channels`, `ch_<c>`, `rec`, `rec_notes`, `rec_secs`, `n_playback`, `n_saved`. Examples: `"n_device >= 1 and
+    note_60 >= 1"`, `"max_bend > 0.5 and min_bend < -0.5"`, `"max_cc_1 >= 100"`, `"rec_notes >= 10 and rec_secs >=
+    20"`. Hardware checks should also accept `n_pretend` where a class has no kit. Test: `node experiments/midi-smoke.mjs`
+    (a pretend Web MIDI input stands in for the Pico).
   - `widget: cell`: `show: animal, plant` (cell types side by side: animal, plant, bacterium, yeast, redblood, nerve,
     muscle, roothair, sperm, egg, pollen), or one tissue (`leaf`, `heart`), or `zoom`. Students click a part to see
     its name, what it does and where it is found; `find: nucleus, membrane, cytoplasm` limits which parts count (ids:
