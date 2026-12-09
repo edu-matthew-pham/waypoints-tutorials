@@ -9,3 +9,8 @@ tools: sound, pretend
 widget: midi
 tools: sound
 # endregion
+
+# region: explain
+widget: midi
+tools: sound, pretend
+# endregion

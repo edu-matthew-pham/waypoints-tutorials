@@ -234,7 +234,7 @@ function buildLesson(lesson, parentTitle, course) {
   mkdirSync(dir, { recursive: true });
   // A lesson's own pictures (screenshots, photos) sit beside lesson.md and are linked by name: ![alt](event-sheet.png).
   // Not in source.json (text only), so Create's copy of the lesson shows the alt text instead.
-  for (const name of readdirSync(lesson.dir)) if (/\.(png|jpe?g|webp|gif|svg)$/i.test(name)) copyFileSync(join(lesson.dir, name), join(dir, name));
+  for (const name of readdirSync(lesson.dir)) if (/\.(png|jpe?g|webp|gif|svg|mp4|webm)$/i.test(name)) copyFileSync(join(lesson.dir, name), join(dir, name));
   writeFileSync(join(dir, 'source.json'), JSON.stringify(lessonSource(lesson))); // Make your own version (opens in Create)
   const pageHtml = (h) => (/^code\/(construct|apps\/)/.test(lesson.slug) ? highlightConstructPage(h) : h);   // Construct expressions coloured (tools/construct-highlight.mjs)
   writeFileSync(join(dir, 'index.html'), pageHtml(lessonPageHtml(lesson, {

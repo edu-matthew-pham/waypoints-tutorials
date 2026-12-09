@@ -484,6 +484,8 @@ export function parseLessonText(raw, slug = 'lesson') {
 }
 
 /** known (optional): { turtle: Set<snippet id>, html: Set<...> } to check `unlocks` ids against. */
+/** A step video kept in the lesson's own folder: a bare file name (no folders), .mp4 or .webm. */
+export const LOCAL_VIDEO = /^[\w-][\w.-]*\.(mp4|webm)$/i;
 export function validateLessonCore(lesson, read, known, shared = {}) {
   // Modules this lesson offers: a file next to lesson.md wins over a shared one in modules/.
   const errs = [];
@@ -805,10 +807,11 @@ export function validateLessonCore(lesson, read, known, shared = {}) {
       if (!pr || typeof pr !== 'object' || !str(pr.text)) err(where, 'prompt must be text, or { title, text }');
       else if (pr.title !== undefined && !str(String(pr.title))) err(where, 'prompt title must be text');
     }
-    // video: a video hosted elsewhere (a file URL, or a YouTube or Vimeo link), shown in the step.
+    // video: a video hosted elsewhere (a file URL, or a YouTube or Vimeo link), or a short .mp4/.webm beside lesson.md
+    // (site lessons; tools/lesson.mjs checks the file is there and small), shown in the step.
     if (c.video !== undefined) {
       const v = typeof c.video === 'string' ? { url: c.video } : c.video;
-      if (!v || typeof v !== 'object' || !/^https:\/\/\S+$/.test(String(v.url || ''))) err(where, 'video must be an https:// address, or { url, caption }');
+      if (!v || typeof v !== 'object' || !(/^https:\/\/\S+$/.test(String(v.url || '')) || LOCAL_VIDEO.test(String(v.url || '')))) err(where, 'video must be an https:// address, a .mp4 or .webm file beside lesson.md, or { url, caption }');
     }
     if (c.try !== undefined) {
       if (typeof c.try !== 'object' || Array.isArray(c.try)) err(where, 'try must be a mapping: { starter: file#region, height: 460 }');

@@ -4,6 +4,27 @@ unit: start
 title: Notes are numbers
 summary: "MIDI does not send sound. It sends short instructions as numbers: note on, which note (60 is middle C), how hard; later, note off. Whatever receives them (the board, GarageBand, a browser synth) makes the sound. Up 1 is the next key, up 12 is the same note an octave higher."
 language: maths
+voice: { name: af_heart, speed: 1.1 }
+app:
+  command: node "$REPO_ROOT/tools/serve.mjs" "$REPO_ROOT/dist/_playground-board" 8601
+  url: http://127.0.0.1:8601/index.html
+  readySelector: ".mdwrap"
+  layout: full
+explainClip:
+  query: { code: "@board.yml#explain", fresh: 1, id: explain }
+  caption: "Every note is a number"
+  say: "MIDI sends numbers, not sound."
+  clip:
+    - caption: { text: "Press a button: the board shows the message the Pico would send. Note on, 60, velocity 100.", say: "Each press sends a note on with a number. Middle C is sixty." }
+    - click: { selector: ".mdbtns [data-k='0']" }
+    - wait: 1200
+    - caption: { text: "Up one button is up the scale: 64 is E.", say: "A higher note is a bigger number." }
+    - click: { selector: ".mdbtns [data-k='2']" }
+    - wait: 1200
+    - caption: { text: "72 is C again, one octave up: 60 + 12.", say: "An octave is twelve. Every press also sends a note off." }
+    - click: { selector: ".mdbtns [data-k='7']" }
+    - wait: 1200
+    - expect: { selector: ".mdlog", contains: "Note on: 72" }
 hook: "Your Pico can't make much sound by itself, but every music app on your laptop can. Teach the Pico to speak MIDI, the language music gear has used since 1983, and any of them will play your instrument."
 ---
 A recording of music stores the **sound**: thousands of numbers a second describing the wave (as in *Sound as numbers*). **MIDI** stores **instructions** instead, like sheet music for a computer:

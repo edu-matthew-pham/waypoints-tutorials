@@ -778,8 +778,10 @@ function linksHtml(cl) {
 export function videoHtml(v) {
   if (!v) return '';
   const o = typeof v === 'string' ? { url: v } : v, url = String(o.url || '');
-  if (!/^https:\/\//.test(url)) return '';
   const cap = o.caption ? `<figcaption>${esc(String(o.caption))}</figcaption>` : '';
+  // A short clip beside lesson.md (copied next to the page): muted, so it can loop quietly; the controls unmute it.
+  if (/^[\w-][\w.-]*\.(mp4|webm)$/i.test(url)) return `<figure class="clip extvid"><video controls muted playsinline preload="metadata" src="${esc(url)}"></video>${cap}</figure>`;
+  if (!/^https:\/\//.test(url)) return '';
   const yt = url.match(/^https:\/\/(?:www\.)?(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/), vm = url.match(/^https:\/\/(?:www\.)?vimeo\.com\/(\d+)/);
   const frame = (src) => `<figure class="clip extvid"><div class="vframe"><iframe src="${esc(src)}" title="${esc(String(o.caption || 'Video'))}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>${cap}</figure>`;
   if (yt) return frame(`https://www.youtube-nocookie.com/embed/${yt[1]}`);

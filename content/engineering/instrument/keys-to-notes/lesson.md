@@ -4,6 +4,31 @@ unit: play
 title: Keys to notes
 summary: "A list turns key numbers into notes. A scale is a list of steps up from the starting note (C major: 0, 2, 4, 5, 7, 9, 11, 12…), and the key you play in is a number added to every step, so changing one number moves the whole instrument up or down. A sharp lever adds 1 to a note while it is held, as a harpist's lever does."
 language: maths
+voice: { name: af_heart, speed: 1.1 }
+app:
+  command: node "$REPO_ROOT/tools/serve.mjs" "$REPO_ROOT/dist/_playground-board" 8603
+  url: http://127.0.0.1:8603/index.html
+  readySelector: ".mdwrap"
+  layout: full
+explainClip:
+  query: { code: "@board.yml#explain", fresh: 1, id: explain }
+  caption: "A list makes the scale"
+  say: "One list turns keys into a scale."
+  clip:
+    - caption: { text: "Keys 0, 1, 2 play 60, 62, 64: KEY + SCALE[k]. No black keys.", say: "Each key looks up its step in the list." }
+    - click: { selector: ".mdbtns [data-k='0']" }
+    - wait: 1200
+    - click: { selector: ".mdbtns [data-k='1']" }
+    - wait: 1200
+    - click: { selector: ".mdbtns [data-k='2']" }
+    - wait: 1200
+    - caption: { text: "Hold the lever: the next key plays one higher.", say: "The lever adds one." }
+    - click: "Hold the lever"
+    - wait: 1200
+    - caption: { text: "Key 3 is 65 in the list, so with the lever it plays 66, F sharp.", say: "Sixty-five plus one is sixty-six." }
+    - click: { selector: ".mdbtns [data-k='3']" }
+    - wait: 1200
+    - expect: { selector: ".mdlog", contains: "Note on: 66" }
 hook: "Notes 60 to 75 in a row include every black key, so most tunes need awkward jumps. Real instruments are laid out for music: a harp has only the notes of one scale, and a lever when it needs another. Do the same with one list and one number."
 ---
 Lesson 4 played note `60 + key_number`: every key on a piano, black ones included. Most tunes use only the seven notes of a **scale**. A list in the code can say which ones:

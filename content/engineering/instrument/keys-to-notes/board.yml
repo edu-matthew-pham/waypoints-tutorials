@@ -13,3 +13,12 @@ notes: 60 62 64 65 67 69 71 72 74 76 77 79 81 83 84 86
 widget: midi
 tools: sound
 # endregion
+
+# region: explain
+widget: midi
+tools: sound, pretend
+pretend: keypad
+keys: C4-E6
+notes: 60 62 64 65 67 69 71 72 74 76 77 79 81 83 84 86
+demo: lever
+# endregion

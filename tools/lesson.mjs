@@ -10,7 +10,7 @@ import YAML from 'yaml';
 import { createRequire } from 'node:module';
 import { expandContext } from './context-core.mjs';
 import { loadRefreshers } from './refreshers.mjs';
-import { snippetFrom, extractInlineCode, parseLessonText, validateLessonCore, snippetId, FEATURES, setSqlRunner, setAppBuilderText } from './lesson-core.mjs';
+import { snippetFrom, extractInlineCode, parseLessonText, validateLessonCore, LOCAL_VIDEO, snippetId, FEATURES, setSqlRunner, setAppBuilderText } from './lesson-core.mjs';
 import { sheetText } from '../playground-appbuilder/sheet-text.mjs';
 setAppBuilderText((src) => sheetText(JSON.parse(src)));
 
@@ -124,5 +124,14 @@ export function validateLesson(lesson) {
   const known = Object.fromEntries(Object.entries(files).map(([k, d]) => [k, new Set(d.groups.flatMap((g) => g.items.map((i) => snippetId(i.label))))]));
   known.refreshers = getRefreshers().blocks;
   if (known.turtle) for (const f of FEATURES) known.turtle.add(f.id);
-  return validateLessonCore(lesson, readIn(lesson.dir), known, loadSharedModules());
+  const errs = validateLessonCore(lesson, readIn(lesson.dir), known, loadSharedModules());
+  // Step videos kept beside lesson.md: the file must be there and small (they ship with the site).
+  for (const s of lesson.steps) {
+    const v = s.config && s.config.video, url = v && String(typeof v === 'string' ? v : v.url || '');
+    if (!url || !LOCAL_VIDEO.test(url)) continue;
+    const p = join(lesson.dir, url);
+    if (!existsSync(p)) errs.push(`${lesson.slug} › ${s.id} "${s.title}": video ${url} not found beside lesson.md`);
+    else if (statSync(p).size > 5 * 1024 * 1024) errs.push(`${lesson.slug} › ${s.id} "${s.title}": video ${url} is ${(statSync(p).size / 1048576).toFixed(1)} MB; keep step videos under 5 MB (shorter, smaller, or host it elsewhere)`);
+  }
+  return errs;
 }

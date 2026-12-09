@@ -1492,7 +1492,11 @@ Vary, Practise, Make).
     holds a sharp) or `pretend: keypad` (a 4×4 keypad, rows GP2–GP5, columns GP6–GP9, keys numbered 0 to 15 row by
     row as CircuitPython's `keypad.KeyMatrix` does, computer keys 1234 / QWER / ASDF / ZXCV, notes 60 to 75 by
     default; and the joystick), `notes: 60 62 64…` for its buttons, `channel: choose` (a menu to send the pretend instrument's messages on
-    channels 1 to 16; default 1). The course playground (`engineering/instrument/playground/`) is this board with
+    channels 1 to 16; default 1), `demo: stick, lever, channel` (for clips, which can only click: buttons that play
+    a move no click can make: **Move the stick sideways** and **Move the stick up and down** sweep and return,
+    **Hold the lever** toggles the sharp, **Channel 10** and **Channel 1** set the channel, with `channel: choose`;
+    needs `pretend`; used by the course's explain clips, never in a student setup). Each pretend key carries
+    `data-k` (its number from 0), so a clip clicks `{ selector: ".mdbtns [data-k='5']" }`. The course playground (`engineering/instrument/playground/`) is this board with
     everything on. Pretend instruments are data (`PROFILES` in `midi.js`), so
     another board is another entry. `keys: 48-72` or `C3-C5` (the keyboard drawn). Values (every name has an
     underscore or is one word): `connected`, `n_inputs`, `n_msgs`, `n_device` (from a real instrument), `n_pretend`,
@@ -1856,7 +1860,7 @@ revising one idea, beside practical work, never instead of it. One tutorial per 
   the compare box shows the prediction), `investigate` = **Explain**, `practise` = **Practise** (when the node's response
   mode is consolidation), `modify` = **Elaborate**, `info` = **Evaluate** (a `reflect` check and a revision summary).
 - **`prompt:`** (step field; the Learning with AI courses): a copyable AI prompt card, text or `{ title, text }`. The page adds a Copy button and "Use an AI tool your school allows, and only if your teacher says you can". Keep the lesson doable without it (put it on an optional step), one prompt per step, and ask students to check the reply with the habit the lesson practised. General lessons keep coach prompts on recap pages only.
-- **`video:`** (step field): a video hosted elsewhere, an `https://` address or `{ url, caption }`. YouTube and Vimeo links become a privacy-friendly embed, `.mp4`/`.webm` files a player, anything else a link. For teacher-made lessons (Create's student links); site lessons use recorded clips.
+- **`video:`** (step field): a video hosted elsewhere, an `https://` address or `{ url, caption }`. YouTube and Vimeo links become a privacy-friendly embed, `.mp4`/`.webm` files a player, anything else a link. For teacher-made lessons (Create's student links); site lessons use recorded clips. Site lessons may also name a short `.mp4` or `.webm` kept beside `lesson.md` (a bare file name, such as `video: { url: pico-middle-c.mp4, caption: "…" }`, 10 Dec 2026): it is copied next to the page and shown muted with controls. Validate fails if the file is missing or over 5 MB. Use it for real hardware filmed on a phone, which a recorded clip can't show; keep it short (about 10 s), muted unless the sound is the point.
 - **Width tiers** (any lesson, not only science): `tier: typical` or `tier: wider` on a step marks extra contexts beyond
   the minimum path. The page shows a Minimum / Typical / Wider control; `?width=` in the link sets the floor (a
   teacher's choice), students can widen but not narrow, and the default is typical. Tiered steps' checks are not

@@ -4,6 +4,27 @@ unit: play
 title: Sixteen keys on eight wires
 summary: "A 4×4 keypad has 16 keys but only 8 wires: 4 rows and 4 columns. Pressing a key joins its row to its column, and the Pico finds it by checking one row at a time. CircuitPython's keypad module does the checking and numbers the keys 0 to 15, row by row: key = row × 4 + column, counting from 0."
 language: maths
+voice: { name: af_heart, speed: 1.1 }
+app:
+  command: node "$REPO_ROOT/tools/serve.mjs" "$REPO_ROOT/dist/_playground-board" 8602
+  url: http://127.0.0.1:8602/index.html
+  readySelector: ".mdwrap"
+  layout: full
+explainClip:
+  query: { code: "@board.yml#explain", fresh: 1, id: explain }
+  caption: "Key = row × 4 + column"
+  say: "Sixteen keys, eight wires."
+  clip:
+    - caption: { text: "Top row, first key: key 0. Here it plays 60.", say: "The keypad numbers its keys from zero, row by row." }
+    - click: { selector: ".mdbtns [data-k='0']" }
+    - wait: 1200
+    - caption: { text: "Row 1, column 1 (counting from 0): 1 × 4 + 1 = key 5, so 65.", say: "Row times four, plus column. Key five." }
+    - click: { selector: ".mdbtns [data-k='5']" }
+    - wait: 1200
+    - caption: { text: "Bottom right: 3 × 4 + 3 = key 15, so 75.", say: "The last key is fifteen." }
+    - click: { selector: ".mdbtns [data-k='15']" }
+    - wait: 1200
+    - expect: { selector: ".mdlog", contains: "Note on: 75" }
 hook: "Sixteen buttons, one pin each, would use most of the Pico's pins and a tangle of wires. A keypad does it with eight. How can eight wires tell sixteen keys apart?"
 ---
 Inside a **4×4 keypad**, four wires run across (the **rows**) and four run down (the **columns**). Each key sits where a row crosses a column. Pressing it joins that row to that column.

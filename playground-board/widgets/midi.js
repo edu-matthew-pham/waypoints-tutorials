@@ -15,6 +15,10 @@
 //   wave: triangle         sine | triangle | square | sawtooth (sound)
 //   bend: 2                pitch bend range in semitones (default 2, the usual MIDI range)
 //   channel: choose        the pretend instrument gets a menu of channels 1 to 16 (default: it sends on channel 1)
+//   demo: stick, lever, channel    for clips (the recorder can only click): buttons that play a move a clip can't make by
+//                          hand. stick: "Move the stick sideways" and "Move the stick up and down" (a smooth sweep and
+//                          back); lever: "Hold the lever" (a toggle, so the next key plays one higher); channel:
+//                          "Channel 10" and "Channel 1" (needs channel: choose). Needs tools: pretend.
 // Input: Web MIDI (Chrome or Edge; not Safari). Every input on the computer is heard, and one plugged in later joins.
 // The connection is kept when a task loads a new setup.
 // state: { scope: { vars } } (every name has an underscore or is one word):
@@ -126,6 +130,10 @@
     if (['sine', 'triangle', 'square', 'sawtooth'].indexOf(s.wave) < 0) throw new Error('wave: use sine, triangle, square or sawtooth.');
     s.chooseChannel = String(s.channel || '').toLowerCase() === 'choose';
     if (s.channel !== undefined && !s.chooseChannel) throw new Error('channel: write "channel: choose" to let students pick the pretend instrument\'s channel.');
+    s.demo = list(s.demo);
+    s.demo.forEach(function (t) { if (['stick', 'lever', 'channel'].indexOf(t) < 0) throw new Error('demo: use stick, lever or channel (got "' + t + '").'); });
+    if (s.demo.length && !s.has('pretend')) throw new Error('demo: needs tools: pretend.');
+    if (s.demo.indexOf('channel') >= 0 && !s.chooseChannel) throw new Error('demo: channel needs channel: choose.');
     s.range = s.bend === undefined ? 2 : Number(s.bend);
     if (!(s.range >= 1 && s.range <= 24)) throw new Error('bend: semitones from 1 to 24.');
   }
@@ -327,7 +335,7 @@
     var btns = h('div', 'mdbtns' + (p.cols ? ' mdgrid' : ''));
     if (p.cols) btns.style.gridTemplateColumns = 'repeat(' + p.cols.length + ', auto)';
     spec.pnotes.forEach(function (n, i) {
-      var pb = spec.pbuttons[i], b = h('button', '', noteName(n)); b.type = 'button'; b.appendChild(h('small', '', pb.small));
+      var pb = spec.pbuttons[i], b = h('button', '', noteName(n)); b.type = 'button'; b.dataset.k = i; b.appendChild(h('small', '', pb.small));
       b.title = pb.title + ': note ' + n + (p.keyboard ? ' (computer key ' + p.keyboard[i].toUpperCase() + ')' : '');
       var down = function (e) { if (e) e.preventDefault(); if (b.dataset.n) return; wake(); var m = n + (st.sharp ? 1 : 0); b.dataset.n = m; b.classList.add('down'); message([0x90 | st.pch, m, 100], 'pretend'); };
       var up = function () { if (!b.dataset.n) return; var m = Number(b.dataset.n); delete b.dataset.n; b.classList.remove('down'); message([0x80 | st.pch, m, 0], 'pretend'); };
@@ -365,6 +373,7 @@
     var sharp = h('button', 'mdsharp', 'Stick press'); sharp.type = 'button';
     sharp.title = 'Press the stick (' + p.stick.press + '): hold it, then a button plays one note higher (a sharp)';
     var sdown = function (e) { if (e) e.preventDefault(); st.sharp = true; sharp.classList.add('down'); };
+    ui.move = move; ui.sharp = sharp;
     var sup = function () { st.sharp = false; sharp.classList.remove('down'); };
     sharp.addEventListener('pointerdown', function (e) { try { sharp.setPointerCapture(e.pointerId); } catch (x) { /* synthetic events */ } sdown(e); });
     sharp.addEventListener('pointerup', sup); sharp.addEventListener('pointercancel', sup);
@@ -375,9 +384,40 @@
       var cl = h('label', 'mdhint', 'Sends on channel '), sel = h('select', '');
       for (var c = 1; c <= 16; c++) { var o = h('option', '', String(c)); o.value = c - 1; if (c - 1 === st.pch) o.selected = true; sel.appendChild(o); }
       sel.addEventListener('change', function () { st.pch = Number(sel.value); });
-      cl.appendChild(sel); box.appendChild(cl);
+      cl.appendChild(sel); box.appendChild(cl); ui.sel = sel;
     }
+    if (spec.demo.length) box.appendChild(demoRow());
     return box;
+  }
+
+  /** Demo moves for clips: the recorder can click but not drag, hold or choose from a menu. */
+  function demoRow() {
+    var row = h('div', 'mdbtns mddemo'); row.setAttribute('aria-label', 'Demo moves');
+    function add(label, f) { var b = h('button', '', label); b.type = 'button'; b.addEventListener('click', function () { wake(); f(b); }); row.appendChild(b); }
+    function sweep(fx, fy) {
+      if (st.sweeping) return; st.sweeping = true;
+      var t0 = performance.now(), T = 2600;
+      (function step() {
+        if (!st || !st.sweeping) return;
+        var t = Math.min(1, (performance.now() - t0) / T), a = Math.sin(Math.PI * t);
+        ui.move(fx * a, fy * a);
+        if (t < 1) requestAnimationFrame(step); else { ui.move(0, 0); st.sweeping = false; }
+      })();
+    }
+    if (spec.demo.indexOf('stick') >= 0) {
+      add('Move the stick sideways', function () { sweep(1, 0); });
+      add('Move the stick up and down', function () { sweep(0, -1); });
+    }
+    if (spec.demo.indexOf('lever') >= 0) {
+      add('Hold the lever', function (b) {
+        st.sharp = !st.sharp; ui.sharp.classList.toggle('down', st.sharp);
+        b.textContent = st.sharp ? 'Let go of the lever' : 'Hold the lever';
+      });
+    }
+    if (spec.demo.indexOf('channel') >= 0) {
+      [10, 1].forEach(function (c) { add('Channel ' + c, function () { st.pch = c - 1; if (ui.sel) ui.sel.value = String(c - 1); }); });
+    }
+    return row;
   }
 
   function paint() {
@@ -458,6 +498,6 @@
       if (!B.midiKeys) { B.midiKeys = true; document.addEventListener('keydown', keys); document.addEventListener('keyup', keys); }
       paint(); report();
     },
-    redraw: function () { if (st) paint(); },
+    redraw: function () { if (st && !st.sweeping) paint(); },
   });
 })(WPB);

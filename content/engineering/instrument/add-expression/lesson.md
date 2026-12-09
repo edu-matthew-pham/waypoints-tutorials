@@ -4,6 +4,24 @@ unit: play
 title: Add expression
 summary: "Keys are on or off. Expression needs a control that can be anywhere in between: a joystick is two knobs, read as numbers from 0 to 65535. Sideways becomes pitch bend (0 to 16383, middle 8192), up and down becomes the mod wheel (control 1, 0 to 127). A dead zone ignores the wobble near the middle, and the program sends only when a value changes."
 language: maths
+voice: { name: af_heart, speed: 1.1 }
+app:
+  command: node "$REPO_ROOT/tools/serve.mjs" "$REPO_ROOT/dist/_playground-board" 8604
+  url: http://127.0.0.1:8604/index.html
+  readySelector: ".mdwrap"
+  layout: full
+explainClip:
+  query: { code: "@board.yml#explain", fresh: 1, id: explain }
+  caption: "Moving, not just on and off"
+  say: "A joystick is two knobs."
+  clip:
+    - caption: { text: "Sideways is pitch bend: from 8192 in the middle up towards 16383, then back.", say: "Sideways bends the pitch, and back to the middle." }
+    - click: "Move the stick sideways"
+    - wait: 3200
+    - caption: { text: "Up and down is control 1, the mod wheel: 0 up to 127 and back.", say: "Up and down is the mod wheel." }
+    - click: "Move the stick up and down"
+    - wait: 3200
+    - expect: { selector: ".mdlog", contains: "Control 1 (mod wheel)" }
 hook: "A violinist slides between notes and makes them shimmer; a keyboard player reaches for the bend and mod wheels beside the keys. Your keypad can only start and stop notes. Give it something to move."
 ---
 A key is **discrete**: it is up or down, nothing in between. A joystick is **continuous**: it can be anywhere in its range. Inside it are two **knobs** (potentiometers), one for each direction. The Pico reads each one on an **analog pin** as a number from **0** to **65535**, about 32768 in the middle.

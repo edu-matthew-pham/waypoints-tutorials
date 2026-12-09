@@ -5,6 +5,27 @@ optional: true
 title: Jam together
 summary: "MIDI has 16 channels, so one cable (or one laptop) can carry 16 instruments and keep them apart. Give each instrument its own channel (out_channel in the code, counting from 0), plug them into one laptop through a USB hub, and the board or a music app can play, record and mute each one. Channel 10 is drums."
 language: maths
+voice: { name: af_heart, speed: 1.1 }
+app:
+  command: node "$REPO_ROOT/tools/serve.mjs" "$REPO_ROOT/dist/_playground-board" 8605
+  url: http://127.0.0.1:8605/index.html
+  readySelector: ".mdwrap"
+  layout: full
+explainClip:
+  query: { code: "@board.yml#explain", fresh: 1, id: explain }
+  caption: "One channel per instrument"
+  say: "Sixteen channels share one cable."
+  clip:
+    - caption: { text: "This instrument sends on channel 1.", say: "Every message says its channel." }
+    - click: { selector: ".mdbtns [data-k='0']" }
+    - wait: 1200
+    - caption: { text: "Switch it to channel 10, the drums channel, and play again.", say: "Channel ten is drums." }
+    - click: "Channel 10"
+    - wait: 1200
+    - caption: { text: "Same note, but now the message says channel 10. A music app keeps them apart.", say: "Now the app can tell the two players apart." }
+    - click: { selector: ".mdbtns [data-k='0']" }
+    - wait: 1200
+    - expect: { selector: ".mdlog", contains: "on channel 10" }
 hook: "Every instrument in the class plays MIDI. Plug them into one laptop and you have a band. But if everyone sends on the same channel, the music app can't tell who played what."
 ---
 A MIDI message says which **channel** it is on, from **1 to 16**: the low part of its first number (144 is note on, channel 1; 145 is note on, channel 2). A music app can give each channel its own sound, volume and mute button. By a long tradition, **channel 10 is drums**.
