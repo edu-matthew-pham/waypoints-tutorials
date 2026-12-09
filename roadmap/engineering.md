@@ -129,6 +129,50 @@ A niche but useful bridge between Code and Engineering: a part is described in t
 - **Open questions.** Does the school network allow WASM and large downloads on student logins? Is 3D printing available to print what students make, or does the output stay on screen? Does a code-as-CAD course belong under Engineering or under Code's extensions? (Suggested: Engineering, with a link from Code's pathway page.)
 - **Not done / not checked.** No tool has been tested here. Any claim about a browser build's size, speed or licence needs checking at its source before it goes in a lesson.
 
+## Proposed (10 Dec 2026, Matthew; outline agreed, not built): Build an instrument (Pico + USB MIDI)
+
+Matthew's 2027 Year 10 (Route B in the Project doc years-9-12-plan; detail in year-10-instrument-and-arm-idea). Two courses planned alongside, each standalone, either order: Matthew's class does the web course in T1 and this one in T2. Pico only for now, **designed so other boards can be added later** (like MakeCode's robot extension: one course, pick your hardware). Not tried with a class; the hardware POC is in progress.
+
+**1. A `midi` board widget (build first; both courses use it)**
+- Always: connect over Web MIDI, show notes and controls as they arrive, board checks on them ("press C: did note 60 arrive?", "move the stick: did pitch bend change?"). The micro:bit courses' `serial` widget is the precedent.
+- Parts switched on per lesson with `tools:`: `sound` (a plain synth), `record` (record, play back, download a `.mid` and an audio file), a pretend Pico (on-screen keys and joystick sending the same messages, so every lesson works without hardware; the student's code does not run).
+- One widget, not several: one connection code, simple lesson setup, clip hashes per widget.
+- Flexible by design: the board reads standard MIDI messages and the input source is a separate small part (serial for micro:bit or Arduino Uno can be added later); the pretend instrument's layout is a data file (a board profile), so another board is another file.
+- A standalone free-play page with the full board, outside any lesson.
+- Other music apps are optional, never required: the downloaded `.mid` opens in GarageBand, MuseScore (as notation), LMMS, BandLab, Soundtrap; Audacity edits the audio file (it does not record live MIDI or host VST instruments). Browser studios need student accounts (school approval, age rules; not checked), so the default is our board, which needs no account and sends nothing.
+
+**2. Build an instrument** (Engineering › Physical computing, Years 9–10, standalone)
+
+| # | Lesson | On the page | On the Pico (`tier: typical`) |
+|---|---|---|---|
+| 1 | Meet the Pico | predict what saving `code.py` does; match CircuitPython to what they know | install CircuitPython, print hello in the serial monitor |
+| 2 | A button is a pin and GND | predict True/False; find the mistake (3-pin module wired to 3V3) | one button prints True/False |
+| 3 | Notes are numbers | MIDI as instructions vs sound as samples (links Data representation › Sound as numbers, Shapes as numbers) | one button sends note 60; the board shows it arrive |
+| 4 | Sixteen keys on eight wires | rows × columns; predict the key from a row and column | 4×4 keypad sends 16 notes |
+| 5 | Keys to notes | scales as steps; key = add a number; the sharp lever | change the key, add the sharp lever |
+| 6 | Add expression | discrete vs continuous; why the stick needs a dead zone; "pretend to be a…" drum pad (drum channel), sustain pedal, mod wheel | joystick → pitch bend and vibrato, checked on the board |
+| 7 | Sound from the Pico (optional: needs an audio jack, e.g. the Maker Pi Pico base) | waveform and envelope | synthio through headphones |
+| 8 | Challenge: an instrument for a player | the brief (one discrete and one continuous input, a named player, "not just a row of keys") | own instrument; a 30-second performance recorded on the board |
+| 9 | Jam together (optional) | MIDI channels | several instruments on one board |
+
+Each lesson keeps the idea separate from the code: the idea explained once, the Pico code in its own block, so another board's code can sit beside it later.
+
+**3. Build a web synth** (Code › Web pathway, Years 9–10)
+1 A sound from a button (Web Audio), 2 Notes are numbers (note number → frequency), 3 Play it from the keyboard (note on and off), 4 Shape the sound (waveform, envelope), 5 Controls that move (vibrato, pitch bend sliders), 6 Hear a real instrument (optional: Web MIDI input, same code as the board), 7 Challenge: a synth for a player. Open: does it need the DOM course first, or a starter page?
+
+Shared refreshers (`data/refreshers/`) for "notes are numbers" and "waveform and envelope": whichever course comes second shows a recap, not a repeat lesson.
+
+**Simulators (three layers, real hardware is the main route)**: (1) the board's pretend Pico, in v1; (2) Wokwi to run the code with virtual wiring (the existing `arduino/pico` lesson already points there); its MIDI probably won't reach the board, so print notes there; (3) our own Pico simulator (student Python in the browser with a pretend `usb_midi`), only if the pilot shows (1) and (2) aren't enough. Tinkercad has no Pico, as far as we know.
+
+**Check before writing lessons (not checked yet)**
+- Wokwi: CircuitPython on the Pico, keypad and joystick parts, any MIDI out.
+- Web MIDI inside the sandboxed playground preview (may need `allow="midi"` on the iframe; else web lesson 6 runs as a downloaded page) and on the lesson board.
+- Matthew's Pico as a MIDI keyboard in GarageBand and a browser studio.
+- Web MIDI: Chrome and Edge, not Safari; an iPad would need a different route.
+- Free browser MIDI pages and studios: which work without an account.
+
+**Order:** the `midi` widget and free-play page, then Build an instrument, then Build a web synth. Whole-site publish (new widget and courses): ask Matthew first.
+
 ## Parked
 
 - 3D and animation (12 Oct): taken out of Engineering, which is about physical things designed to a brief. Parked for a later Digital Media / Design subject (with video, audio and UX if they come). Keep the computational framing when it returns: keyframes as data, tweening and easing as maths, frames per second, meshes as lists of points, Blender driven by its Python API, Autodesk as a nod. Builds on Digital systems › Shapes as numbers and Code › p5.js.
