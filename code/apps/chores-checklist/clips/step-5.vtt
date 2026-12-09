@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.175
+Go dark only if it's light
+
+2
+00:00:02.802 --> 00:00:06.777
+One click event, with nothing in it yet. It needs two branches.
+
+3
+00:00:07.829 --> 00:00:12.029
+In the ModeButton event, choose the three dots, then Add a sub-event.
+
+4
+00:00:14.740 --> 00:00:17.465
+The sub-event checks. Is Dark false?
+
+5
+00:00:35.636 --> 00:00:38.586
+Then the other two dark actions, as before.

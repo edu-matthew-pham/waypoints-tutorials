@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:01.875
+Remove the clicked row
+
+2
+00:00:02.526 --> 00:00:04.876
+When a row of SongTable is clicked.
+
+3
+00:00:10.563 --> 00:00:14.263
+Remove row ClickedIndex. The number of the clicked row.

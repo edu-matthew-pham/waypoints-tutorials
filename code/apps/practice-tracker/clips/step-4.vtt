@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:01.550
+Set the text
+
+2
+00:00:01.925 --> 00:00:05.550
+In the same event, set TotalText's text to show Minutes.
+
+3
+00:00:06.251 --> 00:00:11.026
+Words in quotes show as typed. Minutes in curly brackets puts in its value.
+
+4
+00:00:20.951 --> 00:00:24.676
+Now the screen changes, because the event sets the text.

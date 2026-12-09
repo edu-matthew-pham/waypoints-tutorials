@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.400
+A photo event that checks which chore
+
+2
+00:00:03.200 --> 00:00:06.200
+A new event. A photo is taken with Camera.
+
+3
+00:00:12.637 --> 00:00:16.687
+A sub-event for each chore. First, ForChore equals Bed.
+
+4
+00:00:24.186 --> 00:00:27.036
+Then BedPic shows the photo, and appears.
+
+5
+00:00:38.027 --> 00:00:40.377
+Then the same for Feed and Homework.

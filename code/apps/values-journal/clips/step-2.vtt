@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:01.700
+Remember the choice
+
+2
+00:00:02.476 --> 00:00:06.076
+A variable for the choice. Chosen, starting empty.
+
+3
+00:00:07.333 --> 00:00:10.833
+When CourageButton is clicked, set Chosen to Courage.
+
+4
+00:00:23.594 --> 00:00:26.644
+Then a second action. Go to screen Describe.

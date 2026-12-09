@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.175
+A function with a parameter
+
+2
+00:00:02.851 --> 00:00:06.826
+In the sidebar, under Functions, add a function. Name it Pick.
+
+3
+00:00:09.914 --> 00:00:14.564
+Plus Parameter. Call it value. It stands for whichever value is picked.
+
+4
+00:00:17.306 --> 00:00:21.706
+Now the actions the four events shared. Set Chosen, but to value.
+
+5
+00:00:28.519 --> 00:00:32.819
+Then Go to screen Describe. Each button will call Pick with its own value.
