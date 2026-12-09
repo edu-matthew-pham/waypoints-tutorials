@@ -7,11 +7,11 @@ goals:
   - I can use key events to send note on and note off.
 struggle: "Counting from 0 trips students up: row 2 is the third row. Keep the table on the board, and have them say the sum aloud (2 × 4 + 1)."
 before: |
-  Kit: a 4×4 membrane keypad (8-pin ribbon; cheap, about $3), the Pico, and 8 male–female jumper wires (the keypad's ribbon ends in a female socket on most models, so check). Take the lesson 2 button off GP2 first; the joystick (lesson 6) stays on GP26, GP27 and GP16.
+  Kit: a 4×4 keypad with 8 pins: either a button-matrix module (16 tactile buttons on a small board, pins labelled; about $3, and clickier, which suits an instrument) or a membrane keypad (flat, with a ribbon). Both are the same rows-and-columns matrix and work with the same code. Plus the Pico and 8 jumper wires (female–female for a module's header pins; male–female for most membrane ribbons, so check). Take the lesson 2 button off GP2 first; the joystick (lesson 6) stays on GP26, GP27 and GP16.
 
   Pin order varies between keypads. Most have rows on the first four pins, but run the key-finder program first: if key 0 isn't top left, swap the row and column lists in the code, or turn the connector round.
 
-  CircuitPython's keypad module is built in (no library to copy); it scans in the background and debounces for you. Membrane keypads have no diodes, so three keys held at the corners of a rectangle make a ghost fourth key.
+  CircuitPython's keypad module is built in (no library to copy); it scans in the background and debounces for you. Cheap keypads of both kinds have no diodes, so three keys held at the corners of a rectangle make a ghost fourth key.
 running:
   - "Predict: most say 16. Ask how many keys share each wire."
   - "Worked example: say the sums aloud, row first."

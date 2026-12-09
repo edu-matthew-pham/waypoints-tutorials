@@ -123,6 +123,8 @@ tasks:
 
 ### Wire the stick
 
+![Wiring: the keypad as before, plus the joystick: GND to pin 38, VCC to pin 36 (3V3, not 5V), VRy to pin 32 (GP27), VRx to pin 31 (GP26) and SW to pin 21 (GP16).](wiring-joystick.svg)
+
 The whole program: the scale program from lesson 5, with the stick added.
 
 ```python

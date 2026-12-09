@@ -119,6 +119,8 @@ tasks:
 
 ### Find the keys
 
+![Wiring: the keypad's 8 pins joined to the Pico's pins 4 to 7 (GP2 to GP5, the rows) and 9 to 12 (GP6 to GP9, the columns). Pin 8 is GND and is skipped.](wiring-keypad.svg)
+
 The key-finder program (prints each key's number):
 
 ```python
@@ -135,7 +137,7 @@ while True:
         print("key", event.key_number)
 ```
 
-If the numbers come out in the wrong order, the rows and columns are swapped (swap the two lists) or the connector is the other way round. Many keypads have rows on their first four pins, but not all.
+If the numbers come out in the wrong order, the rows and columns are swapped (swap the two lists) or the connector is the other way round. Button-matrix modules print the pin names on the board; many membrane keypads have rows on their first four pins, but not all.
 
 ### Play it
 
@@ -164,7 +166,7 @@ while True:
             midi.send(NoteOff(note, 0))
 ```
 
-No Pico? Wokwi has a 4×4 membrane keypad: wire it to the same pins and run the key-finder.
+No Pico? Wokwi has a 4×4 keypad: wire it to the same pins and run the key-finder.
 
 ## Practise: chords and ghosts
 

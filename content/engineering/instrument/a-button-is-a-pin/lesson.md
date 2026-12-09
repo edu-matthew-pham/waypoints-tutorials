@@ -115,6 +115,8 @@ insight: "Wiring and reading a real button checks the idea, and catches module-l
 check: { type: reflect, text: "I wired a button from GP2 to GND (no power wire), saved the first program, and saw True, then False while I held the button. Then I saved the pressed program and it printed pressed only while I held it. (No Pico? In Wokwi: a pushbutton from GP2 to GND on a CircuitPython Pico.)" }
 ```
 
+![Wiring: the Pico seen from above with the USB at the top. A button joined by two wires, one to pin 4 (GP2) and one to pin 3 (GND). No power wire.](wiring-button.svg)
+
 ## Practise: buttons in the wild
 
 ```step

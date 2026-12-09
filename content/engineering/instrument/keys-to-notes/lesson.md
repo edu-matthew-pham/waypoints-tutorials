@@ -116,6 +116,8 @@ tasks:
 
 ### Wire the lever
 
+![Wiring: the keypad as before, plus two wires from the joystick module: SW to pin 21 (GP16) and GND to pin 23.](wiring-lever.svg)
+
 The scale program:
 
 ```python

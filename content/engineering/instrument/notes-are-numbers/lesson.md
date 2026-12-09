@@ -118,6 +118,8 @@ tasks:
 
 ### Copy the library
 
+![Wiring: the button from lesson 2, joined to pin 4 (GP2) and pin 3 (GND).](wiring-button.svg)
+
 The one-note program, to save as code.py:
 
 ```python
