@@ -1,5 +1,5 @@
 # Tutorial mode: the grid lights the next key of a song, and moves on when it is pressed. Needs grid.py and a grid
-# with lights (KIND = "pimoroni"). Save as code.py to try it. Draft, 10 Dec 2026: not yet tried on a board.
+# with lights (KIND = "pimoroni"). Save as code.py to try it. Tried on a Pimoroni RGB Keypad Base, 11 Dec 2026 (lights only; it sends no notes yet).
 #   blue: press this key    green flash: right    red flash: wrong key, try again
 import time
 from grid import Grid

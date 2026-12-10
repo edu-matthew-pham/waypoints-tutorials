@@ -10,7 +10,7 @@
 #
 # The rest of a program (notes, scales, the lever, the stick) never needs to know which grid it is.
 # Draft for Engineering > Build an instrument, 10 Dec 2026: the matrix part follows lesson 4; the Pimoroni part
-# is written from Pimoroni's PMK documentation and is not yet tried on a board.
+# was tried on a Pico W on the RGB Keypad Base, 11 Dec 2026 (numbering and lights right).
 
 import board
 
