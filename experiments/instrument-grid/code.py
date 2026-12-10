@@ -3,7 +3,7 @@
 # Expect key 0 at the top left and key 15 at the bottom right, with the USB at the top.
 from grid import Grid
 
-KIND = "matrix"
+KIND = "pimoroni"
 
 keys = Grid(KIND)
 print("Grid ready:", KIND)
