@@ -35,7 +35,8 @@
     "check-options": "node tools/check-options.mjs",
     "check-refreshers": "node tools/check-refreshers.mjs",
     "cross-links": "node tools/cross-links.mjs",
-    "check-appbuilder": "node tools/check-appbuilder.mjs"
+    "check-appbuilder": "node tools/check-appbuilder.mjs",
+    "check-picosim": "node tools/check-picosim.mjs"
   },
   "engines": {
     "node": ">=20"

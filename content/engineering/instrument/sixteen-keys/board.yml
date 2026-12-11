@@ -18,3 +18,10 @@ tools: sound, pretend
 pretend: keypad
 keys: C4-C6
 # endregion
+
+# region: sim
+widget: midi
+tools: sound
+sim: keypad
+simcode: notes
+# endregion

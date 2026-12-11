@@ -133,10 +133,12 @@ tasks:
 stage: modify
 tier: typical
 insight: "A real keypad playing a scale, with the joystick's press as a lever, is the first version of an instrument someone could play a tune on."
-try: { playground: board, starter: "board.yml#pico", height: 520 }
+try: { playground: board, starter: "board.yml#pico", height: 820 }
 tasks:
   - check: { type: reflect, text: "I joined the joystick's SW pin to GP16 and its GND to GND (the other joystick wires can wait until lesson 6), saved the scale program, and played a C major scale on the keypad." }
   - check: { type: board, text: "Play a scale on your Pico, then one note with the lever held.", when: "n_device >= 1 and n_notes >= 8", explain: "Your keypad now plays in a key. Try KEY = 67 and play the same keys." }
+  - starter: "board.yml#sim"
+    check: { type: board, text: "No Pico? Run the scale program on the pretend Pico above the board: play a scale on its keypad, then one note while you hold Press (the lever, GP16).", when: "n_sim >= 1 and n_notes >= 8", explain: "A scale from the keypad, and the lever raising a note, on a pretend Pico. Try KEY = 67 there too." }
 ```
 
 ### Wire the lever
@@ -180,6 +182,10 @@ while True:
 ```
 
 ### Play it
+
+### No Pico?
+
+The board opens a pretend Pico with the keypad and the lever (Press, GP16) on these pins, running the scale program.
 
 ## Practise: other scales
 

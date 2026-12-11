@@ -14,3 +14,10 @@ tools: sound
 widget: midi
 tools: sound, pretend
 # endregion
+
+# region: sim
+widget: midi
+tools: sound
+sim: buttons
+simcode: one-note
+# endregion

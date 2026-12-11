@@ -15,6 +15,12 @@
 //   wave: triangle         sine | triangle | square | sawtooth (sound)
 //   bend: 2                pitch bend range in semitones (default 2, the usual MIDI range)
 //   channel: choose        the pretend instrument gets a menu of channels 1 to 16 (default: it sends on channel 1)
+//   sim: keypad            "Run your code here": the Pico simulator (playground-picosim) in a panel above the board, running
+//                          the student's own CircuitPython with buttons (8 on GP2–GP9) or keypad (4×4, rows GP2–GP5,
+//                          columns GP6–GP9), both with the joystick and its press on GP16. Its MIDI arrives here and plays
+//                          through this board's sound (needs tools: sound to hear it), counted as n_sim, never n_device.
+//   simcode: one-note      the simulator's starting program: that region of the lesson's pico.py (the build copies each
+//                          region to <lesson>/pico/<region>.py). The student's edits are kept per step.
 //   demo: stick, lever, channel    for clips (the recorder can only click): buttons that play a move a clip can't make by
 //                          hand. stick: "Move the stick sideways" and "Move the stick up and down" (a smooth sweep and
 //                          back); lever: "Hold the lever" (a toggle, so the next key plays one higher); channel:
@@ -22,7 +28,8 @@
 // Input: Web MIDI (Chrome or Edge; not Safari). Every input on the computer is heard, and one plugged in later joins.
 // The connection is kept when a task loads a new setup.
 // state: { scope: { vars } } (every name has an underscore or is one word):
-//   connected (1 or 0), n_inputs, n_msgs (all messages), n_device (from a real instrument), n_pretend,
+//   connected (1 or 0), n_inputs, n_msgs (all messages), n_device (from a real instrument), n_pretend, n_sim (from the
+//   Pico simulator),
 //   n_on (note ons), n_off (note offs, including note on with velocity 0), n_notes (different notes played),
 //   last_note, last_vel, low_note, high_note, held (notes held now), note_<n> (times note n was started),
 //   n_bend, bend (latest, −1 to 1), max_bend, min_bend, n_cc, cc_<n> (latest value of control n), max_cc_<n>,
@@ -68,6 +75,9 @@
   var audio = null;                                        // made on the first click (browsers need one)
 
   var CSS = '.mdwrap{display:flex;flex-direction:column;gap:10px;padding:10px;height:100%;box-sizing:border-box;overflow:auto}' +
+    '.mdsimpanel{overflow:auto}.mdwrap.mdsimon{height:auto;overflow:visible}' +
+    '.mdsim{display:flex;flex-direction:column;gap:6px;padding:10px 10px 0}.mdsimhead{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}' +
+    '.mdsimhead span{color:var(--muted,#667);font-size:13px}.mdsim iframe{width:100%;height:640px;border:1px solid var(--line,#ccd);border-radius:8px;background:#fff}' +
     '.mdbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}' +
     '.mdbar button{font:600 14px/1.2 system-ui,sans-serif;padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}' +
     '.mdbar button.go{background:var(--accent);border-color:var(--accent);color:#fff}' +
@@ -134,6 +144,10 @@
     s.demo.forEach(function (t) { if (['stick', 'lever', 'channel'].indexOf(t) < 0) throw new Error('demo: use stick, lever or channel (got "' + t + '").'); });
     if (s.demo.length && !s.has('pretend')) throw new Error('demo: needs tools: pretend.');
     if (s.demo.indexOf('channel') >= 0 && !s.chooseChannel) throw new Error('demo: channel needs channel: choose.');
+    s.sim = s.sim === undefined ? '' : String(s.sim).toLowerCase();
+    if (s.sim && ['buttons', 'keypad'].indexOf(s.sim) < 0) throw new Error('sim: use buttons or keypad.');
+    if (s.simcode !== undefined && !/^[\w-]+$/.test(s.simcode)) throw new Error('simcode: name a region of the lesson\'s pico.py, such as one-note.');
+    if (s.simcode !== undefined && !s.sim) throw new Error('simcode: needs sim: buttons or sim: keypad.');
     s.range = s.bend === undefined ? 2 : Number(s.bend);
     if (!(s.range >= 1 && s.range <= 24)) throw new Error('bend: semitones from 1 to 24.');
   }
@@ -186,7 +200,7 @@
     if (!text) return;
     var count = from !== 'play';
     if (count) {
-      st.n++; st[from === 'pretend' ? 'nPretend' : 'nDevice']++;
+      st.n++; st[from === 'pretend' ? 'nPretend' : from === 'sim' ? 'nSim' : 'nDevice']++;
       st.chans[ch] = (st.chans[ch] || 0) + 1; st.ch = ch; B.moved = true;
       if (st.recording) st.rec.push([performance.now() - st.recT0, d]);
     }
@@ -325,7 +339,7 @@
   }
   function logList() {
     var ol = h('ol', 'mdlog'); ol.setAttribute('aria-label', 'Messages, newest first');
-    st.log.forEach(function (m) { var li = h('li', '', m.text + (m.from === 'pretend' ? ' (pretend)' : m.from === 'play' ? ' (playback)' : '')); li.appendChild(h('code', '', '[' + m.raw + ']')); ol.appendChild(li); });
+    st.log.forEach(function (m) { var li = h('li', '', m.text + (m.from === 'pretend' ? ' (pretend)' : m.from === 'sim' ? ' (simulator)' : m.from === 'play' ? ' (playback)' : '')); li.appendChild(h('code', '', '[' + m.raw + ']')); ol.appendChild(li); });
     ol.hidden = !st.log.length; return ol;
   }
 
@@ -422,7 +436,9 @@
 
   function paint() {
     style();
-    var panel = B.el('gpanel'); panel.replaceChildren(); ui.pbtn = [];
+    var panel = B.el('gpanel'); ui.pbtn = [];
+    // The simulator's panel (simPanel) stays put: replacing it would restart the pretend Pico.
+    Array.prototype.slice.call(panel.children).forEach(function (c) { if (c !== ui.simBox) c.remove(); });
     var wrap = h('div', 'mdwrap'), bar = h('div', 'mdbar');
     var on = !!midi.access;
     var cb = h('button', on ? '' : 'go', on ? (midi.names.length ? 'Listening to: ' + midi.names.join(', ') : 'Connected: plug in an instrument') : 'Connect an instrument');
@@ -443,13 +459,41 @@
     }
     wrap.appendChild(bar);
     if (st.msg) wrap.appendChild(h('p', 'mdmsg', st.msg));
-    else if (!on && !spec.has('pretend')) wrap.appendChild(h('p', 'mdmsg', 'Plug in your instrument (a Pico with your code on it), then Connect. Chrome or Edge only.'));
+    else if (!on && !spec.has('pretend') && !spec.sim) wrap.appendChild(h('p', 'mdmsg', 'Plug in your instrument (a Pico with your code on it), then Connect. Chrome or Edge only.'));
     if (spec.has('pretend')) wrap.appendChild(pretendPanel());
     var kb = h('div', ''); kb.id = 'mdkb'; kb.appendChild(keyboard()); wrap.appendChild(kb);
     var mt = h('div', ''); mt.id = 'mdmt'; mt.appendChild(meters()); wrap.appendChild(mt);
     var lg = h('div', ''); lg.id = 'mdlg'; lg.appendChild(logList()); wrap.appendChild(lg);
+    if (spec.sim) wrap.classList.add('mdsimon');
     panel.appendChild(wrap);
   }
+
+  // ---- Run your code here: the Pico simulator (playground-picosim) in an iframe, its MIDI posted to this board ----
+  function simPanel() {
+    var panel = B.el('gpanel');
+    if (ui.simBox) { ui.simBox.remove(); ui.simBox = null; }
+    if (!spec.sim) { panel.classList.remove('mdsimpanel'); return; }
+    panel.classList.add('mdsimpanel');
+    var slug = B.id.replace(/\/[^/]*$/, '');
+    var q = new URLSearchParams({ embed: '1', sound: 'off', parts: spec.sim, key: B.id });
+    if (spec.simcode) q.set('starter', slug + '/pico/' + spec.simcode + '.py');
+    var box = h('div', 'mdsim'), head = h('div', 'mdsimhead');
+    head.appendChild(h('b', '', 'Run your code here'));
+    head.appendChild(h('span', '', 'A pretend Pico running your CircuitPython. Press Run, then play: its notes arrive on the board below.'));
+    var f = document.createElement('iframe');
+    f.title = 'Pico simulator: your code.py on a pretend Pico';
+    f.src = '../_playground-picosim/index.html?' + q.toString();
+    f.setAttribute('allow', 'autoplay');
+    box.appendChild(head); box.appendChild(f);
+    panel.insertBefore(box, panel.firstChild);
+    ui.simBox = box; ui.simFrame = f;
+  }
+  window.addEventListener('message', function (e) {
+    var m = e.data;
+    if (!m || m.wp !== 'midi' || !ui.simFrame || e.source !== ui.simFrame.contentWindow || !Array.isArray(m.bytes)) return;
+    wake();
+    if (midi.handler) midi.handler(m.bytes, 'sim');
+  });
   /** Messages can arrive hundreds of times a second: redraw the live parts once a frame. */
   function later() {
     if (queued) return; queued = true;
@@ -462,7 +506,7 @@
 
   function report() {
     var v = {
-      connected: midi.access ? 1 : 0, n_inputs: midi.names.length, n_msgs: st.n, n_device: st.nDevice, n_pretend: st.nPretend,
+      connected: midi.access ? 1 : 0, n_inputs: midi.names.length, n_msgs: st.n, n_device: st.nDevice, n_pretend: st.nPretend, n_sim: st.nSim,
       n_on: st.on, n_off: st.off, n_notes: Object.keys(st.played).length, held: Object.keys(st.held).length,
       n_bend: st.nBend, bend: Math.round(st.bend * 100) / 100, max_bend: Math.round(st.maxBend * 100) / 100, min_bend: Math.round(st.minBend * 100) / 100,
       n_cc: st.nCc, n_expr: st.nBend + st.nCc, ch: st.ch, n_channels: Object.keys(st.chans).length,
@@ -474,7 +518,7 @@
     Object.keys(st.chans).forEach(function (c) { v['ch_' + c] = st.chans[c]; });
     var out = st.on ? st.on + ' notes played (' + Object.keys(st.played).length + ' different), last ' + st.lastNote + ' (' + noteName(st.lastNote) + ')' : 'No notes yet';
     if (st.nBend) out += ', pitch bend moved'; if (st.recNotes) out += ', recorded ' + st.recNotes + ' notes in ' + st.recSecs + ' s';
-    B.say(midi.access || spec.has('pretend') || st.n ? out + '.' : 'Plug in your instrument, then Connect.', false);
+    B.say(midi.access || spec.has('pretend') || spec.sim || st.n ? out + '.' : 'Plug in your instrument, then Connect.', false);
     B.post({ scope: { vars: v, points: {} } }, out);
   }
 
@@ -491,12 +535,12 @@
     start: function () {
       spec = B.spec; allOff();
       if (st && st.timers) st.timers.forEach(clearTimeout);
-      st = { n: 0, nDevice: 0, nPretend: 0, on: 0, off: 0, played: {}, held: {}, low: 128, high: -1, lastNote: 0, lastVel: 0,
+      st = { n: 0, nDevice: 0, nPretend: 0, nSim: 0, on: 0, off: 0, played: {}, held: {}, low: 128, high: -1, lastNote: 0, lastVel: 0,
         bend: 0, nBend: 0, maxBend: 0, minBend: 0, cc: {}, maxCc: {}, nCc: 0, ch: 0, chans: {}, log: [], msg: '',
         rec: [], recording: false, recNotes: 0, recSecs: 0, nPlay: 0, saved: 0, playing: false, sharp: false, pch: 0 };
       midi.handler = message;
       if (!B.midiKeys) { B.midiKeys = true; document.addEventListener('keydown', keys); document.addEventListener('keyup', keys); }
-      paint(); report();
+      simPanel(); paint(); report();
     },
     redraw: function () { if (st && !st.sweeping) paint(); },
   });

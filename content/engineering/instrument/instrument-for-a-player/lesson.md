@@ -75,6 +75,8 @@ tasks:
 
 Start from the lesson 6 program and change what your design needs: the pins, `KEY` and `SCALE`, what each input sends, then the feature's modes (lesson 9). For the new input, find its datasheet or guide, wire it on its own first, and print its readings before it sends anything. Keep the parts you didn't change working; change one thing at a time and test it.
 
+No Pico yet, or waiting for a part? [Prototype the program on a pretend Pico](../../../_playground-picosim/index.html?parts=keypad&key=engineering/instrument/instrument-for-a-player/whole&starter=engineering/instrument/add-expression/pico/whole.py) (starting from the lesson 6 program): it has the keypad, the joystick and its press, so you can try your feature's modes before the new input arrives. Your new input itself needs the real Pico.
+
 ### Notes and expression
 
 ## Test: the player plays

@@ -132,10 +132,12 @@ tasks:
 stage: modify
 tier: typical
 insight: "Wiring a real keypad and checking its key numbers first catches a reversed connector before any notes are involved."
-try: { playground: board, starter: "board.yml#pico", height: 520 }
+try: { playground: board, starter: "board.yml#pico", height: 820 }
 tasks:
   - check: { type: reflect, text: "I joined the keypad's 8 wires to GP2 to GP9 (rows first, then columns), saved the key-finder program, and pressed each key. The serial monitor showed key 0 for the top left key and key 15 for the bottom right." }
   - check: { type: board, text: "Then I saved the notes program and connected the board. Play all sixteen keys on your Pico.", when: "n_device >= 1 and n_notes >= 16", explain: "Sixteen notes from eight wires." }
+  - starter: "board.yml#sim"
+    check: { type: board, text: "No Pico? Run the notes program on the pretend Pico above the board, then play all sixteen keys (click them, or click the pretend Pico and use 1 2 3 4, Q W E R, A S D F, Z X C V).", when: "n_sim >= 1 and n_notes >= 16", explain: "Sixteen notes from the keypad's eight pins, on a pretend Pico." }
 ```
 
 ### Find the keys
@@ -187,7 +189,9 @@ while True:
             midi.send(NoteOff(note, 0))
 ```
 
-No Pico? Wokwi has a 4×4 keypad: wire it to the same pins and run the key-finder.
+### No Pico?
+
+The board opens a pretend Pico with the keypad on these pins, running the notes program. To try the key-finder there, paste it in and press Run: the key numbers appear in its serial console.
 
 ## Practise: chords and ghosts
 

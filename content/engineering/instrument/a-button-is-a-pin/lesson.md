@@ -112,10 +112,18 @@ tasks:
 stage: modify
 tier: typical
 insight: "Wiring and reading a real button checks the idea, and catches module-label surprises, before the keypad."
-check: { type: reflect, text: "I wired a button from GP2 to GND (no power wire), saved the first program, and saw True, then False while I held the button. Then I saved the pressed program and it printed pressed only while I held it. (No Pico? In Wokwi: a pushbutton from GP2 to GND on a CircuitPython Pico.)" }
+tasks:
+  - check: { type: reflect, text: "I wired a button from GP2 to GND (no power wire), saved the first program, and saw True, then False while I held the button. Then I saved the pressed program and it printed pressed only while I held it." }
+  - check: { type: reflect, text: "No Pico? I ran the first program on the pretend Pico (the link under this step) and saw True, then False while I held its GP2 button. Then I changed it to print pressed and ran it again." }
 ```
 
+### Wire it
+
 ![Wiring: the Pico seen from above with the USB at the top. A button joined by two wires, one to pin 4 (GP2) and one to pin 3 (GND). No power wire.](wiring-button.svg)
+
+### No Pico?
+
+[Run the first program on a pretend Pico](../../../_playground-picosim/index.html?parts=buttons&key=engineering/instrument/a-button-is-a-pin/button&starter=engineering/instrument/a-button-is-a-pin/pico/button.py): hold its GP2 button with the mouse, or click the page and hold the A key.
 
 ## Practise: buttons in the wild
 

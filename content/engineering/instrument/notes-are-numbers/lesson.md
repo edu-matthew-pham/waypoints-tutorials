@@ -131,10 +131,12 @@ tasks:
 stage: modify
 tier: typical
 insight: "A real Pico's note arriving on the board confirms the whole chain: button, code, USB MIDI, then sound from the laptop."
-try: { playground: board, starter: "board.yml#pico", height: 520 }
+try: { playground: board, starter: "board.yml#pico", height: 820 }
 tasks:
   - check: { type: reflect, text: "I copied adafruit_midi into lib on CIRCUITPY and saved the one-note program (below) as code.py, with my button on GP2 and GND." }
   - check: { type: board, text: "Click Connect an instrument, then press your button. Did middle C arrive from your Pico?", when: "n_device >= 1 and note_60 >= 1", explain: "Your Pico is a MIDI instrument. Any music app on this laptop would see it too." }
+  - starter: "board.yml#sim"
+    check: { type: board, text: "No Pico? Run the one-note program on the pretend Pico above the board: press Run, then hold its GP2 button (or click it and hold the A key). Did middle C arrive?", when: "n_sim >= 1 and note_60 >= 1", explain: "The same program, on a pretend Pico: its USB MIDI reached the board just as a real one's would." }
 ```
 
 ### Copy the library
@@ -167,7 +169,9 @@ while True:
 
 ### Press it
 
-No Pico? In Wokwi, run the same code on a CircuitPython Pico with a pushbutton on GP2, but add `print("note on 60")` beside each `midi.send`: Wokwi's MIDI does not reach this board, so read the notes in its serial monitor instead.
+### No Pico?
+
+The board opens a pretend Pico running this program, and its notes arrive on the board.
 
 ## Practise: instructions or sound?
 

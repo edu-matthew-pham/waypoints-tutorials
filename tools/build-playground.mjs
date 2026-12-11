@@ -233,6 +233,15 @@ export function buildAppBuilderPlayground(out = 'dist') {
   return dest;
 }
 
+/** The Pico simulator (playground-picosim, vendored from waypoints-tools): the midi board opens it for "Run your code here". */
+export function buildPicosimPlayground(out = 'dist') {
+  const dest = join(out, '_playground-picosim');
+  rmSync(dest, { recursive: true, force: true });
+  cpSync(join(root, 'playground-picosim'), dest, { recursive: true });
+  stampPlayground(dest);
+  return dest;
+}
+
 /** The explain stage: a static page that MakeCode lessons' "Explain it to me" clips record (blocks, then what it makes). */
 export function buildExplainStage(out = 'dist') {
   const dest = join(out, '_playground-explain');
@@ -271,6 +280,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   console.log('Board built into ' + await buildMathsPlayground(out));
   console.log('MakeCode playground built into ' + buildMakecodePlayground(out));
   console.log('App Builder playground built into ' + buildAppBuilderPlayground(out));
+  console.log('Pico simulator built into ' + buildPicosimPlayground(out));
   console.log('Explain stage built into ' + buildExplainStage(out));
   console.log('Science board built into ' + buildSciencePlayground(out));
   console.log('Python playground built into ' + buildPyPlayground(out));
