@@ -157,5 +157,5 @@ tasks:
 ```step
 stage: make
 insight: "Drawing the modes and transitions for the software feature of the challenge instrument, before coding, is the design step this lesson teaches."
-check: { type: reflect, text: "For my challenge instrument, I chose a feature (a settings mode, a looper or step sequencer, a music game, a chord or arpeggio mode, or my own) and drew its state diagram: a box for each mode, an arrow for each event that changes mode, and how the player will know which mode they're in." }
+check: { type: reflect, text: "For my challenge instrument, I chose a feature (a settings mode, a looper or step sequencer, a music game, a chord or arpeggio mode, or my own; the course's Projects page has each, with hints) and drew its state diagram: a box for each mode, an arrow for each event that changes mode, and how the player will know which mode they're in." }
 ```

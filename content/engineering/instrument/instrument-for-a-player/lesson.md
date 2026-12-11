@@ -10,7 +10,7 @@ hook: "Most instruments were designed for an imaginary 'average' player. Yours i
 **Brief:** design and build a digital instrument for **one particular player** (a real person you can test it with).
 
 - **Inputs:** at least one for **notes** and one for **expression**, and **at least one input this course didn't teach** (tilt, breath or sound level, distance, pressure, a foot pedal…) that you research, wire and calibrate yourself, because your player needs it.
-- **A software feature with modes**, chosen for your player: a settings mode, a looper or step sequencer, a music game, a chord or arpeggio mode, or your own. Draw its state diagram before you code it.
+- **A software feature with modes**, chosen for your player: a settings mode, a looper or step sequencer, a music game, a chord or arpeggio mode, or your own. Draw its state diagram before you code it. The [feature projects](../projects/) have milestones, hints and one way to do each: any help you use is shown on your Show your teacher card.
 - **Measured targets** you set and test with numbers: the player plays a short tune they know within a time you choose (5 minutes at most), and at least two more of your own (no missed presses in 50, no jitter at rest, how far the expression input reaches…).
 - **Two rounds with the player:** test, change the design, test again, and show the difference in your numbers. Record a **30-second performance** on the board.
 
