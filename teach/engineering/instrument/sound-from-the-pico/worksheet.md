@@ -1,6 +1,6 @@
 ---
 title: "Sound from the Pico"
-subtitle: "Build an instrument · On its own · Lesson 7"
+subtitle: "Build an instrument · On its own · Lesson 8"
 ---
 
 # Sound from the Pico

@@ -192,4 +192,4 @@ Build an instrument · Play it
 
 * The reading wobbles near the middle, so without a dead zone held notes waver; sending every loop floods the app with thousands of messages a second.
 
-<!-- Speaker note: Students answer on paper or a mini whiteboard before the reveal. Anyone who cannot answer needs the main idea again next lesson. Where this leads: Next: Sound from the Pico (optional), then the challenge: an instrument for a player. Science: waves, for why bending changes pitch (link only). -->
+<!-- Speaker note: Students answer on paper or a mini whiteboard before the reveal. Anyone who cannot answer needs the main idea again next lesson. Where this leads: Next: One program, any grid (optional: a module for any keypad or light-up grid), Sound from the Pico (optional), then the challenge: an instrument for a player. Science: waves, for why bending changes pitch (link only). -->

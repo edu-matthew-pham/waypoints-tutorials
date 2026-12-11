@@ -1,6 +1,6 @@
 ---
 title: "Challenge: an instrument for a player"
-subtitle: "Build an instrument · Challenge · Lesson 8"
+subtitle: "Build an instrument · Challenge · Lesson 9"
 ---
 
 # Challenge: an instrument for a player
