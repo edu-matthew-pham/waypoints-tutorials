@@ -1,5 +1,5 @@
 ---
-order: 9
+order: 10
 unit: challenge
 optional: true
 title: Jam together

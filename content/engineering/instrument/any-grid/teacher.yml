@@ -1,0 +1,42 @@
+summary: An optional lesson after Add expression. Students move "which key was pressed" into a module, grid.py, which promises events() and light() and keeps that promise for a cheap keypad (keypad.KeyMatrix) and a light-up Pimoroni Pico RGB Keypad Base (Pimoroni's PMK library). They predict what a new grid changes, match the module's parts, convert the Pimoroni library's key numbers to ours, find a loop that forgets events() gives pairs, run one program on either grid by changing one word, and make a tutorial mode that lights the next key of a tune.
+time: 45
+timing: "Predict 3 min · Worked example 10 min · Vary 5 min · On your Pico 12 min · Practise 5 min · Make 10 min"
+goals:
+  - I can explain what a module promises and why the rest of a program doesn't need to change.
+  - I can use one program with different grids by changing one word.
+  - I can use a module's light() to guide a player through a tune.
+struggle: "The idea that code can be the same while the hardware changes is new. Show the two grids side by side with the same code.py, and change only KIND."
+before: |
+  Optional. Needs lesson 4's keypad, and ideally one light-up grid to swap in. Tested on 11 Dec 2026 with a Pico W on a Pimoroni Pico RGB Keypad Base (about $45 at Little Bird): grid.py's numbering and lights were right, the tutorial mode worked, and the grid played the course playground's board over USB MIDI. The keypad (matrix) section repeats lesson 4's code but was not yet run through grid.py on hardware.
+
+  For the Pimoroni base, copy into lib: the pmk folder (github.com/pimoroni/pmk-circuitpython, inside its lib folder) and adafruit_dotstar.mpy from the CircuitPython library bundle matching the Pico's CircuitPython version. The base holds the Pico, so it can't sit on the Maker Pi Pico base at the same time; the joystick pins (GP16, GP26, GP27) are free. A NeoTrellis 4×4 would need its own section (not written yet); it can work alongside the Maker base.
+
+  Kit plan: cheap button modules for everyone, a few light-up grids for showcase builds. Links: Python functions and events › Modules.
+running:
+  - "Predict: show the two grids; ask what students expect to rewrite."
+  - "Worked example: walk the number conversion with a pad pressed on the Pimoroni base."
+  - "Make: pairs pick a tune their player knows and turn it into key numbers first."
+stuck:
+  - see: "ImportError: no module named pmk."
+    ask: "What's in lib on CIRCUITPY?"
+    fix: "Copy the pmk folder itself (not the folder around it) into lib, plus adafruit_dotstar."
+  - see: "TypeError when a pad is pressed."
+    ask: "What does events() give each time round?"
+    fix: "A pair: write for k, pressed in keys.events():."
+  - see: "The keys come out in a different order."
+    ask: "Is the USB at the top?"
+    fix: "Turn the board so it is; the numbering in grid.py assumes that."
+stretch: "Write a NeoTrellis section for grid.py from Adafruit's library documentation, keeping the same promise. Or extend the matrix section to 4 × 8 by sharing the rows of two keypads (12 wires, 32 keys)."
+support: "A diagram: code.py on top, the promise (events, light) in the middle, two boxes underneath, one per grid."
+leads: |
+  Next: Sound from the Pico (optional), then the challenge. Tutorial mode is a design option in the challenge.
+
+  Code: Python functions and events › Modules.
+exit:
+  q: "What does grid.py promise, and why does code.py stay the same when the grid changes?"
+  a: "events() (keys that went down or up) and light() (light a pad). code.py only uses those, so it doesn't depend on how a grid finds its keys."
+explain: |
+  A **module** is a file that hides **how** a job is done behind a promise of **what** it does. `grid.py` promises `events()` (which keys went down or up, as pairs) and `light()` (light a pad, or nothing on plain buttons). Inside, one section per grid keeps that promise in its own way, and all of them number keys the same way. The rest of the instrument only uses the promise, so changing grid is **one word**.
+sources:
+  - { title: "Pimoroni: pmk-circuitpython (Pico RGB Keypad Base)", url: "https://github.com/pimoroni/pmk-circuitpython", checked: 2026-12-10 }
+  - { title: "CircuitPython keypad module", url: "https://docs.circuitpython.org/en/latest/shared-bindings/keypad/", checked: 2026-12-10 }

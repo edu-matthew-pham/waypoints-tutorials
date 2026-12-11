@@ -29,7 +29,7 @@ stuck:
   - see: "The player can't play a tune in 5 minutes."
     ask: "Which part stopped them: finding notes, timing, or the expression?"
     fix: "That's the evaluation's evidence, and the one change to make."
-stretch: "Add a second mode (a button switches scale or sound), a body built in CAD and printed, or the synth sound from lesson 7 so it plays with no laptop."
+stretch: "Use a light-up grid through grid.py (One program, any grid) with a tutorial mode that lights the next key of a tune for the player. Or add a second mode (a button switches scale or sound), a body built in CAD and printed, or the synth sound from lesson 7 so it plays with no laptop."
 support: "A planning sheet: player, what they can do, two sketches, which criterion each is strongest on, the choice and why."
 leads: |
   Next: Jam together (optional): several instruments on one board.

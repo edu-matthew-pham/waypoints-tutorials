@@ -29,7 +29,7 @@ stuck:
 stretch: "Make velocity continuous: read a third knob on GP28 and use it for how hard each note is (0 to 127)."
 support: "A table with the three ranges (reading, pitch bend, control) and where the middle is."
 leads: |
-  Next: Sound from the Pico (optional), then the challenge: an instrument for a player.
+  Next: One program, any grid (optional: a module for any keypad or light-up grid), Sound from the Pico (optional), then the challenge: an instrument for a player.
 
   Science: waves, for why bending changes pitch (link only).
 exit:

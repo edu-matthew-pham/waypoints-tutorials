@@ -1,5 +1,5 @@
 ---
-order: 8
+order: 9
 unit: challenge
 title: "Challenge: an instrument for a player"
 summary: "Design, build and test a digital instrument for one particular person: start from the player and what they can do, give it at least one input for notes and one for expression, and prove it works with a 30-second performance, recorded."

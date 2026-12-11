@@ -1,0 +1,7 @@
+# Board for "One program, any grid": the student's own instrument, whichever grid it has.
+
+# region: pico
+widget: midi
+tools: sound
+keys: C4-E6
+# endregion
