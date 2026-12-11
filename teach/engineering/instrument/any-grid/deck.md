@@ -188,4 +188,4 @@ A starting point (it plays Twinkle, Twinkle: C C G G A A G in the scale above):
 
 * events() (keys that went down or up) and light() (light a pad). code.py only uses those, so it doesn't depend on how a grid finds its keys.
 
-<!-- Speaker note: Students answer on paper or a mini whiteboard before the reveal. Anyone who cannot answer needs the main idea again next lesson. Where this leads: Next: Sound from the Pico (optional), then the challenge. Tutorial mode is a design option in the challenge. Code: Python functions and events › Modules. -->
+<!-- Speaker note: Students answer on paper or a mini whiteboard before the reveal. Anyone who cannot answer needs the main idea again next lesson. Where this leads: Next: Sound from the Pico (optional), Modes, then the challenge. Tutorial mode is a design option in the challenge. Code: Python functions and events › Modules. -->

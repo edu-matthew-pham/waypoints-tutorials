@@ -210,4 +210,4 @@ No Maker base? Skip this optional lesson: the rest of the course doesn't need it
 
 * They repeat the same number of times a second (same frequency); their shape (waveform) or envelope is different.
 
-<!-- Speaker note: Students answer on paper or a mini whiteboard before the reveal. Anyone who cannot answer needs the main idea again next lesson. Where this leads: Next: Challenge: an instrument for a player. Digital systems › Sound as numbers (samples); Science: waves (frequency and pitch). -->
+<!-- Speaker note: Students answer on paper or a mini whiteboard before the reveal. Anyone who cannot answer needs the main idea again next lesson. Where this leads: Next: Modes (an instrument that remembers), then the challenge: an instrument for a player. Digital systems › Sound as numbers (samples); Science: waves (frequency and pitch). -->

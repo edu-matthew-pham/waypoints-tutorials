@@ -238,5 +238,11 @@
   "w": 362,
   "h": 334,
   "div": 1
+ },
+ "engineering/instrument/modes/step-2": {
+  "hash": "fd3f4601810e98d3",
+  "w": 668,
+  "h": 125,
+  "div": 1
  }
 }

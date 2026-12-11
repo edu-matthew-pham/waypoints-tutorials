@@ -1,9 +1,10 @@
 {
  "lessons": {
   "engineering/instrument/add-expression": "b9a3270b1be190681230464ac376f0b2fd342c28",
-  "engineering/instrument/any-grid": "b9a3270b1be190681230464ac376f0b2fd342c28",
-  "engineering/instrument/instrument-for-a-player": "b9a3270b1be190681230464ac376f0b2fd342c28",
-  "engineering/instrument/jam-together": "b9a3270b1be190681230464ac376f0b2fd342c28",
-  "engineering/instrument/sound-from-the-pico": "b9a3270b1be190681230464ac376f0b2fd342c28"
+  "engineering/instrument/any-grid": "eb63e4c590fb2930d35ad7858f4ec10a4ac71e28",
+  "engineering/instrument/instrument-for-a-player": "eb63e4c590fb2930d35ad7858f4ec10a4ac71e28",
+  "engineering/instrument/jam-together": "eb63e4c590fb2930d35ad7858f4ec10a4ac71e28",
+  "engineering/instrument/sound-from-the-pico": "eb63e4c590fb2930d35ad7858f4ec10a4ac71e28",
+  "engineering/instrument/modes": "eb63e4c590fb2930d35ad7858f4ec10a4ac71e28"
  }
 }

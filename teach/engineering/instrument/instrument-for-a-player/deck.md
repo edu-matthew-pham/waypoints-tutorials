@@ -8,7 +8,7 @@ html: true
 
 Build an instrument · Challenge
 
-<!-- Speaker note: The course challenge. Students design, build and test a digital instrument for one real player (a person they can test it with), with at least one input for notes and one for expression. They sort the brief into criteria and constraints, compare two ideas for their player, build on the Pico, test with the player (time to a known tune, a rating, a recorded 30-second performance) and evaluate against each criterion with one change. About 200 minutes (Over 3–5 lessons: Inquire and Develop 1 lesson · Create 1–2 lessons · Test 1 lesson · Evaluate half a lesson). Sources: Adafruit CircuitPython MIDI library, https://docs.circuitpython.org/projects/midi/en/latest/ (checked 10 December 2026). -->
+<!-- Speaker note: The course challenge, written to be assessable. Students design, build and test a digital instrument for one real player, with an input for notes, one for expression, at least one input the course didn't teach, and a software feature built from modes. They sort the brief, compare two ideas and set measurable targets, build on the Pico, test with the player in two rounds with a change between (and a recorded 30-second performance), and evaluate target by target. About 400 minutes (Over 6–8 lessons: Inquire and Develop 1–2 lessons · Create 2–3 lessons · Test (two rounds) 1–2 lessons · Evaluate 1 lesson). Sources: Adafruit CircuitPython MIDI library, https://docs.circuitpython.org/projects/midi/en/latest/ (checked 10 December 2026). -->
 
 ---
 
@@ -18,7 +18,7 @@ Build an instrument · Challenge
 - I can build it with inputs for notes and for expression.
 - I can test it against a brief and change one thing because of the results.
 
-<!-- Speaker note: Before class: Players: a younger sibling, a grandparent, a friend who can't read music, a classmate with one free hand, a drummer, a child at a local primary school (with permission). A classmate in another group works if no one else is available. Name the player in the plan. Parts students may want beyond the course: big arcade buttons (COM and NO, lesson 2), more knobs (only GP28 is a spare analog pin; more needs an ADC chip such as an MCP3008), a light or distance sensor, a pressure or flex sensor through a resistor, conductive tape or foil pads. Plan the kit before Create. The board's recording keeps MIDI in the browser until it is downloaded; the .mid file is the evidence of the performance. If a player can't come to class, students record at home with the browser on their laptop, or the player tests in a lunchtime session. Assessment: the four criteria in the brief, the reasoning in Develop and Evaluate, and the recording. A rubric can mark the design reasons (Develop), the build (Create), the testing with the player (Test) and the evaluation (Evaluate). Not MYP-specific; map to your school's design criteria if you use them. Teacher: Inquire: read the brief aloud, then have pairs sort it before discussing. Teacher: Develop: no one starts building until they've named a player and compared two ideas. Teacher: Create: a wiring list on paper saves a lesson of debugging. Teacher: Test: the builder watches and times; the player plays. Resist helping. -->
+<!-- Speaker note: Before class: Players: a younger sibling, a grandparent, a friend who can't read music, a classmate with one free hand, a drummer, a child at a local primary school (with permission). A classmate in another group works if no one else is available. Name the player in the plan. Parts students may want beyond the course: big arcade buttons (COM and NO, lesson 2), more knobs (only GP28 is a spare analog pin; more needs an ADC chip such as an MCP3008), a light or distance sensor, a pressure or flex sensor through a resistor, conductive tape or foil pads. Plan the kit before Create. The board's recording keeps MIDI in the browser until it is downloaded; the .mid file is the evidence of the performance. If a player can't come to class, students record at home with the browser on their laptop, or the player tests in a lunchtime session. Assessment (11 Dec 2026, strengthened so it is more than following the tutorials): the brief requires an input the course didn't teach, a software feature built from modes (lesson 9) with a state diagram, measurable targets the student sets, and two rounds of testing with the player. A rubric can mark four parts, each from "followed the lessons" to "engineered": design (a player-first choice between two ideas; a new input justified by the player; a clear state diagram), build (it works and is reliable; the new input is calibrated; the feature follows the diagram; readable code with the new logic the student wrote), testing (targets with numbers, measured the same way in both rounds), and evaluation (judged target by target, the change shown to help or not by the numbers). Mark the engineering and design, not musicianship: the player plays. The site's ticks and reasoning boxes aren't marked; the teacher marks the hand-in (design notes, code, wiring list, the test table, the .mid recording) and a short demo or conversation, which also covers work done at home or with AI help. Feature pages with hints (settings, looper, game, chords) are planned; until then, hints are the teacher's. Not MYP-specific; map to your school's design criteria if you use them. Teacher: Inquire: read the brief aloud, then have pairs sort it before discussing. Teacher: Develop: no one starts building until they've named a player and compared two ideas. Teacher: Create: a wiring list on paper saves a lesson of debugging. Teacher: Test: the builder watches and times; the player plays. Resist helping. -->
 
 ---
 
@@ -26,7 +26,7 @@ Build an instrument · Challenge
 
 > Most instruments were designed for an imaginary 'average' player. Yours is for one real person: a younger sibling, a friend who can't read music, a drummer who wants a melody, someone who can only use one hand.
 
-<!-- Speaker note: **Brief:** design and build a digital instrument for **one particular player** (a real person you can test it with). - The player can **play a short tune they know within 5 minutes** of first trying it. - It has at least **one input for notes** (keys, pads, buttons) and **one for expression** (a stick, knob or sensor that moves the sound). - A **30-second performance** by the player (or you) is **recorded** on the board. - The player rates how well it suits them, and you change one thing because of what they said. **Limits:** one Pico, CircuitPython, USB MIDI (synthio sound is optional); the parts you have; three analog pins at most without an extra chip. And it **can't just be a row of keys**: start from the player or a gesture, not from a keyboard. -->
+<!-- Speaker note: **Brief:** design and build a digital instrument for **one particular player** (a real person you can test it with). - **Inputs:** at least one for **notes** and one for **expression**, and **at least one input this course didn't teach** (tilt, breath or sound level, distance, pressure, a foot pedal…) that you research, wire and calibrate yourself, because your player needs it. - **A software feature with modes**, chosen for your player: a settings mode, a looper or step sequencer, a music game, a chord or arpeggio mode, or your own. Draw its state diagram before you code it. - **Measured targets** you set and test with numbers: the player plays a short tune they know within a time you choose (5 minutes at most), and at least two more of your own (no missed presses in 50, no jitter at rest, how far the expression input reaches…). - **Two rounds with the player:** test, change the design, test again, and show the difference in your numbers. Record a **30-second performance** on the board. **Limits:** one Pico, CircuitPython, USB MIDI (synthio sound is optional); the parts you have; three analog pins at most without an extra chip. And it **can't just be a row of keys**: start from the player or a gesture, not from a keyboard. -->
 
 ---
 
@@ -38,9 +38,9 @@ Build an instrument · Challenge
 
 Groups: Criterion · Constraint
 
-The player plays a tune they know within 5 minutes · A 30-second performance is recorded · The player rates how well it suits them · One Pico, programmed in CircuitPython · At most three analog inputs · Notes go out over USB MIDI
+The player plays a tune they know within 5 minutes · No missed presses in 50 · A 30-second performance is recorded · One Pico, programmed in CircuitPython · At most three analog inputs · Notes go out over USB MIDI
 
-* Answer: The player plays a tune they know within 5 minutes → Criterion; A 30-second performance is recorded → Criterion; The player rates how well it suits them → Criterion; One Pico, programmed in CircuitPython → Constraint; At most three analog inputs → Constraint; Notes go out over USB MIDI → Constraint
+* Answer: The player plays a tune they know within 5 minutes → Criterion; No missed presses in 50 → Criterion; A 30-second performance is recorded → Criterion; One Pico, programmed in CircuitPython → Constraint; At most three analog inputs → Constraint; Notes go out over USB MIDI → Constraint
 
 <!-- Speaker note: Criteria are what you test at the end; constraints decide what you can build with. What this step is for: Separating what the instrument must do (criteria you will test) from the limits you build within is the first move of any design brief. -->
 
@@ -71,13 +71,13 @@ The player plays a tune they know within 5 minutes · A 30-second performance is
 
 ## Your player, two ideas
 
-**Name your player and what they can and can't easily do. Then sketch two different ideas: how each is played (notes and expression), and which part of the brief each is strongest and weakest on. Say which you'll build, and why.**
+**Name your player and what they can and can't easily do. Sketch two different ideas: how each is played (notes and expression), the new input it needs, and which part of the brief each is strongest and weakest on. Say which you'll build and why. Then, for it: the software feature and its state diagram (described or drawn), and your measured targets with the number you'll aim for.**
 
-* Answer: One way to write it: My player: my grandad, who played harmonica and has stiff fingers. Idea 1: four large arcade buttons in a row, major scale, and blowing into a tube over a sound sensor for loudness. Strongest on playing a known tune quickly (it's like his harmonica); weakest on parts: I'd need a sound sensor I haven't used. Idea 2: the keypad with a pentatonic scale and the joystick for vibrato. Strongest on parts I have; weakest on his fingers: the keys are small. I'll build idea 1, because the 5-minute tune test is the one that matters most, and I can test the sensor early.
+* Answer: One way to write it: My player: my grandad, who played harmonica and has stiff fingers. Idea 1: four large arcade buttons in a row, major scale, and blowing into a tube over a sound sensor for loudness (the new input). Strongest on playing a known tune quickly (it's like his harmonica); weakest on parts: I've never used a sound sensor. Idea 2: the keypad with a pentatonic scale and the joystick for vibrato. Strongest on parts I have; weakest on his fingers: the keys are small. I'll build idea 1, because the tune test matters most, and I can test the sensor early. Feature: a tutorial mode. Modes: play, and teach (the next button flashes); holding buttons 1 and 4 together switches, and a click sound tells him which mode he's in. Targets: he plays the start of a tune he knows within 3 minutes; no missed presses in 50; loudness grows smoothly from silent to full as he blows harder, with no jumps over 10 between readings.
 
 <!-- Speaker note:  -->
 
-<style scoped>pre, marp-pre { font-size: 0.5em; line-height: 1.25; } section { font-size: 20px; }</style>
+<style scoped>pre, marp-pre { font-size: 0.5em; line-height: 1.25; } section { font-size: 16px; }</style>
 
 ---
 
@@ -87,7 +87,7 @@ The player plays a tune they know within 5 minutes · A 30-second performance is
 
 
 
-- **Build:** Start from the lesson 6 program and change what your design needs: the pins, `KEY` and `SCALE`, what the stick or knob sends. Keep the parts you didn't change w
+- **Build:** Start from the lesson 6 program and change what your design needs: the pins, `KEY` and `SCALE`, what each input sends, then the feature's modes (lesson 9). For 
 - **Notes and expression:** 
 
 [Open this step](https://tutorials.learningwaypoints.com/engineering/instrument/instrument-for-a-player/?full=step-3#step-3)
@@ -102,7 +102,8 @@ The player plays a tune they know within 5 minutes · A 30-second performance is
 
 
 
-- **The player tries it:** | Criterion | What happened | |---|---| | Plays a known tune within 5 minutes | (time, or what stopped them) | | One input for notes, one for expression | (what
+- **Round 1:** | Target | Aim | Round 1 | Round 2 | |---|---|---|---| | Plays a known tune | (your time) | (time, or what stopped them) | | | (your target) | (number) | | | | 
+- **Round 2:** The same targets, measured the same way, after your change.
 - **Record it:** 
 
 [Open this step](https://tutorials.learningwaypoints.com/engineering/instrument/instrument-for-a-player/?full=step-4#step-4)
@@ -115,13 +116,13 @@ The player plays a tune they know within 5 minutes · A 30-second performance is
 
 ## Evaluate: what would you change?
 
-**Go through the brief one criterion at a time: met or not, and the evidence (the time, the recording, the rating, what the player said). Then name the one change you would make for this player, and which result it comes from.**
+**Go through your targets one at a time: the aim, round 1, round 2, met or not. Did your change between the rounds help, and how do the numbers show it? Then name the next change you would make for this player, and which result it comes from.**
 
-* Answer: One way to write it: Known tune in 5 minutes: met. Grandad played the start of Waltzing Matilda after 3 minutes. Notes and expression: met, four buttons and the breath sensor. Recording: met, 34 seconds, by him. Rating: 3 out of 5. He said the loudness jumped instead of growing as he blew. One change: smooth the sensor reading over the last few readings before sending it, because the jumpy loudness is what cost the rating.
+* Answer: One way to write it: Known tune: aim 3 minutes; round 1, 4 minutes 10; round 2, 2 minutes 30: met in round 2. Missed presses: aim 0 in 50; 0 both rounds: met. Smooth loudness: aim no jumps over 10; round 1, jumps of up to 40 (he said it 'lurched'); round 2, at most 8: met. My change between rounds was averaging the last 5 sensor readings, and the jumps and his time both came down, so it helped. Next change: the tutorial mode's flashing button was hard for him to see in daylight; I'd add a click on the right note, because his comment came up twice.
 
 <!-- Speaker note: What this step is for: Judging the instrument against each criterion, with the player's own words as evidence, and choosing one change because of them closes the design cycle. -->
 
-<style scoped>pre, marp-pre { font-size: 0.5em; line-height: 1.25; } section { font-size: 22px; }</style>
+<style scoped>pre, marp-pre { font-size: 0.5em; line-height: 1.25; } section { font-size: 20px; }</style>
 
 ---
 

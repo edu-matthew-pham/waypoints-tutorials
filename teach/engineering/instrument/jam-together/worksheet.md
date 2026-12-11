@@ -1,6 +1,6 @@
 ---
 title: "Jam together"
-subtitle: "Build an instrument · Challenge · Lesson 10"
+subtitle: "Build an instrument · Challenge · Lesson 11"
 ---
 
 # Jam together
