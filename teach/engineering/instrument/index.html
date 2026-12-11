@@ -203,7 +203,332 @@ document.addEventListener('DOMContentLoaded',marks)}})();</script><div class="sn
 .dl{list-style:none;padding:0;display:grid;gap:8px}.dl li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
 .openin{font-size:13px;margin-right:6px}.copyurl{font:inherit;font-size:13px;margin-left:6px;padding:2px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer}
 .blocks{margin:8px 0}.blocks img{max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}.mkjs summary{cursor:pointer;color:var(--muted);font-size:14px}
-.coachp{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13.5px}.tunit{margin:26px 0}.tunit h2{margin:0 0 4px;font-size:1.15rem}.tunit ul{margin:6px 0}.primer{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 18px}</style><link rel="stylesheet" href="../../../_katex/katex.min.css"><header class="top"><a class="crumb" href="../../">← Teacher guides</a><h1>Teacher guide: Build an instrument</h1><p class="lede">Build a digital musical instrument on a Raspberry Pi Pico. Buttons and a joystick become notes and expression, sent over USB as MIDI, the standard language of music apps, so the same instrument plays the lesson board, GarageBand, MuseScore or a browser studio. Each idea is tried on the board first (with a pretend Pico if you have no kit), then built on a real Pico in CircuitPython. Ends with an instrument designed for a particular player.</p><p class="tmeta"><a href="../../../engineering/instrument/">Open the student course</a> · <a href="../../engineering/ideas/">How the ideas build</a></p></header><p>Each lesson works two ways. Students can work through the online tutorial at their own pace (it checks their answers and saves their progress in their browser), or you can teach it to the whole class from the slides, then send students into the tutorial for the Modify and Make steps.</p><p>Every lesson guide has plain-language notes, the answers to every check, a solution for every task, and slides and a worksheet for <a href="https://prepare.learningwaypoints.com/" target="_blank" rel="noopener">Waypoints Prepare</a>. These guide pages are not linked from student pages, but they are not secret either: keep printed Teacher editions for answers you do not want students to find.</p><p><b>Whole-course cheat sheet:</b> <a href="cheatsheet/">Open to print</a> <span class="muted">(every command, grouped by unit: a handout for the final challenge)</span></p><section class="tunit"><h2>Getting started</h2><p class="muted">The Pico and CircuitPython, a button on a pin, and notes as numbers.</p><p>Cheat sheet: <a href="cheatsheet-start/">Open to print</a> <span class="muted">(A4, with board pictures)</span> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fcheatsheet-start.md" target="_blank" rel="noopener">Open in Print</a> · <a href="cheatsheet-start.md" download>Markdown</a> <button type="button" class="copyurl" data-url="https://tutorials.learningwaypoints.com/teach/engineering/instrument/cheatsheet-start.md">Copy address for Prepare</button></p><ul><li><a href="meet-the-pico/">1. Meet the Pico</a> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fmeet-the-pico%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fmeet-the-pico%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li><li><a href="a-button-is-a-pin/">2. A button is a pin and GND</a> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fa-button-is-a-pin%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fa-button-is-a-pin%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li><li><a href="notes-are-numbers/">3. Notes are numbers</a> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fnotes-are-numbers%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fnotes-are-numbers%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li></ul></section><section class="tunit"><h2>Play it</h2><p class="muted">Sixteen keys on a keypad, a scale and a key to play in, and a joystick for expression.</p><p>Cheat sheet: <a href="cheatsheet-play/">Open to print</a> <span class="muted">(A4, with board pictures)</span> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fcheatsheet-play.md" target="_blank" rel="noopener">Open in Print</a> · <a href="cheatsheet-play.md" download>Markdown</a> <button type="button" class="copyurl" data-url="https://tutorials.learningwaypoints.com/teach/engineering/instrument/cheatsheet-play.md">Copy address for Prepare</button></p><ul><li><a href="sixteen-keys/">4. Sixteen keys on eight wires</a> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fsixteen-keys%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fsixteen-keys%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li><li><a href="keys-to-notes/">5. Keys to notes</a> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fkeys-to-notes%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fkeys-to-notes%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li><li><a href="add-expression/">6. Add expression</a> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fadd-expression%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fadd-expression%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li><li><a href="any-grid/">7. One program, any grid</a> <span class="muted">(optional)</span> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fany-grid%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fany-grid%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li></ul></section><section class="tunit"><h2>On its own</h2><p class="muted">Sound from the Pico itself, with no laptop (optional: needs an audio jack).</p><p>Cheat sheet: <a href="cheatsheet-own/">Open to print</a> <span class="muted">(A4, with board pictures)</span> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fcheatsheet-own.md" target="_blank" rel="noopener">Open in Print</a> · <a href="cheatsheet-own.md" download>Markdown</a> <button type="button" class="copyurl" data-url="https://tutorials.learningwaypoints.com/teach/engineering/instrument/cheatsheet-own.md">Copy address for Prepare</button></p><ul><li><a href="sound-from-the-pico/">8. Sound from the Pico</a> <span class="muted">(optional)</span> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fsound-from-the-pico%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fsound-from-the-pico%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li></ul></section><section class="tunit"><h2>Make it smart</h2><p class="muted">Modes: an instrument that remembers what it is doing, and changes what the pads do.</p><p>Cheat sheet: <a href="cheatsheet-smart/">Open to print</a> <span class="muted">(A4, with board pictures)</span> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fcheatsheet-smart.md" target="_blank" rel="noopener">Open in Print</a> · <a href="cheatsheet-smart.md" download>Markdown</a> <button type="button" class="copyurl" data-url="https://tutorials.learningwaypoints.com/teach/engineering/instrument/cheatsheet-smart.md">Copy address for Prepare</button></p><ul><li><a href="modes/">9. Modes: an instrument that remembers</a> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fmodes%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fmodes%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li></ul></section><section class="tunit"><h2>Challenge</h2><p class="muted">An instrument designed for a particular player, then a class jam (optional).</p><p>Cheat sheet: <a href="cheatsheet-challenge/">Open to print</a> <span class="muted">(A4, with board pictures)</span> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fcheatsheet-challenge.md" target="_blank" rel="noopener">Open in Print</a> · <a href="cheatsheet-challenge.md" download>Markdown</a> <button type="button" class="copyurl" data-url="https://tutorials.learningwaypoints.com/teach/engineering/instrument/cheatsheet-challenge.md">Copy address for Prepare</button></p><ul><li><a href="instrument-for-a-player/">10. Challenge: an instrument for a player</a> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Finstrument-for-a-player%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Finstrument-for-a-player%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li><li><a href="jam-together/">11. Jam together</a> <span class="muted">(optional)</span> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fjam-together%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fjam-together%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li></ul></section></div><script>var evalRules=function evalRules(rules, text, kind, output) {
+.coachp{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13.5px}.tunit{margin:26px 0}.tunit h2{margin:0 0 4px;font-size:1.15rem}.tunit ul{margin:6px 0}.primer{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 18px}</style><link rel="stylesheet" href="../../../_katex/katex.min.css"><header class="top"><a class="crumb" href="../../">← Teacher guides</a><h1>Teacher guide: Build an instrument</h1><p class="lede">Build a digital musical instrument on a Raspberry Pi Pico. Buttons and a joystick become notes and expression, sent over USB as MIDI, the standard language of music apps, so the same instrument plays the lesson board, GarageBand, MuseScore or a browser studio. Each idea is tried on the board first (with a pretend Pico if you have no kit), then built on a real Pico in CircuitPython. Ends with an instrument designed for a particular player.</p><p class="tmeta"><a href="../../../engineering/instrument/">Open the student course</a> · <a href="../../engineering/ideas/">How the ideas build</a></p></header><p>Each lesson works two ways. Students can work through the online tutorial at their own pace (it checks their answers and saves their progress in their browser), or you can teach it to the whole class from the slides, then send students into the tutorial for the Modify and Make steps.</p><p>Every lesson guide has plain-language notes, the answers to every check, a solution for every task, and slides and a worksheet for <a href="https://prepare.learningwaypoints.com/" target="_blank" rel="noopener">Waypoints Prepare</a>. These guide pages are not linked from student pages, but they are not secret either: keep printed Teacher editions for answers you do not want students to find.</p><p><b>Whole-course cheat sheet:</b> <a href="cheatsheet/">Open to print</a> <span class="muted">(every command, grouped by unit: a handout for the final challenge)</span></p><section class="tunit"><h2>Getting started</h2><p class="muted">The Pico and CircuitPython, a button on a pin, and notes as numbers.</p><p>Cheat sheet: <a href="cheatsheet-start/">Open to print</a> <span class="muted">(A4, with board pictures)</span> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fcheatsheet-start.md" target="_blank" rel="noopener">Open in Print</a> · <a href="cheatsheet-start.md" download>Markdown</a> <button type="button" class="copyurl" data-url="https://tutorials.learningwaypoints.com/teach/engineering/instrument/cheatsheet-start.md">Copy address for Prepare</button></p><ul><li><a href="meet-the-pico/">1. Meet the Pico</a> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fmeet-the-pico%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fmeet-the-pico%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li><li><a href="a-button-is-a-pin/">2. A button is a pin and GND</a> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fa-button-is-a-pin%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fa-button-is-a-pin%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li><li><a href="notes-are-numbers/">3. Notes are numbers</a> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fnotes-are-numbers%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fnotes-are-numbers%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li></ul></section><section class="tunit"><h2>Play it</h2><p class="muted">Sixteen keys on a keypad, a scale and a key to play in, and a joystick for expression.</p><p>Cheat sheet: <a href="cheatsheet-play/">Open to print</a> <span class="muted">(A4, with board pictures)</span> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fcheatsheet-play.md" target="_blank" rel="noopener">Open in Print</a> · <a href="cheatsheet-play.md" download>Markdown</a> <button type="button" class="copyurl" data-url="https://tutorials.learningwaypoints.com/teach/engineering/instrument/cheatsheet-play.md">Copy address for Prepare</button></p><ul><li><a href="sixteen-keys/">4. Sixteen keys on eight wires</a> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fsixteen-keys%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fsixteen-keys%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li><li><a href="keys-to-notes/">5. Keys to notes</a> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fkeys-to-notes%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fkeys-to-notes%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li><li><a href="add-expression/">6. Add expression</a> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fadd-expression%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fadd-expression%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li><li><a href="any-grid/">7. One program, any grid</a> <span class="muted">(optional)</span> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fany-grid%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fany-grid%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li></ul></section><section class="tunit"><h2>On its own</h2><p class="muted">Sound from the Pico itself, with no laptop (optional: needs an audio jack).</p><p>Cheat sheet: <a href="cheatsheet-own/">Open to print</a> <span class="muted">(A4, with board pictures)</span> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fcheatsheet-own.md" target="_blank" rel="noopener">Open in Print</a> · <a href="cheatsheet-own.md" download>Markdown</a> <button type="button" class="copyurl" data-url="https://tutorials.learningwaypoints.com/teach/engineering/instrument/cheatsheet-own.md">Copy address for Prepare</button></p><ul><li><a href="sound-from-the-pico/">8. Sound from the Pico</a> <span class="muted">(optional)</span> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fsound-from-the-pico%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fsound-from-the-pico%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li></ul></section><section class="tunit"><h2>Make it smart</h2><p class="muted">Modes: an instrument that remembers what it is doing, and changes what the pads do.</p><p>Cheat sheet: <a href="cheatsheet-smart/">Open to print</a> <span class="muted">(A4, with board pictures)</span> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fcheatsheet-smart.md" target="_blank" rel="noopener">Open in Print</a> · <a href="cheatsheet-smart.md" download>Markdown</a> <button type="button" class="copyurl" data-url="https://tutorials.learningwaypoints.com/teach/engineering/instrument/cheatsheet-smart.md">Copy address for Prepare</button></p><ul><li><a href="modes/">9. Modes: an instrument that remembers</a> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fmodes%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fmodes%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li></ul></section><section class="tunit"><h2>Challenge</h2><p class="muted">An instrument designed for a particular player, then a class jam (optional).</p><p>Cheat sheet: <a href="cheatsheet-challenge/">Open to print</a> <span class="muted">(A4, with board pictures)</span> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fcheatsheet-challenge.md" target="_blank" rel="noopener">Open in Print</a> · <a href="cheatsheet-challenge.md" download>Markdown</a> <button type="button" class="copyurl" data-url="https://tutorials.learningwaypoints.com/teach/engineering/instrument/cheatsheet-challenge.md">Copy address for Prepare</button></p><ul><li><a href="instrument-for-a-player/">10. Challenge: an instrument for a player</a> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Finstrument-for-a-player%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Finstrument-for-a-player%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li><li><a href="jam-together/">11. Jam together</a> <span class="muted">(optional)</span> <span class="muted">· <a href="https://prepare.learningwaypoints.com/?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fjam-together%2Fdeck.md" target="_blank" rel="noopener" title="Open the slides in Prepare">slides</a> · <a href="https://prepare.learningwaypoints.com/print?src=https%3A%2F%2Ftutorials.learningwaypoints.com%2Fteach%2Fengineering%2Finstrument%2Fjam-together%2Fworksheet.md" target="_blank" rel="noopener" title="Open the worksheet in Print">worksheet</a></span></li></ul></section><section class="tunit" id="projects"><h2>Open projects</h2><p class="muted">Self-paced briefs students can pick up (after the lesson named on each, where one is named). Students tick their own milestones and claim a badge; the page lights the skills their code uses. Badges stay in the student's browser: ask them to press Show your teacher. <a href="../../../engineering/instrument/projects/">Open the projects page</a></p><details class="primer"><summary><b>A settings mode</b> <span class="muted">(after modes; a place in a list (a[0]), elif, a function with parameters)</span></summary><p>Give your instrument a <strong>settings mode</strong>, so your player can choose how it plays, <strong>and keep those choices after it&#39;s unplugged</strong>.</p>
+<p>Hold down, or press, one pad to enter settings; in settings, pads choose things (the scale, the octave, the sound, which pads do what) instead of playing notes. The player must be able to tell which mode they&#39;re in, and hear or see each choice.</p>
+<p><strong>Hand in, as part of the challenge:</strong> your state diagram, your code, and how you tested that a setting survives unplugging.</p>
+<p><b>Milestones:</b></p><ul><li>My modes are drawn: what each pad does in each mode, and how the player knows which mode they're in.<ol class="muted"><li>Start with two boxes, play and settings, and the arrow between them. What does the player press?</li><li>In settings, write which pad chooses which thing. Leave room: you'll want more settings later.</li><li>Decide how the player hears or sees the mode: a low note going in and a higher one coming out works on any keypad.</li></ol><div class="muted">Students can earn this piece (reveal on): <code>#   play --press pad 15--&gt; settings<br>#   settings --press pad 15--&gt; play (and save)</code></div></li><li>In settings mode, pads change the scale and the octave, and the player hears each choice.<ol class="muted"><li>Keep the scales in a list of lists, and remember which one is chosen as a number (an index).</li><li>In play mode, a note is the chosen octave plus the chosen scale's step for that pad.</li><li>After each choice, play the first note of the new setting, so the player hears what changed.</li></ol><div class="muted">Students can earn this piece (reveal on): <code>elif mode == &quot;settings&quot; and event.pressed:<br>    if k &lt; 4:<br>        scale_i = k<br>    elif k &lt; 8:<br>        octave_i = k - 4</code></div></li><li>The settings survive unplugging, and my player tried changing them.<ol class="muted"><li>Files on CIRCUITPY can't be written by your code while the laptop has the drive. Look up microcontroller.nvm: a few bytes the Pico keeps with the power off.</li><li>Save when leaving settings, not on every press: the memory wears out if written thousands of times.</li><li>When the program starts, check the saved number is a sensible one before using it (a new Pico's memory holds 255).</li></ol><div class="muted">Students can earn this piece (reveal on): <code>scale_i = microcontroller.nvm[0] if microcontroller.nvm[0] &lt; len(SCALES) else 0</code></div></li></ul><p>The example saves two bytes in microcontroller.nvm (RP2040: 4 KB, kept with the power off), on leaving settings only. Writing CIRCUITPY from code needs boot.py to remount the drive, which then hides it from the laptop: avoid for a class. Logic checked in Python with a pretend keypad (12 Dec 2026), not yet on a Pico.</p>
+<div class="code"><div class="code-head"><span>One possible solution</span><button type="button" class="copy">Copy</button></div><pre><code><span class="com"># A settings mode: the player chooses their own scale and octave, and the instrument remembers them after unplugging.</span>
+<span class="com"># Keypad: rows GP2-GP5, columns GP6-GP9. Pad 15 (bottom right) is the settings pad.</span>
+<span class="com">#</span>
+<span class="com"># Modes (state diagram):</span>
+<span class="com">#   play --press pad 15--&gt; settings</span>
+<span class="com">#   settings --press pad 15--&gt; play (and save)</span>
+<span class="com">#   in settings: pads 0-3 choose the scale, pads 4-7 choose the octave, and each choice plays its first note</span>
+<span class="kw">import</span> time
+<span class="kw">import</span> board
+<span class="kw">import</span> keypad
+<span class="kw">import</span> microcontroller
+<span class="kw">import</span> usb_midi
+<span class="kw">import</span> adafruit_midi
+<span class="kw">from</span> adafruit_midi.note_on <span class="kw">import</span> NoteOn
+<span class="kw">from</span> adafruit_midi.note_off <span class="kw">import</span> NoteOff
+
+SETTINGS_PAD = <span class="num">15</span>
+NAMES = [<span class="str">"major"</span>, <span class="str">"minor"</span>, <span class="str">"pentatonic"</span>, <span class="str">"chromatic"</span>]
+SCALES = [
+    [<span class="num">0</span>, <span class="num">2</span>, <span class="num">4</span>, <span class="num">5</span>, <span class="num">7</span>, <span class="num">9</span>, <span class="num">11</span>, <span class="num">12</span>, <span class="num">14</span>, <span class="num">16</span>, <span class="num">17</span>, <span class="num">19</span>, <span class="num">21</span>, <span class="num">23</span>, <span class="num">24</span>],
+    [<span class="num">0</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">5</span>, <span class="num">7</span>, <span class="num">8</span>, <span class="num">10</span>, <span class="num">12</span>, <span class="num">14</span>, <span class="num">15</span>, <span class="num">17</span>, <span class="num">19</span>, <span class="num">20</span>, <span class="num">22</span>, <span class="num">24</span>],
+    [<span class="num">0</span>, <span class="num">2</span>, <span class="num">4</span>, <span class="num">7</span>, <span class="num">9</span>, <span class="num">12</span>, <span class="num">14</span>, <span class="num">16</span>, <span class="num">19</span>, <span class="num">21</span>, <span class="num">24</span>, <span class="num">26</span>, <span class="num">28</span>, <span class="num">31</span>, <span class="num">33</span>],
+    [<span class="num">0</span>, <span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>, <span class="num">7</span>, <span class="num">8</span>, <span class="num">9</span>, <span class="num">10</span>, <span class="num">11</span>, <span class="num">12</span>, <span class="num">13</span>, <span class="num">14</span>],
+]
+OCTAVES = [<span class="num">48</span>, <span class="num">60</span>, <span class="num">72</span>, <span class="num">84</span>]
+
+midi = <span class="fn">adafruit_midi.MIDI</span>(midi_out=usb_midi.ports[<span class="num">1</span>], out_channel=<span class="num">0</span>)
+keys = <span class="fn">keypad.KeyMatrix</span>(
+    row_pins=(board.GP2, board.GP3, board.GP4, board.GP5),
+    column_pins=(board.GP6, board.GP7, board.GP8, board.GP9))
+
+<span class="com"># Saved settings live in the Pico's non-volatile memory, which keeps its bytes when the power is off.</span>
+scale_i = microcontroller.nvm[<span class="num">0</span>] <span class="kw">if</span> microcontroller.nvm[<span class="num">0</span>] &lt; <span class="fn">len</span>(SCALES) <span class="kw">else</span> <span class="num">0</span>
+octave_i = microcontroller.nvm[<span class="num">1</span>] <span class="kw">if</span> microcontroller.nvm[<span class="num">1</span>] &lt; <span class="fn">len</span>(OCTAVES) <span class="kw">else</span> <span class="num">1</span>
+
+
+<span class="kw">def</span> <span class="fn">beep</span>(note):
+    <span class="fn">midi.send</span>(<span class="fn">NoteOn</span>(note, <span class="num">100</span>))
+    <span class="fn">time.sleep</span>(<span class="num">0.15</span>)
+    <span class="fn">midi.send</span>(<span class="fn">NoteOff</span>(note, <span class="num">0</span>))
+
+
+<span class="kw">def</span> <span class="fn">stop_all</span>():
+    <span class="kw">for</span> k <span class="kw">in</span> <span class="fn">list</span>(playing):
+        <span class="fn">midi.send</span>(<span class="fn">NoteOff</span>(<span class="fn">playing.pop</span>(k), <span class="num">0</span>))
+
+
+playing = {}
+mode = <span class="str">"play"</span>
+<span class="fn">print</span>(<span class="str">"scale:"</span>, NAMES[scale_i], <span class="str">"octave from"</span>, OCTAVES[octave_i])
+
+<span class="kw">while</span> <span class="kw">True</span>:
+    event = <span class="fn">keys.events.get</span>()
+    <span class="kw">if</span> <span class="kw">not</span> event:
+        <span class="kw">continue</span>
+    k = event.key_number
+    <span class="kw">if</span> k == SETTINGS_PAD:
+        <span class="kw">if</span> event.pressed:
+            <span class="fn">stop_all</span>()
+            <span class="kw">if</span> mode == <span class="str">"play"</span>:
+                mode = <span class="str">"settings"</span>
+                <span class="fn">beep</span>(<span class="num">36</span>)
+            <span class="kw">else</span>:
+                mode = <span class="str">"play"</span>
+                microcontroller.nvm[<span class="num">0</span>:<span class="num">2</span>] = <span class="fn">bytes</span>([scale_i, octave_i])
+                <span class="fn">beep</span>(<span class="num">48</span>)
+            <span class="fn">print</span>(<span class="str">"mode:"</span>, mode)
+    <span class="kw">elif</span> mode == <span class="str">"play"</span>:
+        <span class="kw">if</span> event.pressed:
+            playing[k] = OCTAVES[octave_i] + SCALES[scale_i][k]
+            <span class="fn">midi.send</span>(<span class="fn">NoteOn</span>(playing[k], <span class="num">100</span>))
+        <span class="kw">elif</span> k <span class="kw">in</span> playing:
+            <span class="fn">midi.send</span>(<span class="fn">NoteOff</span>(<span class="fn">playing.pop</span>(k), <span class="num">0</span>))
+    <span class="kw">elif</span> mode == <span class="str">"settings"</span> <span class="kw">and</span> event.pressed:
+        <span class="kw">if</span> k &lt; <span class="num">4</span>:
+            scale_i = k
+        <span class="kw">elif</span> k &lt; <span class="num">8</span>:
+            octave_i = k - <span class="num">4</span>
+        <span class="fn">print</span>(<span class="str">"scale:"</span>, NAMES[scale_i], <span class="str">"octave from"</span>, OCTAVES[octave_i])
+        <span class="fn">beep</span>(OCTAVES[octave_i] + SCALES[scale_i][<span class="num">0</span>])
+</code></pre></div></details><details class="primer"><summary><b>A looper</b> <span class="muted">(after modes; .append() and friends, a place in a list (a[0]), comparing (== != &lt; &gt;))</span></summary><p>Make your instrument a <strong>looper</strong>: the player records a few bars, and the recording plays round and round while they play over the top.</p>
+<p>It needs at least three modes (waiting, recording, looping), a way to start and stop each, and the loop must keep time: no drifting, no stuck notes when it stops.</p>
+<p><strong>Hand in, as part of the challenge:</strong> your state diagram, your code, and a recording of the player looping and playing over it.</p>
+<p><b>Milestones:</b></p><ul><li>My modes are drawn: waiting, recording and looping, and which press moves between them.<ol class="muted"><li>Use one pad for the whole looper: each press moves to the next mode.</li><li>What happens to the notes the player plays in each mode? (In most loopers they always play live.)</li><li>Write what happens to the recording at each arrow: cleared, kept, or stopped.</li></ol><div class="muted">Students can earn this piece (reveal on): <code>#   idle --press pad 15--&gt; recording<br>#   recording --press pad 15--&gt; looping<br>#   looping --press pad 15--&gt; idle (the loop stops)</code></div></li><li>Recording keeps every note on and note off with the time it happened.<ol class="muted"><li>time.monotonic() gives the seconds since the Pico started. Remember it when recording starts.</li><li>Keep a list of entries, each (time since the start, note, on or off).</li><li>When recording stops, add note offs for any notes still held, or they'll stick in the loop.</li></ol><div class="muted">Students can earn this piece (reveal on): <code>if mode == &quot;recording&quot;:<br>    loop.append((now - start, playing[k], True))</code></div></li><li>The loop plays round and round in time while I play over it, and stops cleanly.<ol class="muted"><li>Don't sleep in the loop: on every pass, check whether the next entry's time has come.</li><li>Keep a number for the next entry to play; when the loop's length has passed, start again from 0.</li><li>When the loop stops, send a note off for every note it might be playing.</li></ol><div class="muted">Students can earn this piece (reveal on): <code>while nxt &lt; len(loop) and loop[nxt][0] &lt;= t:<br>    at, note, on = loop[nxt]<br>    send(note, on)<br>    nxt += 1</code></div></li></ul><p>The example plays the loop without blocking (time.monotonic(), an index for the next entry), so live playing and the loop run together; any time.sleep in the loop breaks it. Logic checked in Python with a pretend keypad (12 Dec 2026): records, loops twice, stops with no stuck notes. Not yet on a Pico.</p>
+<div class="code"><div class="code-head"><span>One possible solution</span><button type="button" class="copy">Copy</button></div><pre><code><span class="com"># A looper: record a few bars, then they play round and round while you play over the top.</span>
+<span class="com"># Keypad: rows GP2-GP5, columns GP6-GP9. Pad 15 (bottom right) is the record pad.</span>
+<span class="com">#</span>
+<span class="com"># Modes (state diagram):</span>
+<span class="com">#   idle --press pad 15--&gt; recording</span>
+<span class="com">#   recording --press pad 15--&gt; looping</span>
+<span class="com">#   looping --press pad 15--&gt; idle (the loop stops)</span>
+<span class="com"># The other pads always play live, in every mode.</span>
+<span class="kw">import</span> time
+<span class="kw">import</span> board
+<span class="kw">import</span> keypad
+<span class="kw">import</span> usb_midi
+<span class="kw">import</span> adafruit_midi
+<span class="kw">from</span> adafruit_midi.note_on <span class="kw">import</span> NoteOn
+<span class="kw">from</span> adafruit_midi.note_off <span class="kw">import</span> NoteOff
+
+REC_PAD = <span class="num">15</span>
+KEY = <span class="num">60</span>
+SCALE = [<span class="num">0</span>, <span class="num">2</span>, <span class="num">4</span>, <span class="num">5</span>, <span class="num">7</span>, <span class="num">9</span>, <span class="num">11</span>, <span class="num">12</span>, <span class="num">14</span>, <span class="num">16</span>, <span class="num">17</span>, <span class="num">19</span>, <span class="num">21</span>, <span class="num">23</span>, <span class="num">24</span>]
+
+midi = <span class="fn">adafruit_midi.MIDI</span>(midi_out=usb_midi.ports[<span class="num">1</span>], out_channel=<span class="num">0</span>)
+keys = <span class="fn">keypad.KeyMatrix</span>(
+    row_pins=(board.GP2, board.GP3, board.GP4, board.GP5),
+    column_pins=(board.GP6, board.GP7, board.GP8, board.GP9))
+
+
+<span class="kw">def</span> <span class="fn">send</span>(note, on):
+    <span class="kw">if</span> on:
+        <span class="fn">midi.send</span>(<span class="fn">NoteOn</span>(note, <span class="num">100</span>))
+    <span class="kw">else</span>:
+        <span class="fn">midi.send</span>(<span class="fn">NoteOff</span>(note, <span class="num">0</span>))
+
+
+mode = <span class="str">"idle"</span>
+loop = []          <span class="com"># each entry: (seconds from the start, note, True for on or False for off)</span>
+loop_len = <span class="num">0</span>
+start = <span class="num">0</span>
+nxt = <span class="num">0</span>            <span class="com"># the next entry to play</span>
+playing = {}
+
+<span class="kw">while</span> <span class="kw">True</span>:
+    now = <span class="fn">time.monotonic</span>()
+    event = <span class="fn">keys.events.get</span>()
+    <span class="kw">if</span> event:
+        k = event.key_number
+        <span class="kw">if</span> k == REC_PAD:
+            <span class="kw">if</span> event.pressed:
+                <span class="kw">if</span> mode == <span class="str">"idle"</span>:
+                    loop = []
+                    start = now
+                    mode = <span class="str">"recording"</span>
+                <span class="kw">elif</span> mode == <span class="str">"recording"</span>:
+                    loop_len = now - start
+                    <span class="kw">for</span> note <span class="kw">in</span> <span class="fn">playing.values</span>():
+                        <span class="fn">loop.append</span>((loop_len, note, <span class="kw">False</span>))
+                    start = now
+                    nxt = <span class="num">0</span>
+                    mode = <span class="str">"looping"</span>
+                <span class="kw">else</span>:
+                    <span class="kw">for</span> at, note, on <span class="kw">in</span> loop:
+                        <span class="kw">if</span> on:
+                            <span class="fn">send</span>(note, <span class="kw">False</span>)
+                    mode = <span class="str">"idle"</span>
+                <span class="fn">print</span>(<span class="str">"mode:"</span>, mode)
+        <span class="kw">else</span>:
+            <span class="kw">if</span> event.pressed:
+                playing[k] = KEY + SCALE[k]
+                <span class="fn">send</span>(playing[k], <span class="kw">True</span>)
+                <span class="kw">if</span> mode == <span class="str">"recording"</span>:
+                    <span class="fn">loop.append</span>((now - start, playing[k], <span class="kw">True</span>))
+            <span class="kw">elif</span> k <span class="kw">in</span> playing:
+                note = <span class="fn">playing.pop</span>(k)
+                <span class="fn">send</span>(note, <span class="kw">False</span>)
+                <span class="kw">if</span> mode == <span class="str">"recording"</span>:
+                    <span class="fn">loop.append</span>((now - start, note, <span class="kw">False</span>))
+    <span class="kw">if</span> mode == <span class="str">"looping"</span> <span class="kw">and</span> loop_len &gt; <span class="num">0</span>:
+        t = now - start
+        <span class="kw">while</span> nxt &lt; <span class="fn">len</span>(loop) <span class="kw">and</span> loop[nxt][<span class="num">0</span>] &lt;= t:
+            at, note, on = loop[nxt]
+            <span class="fn">send</span>(note, on)
+            nxt += <span class="num">1</span>
+        <span class="kw">if</span> t &gt;= loop_len:
+            start = start + loop_len
+            nxt = <span class="num">0</span>
+</code></pre></div></details><details class="primer"><summary><b>A music game</b> <span class="muted">(after modes; the random module, a place in a list (a[0]), .append() and friends)</span></summary><p>Turn your instrument into a <strong>music game</strong> for your player: a memory game (the instrument plays a tune and the player copies it, one note longer each round), a rhythm game (press as the beat comes), or your own idea.</p>
+<p>It needs modes (showing, waiting for the player, game over), clear feedback for right and wrong, and a score. It should be winnable at first and get harder.</p>
+<p><strong>Hand in, as part of the challenge:</strong> your state diagram, your code, and your player&#39;s scores over several games.</p>
+<p><b>Milestones:</b></p><ul><li>My modes are drawn: showing, waiting and game over, with what a right press and a wrong press do.<ol class="muted"><li>Play the game on paper with a partner first: one of you is the instrument.</li><li>From waiting there are three arrows: right and not finished, right and finished, wrong.</li><li>How does the player start again? That's an arrow out of game over.</li></ol><div class="muted">Students can earn this piece (reveal on): <code>#   showing --tune played--&gt; waiting<br>#   waiting --right pad, tune finished--&gt; showing (one note longer)<br>#   waiting --wrong pad--&gt; over</code></div></li><li>The instrument plays the tune, then waits for the player, ignoring presses made while it played.<ol class="muted"><li>Keep the tune as a list of pads; random.choice adds one at the end each round.</li><li>Play each note with a short gap, so the player can tell repeated notes apart.</li><li>Presses made during the tune are still waiting in keys.events: empty it before the player's turn.</li></ol><div class="muted">Students can earn this piece (reveal on): <code>while keys.events.get():<br>    pass               # forget any presses made while the tune was playing</code></div></li><li>Right and wrong presses are judged, the score is shown, and the game gets longer.<ol class="muted"><li>Keep a step number: which note of the tune the player is up to.</li><li>Compare the pad pressed with the tune at that step.</li><li>Make wrong sound wrong: a low, long note the player can't mistake.</li></ol><div class="muted">Students can earn this piece (reveal on): <code>if k == tune[step]:<br>    step += 1</code></div></li></ul><p>A Simon-style memory game on four pads and four notes that sound good in any order (a major chord and its octave). Logic checked in Python with a pretend keypad and a scripted player (12 Dec 2026): two rounds right, a wrong press ends it with the score, pad 15 starts again. Not yet on a Pico. With a light-up grid (One program, any grid), light the pads as the tune plays.</p>
+<div class="code"><div class="code-head"><span>One possible solution</span><button type="button" class="copy">Copy</button></div><pre><code><span class="com"># A memory game: the instrument plays a tune, the player plays it back, and each round adds one note.</span>
+<span class="com"># Keypad: rows GP2-GP5, columns GP6-GP9. The game uses the top row (pads 0-3); pad 15 starts a new game.</span>
+<span class="com">#</span>
+<span class="com"># Modes (state diagram):</span>
+<span class="com">#   showing --tune played--&gt; waiting</span>
+<span class="com">#   waiting --right pad, tune finished--&gt; showing (one note longer)</span>
+<span class="com">#   waiting --wrong pad--&gt; over</span>
+<span class="com">#   over --press pad 15--&gt; showing (a new game)</span>
+<span class="kw">import</span> random
+<span class="kw">import</span> time
+<span class="kw">import</span> board
+<span class="kw">import</span> keypad
+<span class="kw">import</span> usb_midi
+<span class="kw">import</span> adafruit_midi
+<span class="kw">from</span> adafruit_midi.note_on <span class="kw">import</span> NoteOn
+<span class="kw">from</span> adafruit_midi.note_off <span class="kw">import</span> NoteOff
+
+NEW_GAME_PAD = <span class="num">15</span>
+GAME_PADS = [<span class="num">0</span>, <span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]
+KEY = <span class="num">60</span>
+SCALE = [<span class="num">0</span>, <span class="num">4</span>, <span class="num">7</span>, <span class="num">12</span>]      <span class="com"># four notes that sound good in any order</span>
+
+midi = <span class="fn">adafruit_midi.MIDI</span>(midi_out=usb_midi.ports[<span class="num">1</span>], out_channel=<span class="num">0</span>)
+keys = <span class="fn">keypad.KeyMatrix</span>(
+    row_pins=(board.GP2, board.GP3, board.GP4, board.GP5),
+    column_pins=(board.GP6, board.GP7, board.GP8, board.GP9))
+
+
+<span class="kw">def</span> <span class="fn">play</span>(note, secs):
+    <span class="fn">midi.send</span>(<span class="fn">NoteOn</span>(note, <span class="num">100</span>))
+    <span class="fn">time.sleep</span>(secs)
+    <span class="fn">midi.send</span>(<span class="fn">NoteOff</span>(note, <span class="num">0</span>))
+
+
+tune = [<span class="fn">random.choice</span>(GAME_PADS)]
+step = <span class="num">0</span>
+mode = <span class="str">"showing"</span>
+
+<span class="kw">while</span> <span class="kw">True</span>:
+    <span class="kw">if</span> mode == <span class="str">"showing"</span>:
+        <span class="fn">time.sleep</span>(<span class="num">0.6</span>)
+        <span class="kw">for</span> pad <span class="kw">in</span> tune:
+            <span class="fn">play</span>(KEY + SCALE[pad], <span class="num">0.4</span>)
+            <span class="fn">time.sleep</span>(<span class="num">0.15</span>)
+        <span class="kw">while</span> <span class="fn">keys.events.get</span>():
+            <span class="kw">pass</span>               <span class="com"># forget any presses made while the tune was playing</span>
+        step = <span class="num">0</span>
+        mode = <span class="str">"waiting"</span>
+    event = <span class="fn">keys.events.get</span>()
+    <span class="kw">if</span> <span class="kw">not</span> event <span class="kw">or</span> <span class="kw">not</span> event.pressed:
+        <span class="kw">continue</span>
+    k = event.key_number
+    <span class="kw">if</span> mode == <span class="str">"waiting"</span> <span class="kw">and</span> k <span class="kw">in</span> GAME_PADS:
+        <span class="fn">play</span>(KEY + SCALE[k], <span class="num">0.2</span>)
+        <span class="kw">if</span> k == tune[step]:
+            step += <span class="num">1</span>
+            <span class="kw">if</span> step == <span class="fn">len</span>(tune):
+                <span class="fn">print</span>(<span class="str">"Score:"</span>, <span class="fn">len</span>(tune))
+                <span class="fn">tune.append</span>(<span class="fn">random.choice</span>(GAME_PADS))
+                mode = <span class="str">"showing"</span>
+        <span class="kw">else</span>:
+            <span class="fn">play</span>(KEY - <span class="num">12</span>, <span class="num">0.8</span>)
+            <span class="fn">print</span>(<span class="str">"Game over. Score:"</span>, <span class="fn">len</span>(tune) - <span class="num">1</span>)
+            mode = <span class="str">"over"</span>
+    <span class="kw">elif</span> mode == <span class="str">"over"</span> <span class="kw">and</span> k == NEW_GAME_PAD:
+        tune = [<span class="fn">random.choice</span>(GAME_PADS)]
+        mode = <span class="str">"showing"</span>
+</code></pre></div></details><details class="primer"><summary><b>Chords and arpeggios</b> <span class="muted">(after modes; a function with parameters, return, for item in a list)</span></summary><p>Let one press play <strong>more than one note</strong>: a <strong>chord</strong> (several notes together) or an <strong>arpeggio</strong> (the same notes one after another). Useful for a player with limited movement, or for accompanying a singer.</p>
+<p>Build the chord from the scale, so it always fits the key, and give the player a mode to switch between chord and arpeggio. Arpeggios must keep time while the player holds the pad.</p>
+<p><strong>Hand in, as part of the challenge:</strong> your state diagram, your code, and a recording of the player using both modes.</p>
+<p><b>Milestones:</b></p><ul><li>My modes are drawn: chord and arpeggio, and what a held pad does in each.<ol class="muted"><li>Two boxes and the press that switches between them.</li><li>What should happen to notes already sounding when the player switches mode?</li></ol><div class="muted">Students can earn this piece (reveal on): <code>#   chord --press pad 15--&gt; arpeggio<br>#   arpeggio --press pad 15--&gt; chord</code></div></li><li>One pad plays a chord built from the scale: its note, and the notes two and four steps up.<ol class="muted"><li>Write a function that takes a pad number and returns a list of three notes.</li><li>Two steps up the scale is SCALE[k + 2]. Make SCALE long enough for the top pads.</li><li>Note off must stop all three notes: remember the chord each pad started.</li></ol><div class="muted">Students can earn this piece (reveal on): <code>def chord_of(k):<br>    return [KEY + SCALE[k], KEY + SCALE[k + 2], KEY + SCALE[k + 4]]</code></div></li><li>Arpeggio mode steps through the held notes in time, and nothing sticks when I switch.<ol class="muted"><li>Don't sleep: keep the time the next arpeggio note is due, and check it each pass.</li><li>Turn the last arpeggio note off before playing the next one.</li><li>When switching mode, stop every note that might be sounding.</li></ol><div class="muted">Students can earn this piece (reveal on): <code>arp_note = notes[arp_i % len(notes)]</code></div></li></ul><p>Chords are the 1st, 3rd and 5th of the scale from the pressed pad, so they always fit the key. The arpeggio runs without blocking (time.monotonic()). Logic checked in Python with a pretend keypad (12 Dec 2026): chords on and off, arpeggio cycles 52, 55, 59 for pad 2, no stuck notes. Not yet on a Pico.</p>
+<div class="code"><div class="code-head"><span>One possible solution</span><button type="button" class="copy">Copy</button></div><pre><code><span class="com"># Chords and arpeggios: one pad plays three notes of the scale, together (a chord) or one after another (an arpeggio).</span>
+<span class="com"># Keypad: rows GP2-GP5, columns GP6-GP9. Pad 15 (bottom right) switches between the two.</span>
+<span class="com">#</span>
+<span class="com"># Modes (state diagram):</span>
+<span class="com">#   chord --press pad 15--&gt; arpeggio</span>
+<span class="com">#   arpeggio --press pad 15--&gt; chord</span>
+<span class="com"># A pad's chord is its scale note with the notes two and four steps up the scale (1st, 3rd and 5th).</span>
+<span class="kw">import</span> time
+<span class="kw">import</span> board
+<span class="kw">import</span> keypad
+<span class="kw">import</span> usb_midi
+<span class="kw">import</span> adafruit_midi
+<span class="kw">from</span> adafruit_midi.note_on <span class="kw">import</span> NoteOn
+<span class="kw">from</span> adafruit_midi.note_off <span class="kw">import</span> NoteOff
+
+MODE_PAD = <span class="num">15</span>
+KEY = <span class="num">48</span>
+SCALE = [<span class="num">0</span>, <span class="num">2</span>, <span class="num">4</span>, <span class="num">5</span>, <span class="num">7</span>, <span class="num">9</span>, <span class="num">11</span>, <span class="num">12</span>, <span class="num">14</span>, <span class="num">16</span>, <span class="num">17</span>, <span class="num">19</span>, <span class="num">21</span>, <span class="num">23</span>, <span class="num">24</span>, <span class="num">26</span>, <span class="num">28</span>, <span class="num">29</span>, <span class="num">31</span>]
+STEP = <span class="num">0.15</span>                <span class="com"># seconds between arpeggio notes</span>
+
+midi = <span class="fn">adafruit_midi.MIDI</span>(midi_out=usb_midi.ports[<span class="num">1</span>], out_channel=<span class="num">0</span>)
+keys = <span class="fn">keypad.KeyMatrix</span>(
+    row_pins=(board.GP2, board.GP3, board.GP4, board.GP5),
+    column_pins=(board.GP6, board.GP7, board.GP8, board.GP9))
+
+
+<span class="kw">def</span> <span class="fn">chord_of</span>(k):
+    <span class="kw">return</span> [KEY + SCALE[k], KEY + SCALE[k + <span class="num">2</span>], KEY + SCALE[k + <span class="num">4</span>]]
+
+
+<span class="kw">def</span> <span class="fn">stop_all</span>():
+    <span class="kw">if</span> arp_note is <span class="kw">not</span> <span class="kw">None</span>:
+        <span class="fn">midi.send</span>(<span class="fn">NoteOff</span>(arp_note, <span class="num">0</span>))
+    <span class="kw">for</span> notes <span class="kw">in</span> <span class="fn">held.values</span>():
+        <span class="kw">for</span> note <span class="kw">in</span> notes:
+            <span class="fn">midi.send</span>(<span class="fn">NoteOff</span>(note, <span class="num">0</span>))
+    <span class="fn">held.clear</span>()
+
+
+mode = <span class="str">"chord"</span>
+held = {}                  <span class="com"># pad: the notes of its chord</span>
+arp_i = <span class="num">0</span>
+arp_note = <span class="kw">None</span>
+next_t = <span class="num">0</span>
+
+<span class="kw">while</span> <span class="kw">True</span>:
+    now = <span class="fn">time.monotonic</span>()
+    event = <span class="fn">keys.events.get</span>()
+    <span class="kw">if</span> event:
+        k = event.key_number
+        <span class="kw">if</span> k == MODE_PAD:
+            <span class="kw">if</span> event.pressed:
+                <span class="fn">stop_all</span>()
+                arp_note = <span class="kw">None</span>
+                mode = <span class="str">"arpeggio"</span> <span class="kw">if</span> mode == <span class="str">"chord"</span> <span class="kw">else</span> <span class="str">"chord"</span>
+                <span class="fn">print</span>(<span class="str">"mode:"</span>, mode)
+        <span class="kw">elif</span> event.pressed:
+            held[k] = <span class="fn">chord_of</span>(k)
+            <span class="kw">if</span> mode == <span class="str">"chord"</span>:
+                <span class="kw">for</span> note <span class="kw">in</span> held[k]:
+                    <span class="fn">midi.send</span>(<span class="fn">NoteOn</span>(note, <span class="num">90</span>))
+        <span class="kw">elif</span> k <span class="kw">in</span> held:
+            notes = <span class="fn">held.pop</span>(k)
+            <span class="kw">if</span> mode == <span class="str">"chord"</span>:
+                <span class="kw">for</span> note <span class="kw">in</span> notes:
+                    <span class="fn">midi.send</span>(<span class="fn">NoteOff</span>(note, <span class="num">0</span>))
+    <span class="kw">if</span> mode == <span class="str">"arpeggio"</span> <span class="kw">and</span> now &gt;= next_t:
+        <span class="kw">if</span> arp_note is <span class="kw">not</span> <span class="kw">None</span>:
+            <span class="fn">midi.send</span>(<span class="fn">NoteOff</span>(arp_note, <span class="num">0</span>))
+            arp_note = <span class="kw">None</span>
+        notes = []
+        <span class="kw">for</span> chord <span class="kw">in</span> <span class="fn">held.values</span>():
+            notes = notes + chord
+        <span class="kw">if</span> notes:
+            arp_note = notes[arp_i % <span class="fn">len</span>(notes)]
+            <span class="fn">midi.send</span>(<span class="fn">NoteOn</span>(arp_note, <span class="num">90</span>))
+            arp_i += <span class="num">1</span>
+        next_t = now + STEP
+</code></pre></div></details></section></div><script>var evalRules=function evalRules(rules, text, kind, output) {
   // kind 'sql': the query text and the result table. Case and spacing never matter; comments (-- and /* */) are ignored.
   //   contains: fragments the query must have   rows: how many rows come back   columns: the column names, in order
   //   result: the table the query must make (header line, then one line per row, values joined by " | ")
