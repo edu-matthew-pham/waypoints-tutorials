@@ -17,10 +17,10 @@ import { subjectIcon } from './subject-icons.mjs';
 import { lessonPageHtml, tryEmbed, esc, titleCase, page, codeBlock, siteNav, NAV_CSS, NAV_JS, makecodeBlock } from './lesson-view.mjs';
 import { readFileSync } from 'node:fs';
 import { diagramSpec } from './diagram-core.mjs';
-import { snippetId, unlockKind, pictureSpec, usesBoardPictures, pictureBoard, makecodePackage, makecodeExtensions, captionText, voiceSpec, CLIP_VOICES, VOICE_LABELS } from './lesson-core.mjs';
+import { snippetFrom, snippetId, unlockKind, pictureSpec, usesBoardPictures, pictureBoard, makecodePackage, makecodeExtensions, captionText, voiceSpec, CLIP_VOICES, VOICE_LABELS } from './lesson-core.mjs';
 import { loadLessons, validateLesson, getSnippet, loadDirMeta, loadSnippetFiles, loadSharedModules, CONTENT_ROOT, getRefreshers } from './lesson.mjs';
 import { refresherPageBody, REFRESH_CSS, REFRESH_JS } from './refreshers.mjs';
-import { buildPlayground, buildPyPlayground, buildMicrostudioPlayground, buildP5Playground, buildSqlPlayground, buildDomPlayground, buildHtmlPlayground, buildMathsPlayground, buildSciencePlayground, buildKatex, buildNumbas, buildMakecodePlayground, buildAppBuilderPlayground, buildExplainStage } from './build-playground.mjs';
+import { buildPlayground, buildPyPlayground, buildMicrostudioPlayground, buildP5Playground, buildSqlPlayground, buildDomPlayground, buildHtmlPlayground, buildMathsPlayground, buildSciencePlayground, buildKatex, buildNumbas, buildMakecodePlayground, buildAppBuilderPlayground, buildPicosimPlayground, buildExplainStage } from './build-playground.mjs';
 import { buildCreate } from './build-create.mjs';
 import { layoutTrail, trailHtml, TRAIL_CSS, trailheadsHtml, TRAILHEADS_CSS } from './trail.mjs';
 import { loadCurriculum, curriculumMapHtml, CMAP_CSS } from './curriculum-map.mjs';
@@ -235,6 +235,13 @@ function buildLesson(lesson, parentTitle, course) {
   // A lesson's own pictures (screenshots, photos) sit beside lesson.md and are linked by name: ![alt](event-sheet.png).
   // Not in source.json (text only), so Create's copy of the lesson shows the alt text instead.
   for (const name of readdirSync(lesson.dir)) if (/\.(png|jpe?g|webp|gif|svg|mp4|webm)$/i.test(name)) copyFileSync(join(lesson.dir, name), join(dir, name));
+  // Pico simulator starting programs: each region of the lesson's pico.py becomes <lesson>/pico/<region>.py, which the
+  // midi board's "Run your code here" (sim:, simcode:) loads into the simulator (playground-picosim/README.md).
+  if (existsSync(join(lesson.dir, 'pico.py'))) {
+    const src = readFileSync(join(lesson.dir, 'pico.py'), 'utf8');
+    mkdirSync(join(dir, 'pico'), { recursive: true });
+    for (const [, name] of src.matchAll(/^# region: ([\w-]+)\s*$/gm)) writeFileSync(join(dir, 'pico', name + '.py'), snippetFrom(() => src, 'pico.py#' + name).replace(/\n*$/, '\n'));
+  }
   writeFileSync(join(dir, 'source.json'), JSON.stringify(lessonSource(lesson))); // Make your own version (opens in Create)
   const pageHtml = (h) => (/^code\/(construct|apps\/)/.test(lesson.slug) ? highlightConstructPage(h) : h);   // Construct expressions coloured (tools/construct-highlight.mjs)
   writeFileSync(join(dir, 'index.html'), pageHtml(lessonPageHtml(lesson, {
@@ -300,6 +307,7 @@ buildKatex(OUT);
 buildNumbas(OUT);
 buildMakecodePlayground(OUT);
 buildAppBuilderPlayground(OUT);
+buildPicosimPlayground(OUT);
 buildExplainStage(OUT);
 // Each playground's build stamp, added to the iframe URLs so a deploy is picked up at once.
 const VERSIONS = Object.fromEntries(['_playground', '_playground-py', '_playground-microstudio', '_playground-p5', '_playground-sql', '_playground-dom', '_playground-html', '_playground-board', '_playground-makecode', '_playground-science', '_playground-appbuilder'].map((d) => [d, readFileSync(join(OUT, d, 'version.txt'), 'utf8').trim()]));

@@ -133,10 +133,12 @@ tasks:
 stage: modify
 tier: typical
 insight: "Adding the stick to the keypad program on a real Pico gives a playable instrument: notes from the keys, expression from the stick."
-try: { playground: board, starter: "board.yml#pico", height: 520 }
+try: { playground: board, starter: "board.yml#pico", height: 820 }
 tasks:
   - check: { type: reflect, text: "I wired the joystick: VCC to 3V3 (not 5V), GND to GND, VRx to GP26, VRy to GP27, SW to GP16. I saved the program without touching the stick (it measures the middle when it starts)." }
   - check: { type: board, text: "Hold a key and bend both ways, then push the stick up or down.", when: "n_device >= 1 and max_bend > 0.5 and min_bend < -0.5 and max_cc_1 >= 100", explain: "Keys for notes, a stick for expression: a playable instrument." }
+  - starter: "board.yml#sim"
+    check: { type: board, text: "No Pico? Run the whole program on the pretend Pico above the board: hold a key and drag its stick both ways, then up or down.", when: "n_sim >= 1 and max_bend > 0.5 and min_bend < -0.5 and max_cc_1 >= 100", explain: "Notes from the keys and expression from the stick, from your program on a pretend Pico." }
 ```
 
 ### Wire the stick
@@ -204,7 +206,9 @@ while True:
 
 ### Play it
 
-No Pico? Wokwi has an analog joystick: wire it the same way and `print(bend, mod)` instead of sending.
+### No Pico?
+
+The board opens a pretend Pico with the keypad and joystick on these pins, running this program. Drag its stick (or click it and use the arrow keys) while you hold a key.
 
 ## Practise: pins and ranges
 

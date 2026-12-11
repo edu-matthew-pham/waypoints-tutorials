@@ -87,8 +87,18 @@ check:
 stage: modify
 tier: typical
 insight: "Getting hello back from a real Pico confirms the whole setup (CircuitPython installed, code.py saving, serial monitor open) before any wiring."
-check: { type: reflect, text: "I put CircuitPython on my Pico (hold BOOTSEL while plugging it in, then copy the .uf2 file from circuitpython.org onto the RPI-RP2 drive), saved the hello program as code.py on CIRCUITPY, and saw hello in the serial monitor. Then I saved the blink program and watched the light. (No Pico? In Wokwi, start a new Raspberry Pi Pico CircuitPython project at wokwi.com and run the same code.py there.)" }
+tasks:
+  - check: { type: reflect, text: "I put CircuitPython on my Pico (hold BOOTSEL while plugging it in, then copy the .uf2 file from circuitpython.org onto the RPI-RP2 drive), saved the hello program as code.py on CIRCUITPY, and saw hello in the serial monitor. Then I saved the blink program and watched the light." }
+  - check: { type: reflect, text: "No Pico? I opened the pretend Pico (the link under this step), pressed Run and saw hello in its serial console, then changed the message and ran it again." }
 ```
+
+### Your Pico
+
+Put CircuitPython on it, save the hello program as code.py on CIRCUITPY, and open the serial monitor.
+
+### No Pico?
+
+[Run the hello program on a pretend Pico](../../../_playground-picosim/index.html?parts=buttons&key=engineering/instrument/meet-the-pico/hello&starter=engineering/instrument/meet-the-pico/pico/hello.py). It runs your real CircuitPython in the browser, with the serial console beside it and the onboard LED drawn; putting CircuitPython on a Pico still needs a real one.
 
 ## Practise: how it works
 
