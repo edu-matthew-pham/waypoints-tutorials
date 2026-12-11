@@ -15,3 +15,5 @@ Reproduce:
 5. Browser: `npx esbuild demo/spike-worker.ts --bundle --minify --format=iife --outfile=web/worker.js`, put `page.html` (as `index.html`), `cp7.uf2` and `fat-l6.img` beside it, then `node browser-test.mjs web` (Playwright, port 8791).
 
 No firmware or images are committed.
+
+11 Dec 2026, CircuitPython 11.0.0 (Matthew's attached UF2, not committed): every script reports the BOOTSEL button as released (`mcu.sio.readUint32` offset 8 ORs in 2), without which 11.0.0 hangs before USB. `paced.ts` runs the Pico no faster than real time (`spike-midi-paced.ts`, `spike-inputs-paced.ts`). `spike-boot-warn.ts` and `spike-pc.ts` are the debugging helpers used to find the hang; `synth.py` tests `synthio` and `PWMAudioOut`.

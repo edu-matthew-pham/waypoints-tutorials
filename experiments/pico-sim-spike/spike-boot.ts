@@ -8,7 +8,7 @@ const img = process.argv[2] ?? 'cp7.uf2';
 const fat = process.argv[3];
 const sendAfter = process.argv[4];
 const sim = new Simulator(); const mcu = sim.rp2040;
-mcu.loadBootrom(bootromB1); mcu.logger = new ConsoleLogger(LogLevel.Error);
+mcu.loadBootrom(bootromB1); { const r = mcu.sio.readUint32.bind(mcu.sio); mcu.sio.readUint32 = (o: number) => o === 8 ? (r(o) | 2) : r(o); } mcu.logger = new ConsoleLogger(LogLevel.Error);
 loadUF2(img, mcu);
 if (fat) loadCircuitpythonFlashImage(fat, mcu);
 const t0 = Date.now();

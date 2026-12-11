@@ -1,0 +1,12 @@
+import { Simulator } from '../src/simulator.js';
+import { ConsoleLogger, LogLevel } from '../src/utils/logging.js';
+import { bootromB1 } from './bootrom.js';
+import { loadUF2, loadCircuitpythonFlashImage } from './load-flash.js';
+const sim = new Simulator(); const mcu = sim.rp2040;
+mcu.loadBootrom(bootromB1); { const r = mcu.sio.readUint32.bind(mcu.sio); mcu.sio.readUint32 = (o: number) => o === 8 ? (r(o) | 2) : r(o); } mcu.logger = new ConsoleLogger(LogLevel.Error);
+loadUF2('cp11.uf2', mcu); loadCircuitpythonFlashImage('fat-hello.img', mcu);
+setTimeout(()=>{ const c=mcu.core; const r=[...Array(16).keys()].map(i=>`r${i}=0x${(c.registers[i]>>>0).toString(16)}`).join(' ');
+ console.log('PC',c.PC.toString(16), r);
+ let s=''; for(let a=0x20000170;a<0x200001a0;a+=2) s+=a.toString(16)+':'+mcu.readUint16(a).toString(16).padStart(4,'0')+' '; console.log(s);
+ process.exit(0)},6000);
+mcu.core.PC = 0x10000000; sim.execute();

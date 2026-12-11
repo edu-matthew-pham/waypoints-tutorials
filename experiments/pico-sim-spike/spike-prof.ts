@@ -5,7 +5,7 @@ import { bootromB1 } from './bootrom.js';
 import { loadUF2, loadCircuitpythonFlashImage } from './load-flash.js';
 const [img, fat] = process.argv.slice(2);
 const sim = new Simulator(); const mcu = sim.rp2040;
-mcu.loadBootrom(bootromB1); mcu.logger = new ConsoleLogger(LogLevel.Error);
+mcu.loadBootrom(bootromB1); { const r = mcu.sio.readUint32.bind(mcu.sio); mcu.sio.readUint32 = (o: number) => o === 8 ? (r(o) | 2) : r(o); } mcu.logger = new ConsoleLogger(LogLevel.Error);
 loadUF2(img, mcu); loadCircuitpythonFlashImage(fat, mcu);
 const cdc = new USBCDC(mcu.usbCtrl); cdc.onSerialData=()=>{};
 const core = mcu.core; const ex = core.executeInstruction.bind(core);
