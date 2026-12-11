@@ -30,7 +30,7 @@ stuck:
 stretch: "Make the joystick bend synthio notes too: each synthio.Note has a bend you can set (in octaves) from the stick's amount."
 support: "A sketch of an envelope as a line rising and falling, with A, D, S and R marked."
 leads: |
-  Next: Challenge: an instrument for a player.
+  Next: Modes (an instrument that remembers), then the challenge: an instrument for a player.
 
   Digital systems › Sound as numbers (samples); Science: waves (frequency and pitch).
 exit:

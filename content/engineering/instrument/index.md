@@ -10,5 +10,6 @@ units:
   - { id: start, title: Getting started, summary: "The Pico and CircuitPython, a button on a pin, and notes as numbers." }
   - { id: play, title: Play it, summary: "Sixteen keys on a keypad, a scale and a key to play in, and a joystick for expression." }
   - { id: own, title: On its own, summary: "Sound from the Pico itself, with no laptop (optional: needs an audio jack)." }
+  - { id: smart, title: Make it smart, summary: "Modes: an instrument that remembers what it is doing, and changes what the pads do." }
   - { id: challenge, title: Challenge, summary: "An instrument designed for a particular player, then a class jam (optional)." }
 ---

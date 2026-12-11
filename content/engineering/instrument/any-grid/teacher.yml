@@ -29,7 +29,7 @@ stuck:
 stretch: "Write a NeoTrellis section for grid.py from Adafruit's library documentation, keeping the same promise. Or extend the matrix section to 4 × 8 by sharing the rows of two keypads (12 wires, 32 keys)."
 support: "A diagram: code.py on top, the promise (events, light) in the middle, two boxes underneath, one per grid."
 leads: |
-  Next: Sound from the Pico (optional), then the challenge. Tutorial mode is a design option in the challenge.
+  Next: Sound from the Pico (optional), Modes, then the challenge. Tutorial mode is a design option in the challenge.
 
   Code: Python functions and events › Modules.
 exit:
