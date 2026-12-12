@@ -21,6 +21,8 @@
 //                          through this board's sound (needs tools: sound to hear it), counted as n_sim, never n_device.
 //   simcode: one-note      the simulator's starting program: that region of the lesson's pico.py (the build copies each
 //                          region to <lesson>/pico/<region>.py). The student's edits are kept per step.
+//   simwith: grid          more regions of pico.py put on the simulator's drive beside code.py, each as <region>.py
+//                          (a module the program imports); comma-separated.
 //   demo: stick, lever, channel    for clips (the recorder can only click): buttons that play a move a clip can't make by
 //                          hand. stick: "Move the stick sideways" and "Move the stick up and down" (a smooth sweep and
 //                          back); lever: "Hold the lever" (a toggle, so the next key plays one higher); channel:
@@ -148,6 +150,9 @@
     if (s.sim && ['buttons', 'keypad'].indexOf(s.sim) < 0) throw new Error('sim: use buttons or keypad.');
     if (s.simcode !== undefined && !/^[\w-]+$/.test(s.simcode)) throw new Error('simcode: name a region of the lesson\'s pico.py, such as one-note.');
     if (s.simcode !== undefined && !s.sim) throw new Error('simcode: needs sim: buttons or sim: keypad.');
+    s.simwith = s.simwith === undefined ? [] : String(s.simwith).split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+    s.simwith.forEach(function (x) { if (!/^[\w-]+$/.test(x)) throw new Error('simwith: name regions of the lesson\'s pico.py, such as grid.'); });
+    if (s.simwith.length && !s.sim) throw new Error('simwith: needs sim: buttons or sim: keypad.');
     s.range = s.bend === undefined ? 2 : Number(s.bend);
     if (!(s.range >= 1 && s.range <= 24)) throw new Error('bend: semitones from 1 to 24.');
   }
@@ -477,6 +482,7 @@
     var slug = B.id.replace(/\/[^/]*$/, '');
     var q = new URLSearchParams({ embed: '1', sound: 'off', parts: spec.sim, key: B.id });
     if (spec.simcode) q.set('starter', slug + '/pico/' + spec.simcode + '.py');
+    spec.simwith.forEach(function (x) { q.append('with', slug + '/pico/' + x + '.py'); });
     var box = h('div', 'mdsim'), head = h('div', 'mdsimhead');
     head.appendChild(h('b', '', 'Run your code here'));
     head.appendChild(h('span', '', 'A pretend Pico running your CircuitPython. Press Run, then play: its notes arrive on the board below.'));

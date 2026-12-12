@@ -12,6 +12,7 @@ before: |
   The program measures the middle when it starts, so students must not touch the stick while saving. The dead zone of 2500 suits the module we tried; a looser stick may need 4000.
 
   The board's sound bends by 2 notes at the ends (the usual MIDI range); music apps let you choose it. Vibrato (control 1) is the board's choice; another app may map control 1 to something else, which is the point: the instrument sends instructions, the app decides.
+  Without a Pico, the No Pico? task opens the Pico simulator above the board with the keypad and the joystick (GP26/GP27, drag it or use the arrow keys), running this program; bend and the mod wheel reach the board, counted separately from a real Pico's.
 running:
   - "Predict: have a student hold a stick still and watch the numbers wobble (print(x.value))."
   - "Vary, pretend to be: a button sending control 64 makes a sustain pedal in any music app."

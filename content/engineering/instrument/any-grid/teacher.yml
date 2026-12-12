@@ -12,6 +12,7 @@ before: |
   For the Pimoroni base, copy into lib: the pmk folder (github.com/pimoroni/pmk-circuitpython, inside its lib folder) and adafruit_dotstar.mpy from the CircuitPython library bundle matching the Pico's CircuitPython version. The base holds the Pico, so it can't sit on the Maker Pi Pico base at the same time; the joystick pins (GP16, GP26, GP27) are free. A NeoTrellis 4×4 would need its own section (not written yet); it can work alongside the Maker base.
 
   Kit plan: cheap button modules for everyone, a few light-up grids for showcase builds. Links: Python functions and events › Modules.
+  Without a Pico, the No Pico? task opens the Pico simulator with grid.py already on its drive and the keypad on GP2–GP9. Only KIND = "matrix" works there: the NeoTrellis and Pimoroni grids need the real hardware.
 running:
   - "Predict: show the two grids; ask what students expect to rewrite."
   - "Worked example: walk the number conversion with a pad pressed on the Pimoroni base."

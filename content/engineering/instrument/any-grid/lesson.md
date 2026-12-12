@@ -100,10 +100,12 @@ check:
 stage: modify
 tier: typical
 insight: "Running the same program on two grids, changing one word, is the proof that the module keeps its promise."
-try: { playground: board, starter: "board.yml#pico", height: 520 }
+try: { playground: board, starter: "board.yml#pico", height: 820 }
 tasks:
   - check: { type: reflect, text: "I copied grid.py onto CIRCUITPY beside code.py, saved the program below, and played my keypad. Then I changed one word to try a light-up grid (if we have one), and nothing else changed." }
   - check: { type: board, text: "Connect and play all sixteen keys.", when: "n_device >= 1 and n_notes >= 16", explain: "The same instrument, whichever grid finds the keys." }
+  - starter: "board.yml#sim"
+    check: { type: board, text: "No Pico? Run the instrument on the pretend Pico above the board (grid.py is already on its drive), then play all sixteen keys.", when: "n_sim >= 1 and n_notes >= 16", explain: "The same instrument through the module, on a pretend Pico. Only the keypad works there: a light-up grid needs the real one." }
 ```
 
 ### Copy the module
@@ -202,6 +204,10 @@ while True:
 ```
 
 To add the lever and the stick, copy those parts across from your lesson 6 program: they don't touch the grid.
+
+### No Pico?
+
+The board opens a pretend Pico with the keypad on these pins, running the instrument, with `grid.py` beside it on its drive. `KIND = "matrix"` is the only grid it has: the light-up grids need a real Pico.
 
 ## Practise: keeping the promise
 

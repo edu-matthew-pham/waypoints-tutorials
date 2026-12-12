@@ -12,6 +12,7 @@ before: |
   Many 3-pin button modules (KY-004 style) have a built-in resistor and labels that vary between makers. On at least one common module the middle pin is the switch's other leg, so wiring it to 3V3 shorts 3V3 to GND on every press. Use only two wires: the pin and GND, onto whichever two pins the button joins (check with the program: True up, False pressed).
 
   Simplification: we say the pull-up "holds" the pin at 3.3 V; a pin reading True means above about 2 V.
+  Without a Pico, the link in the On your Pico step opens the Pico simulator with this program and 8 buttons on GP2–GP9 (the mouse or the A key holds GP2). It runs the code but can't teach the wiring; its tick is a separate optional task.
 running:
   - "Predict: most choose True. Don't correct yet: let the Pico or the worked example do it."
   - "Worked example: draw both joins on the board, and ask which is stronger."

@@ -12,6 +12,7 @@ before: |
   An editor with a serial monitor: Thonny (choose the CircuitPython interpreter), Mu, or the browser editor at code.circuitpython.org (Chrome or Edge). VS Code with a serial monitor extension works for confident students. Check school laptops allow the drive to mount and the editor to install.
 
   No kit? Every page check works without a Pico; the "On your Pico" steps are optional, and later lessons have a pretend Pico on the board.
+  Without a Pico, a student can run the hello program on the Pico simulator (the link in the On your Pico step): real CircuitPython 11 in the browser, with a serial console and the onboard LED. It can't show putting CircuitPython on a Pico (BOOTSEL and the .uf2), and its tick is a separate optional task, not the real-Pico one.
 running:
   - "Predict: most expect a Run button. Saving is running."
   - "Worked example: show the CIRCUITPY drive and the lib folder on the projector."

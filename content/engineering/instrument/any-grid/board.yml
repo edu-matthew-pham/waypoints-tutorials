@@ -5,3 +5,11 @@ widget: midi
 tools: sound
 keys: C4-E6
 # endregion
+
+# region: sim
+widget: midi
+tools: sound
+sim: keypad
+simcode: instrument
+simwith: grid
+# endregion

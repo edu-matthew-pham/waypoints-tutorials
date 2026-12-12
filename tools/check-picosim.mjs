@@ -1,6 +1,6 @@
 // Pico simulator starting programs (playground-picosim/README.md): every region of a lesson's pico.py must match a
 // program the lesson shows (a ```python block in its lesson.md, so the two can't drift apart), every board setup's
-// simcode: must name a region of that lesson's pico.py, and every link to the simulator must name a starter that exists.
+// simcode: and simwith: must name regions of that lesson's pico.py, and every link to the simulator must name a starter that exists.
 //   npm run check-picosim
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -26,9 +26,13 @@ for (const dir of lessonDirs) {
     if (!shown.includes(code)) problems.push(`${dir}/pico.py#${name}: not the same as any program shown in lesson.md`);
   }
   for (const f of readdirSync(dir).filter((x) => /\.ya?ml$/.test(x))) {
-    for (const [, code] of readFileSync(join(dir, f), 'utf8').matchAll(/^simcode:\s*([\w-]+)/gm)) {
+    const text = readFileSync(join(dir, f), 'utf8');
+    for (const [, code] of text.matchAll(/^simcode:\s*([\w-]+)/gm)) {
       setups++;
       if (!regs || !(code in regs)) problems.push(`${dir}/${f}: simcode: ${code} is not a region of this lesson's pico.py`);
+    }
+    for (const [, list] of text.matchAll(/^simwith:\s*(.+)$/gm)) for (const name of list.split(',').map((x) => x.trim()).filter(Boolean)) {
+      if (!regs || !(name in regs)) problems.push(`${dir}/${f}: simwith: ${name} is not a region of this lesson's pico.py`);
     }
   }
   for (const [, starter] of md.matchAll(/_playground-picosim\/index\.html\?[^"]*?starter=([\w./-]+\.py)/g)) {

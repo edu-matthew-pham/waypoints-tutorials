@@ -12,6 +12,7 @@ before: |
   Pin order varies between keypads. Most have rows on the first four pins, but run the key-finder program first: if key 0 isn't top left, swap the row and column lists in the code, or turn the connector round.
 
   CircuitPython's keypad module is built in (no library to copy); it scans in the background and debounces for you. Cheap keypads of both kinds have no diodes, so three keys held at the corners of a rectangle make a ghost fourth key.
+  Without a Pico, the No Pico? task opens the Pico simulator above the board with the keypad on GP2–GP9 and the notes program; the key-finder can be pasted in and its numbers read in the serial console. Wiring the keypad can't be practised there.
 running:
   - "Predict: most say 16. Ask how many keys share each wire."
   - "Worked example: say the sums aloud, row first."
