@@ -1,4 +1,4 @@
-// Built from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js at 780f84c (App Builder 2.0.0). Do not edit: see playground-appbuilder/README.md.
+// Built from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js at 89b01fa (App Builder 2.3.0). Do not edit: see playground-appbuilder/README.md.
 // src/core/embed-bridge.js
 var MAX_TEXT = 1e3;
 var NAME = /^[A-Za-z][A-Za-z0-9_]{0,31}$/;
@@ -162,12 +162,14 @@ var CONDITIONS = {
   onStart: {
     category: "Screen",
     label: "On start of screen",
+    text: "Screen starts",
     trigger: "start",
     params: []
   },
   onClicked: {
     category: "Object",
     label: "{target} is clicked",
+    text: "{target} clicked",
     trigger: "clicked",
     object: "target",
     params: [obj()]
@@ -175,6 +177,7 @@ var CONDITIONS = {
   onChanged: {
     category: "Object",
     label: "{target} text changes",
+    text: "{target}.text changes",
     trigger: "changed",
     object: "target",
     params: [obj({ kinds: ["input"] })]
@@ -182,6 +185,7 @@ var CONDITIONS = {
   onPressed: {
     category: "Object",
     label: "{target} is pressed",
+    text: "{target} pressed",
     trigger: "pressed",
     object: "target",
     params: [obj()]
@@ -189,6 +193,7 @@ var CONDITIONS = {
   onReleased: {
     category: "Object",
     label: "{target} is released",
+    text: "{target} released",
     trigger: "released",
     object: "target",
     params: [obj()]
@@ -196,6 +201,7 @@ var CONDITIONS = {
   onToggled: {
     category: "Object",
     label: "{target} is switched",
+    text: "{target} switched",
     trigger: "changed",
     object: "target",
     params: [obj({ kinds: ["toggle"] })]
@@ -203,6 +209,7 @@ var CONDITIONS = {
   onSlid: {
     category: "Object",
     label: "{target} is moved",
+    text: "{target} moved",
     trigger: "changed",
     object: "target",
     params: [obj({ kinds: ["slider"] })]
@@ -210,6 +217,7 @@ var CONDITIONS = {
   onSubmitted: {
     category: "Object",
     label: "Enter is pressed in {target}",
+    text: "Enter in {target}",
     trigger: "submitted",
     object: "target",
     params: [obj({ kinds: ["input"] })]
@@ -217,6 +225,7 @@ var CONDITIONS = {
   onDrawn: {
     category: "Object",
     label: "{target} is drawn on",
+    text: "{target} drawn on",
     trigger: "changed",
     object: "target",
     params: [obj({ kinds: ["drawing"] })],
@@ -225,6 +234,7 @@ var CONDITIONS = {
   onPhotoTaken: {
     category: "Object",
     label: "A photo is taken with {target}",
+    text: "{target} photo taken",
     trigger: "changed",
     object: "target",
     params: [obj({ kinds: ["photo"] })],
@@ -233,6 +243,7 @@ var CONDITIONS = {
   onRecorded: {
     category: "Object",
     label: "{target} finishes a recording",
+    text: "{target} recording finished",
     trigger: "changed",
     object: "target",
     params: [obj({ kinds: ["recorder"] })],
@@ -241,6 +252,7 @@ var CONDITIONS = {
   onEmbedSends: {
     category: "Object",
     label: "{target} sends {message}",
+    text: "{target} sends {message}",
     trigger: "embedSent",
     object: "target",
     message: "message",
@@ -250,6 +262,7 @@ var CONDITIONS = {
   onKey: {
     category: "Keyboard",
     label: "Key {key} is pressed",
+    text: "Key {key} pressed",
     trigger: "keyDown",
     keyed: true,
     params: [{ name: "key", type: "key" }]
@@ -257,6 +270,7 @@ var CONDITIONS = {
   onKeyUp: {
     category: "Keyboard",
     label: "Key {key} is released",
+    text: "Key {key} released",
     trigger: "keyUp",
     keyed: true,
     params: [{ name: "key", type: "key" }]
@@ -264,12 +278,14 @@ var CONDITIONS = {
   keyHeld: {
     category: "Keyboard",
     label: "Key {key} is held down",
+    text: "Key {key} held",
     params: [{ name: "key", type: "key" }],
     test: (rt, ctx, p) => p.key === "any" ? rt.keysDown.size > 0 : rt.keysDown.has(p.key)
   },
   compareText: {
     category: "Object",
     label: "{target} text {op} {value}",
+    text: "{target}.text {op} {value}",
     params: [obj(), { name: "op", type: "operator" }, expr()],
     // Picking: keeps only the copies whose text matches.
     test: (rt, ctx, p) => {
@@ -281,6 +297,7 @@ var CONDITIONS = {
   isOn: {
     category: "Object",
     label: "{target} is {state}",
+    text: "{target}.on == {state}",
     params: [obj({ kinds: ["toggle"] }), { name: "state", type: "onoff" }],
     // Picking: keeps only the toggles in that state.
     test: (rt, ctx, p) => {
@@ -293,6 +310,7 @@ var CONDITIONS = {
   isPlaying: {
     category: "Object",
     label: "{target} is playing",
+    text: "{target}.playing == true",
     params: [obj({ kinds: ["sound", "video"] })],
     // Picking: keeps only the sounds (or videos) that are playing.
     test: (rt, ctx, p) => {
@@ -304,6 +322,7 @@ var CONDITIONS = {
   onEnded: {
     category: "Object",
     label: "{target} finishes playing",
+    text: "{target} finished",
     trigger: "ended",
     object: "target",
     params: [obj({ kinds: ["sound", "video"] })]
@@ -311,6 +330,7 @@ var CONDITIONS = {
   onEvery: {
     category: "System",
     label: "Every {seconds} seconds",
+    text: "Every {seconds} seconds",
     trigger: "timer",
     timer: "every",
     params: [expr("seconds", "1")]
@@ -318,6 +338,7 @@ var CONDITIONS = {
   onAfter: {
     category: "System",
     label: "After {seconds} seconds",
+    text: "After {seconds} seconds",
     trigger: "timer",
     timer: "after",
     params: [expr("seconds", "3")]
@@ -325,6 +346,7 @@ var CONDITIONS = {
   triggerOnce: {
     category: "System",
     label: "Trigger once while true",
+    text: "Once while true",
     params: [],
     once: true,
     help: "Runs the event once when the conditions above become true, then waits until they are false again. Once for the whole event, not once per copy. Keep it last."
@@ -333,6 +355,7 @@ var CONDITIONS = {
   onItemClicked: {
     category: "Object",
     label: "An item in {target} is clicked",
+    text: "{target} item clicked",
     trigger: "itemClicked",
     object: "target",
     params: [obj({ kinds: ["list", "table"] })],
@@ -341,6 +364,7 @@ var CONDITIONS = {
   forEachRow: {
     category: "Tables",
     label: "For each row in table {table}",
+    text: "For each row in {table}",
     loop: "each",
     params: [{ name: "table", type: "table" }],
     help: "Runs the event once for every row. Inside it, row is the row (row.title is one field) and index is its position (the first is 0)."
@@ -348,6 +372,7 @@ var CONDITIONS = {
   forEach: {
     category: "Lists",
     label: "For each item in list {list}",
+    text: "For each item in {list}",
     loop: "each",
     params: [{ name: "list", type: "list" }],
     help: "Runs the event once for every item. Inside it, item is the item and index is its position (the first is 0)."
@@ -355,6 +380,7 @@ var CONDITIONS = {
   repeat: {
     category: "System",
     label: "Repeat {count} times",
+    text: "Repeat {count} times",
     loop: "repeat",
     params: [expr("count", "3")],
     help: "Runs the event that many times. Inside it, index counts 0, 1, 2 ... (3 times is 0, 1, 2)."
@@ -362,30 +388,35 @@ var CONDITIONS = {
   listHas: {
     category: "Lists",
     label: "List {list} contains {value}",
+    text: "{list} contains {value}",
     params: [{ name: "list", type: "list" }, expr()],
     test: (rt, ctx, p) => rt.listOf(p.list).some((x) => compare(x, "=", rt.evalExpr(p.value, ctx)))
   },
   everyTick: {
     category: "System",
     label: "Every tick",
+    text: "Every tick",
     params: [],
     test: () => true
   },
   compareVar: {
     category: "Variables",
     label: "Variable {var} {op} {value}",
+    text: "{var} {op} {value}",
     params: [{ name: "var", type: "variable" }, { name: "op", type: "operator" }, expr()],
     test: (rt, ctx, p) => compare(rt.getVar(p.var), p.op, rt.evalExpr(p.value, ctx))
   },
   compareValues: {
     category: "Variables",
     label: "Compare {left} {op} {right}",
+    text: "{left} {op} {right}",
     params: [expr("left"), { name: "op", type: "operator" }, expr("right")],
     test: (rt, ctx, p) => compare(rt.evalExpr(p.left, ctx), p.op, rt.evalExpr(p.right, ctx))
   },
   compareInst: {
     category: "Object",
     label: "{target}: {var} {op} {value}",
+    text: "{target}.{var} {op} {value}",
     params: [obj(), { name: "var", type: "instVar" }, { name: "op", type: "operator" }, expr()],
     // Picking: keeps only the copies that pass, so later actions affect just those.
     test: (rt, ctx, p) => {
@@ -399,18 +430,21 @@ var ACTIONS = {
   setText: {
     category: "Object",
     label: "Set {target} text to {value}",
+    text: "{target}.text = {value}",
     params: [obj(), expr()],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setProp(inst, "text", fmt(rt.evalExpr(p.value, c))))
   },
   setImage: {
     category: "Object",
     label: "Set {target} picture to {image}",
+    text: "{target}.picture = {image}",
     params: [obj({ kinds: ["image"] }), { name: "image", type: "picture" }],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.setProp(inst, "image", p.image))
   },
   setImageFrom: {
     category: "Object",
     label: "Set {target} picture to the one in {value}",
+    text: "{target}.picture = {value}",
     params: [obj({ kinds: ["image"] }), clickedDefault("value", "picture", "Pictures.star")],
     help: "Worked out when the app runs: a picture someone made (Drawing.picture, Photo.picture), a table field that holds one (View.clickedItem.picture), or a picture by name (Pictures.heart).",
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setProp(inst, "image", rt.pictureValue(rt.evalExpr(p.value, c))))
@@ -418,12 +452,14 @@ var ACTIONS = {
   clearDrawing: {
     category: "Object",
     label: "Clear {target}",
+    text: "Clear {target}",
     params: [obj({ kinds: ["drawing"] })],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.drawing(inst, "clear"))
   },
   undoDrawing: {
     category: "Object",
     label: "Undo the last line on {target}",
+    text: "Undo {target}",
     params: [obj({ kinds: ["drawing"] })],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.drawing(inst, "undo"))
   },
@@ -431,6 +467,7 @@ var ACTIONS = {
   setColour: {
     category: "Object",
     label: "Set {target} colour to {value}",
+    text: "{target}.colour = {value}",
     params: [obj({ kinds: ["shape", "text", "button"] }), expr("value", '"black"')],
     help: 'A colour name in quotes, like "black" or "light blue", or a code like "#1c2333". For a Text it is the colour of the words; for a Box or a Button, its fill.',
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setProp(inst, "color", colourValue(fmt(rt.evalExpr(p.value, c)))))
@@ -438,6 +475,7 @@ var ACTIONS = {
   setBackground: {
     category: "Screen",
     label: "Set screen background to {value}",
+    text: "Screen.background = {value}",
     params: [expr("value", '"black"')],
     help: 'A colour name in quotes, like "black" or "white", or a code like "#1c2333". It stays until it is set again, on every screen.',
     run: (rt, ctx, p) => rt.setBackground(colourValue(fmt(rt.evalExpr(p.value, ctx))))
@@ -445,6 +483,7 @@ var ACTIONS = {
   setPenColour: {
     category: "Object",
     label: "Set {target} pen colour to {value}",
+    text: "{target}.penColour = {value}",
     params: [obj({ kinds: ["drawing"] }), expr("value", '"red"')],
     help: 'A colour name in quotes, like "red" or "blue", or a code like "#2f6fdd". Lines already drawn keep their colour.',
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setProp(inst, "color", fmt(rt.evalExpr(p.value, c)).trim()))
@@ -452,6 +491,7 @@ var ACTIONS = {
   setPenSize: {
     category: "Object",
     label: "Set {target} pen size to {value}",
+    text: "{target}.penSize = {value}",
     params: [obj({ kinds: ["drawing"] }), expr("value", "8")],
     help: "How thick the next lines are, in pixels: 1 to 40.",
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => {
@@ -463,6 +503,7 @@ var ACTIONS = {
   setDrawingBackground: {
     category: "Object",
     label: "Set {target} background to the picture in {value}",
+    text: "{target}.background = {value}",
     params: [obj({ kinds: ["drawing"] }), expr("value", "Photo.picture")],
     help: 'A picture to draw on top of, such as a photo to label. Drawing.picture then includes it. Use "" for none.',
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => {
@@ -474,6 +515,7 @@ var ACTIONS = {
   takePhoto: {
     category: "Object",
     label: "Take a photo with {target}",
+    text: "Take photo with {target}",
     params: [obj({ kinds: ["photo"] })],
     help: "Photo.picture is then the photo, ready to show in an Image or keep in a table. The camera must be on first: the user taps the Photo to start it.",
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.takePhoto(inst))
@@ -481,6 +523,7 @@ var ACTIONS = {
   playSound: {
     category: "Object",
     label: "Play {target}",
+    text: "Play {target}",
     params: [obj({ kinds: ["sound", "video"] })],
     help: "Plays from the start. A browser only plays sound after the user has clicked or pressed something in the app.",
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.media(inst, "play"))
@@ -488,12 +531,14 @@ var ACTIONS = {
   stopSound: {
     category: "Object",
     label: "Stop {target}",
+    text: "Stop {target}",
     params: [obj({ kinds: ["sound", "video"] })],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.media(inst, "stop"))
   },
   setSound: {
     category: "Object",
     label: "Set {target} sound to {sound}",
+    text: "{target}.sound = {sound}",
     params: [obj({ kinds: ["sound"] }), { name: "sound", type: "sound" }],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => {
       rt.media(inst, "stop");
@@ -503,6 +548,7 @@ var ACTIONS = {
   setSoundNamed: {
     category: "Object",
     label: "Set {target} sound to the one named {name}",
+    text: "{target}.sound = {name}",
     params: [obj({ kinds: ["sound"] }), clickedDefault("name", "sound", "Sounds.chime")],
     help: "Worked out when the app runs: a recording (Recorder.sound), a table field that holds one or names a sound (View.clickedItem.sound), or a sound by name (Sounds.win, Sounds[Choice]).",
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => {
@@ -515,6 +561,7 @@ var ACTIONS = {
   setVideo: {
     category: "Object",
     label: "Set {target} video to {link}",
+    text: "{target}.link = {link}",
     params: [obj({ kinds: ["video"] }), clickedDefault("link", "link", '""')],
     help: "A link to a video file, such as one on Wikimedia Commons. The name is worked out when the app runs, so a table field can hold each row's link.",
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => {
@@ -525,6 +572,7 @@ var ACTIONS = {
   sendToEmbed: {
     category: "Object",
     label: "Send {message} = {value} to {target}",
+    text: "Send {message} = {value} to {target}",
     params: [obj({ kinds: ["embed"] }), { name: "message", type: "message", list: "listens" }, expr("value", "1")],
     help: "Sends one value (a number, text, true or false) to the Embed's page (list the names it listens for in its Properties). The page decides what to do with it.",
     run: (rt, ctx, p) => {
@@ -539,6 +587,7 @@ var ACTIONS = {
   openLink: {
     category: "System",
     label: "Open link {link} in a new tab",
+    text: "Open {link}",
     params: [expr("link", '"https://commons.wikimedia.org"')],
     help: "Opens a web page in a new browser tab (the app keeps running). Only http and https links open.",
     run: (rt, ctx, p) => {
@@ -550,6 +599,7 @@ var ACTIONS = {
   setSize: {
     category: "Object",
     label: "Set {target} {prop} to {value}",
+    text: "{target}.{prop} = {value}",
     params: [obj(), { name: "prop", type: "posSize" }, expr()],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => {
       const v = num(rt.evalExpr(p.value, c));
@@ -559,60 +609,70 @@ var ACTIONS = {
   setOn: {
     category: "Object",
     label: "Turn {target} {state}",
+    text: "{target}.on = {state}",
     params: [obj({ kinds: ["toggle"] }), { name: "state", type: "onoff" }],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.setProp(inst, "on", p.state !== "off"))
   },
   setSlider: {
     category: "Object",
     label: "Set {target} value to {value}",
+    text: "{target}.value = {value}",
     params: [obj({ kinds: ["slider"] }), expr()],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setProp(inst, "value", clampTo(inst, num(rt.evalExpr(p.value, c)))))
   },
   setVisible: {
     category: "Object",
     label: "{visible} {target}",
+    text: "{visible} {target}",
     params: [{ name: "visible", type: "showhide" }, obj()],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.setProp(inst, "visible", p.visible !== "hide"))
   },
   setInst: {
     category: "Object",
     label: "Set {target} {var} to {value}",
+    text: "{target}.{var} = {value}",
     params: [obj(), { name: "var", type: "instVar" }, expr()],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setInstVar(inst, p.var, rt.evalExpr(p.value, c)))
   },
   addToInst: {
     category: "Object",
     label: "Add {value} to {target} {var}",
+    text: "{target}.{var} += {value}",
     params: [expr(), obj(), { name: "var", type: "instVar" }],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setInstVar(inst, p.var, num(rt.instVar(inst, p.var)) + num(rt.evalExpr(p.value, c))))
   },
   setVar: {
     category: "Variables",
     label: "Set variable {var} to {value}",
+    text: "{var} = {value}",
     params: [{ name: "var", type: "variable" }, expr()],
     run: (rt, ctx, p) => rt.setVar(p.var, rt.evalExpr(p.value, ctx))
   },
   addTo: {
     category: "Variables",
     label: "Add {value} to variable {var}",
+    text: "{var} += {value}",
     params: [expr(), { name: "var", type: "variable" }],
     run: (rt, ctx, p) => rt.setVar(p.var, num(rt.getVar(p.var)) + num(rt.evalExpr(p.value, ctx)))
   },
   subtractFrom: {
     category: "Variables",
     label: "Subtract {value} from variable {var}",
+    text: "{var} -= {value}",
     params: [expr(), { name: "var", type: "variable" }],
     run: (rt, ctx, p) => rt.setVar(p.var, num(rt.getVar(p.var)) - num(rt.evalExpr(p.value, ctx)))
   },
   listAdd: {
     category: "Lists",
     label: "Add {value} to the end of list {list}",
+    text: "Add {value} to {list}",
     params: [expr(), { name: "list", type: "list" }],
     run: (rt, ctx, p) => rt.listChange(p.list, (l) => l.push(rt.evalExpr(p.value, ctx)))
   },
   listRemoveAt: {
     category: "Lists",
     label: "Remove item {index} from list {list}",
+    text: "Remove {list}[{index}]",
     params: [expr("index", "0"), { name: "list", type: "list" }],
     run: (rt, ctx, p) => {
       const i = num(rt.evalExpr(p.index, ctx));
@@ -625,6 +685,7 @@ var ACTIONS = {
   listRemoveValue: {
     category: "Lists",
     label: "Remove {value} from list {list}",
+    text: "Remove {value} from {list}",
     params: [expr(), { name: "list", type: "list" }],
     run: (rt, ctx, p) => {
       const v = rt.evalExpr(p.value, ctx);
@@ -637,6 +698,7 @@ var ACTIONS = {
   listSet: {
     category: "Lists",
     label: "Set item {index} of list {list} to {value}",
+    text: "{list}[{index}] = {value}",
     params: [expr("index", "0"), { name: "list", type: "list" }, expr()],
     run: (rt, ctx, p) => {
       const i = num(rt.evalExpr(p.index, ctx));
@@ -650,6 +712,7 @@ var ACTIONS = {
   listClear: {
     category: "Lists",
     label: "Clear list {list}",
+    text: "Clear {list}",
     params: [{ name: "list", type: "list" }],
     run: (rt, ctx, p) => rt.listChange(p.list, (l) => {
       l.length = 0;
@@ -658,6 +721,7 @@ var ACTIONS = {
   tableAdd: {
     category: "Tables",
     label: "Add a row to table {table}: {values}",
+    text: "Add row to {table}: {values}",
     params: [{ name: "table", type: "table" }, { name: "values", type: "fields" }],
     run: (rt, ctx, p) => {
       const row = {};
@@ -671,6 +735,7 @@ var ACTIONS = {
   tableSet: {
     category: "Tables",
     label: "Set {field} of row {index} in table {table} to {value}",
+    text: "{table}[{index}].{field} = {value}",
     params: [{ name: "field", type: "field" }, expr("index", "0"), { name: "table", type: "table" }, expr()],
     run: (rt, ctx, p) => {
       const i = num(rt.evalExpr(p.index, ctx));
@@ -684,6 +749,7 @@ var ACTIONS = {
   tableRemove: {
     category: "Tables",
     label: "Remove row {index} from table {table}",
+    text: "Remove {table}[{index}]",
     params: [expr("index", "0"), { name: "table", type: "table" }],
     run: (rt, ctx, p) => {
       const i = num(rt.evalExpr(p.index, ctx));
@@ -696,6 +762,7 @@ var ACTIONS = {
   tableClear: {
     category: "Tables",
     label: "Clear table {table}",
+    text: "Clear {table}",
     params: [{ name: "table", type: "table" }],
     run: (rt, ctx, p) => rt.tableChange(p.table, (t) => {
       t.length = 0;
@@ -704,6 +771,7 @@ var ACTIONS = {
   tableSort: {
     category: "Tables",
     label: "Sort table {table} by {field} {dir}",
+    text: "Sort {table} by {field}{dir}",
     params: [{ name: "table", type: "table" }, { name: "field", type: "field" }, { name: "dir", type: "sortdir" }],
     run: (rt, ctx, p) => {
       const type = rt.fieldType(p.table, p.field);
@@ -719,6 +787,7 @@ var ACTIONS = {
   callFunction: {
     category: "Functions",
     label: "Call {fn} {args}",
+    text: "{fn}({args})",
     params: [{ name: "fn", type: "function" }, { name: "args", type: "args" }],
     help: "Runs the function's actions now, then carries on with this event. Each value you give is a parameter: a plain name inside the function.",
     run: (rt, ctx, p) => rt.callFunction(p.fn, rt.argValues(p.fn, p.args, ctx), ctx)
@@ -726,13 +795,15 @@ var ACTIONS = {
   setReturn: {
     category: "Functions",
     label: "Set return value to {value}",
+    text: "Return {value}",
     params: [expr()],
-    help: "Only inside a function. The value the function gives back when it is used in a value box, like Total(price, qty).",
+    help: "Only inside a function. Gives back the value and ends the function there, as return does in code: nothing after it runs. The value is what the function gives back when it is used in a value box, like Total(price, qty).",
     run: (rt, ctx, p) => rt.setReturn(ctx, rt.evalExpr(p.value, ctx))
   },
   goToScreen: {
     category: "Screen",
     label: "Go to screen {screen}",
+    text: "Go to {screen}",
     params: [{ name: "screen", type: "screen" }],
     run: (rt, ctx, p) => rt.goTo(p.screen)
   }
@@ -809,22 +880,37 @@ var functionsOf = (project) => project?.functions || [];
 var SHOW = { showhide: { show: "Show", hide: "Hide" }, onoff: { on: "on", off: "off" }, posSize: { w: "width", h: "height", x: "x position", y: "y position" }, sortdir: Object.fromEntries(SORT_DIRS) };
 var KEY_NAMES = Object.fromEntries(KEYS);
 function itemText(kind, item, screens) {
+  return labelParts(kind, item, screens).map((x) => x.text).join("").trim();
+}
+function labelParts(kind, item, screens) {
   const entry = entryFor(kind, item.type);
-  if (!entry) return `(unknown ${item.type})`;
-  return entry.label.replace(/\{(\w+)\}/g, (m, name) => {
+  if (!entry) return [{ text: `(unknown ${item.type})` }];
+  const out = [];
+  let at = 0;
+  for (const m of entry.label.matchAll(/\{(\w+)\}/g)) {
+    if (m.index > at) out.push({ text: entry.label.slice(at, m.index) });
+    at = m.index + m[0].length;
+    const name = m[1];
     const prm = entry.params.find((p) => p.name === name);
-    const v = item[name] ?? "";
-    if (!prm) return m;
-    if (prm.type === "screen") return screens.find((s) => s.id === v)?.name ?? v;
-    if (prm.type === "key") return KEY_NAMES[v] ?? v;
-    if (prm.type === "fields") return Object.entries(v || {}).filter(([, x]) => String(x).trim() !== "").map(([f, x]) => `${f} = ${x}`).join(", ");
-    if (prm.type === "args") {
-      const set = Object.entries(v || {}).filter(([, x]) => String(x).trim() !== "");
-      return set.length ? "with " + set.map(([a, x]) => `${a} = ${x}`).join(", ") : "";
+    if (!prm) {
+      out.push({ text: m[0] });
+      continue;
     }
-    if (SHOW[prm.type]) return SHOW[prm.type][v] ?? v;
-    return String(v);
-  }).trim();
+    out.push({ text: paramWords(prm, item[name] ?? "", screens), value: name });
+  }
+  if (at < entry.label.length) out.push({ text: entry.label.slice(at) });
+  return out;
+}
+function paramWords(prm, v, screens) {
+  if (prm.type === "screen") return screens.find((s) => s.id === v)?.name ?? v;
+  if (prm.type === "key") return KEY_NAMES[v] ?? v;
+  if (prm.type === "fields") return Object.entries(v || {}).filter(([, x]) => String(x).trim() !== "").map(([f, x]) => `${f} = ${x}`).join(", ");
+  if (prm.type === "args") {
+    const set = Object.entries(v || {}).filter(([, x]) => String(x).trim() !== "");
+    return set.length ? "with " + set.map(([a, x]) => `${a} = ${x}`).join(", ") : "";
+  }
+  if (SHOW[prm.type]) return SHOW[prm.type][v] ?? v;
+  return String(v);
 }
 function sheetText(project) {
   const out = [];
@@ -864,5 +950,6 @@ function sheetText(project) {
 }
 export {
   itemText,
+  labelParts,
   sheetText
 };
