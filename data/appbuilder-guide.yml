@@ -103,6 +103,12 @@ sections:
         what: Checks a value that belongs to one object, like whether Chore.done is 1.
       - type: isOn
         what: Checks whether a toggle is switched on.
+      - type: subEvent
+        what: 'An event inside another event (add one with ↳). It only runs when the event it sits in runs, so "when Save is clicked" plus "if Minutes ≥ 30" checks once per click.'
+        watch: 'A check on its own runs many times a second. Tuck it under a trigger when it should only happen on a click.'
+      - type: always
+        what: 'An event with no conditions. At the top of the sheet it runs every tick; as a sub-event, every time the event above it runs.'
+        watch: 'Made one by accident? Add a condition, or delete the event.'
       - type: else
         what: 'Runs only when the event just above it didn''t. Add it with an event''s Else button.'
         watch: 'It must sit straight under that event, at the same level, and it can''t start with a trigger.'

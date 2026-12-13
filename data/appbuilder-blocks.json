@@ -2396,6 +2396,64 @@
      "open": "z.pZTPjtMwEMZfZZgrFkrTdpEswQUhFqHlABUXtkJuMm3MOnZkO-lGVR6AB-HFeBLWSZu0Swulq1wse_78Pn-ebLAi66TRyGOGWuSEHGe2Buk5vFWOQC7hRurSk4PXryCOkGFKlUxCYJEZTchwScKXlhzyDSqqSCGfNAwrYaVYqLD_dbMrvi2G4ViVhDxq5gxdYol0FyhT5OhG2PNcmzx0MYvvlPiDYjPpVTi6kzokebr3yFBq54VO6IuwIXo-7Ow1MN_8NvkeeTxhWCOPI4Zr5ONJzDBDPpmwriTHU1dRSScXipB7W1KrOFxC08wb1kNeS-0vZcy63AHxZXyAOL3qET-VGqQHoVMoLDkHz0cRiJWQut1rVxyMVjUYTWCW4DMCn1kiyMk5sSIHLjNrBySSDLzM6cWZEm_c6lKFeZs6CBxNH5kQ9QrPhPmcmfWlNK7LHXCm4-jUhZ-JM7P1-z3_F6X3Rv_HK7X1AdBV9Ago7oGC4fkwXifZ5gypIu33-ogwbqQcIV8K5YhhYnTaBfi6CDqMfqNkckcpMvTCrsj34kJFkXhp9EGGSNOZaQfdHht8HEUY7mkb7cjPOq_66lsnd_G3uxocNttVc4tt9ySTKrWkB0XJvxUlJi-EDQYcgTTFg1m_fvzc6z-OTik9wt6NxID-zggFNkwWpc_-pG5fTAce9-Cdc0_mjp_C_ZGEVXX4V1j6K_b4BPbFnT8QFbAyUq-O9e2-3w"
     }
    ]
+  },
+  {
+   "kind": "cond",
+   "type": "subEvent",
+   "group": "System",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Sub-event",
+   "template": "### {condition}",
+   "examples": [
+    {
+     "nest": "sub",
+     "english": [
+      {
+       "text": "Variable "
+      },
+      {
+       "text": "Minutes",
+       "value": "var"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "≥",
+       "value": "op"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "30",
+       "value": "value"
+      }
+     ],
+     "text": "### Minutes >= 30",
+     "open": "z.nVTNjtMwEH6V0fQCwqzSny2SJZBQL8thL1BxYSvkOtPGbGJXtpNuVOUBeBBejCcBJ2mTlqLtVrk4nplvvu8b2zssyDplNPIRQy0yQo5zW4LyHAaDAdwrnXty8OE9jCNkGFOhZEjaJEYTMlyR8Lklh3yHKRWUIp9UDAthlVimYf_bbg_cgmEIpzkhjyp2CM5Mrn0_tGDopCXSDYaKkaMb4oHmnckCAbP8QdIf9Zkrn4bQo9KhyNNTAFbaeaElfRU2ZC-6nV4D8923xU_IRxOGJfJRxHCLfDwZMUyQTyasgeR4zqFCObVMCbm3OdVGBG-qatHTeqdqqVfxS5rajt670RG98NvS-5xrUB6EjmFjyTl4M4xArIXS9V69uoGPK08WxhH4hMDly7dUkPYgEyLrwGhJQEImDQQPgEanJdhcO9gmpOu6Ze690dCUhtDNhVbcu_W1TmR1aWfEcHoyqOjgxIVkviRmey0b19R2dG7Hx3Rupy-lM7flp945aTx-wUm25RGhaXRCqDsp4WBk3e38L7cFw3rEvT4iXElKHSFfidQRQ2l03CT4chN0GD1LlXykGBl6YdfkD-ICopBeGX1UIeJ4burHwJ57N3AYYfCpzXbk582sDujtJPf5D3sMDrt2VT1g3V0mKo0t6Z6i0bOKpMk2woYBnCFpNn-H9fvnr17_cXSZ0pNHEIfPyGxuT6dyFi4txbCrgSrwKqNX7vW_UhdV8_0B"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "always",
+   "group": "System",
+   "trigger": false,
+   "level": 1,
+   "help": "",
+   "label": "(always)",
+   "template": "## Always",
+   "examples": [
+    {
+     "nest": "always",
+     "english": [],
+     "text": "## Always",
+     "open": "z.nZNNb6MwEIb_ijU91loBpVnJt6qX7qGXXdRLG60cmBZvHBvZAymK-O8rA4HQD6mNuJjxvDPPa3sO0KDzyhoQCQcjdwgCMtcyRYJdXLAbvZetBw4FNioPm1VpDQKHZ5RUO_QgDqCxQQ0i7Tg00im50SH-eDgWvFemJgxlGqlrBBF1aw4-d4hmSFQFCPAxTAx3dhe62M0_zGlRLFOkw9ZWmSAifCXgoIwnaXJ8kC5kr-fISQP7l0bxK4gk5dCCSCIOexBXacKhBJGmfCgp4NR-o7zaaARBrsbeZTDedeuOT2B3ytC5XOWgnbF-Jgus8Dti_a4NU8SkKVjl0Ht2GUeCUYkjLcMGDbEtYuX7sFYGWV0xsqyQhDwkuJaRyrc_vmjt3r-c62zXS2dj8erNgUeTsy_C_Cnt_lwaP2hnnOurJc716rs4mWt_ndz7piay5hsv0rULoFX0Bmi--cs4Yrt5lD5lW3Po38BJHxlGC7VHEM9Se-SQW1MMCdRWwYc1t1rlWyyAA0n3gjSZCxVlTsqahUIWRWb7oXYfDTnEUa_MS6ULhyYcQji3ASj5DOjjXh4pG256YhvfwbHb05FAsMO46p7gPUH4_gM"
+    }
+   ]
   }
  ],
  "sections": [

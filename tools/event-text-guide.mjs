@@ -40,10 +40,12 @@ const icon = (id) => (ICON_PATHS[id] ? `<svg class="wpt-et-ic" viewBox="0 0 24 2
 const textOf = (b, w = {}) => [b.label, b.template, b.help, w.what, w.watch, ...b.examples.flatMap((x) => [x.text, x.english.map((p) => p.text).join('')])].join(' ').toLowerCase();
 
 function blockRow(b, w = {}, first) {
-  const draw = (x) => (x.else ? `<div class="wpt-et-elsepair"><div class="wpt-blk wpt-blk-else">Else</div>${x.english.length ? blockHtml(b.kind, false, x.english) : ''}</div>` : blockHtml(b.kind, b.trigger, x.english));
+  const draw = (x) => (x.nest === 'sub' ? `<div class="wpt-et-elsepair"><span class="wpt-et-nest" aria-hidden="true">↳</span>${blockHtml(b.kind, false, x.english)}</div>`
+    : x.nest === 'always' ? '<div class="wpt-blk wpt-blk-else wpt-et-always">(always)</div>'
+    : x.else ? `<div class="wpt-et-elsepair"><div class="wpt-blk wpt-blk-else">Else</div>${x.english.length ? blockHtml(b.kind, false, x.english) : ''}</div>` : blockHtml(b.kind, b.trigger, x.english));
   const rows = b.examples.map((x) => `<div class="wpt-et-pair"><div class="wpt-et-b">${draw(x)}</div><div class="wpt-et-t"><code>${esc(x.text)}</code></div>` +
     (x.open ? `<a class="wpt-et-try" href="${TRY_BASE}#open=${esc(x.open)}" target="_blank" rel="noopener" aria-label="Try it: ${esc(x.text)}">Try it ›</a>` : '<span></span>') + `</div>`).join('');
-  const kindWord = b.examples[0]?.else ? 'Else' : b.trigger ? '⚡ Trigger' : b.kind === 'cond' ? (['repeat', 'forEach', 'forEachRow'].includes(b.type) ? 'Loop' : 'Check') : 'Action';
+  const kindWord = b.examples[0]?.nest ? 'Event' : b.examples[0]?.else ? 'Else' : b.trigger ? '⚡ Trigger' : b.kind === 'cond' ? (['repeat', 'forEach', 'forEachRow'].includes(b.type) ? 'Loop' : 'Check') : 'Action';
   const meta = [kindWord, `From Level ${b.level}`].join(' · ');
   return `<article class="ref-item wpt-et-item" id="${esc(b.type)}" data-text="${esc(textOf(b, w))}">` +
     (w.what ? `<p class="wpt-et-what">${esc(w.what)}</p>` : '') + rows +
@@ -115,7 +117,7 @@ export const EVENT_TEXT_GUIDE_CSS = `.wpt-et-rules{display:grid;grid-template-co
 .wpt-et-small{font-size:13px;padding:8px 12px}
 .ref-item p.wpt-et-what{margin:0 0 6px;color:var(--ink);font-size:16px}
 .ref-item p.wpt-et-watch{margin:6px 0 0;color:var(--ink);background:color-mix(in srgb,#e0a100 14%,transparent);border-radius:6px;padding:4px 10px}.ref-item .wpt-et-watch b{display:inline;margin:0}
-.wpt-et-meta a{color:var(--accent)}.wpt-et-elsepair{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.wpt-et-more{margin-top:4px;font-size:.9em;color:var(--muted)}.wpt-et-more summary{cursor:pointer}.wpt-et-more p{margin:4px 0 0}
+.wpt-et-meta a{color:var(--accent)}.wpt-et-nest{font-weight:700;color:var(--muted);font-size:18px}.wpt-et-always{font-weight:400;font-style:italic;color:#5b6474}.wpt-et-elsepair{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.wpt-et-more{margin-top:4px;font-size:.9em;color:var(--muted)}.wpt-et-more summary{cursor:pointer}.wpt-et-more p{margin:4px 0 0}
 .wpt-et-list{list-style:none;padding:0;margin:10px 0 18px;display:flex;flex-direction:column;gap:10px}.wpt-et-list li b{margin-right:4px}.wpt-et-list li{padding-left:12px;border-left:3px solid var(--accent)}
 #wpt-et-list.wpt-et-searching .wpt-et-intro{display:none}
 @media(max-width:900px){.wpt-et-wrap{grid-template-columns:1fr}.wpt-et-nav{display:none}.wpt-et-jump{display:block;position:sticky;top:calc(var(--nav,56px) + 6px);z-index:5;width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:0 0 12px}}
