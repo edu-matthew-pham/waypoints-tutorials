@@ -506,7 +506,13 @@ text (headings are events, `- ` lines are actions, `=` changes and `==` checks, 
 triggers vs checks, quotes and `{}`, `Pictures.heart`), then all 71 blocks grouped like the add menus (general groups,
 then each kind of object), each with its help line and the level it appears at; search, and Show: Both, Blocks only or
 Event text only to test yourself (click a hidden side to check). Linked from both App Builder courses' Reference pages
-and found by search. `tools/event-text-guide.mjs`; data `data/appbuilder-blocks.json`, written by App Builder's own
+and found by search. **Try it** (13 Dec, Matthew: "like W3Schools"): 74 of the 78 examples open a small working app
+that uses the block (title = its line, a hint, the objects it names, a Try it button, a Show line) in the live App
+Builder (tools.learningwaypoints.com, whose Text view prints these lines) by its share link (`#open=`, the whole app in
+the link, opened as the student's own copy; their previous app goes to Recent). No Try it for the Embed and video blocks
+and the uploaded-picture example (a link can't carry them). The apps are App Builder's own (`src/core/block-try.js`),
+checked there by `tests/block-try.test.js` (names, formulas, link length) and `tests/browser/block-try.test.mjs`
+(each runs and answers Try it without a problem). `tools/event-text-guide.mjs`; data `data/appbuilder-blocks.json`, written by App Builder's own
 exporter (waypoints-tools `app-builder/tools/export-blocks.mjs`, branch `export-blocks`), from the examples App Builder's
 tests check, so the page can't drift from what App Builder prints: re-run it after a catalog change
 (`node tools/export-blocks.mjs <tutorials>/data/appbuilder-blocks.json`).
