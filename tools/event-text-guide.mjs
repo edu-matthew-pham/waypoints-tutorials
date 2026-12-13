@@ -99,23 +99,24 @@ export const EVENT_TEXT_GUIDE_CSS = `.wpt-et-rules{display:grid;grid-template-co
 .wpt-et-t code{display:inline-block;background:var(--code);color:var(--codeink);border-radius:6px;padding:4px 10px;overflow-wrap:anywhere}
 .wpt-et-help{margin:6px 0 0;font-size:.95em}.wpt-et-meta{margin:4px 0 0;font-size:.85em;color:var(--muted)}
 .wpt-et-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 5.5em;gap:16px;font-size:.85em;color:var(--muted);font-weight:600;margin-top:6px}
-.wpt-et-view{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 4px;font-size:14px}.wpt-et-view button{font:inherit;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.wpt-et-view button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
-.wpt-et-hide-b .wpt-et-b>*,.wpt-et-hide-t .wpt-et-t>*{visibility:hidden}.wpt-et-hide-b .wpt-et-b,.wpt-et-hide-t .wpt-et-t{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 7px);border-radius:6px;min-height:28px;cursor:pointer}
 .wpt-et-foot{margin-top:28px;font-size:.85em;color:var(--muted)}
 .wpt-et-wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:start}@media(min-width:1240px){.wpt-et-wrap{margin-left:-232px}}
 .wpt-et-nav{position:sticky;top:calc(var(--nav,56px) + 16px);display:flex;flex-direction:column;gap:2px;font-size:14px;max-height:calc(100vh - var(--nav,56px) - 32px);overflow:auto}
 .wpt-et-nav b{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
 .wpt-et-nav a{color:var(--ink);text-decoration:none;padding:4px 8px;border-left:2px solid var(--line);display:flex;gap:8px;align-items:flex-start}.wpt-et-nav .wpt-et-ic{flex:none;margin-top:1px;color:var(--muted)}.wpt-et-nav a:hover .wpt-et-ic,.wpt-et-nav a.wpt-on .wpt-et-ic{color:var(--accent)}
 .wpt-et-h{display:flex;align-items:center;gap:10px}.wpt-et-h .wpt-et-ic{width:24px;height:24px;color:var(--accent);flex:none}.wpt-et-nav a:hover,.wpt-et-nav a.wpt-on{border-left-color:var(--accent);color:var(--accent)}
-.wpt-et-jump{display:none}
 .wpt-et-top,.wpt-et-sec{scroll-margin-top:calc(var(--nav,56px) + 12px)}.wpt-et-item{scroll-margin-top:calc(var(--nav,56px) + 12px)}
 .wpt-et-sec{margin-top:34px}.wpt-et-sec>h2{margin-bottom:4px}
 .wpt-et-intro{margin:0 0 12px}.wpt-et-intro>p{margin:0 0 12px}
 .wpt-et-app{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:18px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
 .wpt-et-app figure{margin:0}.wpt-et-app img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}.wpt-et-app figcaption{font-size:13px;color:var(--muted);margin-top:6px}
 .wpt-et-app pre{margin:0 0 10px}.wpt-et-app .wpt-et-sheet{margin:0 0 10px;padding:8px}
-.wpt-et-tabs{display:inline-flex;gap:4px;margin:0 0 8px;font-size:13px}.wpt-et-tabs button{font:inherit;padding:3px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.wpt-et-tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
-.wpt-et-exv[data-v=b] .wpt-et-vt,.wpt-et-exv[data-v=t] .wpt-et-vb{display:none}
+.wpt-et-mode{display:flex;flex-wrap:wrap;gap:3px;align-items:center;font-size:12.5px;margin:0 0 14px}.wpt-et-mode span{color:var(--muted);margin-right:2px}
+.wpt-et-mode button{font:inherit;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.wpt-et-mode button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.wpt-et-wrap[data-mode=b] .wpt-et-vt,.wpt-et-wrap[data-mode=t] .wpt-et-vb{display:none}
+.wpt-et-wrap[data-mode=b] .wpt-et-t>*,.wpt-et-wrap[data-mode=t] .wpt-et-b>*{visibility:hidden}.wpt-et-wrap[data-mode=b] .wpt-et-t,.wpt-et-wrap[data-mode=t] .wpt-et-b{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 7px);border-radius:6px;min-height:28px;cursor:pointer}
+.wpt-et-wrap .wpt-et-shown>*{visibility:visible!important}.wpt-et-wrap .wpt-et-shown{background:none!important}
+.wpt-et-bar{display:none}
 .wpt-et-kids{margin-left:28px;padding-left:12px;border-left:2px solid var(--line)}
 .wpt-et-fn{font-size:13px;color:var(--muted);margin:10px 0 2px;padding-top:8px;border-top:1px dashed var(--line)}.wpt-et-fn b{color:var(--ink)}.wpt-et-app .wpt-et-try{display:inline-block}
 .wpt-et-small{font-size:13px;padding:8px 12px}
@@ -124,7 +125,7 @@ export const EVENT_TEXT_GUIDE_CSS = `.wpt-et-rules{display:grid;grid-template-co
 .wpt-et-meta a{color:var(--accent)}.wpt-et-subdraw{margin-left:20px;padding-left:12px;border-left:2px solid var(--line)}.wpt-et-elsebar{padding-left:10px;box-shadow:inset 3px 0 #7c3aed}.wpt-blk-else.wpt-et-always{background:#f4f6fa;color:#5b6474;font-weight:400;font-style:italic;font-size:14px;padding:4px 10px;border-radius:6px}.wpt-et-elsepair{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.wpt-et-more{margin-top:4px;font-size:.9em;color:var(--muted)}.wpt-et-more summary{cursor:pointer}.wpt-et-more p{margin:4px 0 0}
 .wpt-et-list{list-style:none;padding:0;margin:10px 0 18px;display:flex;flex-direction:column;gap:10px}.wpt-et-list li b{margin-right:4px}.wpt-et-list li{padding-left:12px;border-left:3px solid var(--accent)}
 #wpt-et-list.wpt-et-searching .wpt-et-intro{display:none}
-@media(max-width:900px){.wpt-et-wrap{grid-template-columns:1fr}.wpt-et-nav{display:none}.wpt-et-jump{display:block;position:sticky;top:var(--nav,56px);z-index:5;width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:0 0 12px;box-shadow:0 -8px 0 8px var(--bg,#faf8f5)}}
+@media(max-width:900px){.wpt-et-wrap{grid-template-columns:1fr}.wpt-et-nav{display:none}.wpt-et-bar{display:flex;flex-direction:column;gap:6px;position:sticky;top:var(--nav,56px);z-index:5;background:var(--bg);padding:6px 0 8px;margin:0 0 8px}.wpt-et-bar .wpt-et-mode{margin:0}.wpt-et-jump{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}}
 .wpt-et-ev .wpt-blk-else{align-self:flex-start}
 @media(max-width:700px){.wpt-et-ev>div+div{padding-left:18px}.wpt-et-app{grid-template-columns:1fr}.wpt-et-app figure{max-width:280px}.wpt-et-intro,.wpt-et-ex,.wpt-et-pair,.wpt-et-ev{grid-template-columns:1fr}.wpt-et-try{justify-self:start}.wpt-et-head{display:none}.wpt-et-pair{gap:4px;margin:8px 0}}`;
 
@@ -133,15 +134,16 @@ var q=document.getElementById('ref-search'),none=document.getElementById('ref-no
 q.addEventListener('input',function(){var w=q.value.toLowerCase().split(/\\s+/).filter(Boolean),n=0;root.querySelectorAll('.ref-section').forEach(function(sec){var any=false;sec.querySelectorAll('.ref-item').forEach(function(it){var t=it.dataset.text,hit=w.every(function(x){return t.indexOf(x)>=0});it.hidden=!hit;if(hit){any=true;n++}});sec.hidden=!any});none.hidden=n>0;none.textContent=n?'':'Nothing matches "'+q.value.trim()+'".';root.classList.toggle('wpt-et-searching',w.length>0)});
 var j=document.querySelector('.wpt-et-jump');j.addEventListener('change',function(){if(j.value){location.hash=j.value;j.value=''}});
 var links=[].slice.call(document.querySelectorAll('.wpt-et-nav a'));if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('wpt-on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-30% 0px -60% 0px'});document.querySelectorAll('.wpt-et-top,.wpt-et-sec').forEach(function(x){io.observe(x)})}
-function exv(box,v){box.dataset.v=v;box.querySelectorAll('.wpt-et-tabs button').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.v===v))})}
-document.querySelectorAll('.wpt-et-exv').forEach(function(box){box.querySelectorAll('.wpt-et-tabs button').forEach(function(x){x.addEventListener('click',function(){exv(box,x.dataset.v)})})});
-var bs=document.querySelectorAll('.wpt-et-view button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});document.querySelectorAll('.wpt-et-exv').forEach(function(box){exv(box,b.dataset.v==='t'?'t':'b')});root.classList.toggle('wpt-et-hide-t',b.dataset.v==='b');root.classList.toggle('wpt-et-hide-b',b.dataset.v==='t')})});
-root.addEventListener('click',function(e){var c=e.target.closest('.wpt-et-hide-b .wpt-et-b,.wpt-et-hide-t .wpt-et-t');if(c){c.style.visibility='visible';c.style.background='none';[].forEach.call(c.children,function(k){k.style.visibility='visible'})}});
+var wrap=document.querySelector('.wpt-et-wrap');
+function setMode(v){wrap.dataset.mode=v;document.querySelectorAll('.wpt-et-mode button').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.m===v))});document.querySelectorAll('.wpt-et-shown').forEach(function(c){c.classList.remove('wpt-et-shown')});try{localStorage.setItem('wpt-et-mode',v)}catch(e){}}
+document.querySelectorAll('.wpt-et-mode button').forEach(function(x){x.addEventListener('click',function(){setMode(x.dataset.m)})});
+try{var m=localStorage.getItem('wpt-et-mode');if(m==='b'||m==='t')setMode(m)}catch(e){}
+root.addEventListener('click',function(e){var c=e.target.closest(wrap.dataset.mode==='b'?'.wpt-et-t':wrap.dataset.mode==='t'?'.wpt-et-b':'.wpt-et-none');if(c)c.classList.add('wpt-et-shown')});
 })();</script>`;
 
 // A section's example: a real small app (App Builder's src/core/guide-apps.js), as a picture taken after its button
-// was pressed, beside its events, which a Blocks | Text switch shows as blocks (first: what students build with) or as
-// event text; the page's Show switch flips them all. Then Try this app. Pictures sit beside the page (build-site
+// was pressed, beside its events as blocks and as event text (the page's Show setting picks: Blocks, Text or Both,
+// blocks first). Then Try this app. Pictures sit beside the page (build-site
 // copies them). Blocks are drawn as the editor draws them: sub-events stepped in with a joining line, Else in purple.
 function sheetHtml(events, inFunction = false) {
   return events.map((e) => {
@@ -157,7 +159,7 @@ function exampleHtml(a) {
   const fns = (a.blocks?.functions || []).map((f) => `<div class="wpt-et-fn">Function <b>${esc(f.name)}</b>(${esc(f.params.join(', '))})</div>${sheetHtml(f.events, true)}`).join('');
   const blocks = a.blocks ? `<div class="wpt-et-sheet wpt-et-v wpt-et-vb">${sheetHtml(a.blocks.events)}${fns}</div>` : '';
   return `<div class="wpt-et-app"><figure><img src="${esc(a.picture)}" alt="The app ${esc(a.after.toLowerCase())}" loading="lazy"><figcaption>${esc(a.after)}</figcaption></figure>` +
-    `<div class="wpt-et-exv" data-v="b"><div class="wpt-et-tabs" role="group" aria-label="Show this app as"><button type="button" data-v="b" aria-pressed="true">Blocks</button><button type="button" data-v="t" aria-pressed="false">Text</button></div>` +
+    `<div class="wpt-et-exv">` +
     blocks + `<pre class="wpt-et-md wpt-et-small wpt-et-v wpt-et-vt" aria-label="Its events, as event text">${esc(a.text)}</pre>` +
     `<a class="wpt-et-try" href="${TRY_BASE}#open=${esc(a.open)}" target="_blank" rel="noopener">Try this app ›</a></div></div>`;
 }
@@ -192,18 +194,20 @@ export function eventTextGuideHtml(data, guide, { courseHref = '../', courseTitl
   }).join('');
   const ex = EXAMPLE_BLOCKS.map(([cls, c, a]) => `<div class="wpt-et-ev ${cls}"><div>${c.join('')}</div><div>${a.join('')}</div></div>`).join('');
   const menu = [['start', 'Start here', 'start'], ['read', 'Reading event text', 'read'], ...guide.sections.map((x) => [`s-${x.id}`, x.title, x.id])];
-  const nav = `<nav class="wpt-et-nav" aria-label="On this page"><b>On this page</b>${menu.map(([id, t, ic]) => `<a href="#${esc(id)}">${icon(ic)}<span>${esc(t)}</span></a>`).join('')}</nav>` +
-    `<select class="wpt-et-jump" aria-label="Jump to"><option value="">Jump to…</option>${menu.map(([id, t]) => `<option value="${esc(id)}">${esc(t)}</option>`).join('')}</select>`;
+  // Show: Blocks · Text · Both, one setting for the whole page (remembered in this browser), in the side menu and,
+  // on phones, in the sticky bar with Jump to.
+  const mode = `<div class="wpt-et-mode" role="group" aria-label="Show"><span>Show</span>${[['b', 'Blocks'], ['t', 'Text'], ['both', 'Both']].map(([v, t]) => `<button type="button" data-m="${v}" aria-pressed="${v === 'both'}">${t}</button>`).join('')}</div>`;
+  const nav = `<nav class="wpt-et-nav" aria-label="On this page">${mode}<b>On this page</b>${menu.map(([id, t, ic]) => `<a href="#${esc(id)}">${icon(ic)}<span>${esc(t)}</span></a>`).join('')}</nav>`;
+  const bar = `<div class="wpt-et-bar"><select class="wpt-et-jump" aria-label="Jump to"><option value="">Jump to…</option>${menu.map(([id, t]) => `<option value="${esc(id)}">${esc(t)}</option>`).join('')}</select>${mode}</div>`;
   const start = `<section id="start" class="wpt-et-top"><h2 class="wpt-et-h">${icon('start')}Start here</h2><ul class="wpt-et-list">${guide.start.map((x) => `<li><b>${esc(x.title)}.</b> ${esc(x.text)}</li>`).join('')}</ul>` +
     `<h3>The same app, two ways</h3><p>On the Events tab, <b>Blocks / Text</b> shows the same app as text (at Level 4). It's how your app would look written as code. You build with blocks; the text is for reading, and to get used to code.</p>` +
     `<div class="wpt-et-ex"><div class="wpt-et-sheet" aria-label="As blocks">${ex}</div><pre class="wpt-et-md" aria-label="As event text">${esc(EXAMPLE_TEXT)}</pre></div></section>` +
     `<section id="read" class="wpt-et-top"><h2 class="wpt-et-h">${icon('read')}Reading event text</h2><ul class="wpt-et-list">${RULES.map(([t, d]) => `<li><b>${t}.</b> ${d}</li>`).join('')}</ul></section>`;
   return `<header class="top"><a class="crumb" href="${esc(courseHref)}">← ${esc(courseTitle)}</a><h1>Blocks and event text</h1>` +
     `<p class="lede">Every App Builder block: what it does, how it looks as a block and as event text, and a <b>Try it</b> app to play with. Event text is how the Text view shows your app: a step closer to code.</p></header>` +
-    `<div class="wpt-et-wrap">${nav}<div class="wpt-et-main">${start}` +
-    `<h2 class="wpt-et-all">Every block</h2><p>Grouped by what you want to do. <b>Try it</b> opens a small working app that uses the block in App Builder, as your own copy to run and change. To test yourself, hide one side and say what it should be, then click to check.</p>` +
+    `<div class="wpt-et-wrap" data-mode="both">${nav}<div class="wpt-et-main">${bar}${start}` +
+    `<h2 class="wpt-et-all">Every block</h2><p>Grouped by what you want to do. <b>Try it</b> opens a small working app that uses the block in App Builder, as your own copy to run and change. To test yourself, choose <b>Show: Blocks</b> or <b>Text</b>, say what the hidden side should be, then click it to check.</p>` +
     `<input type="search" id="ref-search" class="ref-search" placeholder="Search: a block, a word or a sign, such as clicked, list or +=" aria-label="Search the blocks">` +
-    `<div class="wpt-et-view" role="group" aria-label="Show"><span>Show:</span><button type="button" data-v="both" aria-pressed="true">Both</button><button type="button" data-v="b" aria-pressed="false">Blocks only</button><button type="button" data-v="t" aria-pressed="false">Event text only</button></div>` +
     `<p id="ref-none" class="lede" hidden></p><div id="wpt-et-list">${sections}</div>` +
     `<p class="wpt-et-foot">The blocks, their event text and the Try it apps come from App Builder ${esc(data.appBuilder)} itself (event text "${esc(data.eventText)}"), so they show exactly what App Builder does.</p></div></div>` +
     `<style>${EVENT_TEXT_GUIDE_CSS}</style>${SCRIPT}`;
