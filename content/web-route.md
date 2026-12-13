@@ -49,7 +49,7 @@ Skipped: the newsletter review, tables, jump links and the club page challenge.
 
 Skipped: style the links in the menu (Flexbox's Mix it up step uses `nav a`: say it in one line), space out a row (A hero and a row of cards uses `gap` and `justify-content`: point to the Reference), fit any width, the newsletter and the challenge.
 
-**3. The DOM and the browser console** (about 9 lessons)
+**3. The DOM and the browser console** (about 10 lessons)
 
 | Lesson | Link | |
 |---|---|---|
@@ -58,8 +58,9 @@ Skipped: style the links in the menu (Flexbox's Mix it up step uses `nav a`: say
 | 5 Click events | [short](../code/dom/dom-click/?route=modify,make) | |
 | 6 Classes and themes | [short](../code/dom/dom-style/?route=modify,make) | |
 | 7 Inputs | [short](../code/dom/dom-input/?route=modify,make) | |
-| 8 Building a list | [short](../code/dom/dom-list/?route=modify,make) | the synth's keys are made this way |
+| 8 Building a list | [short](../code/dom/dom-list/?route=modify,make) | the synth's keys and saved sounds are made this way |
 | 9 A page that keeps score | [short](../code/dom/dom-state/?route=modify,make) | |
+| 12 Saving between visits | [short](../code/dom/dom-save/?route=modify,make) | the synth's saved sounds need it |
 
 Also worth one lesson: [Pages for everyone](../code/site/site-everyone/) (labels, contrast, keyboard use), before the synth's controls go on.
 
@@ -71,16 +72,18 @@ Also worth one lesson: [Pages for everyone](../code/site/site-everyone/) (labels
 | 15 Shape the sound | [open](../code/dom/synth-shape/) (already short) |
 | Project: A synth for your instrument | [projects](../code/dom/projects/) |
 
-The project's milestones: keys from buttons and the laptop keyboard, controls that shape the sound, the instrument's page, and a MIDI instrument playing it. The last needs the downloaded page in Chrome or Edge; in the preview a pretend keyboard stands in.
+The project's milestones: keys from buttons and the laptop keyboard, controls that shape the sound, **saved sounds** (name, list, load and delete, kept between visits: the route's data app), the instrument's page, and a MIDI instrument playing it. The last needs the downloaded page in Chrome or Edge; in the preview a pretend keyboard stands in.
 
 ## Timing
 
-About 35 lessons with the milestone and project: roughly one semester at three lessons a week.
+About 36 lessons with the milestone and project: roughly one semester at three lessons a week.
 
 If it runs long, cut in this order:
 1. Set the quick lessons as homework.
-2. Drop Building a list (the synth project shows the same move) and the DOM quiz challenge; the synth project replaces it.
+2. Drop the DOM quiz challenge; the synth project replaces it. (Keep Building a list: the saved sounds are built the same way.)
 3. Fold Shape the sound into the project.
+
+Keep Saving between visits and the saved-sounds milestone: they are the route's only data app (saving, listing, changing and deleting records).
 
 Your site, for real (putting a page online) stays optional.
 

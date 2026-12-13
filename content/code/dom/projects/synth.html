@@ -10,6 +10,11 @@
   .keys button { flex: 1; height: 110px; border: 1px solid #9a93a6; border-radius: 0 0 8px 8px; background: #fff; font: 600 14px system-ui; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 8px; cursor: pointer; }
   .keys button.on { background: #c9b6ea; }
   .keys small { color: #6b6375; font-weight: 400; }
+  .presets { margin-top: 18px; }
+  .presets h2 { font-size: 18px; margin: 0 0 6px; }
+  .presets ul { list-style: none; padding: 0; margin: 8px 0 0; }
+  .presets li { display: flex; gap: 8px; align-items: center; padding: 4px 0; }
+  .presets li span { flex: 1; }
   #connect { margin-top: 16px; font: inherit; padding: 8px 14px; border: 0; border-radius: 8px; background: #6b3fa0; color: #fff; cursor: pointer; }
 </style>
 
@@ -25,6 +30,12 @@
     <label>Volume <input id="volume" type="range" min="0" max="1" step="0.01" value="0.4"></label>
   </section>
   <section class="keys" id="keys"></section>
+  <section class="presets">
+    <h2>My sounds</h2>
+    <label>Name <input id="presetName" placeholder="Soft bells"></label>
+    <button id="savePreset">Save this sound</button>
+    <ul id="presetList"></ul>
+  </section>
   <button id="connect">Play from a MIDI instrument</button>
 </main>
 
@@ -85,6 +96,52 @@
       if (e.key === letter) { play(note); light(note); }
     }
   });
+
+  // My sounds: each saved sound is the controls' settings under a name, kept between visits.
+  // Saving under a name that's already there changes that sound.
+  let presets = JSON.parse(localStorage.getItem("presets") || "{}");
+  const presetName = document.querySelector("#presetName");
+  const presetList = document.querySelector("#presetList");
+
+  function savePresets() {
+    localStorage.setItem("presets", JSON.stringify(presets));
+    showPresets();
+  }
+
+  function showPresets() {
+    presetList.innerHTML = "";
+    for (const name of Object.keys(presets)) {
+      const li = document.createElement("li");
+      const label = document.createElement("span");
+      label.textContent = name;
+      const load = document.createElement("button");
+      load.textContent = "Load";
+      load.addEventListener("click", function () {
+        const p = presets[name];
+        wave.value = p.wave;
+        attackBox.value = p.attack;
+        releaseBox.value = p.release;
+        volumeBox.value = p.volume;
+        presetName.value = name;
+      });
+      const remove = document.createElement("button");
+      remove.textContent = "Delete";
+      remove.addEventListener("click", function () {
+        delete presets[name];
+        savePresets();
+      });
+      li.append(label, load, remove);
+      presetList.append(li);
+    }
+  }
+
+  document.querySelector("#savePreset").addEventListener("click", function () {
+    const name = presetName.value.trim();
+    if (name === "") return;
+    presets[name] = { wave: wave.value, attack: attackBox.value, release: releaseBox.value, volume: volumeBox.value };
+    savePresets();
+  });
+  showPresets();
 
   document.querySelector("#connect").addEventListener("click", midi.connect);
   midi.onNote(function (note) { play(note); light(note); });

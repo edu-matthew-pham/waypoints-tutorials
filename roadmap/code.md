@@ -603,6 +603,7 @@ For Matthew's 2027 Year 10 (Route B, web in Semester 1; Project doc `claude/y10-
 - **`web-helpers/midi.js`:** `midi.connect`, `onNote`, `onNoteOff`, `onBend`, `onControl`; a pretend keyboard (an octave from 60 and a bend slider) where Web MIDI is missing or refused, as in the sandboxed preview. Tested with a mocked Web MIDI input and in the DOM playground; **not yet tried with a real Pico on a school laptop**.
 - **Refreshers** `notes-are-numbers` and `waveform-envelope` (shared with Build an instrument).
 - **Teacher page** `/web-route/` (`content/web-route.md`; Teachers menu, Code teacher guide, search): the route with a short-view link per lesson, timing (about 35 lessons), what to cut, and returning students.
+- **Saved sounds (14 Dec, Matthew chose option 2):** the synth project gained a milestone where the player saves the current sound under a name, sees the list, loads one and deletes one, kept in localStorage as JSON (the example has it). It is the route's data app (create, read, update, delete), so `/web-route/` adds Saving between visits (short view) before the sound lessons, keeps Building a list in the cut order, and says about 36 lessons.
 - Decided against for now: short wording per step (shorter text inside a step); add it only for steps a class finds wordy.
 
 ## Speculative (10 Dec 2026, Matthew: flag, not planned): paired courses, where one course's product is used by another

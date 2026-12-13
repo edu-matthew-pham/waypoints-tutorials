@@ -129,9 +129,9 @@ projects:
     title: A synth for your instrument
     after: synth-shape
     goal: |
-      Build the **synth page for an instrument**: keys that play notes, controls that shape the sound, and a page that looks like it belongs to the instrument and the player it's for. At the end, a real MIDI instrument plays it.
+      Build the **synth page for an instrument**: keys that play notes, controls that shape the sound, saved sounds the player can name, load and delete, and a page that looks like it belongs to the instrument and the player it's for. At the end, a real MIDI instrument plays it.
     example: synth.html
-    uses: [js-event, create-element, input-value]
+    uses: [js-event, create-element, input-value, local-storage]
     milestones:
       - text: "The page plays notes from buttons and from the laptop keys."
         hints:
@@ -147,6 +147,14 @@ projects:
         hints:
           - "Which controls would your player actually use?"
           - "Read each control inside play, so a change counts on the very next note."
+      - text: "My sounds: save the current sound under a name, see the saved sounds as a list, load one and delete one. They're still there next visit."
+        hints:
+          - "Keep the saved sounds in one object: each name holds that sound's wave and slider values. Saving under a name that's there already changes it."
+          - "Save the object with JSON.stringify whenever it changes, read it back with JSON.parse when the page opens, then build the list again."
+          - "Each list item gets a Load button (copy its values back into the controls) and a Delete button (delete presets[name], then save)."
+        way: |
+          presets[name] = { wave: wave.value, attack: attackBox.value, release: releaseBox.value };
+          localStorage.setItem("presets", JSON.stringify(presets));
       - text: "It looks like the instrument's page: a name, who it's for, and the keys laid out in a row."
         hints:
           - "What would someone need to read before they play?"
@@ -164,6 +172,8 @@ projects:
       - "Pitch bend from the instrument's joystick (midi.onBend gives -1 to 1)."
       - "A chord button, or a key that changes the scale."
     teacher: |
+      **Saved sounds** need Saving between visits (localStorage and JSON) first; on the fast web route it comes just before the sound lessons. This milestone is the project's data app: create (save), read (the list), update (save over a name) and delete. In the playground, "next visit" means pressing Run again; a downloaded page in a real browser keeps them for real.
+
       The project closes the Sound in the browser unit and can carry a whole term: the "page" milestone is where Structure and style a page and Layout and components come back. If students made an instrument page in the HTML and CSS lessons, this becomes its working synth.
 
       **MIDI in the preview.** The playground's preview can't use MIDI (it is sandboxed), so `midi.connect` opens a pretend keyboard there: an octave of keys and a bend slider that send the same messages. For a real instrument (a Pico running Build an instrument's code, or any USB MIDI keyboard), students press Download and open the page in Chrome or Edge on a laptop. Safari and Firefox have no Web MIDI; the pretend keyboard opens there too. Not yet tried with a real Pico on a school laptop (Dec 2026): try it before the class does.
