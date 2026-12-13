@@ -1,9 +1,11 @@
 // Blocks and event text (13 Dec 2026, roadmap/code.md › App Builder event text guide): every App Builder block in both
 // its forms, the block as the editor draws it (its English wording, values in code type) and its event text (the short,
-// code-shaped line App Builder's Text view prints), grouped like the add menus, with the rules first and a search box.
-// Data: data/appbuilder-blocks.json, written by App Builder's own exporter (waypoints-tools app-builder/tools/export-blocks.mjs),
-// so the page can't say something App Builder doesn't print. Pure, so a test can use it; build-site writes it to
-// /code/apps/event-text/.
+// code-shaped line App Builder's Text view prints), with a Try it app each. 14 Dec 2026 (Matthew: context for beginners):
+// organised by what you want to do (sections, each with a short intro and an example), a Start here, a plain sentence per
+// block and a Watch out where students slip, a side menu; in teacher view, the lesson that first uses each block.
+// Blocks: data/appbuilder-blocks.json, written by App Builder's own exporter (waypoints-tools app-builder/tools/export-blocks.mjs),
+// so the page can't say something App Builder doesn't print. Words: data/appbuilder-guide.yml (the guide's own, editable).
+// Pure, so a test can use it; build-site writes it to /code/apps/event-text/.
 
 // Try it opens the example's small app in App Builder (the live one, whose Text view prints these lines) as the
 // student's own copy; the whole app is in the link (App Builder's share link), so nothing is sent anywhere.
@@ -16,14 +18,18 @@ export function blockHtml(kind, trigger, parts) {
   return `<div class="wpt-blk wpt-blk-${kind === 'cond' ? 'cond' : 'act'}${trigger ? ' wpt-trig' : ''}">${kind === 'act' ? '<span class="wpt-arrow" aria-hidden="true">→</span> ' : trigger ? '<span aria-hidden="true">⚡</span> ' : ''}${words}</div>`;
 }
 
-const textOf = (b) => [b.label, b.template, b.help, ...b.examples.flatMap((x) => [x.text, x.english.map((p) => p.text).join('')])].join(' ').toLowerCase();
+const textOf = (b, w = {}) => [b.label, b.template, b.help, w.what, w.watch, ...b.examples.flatMap((x) => [x.text, x.english.map((p) => p.text).join('')])].join(' ').toLowerCase();
 
-function blockRow(b) {
+function blockRow(b, w = {}, first) {
   const rows = b.examples.map((x) => `<div class="wpt-et-pair"><div class="wpt-et-b">${blockHtml(b.kind, b.trigger, x.english)}</div><div class="wpt-et-t"><code>${esc(x.text)}</code></div>` +
     (x.open ? `<a class="wpt-et-try" href="${TRY_BASE}#open=${esc(x.open)}" target="_blank" rel="noopener" aria-label="Try it: ${esc(x.text)}">Try it ›</a>` : '<span></span>') + `</div>`).join('');
-  const meta = [b.trigger ? '⚡ Trigger: runs the moment it happens' : b.kind === 'cond' ? 'Checked every tick' : '', `From Level ${b.level}`].filter(Boolean).join(' · ');
-  return `<article class="ref-item wpt-et-item" id="${esc(b.type)}" data-text="${esc(textOf(b))}">${rows}` +
-    (b.help ? `<p class="wpt-et-help">${esc(b.help)}</p>` : '') + `<p class="wpt-et-meta">${meta}</p></article>`;
+  const kindWord = b.trigger ? '⚡ Trigger' : b.kind === 'cond' ? (['repeat', 'forEach', 'forEachRow'].includes(b.type) ? 'Loop' : 'Check') : 'Action';
+  const meta = [kindWord, `From Level ${b.level}`].join(' · ');
+  return `<article class="ref-item wpt-et-item" id="${esc(b.type)}" data-text="${esc(textOf(b, w))}">` +
+    (w.what ? `<p class="wpt-et-what">${esc(w.what)}</p>` : '') + rows +
+    (w.watch ? `<p class="wpt-et-watch"><b>Watch out:</b> ${esc(w.watch)}</p>` : '') +
+    `<p class="wpt-et-meta">${meta}<span class="wpt-t-only"> · ${first ? `First used in <a href="${esc(first.href)}">${esc(first.title)}</a>` : 'Not in a lesson yet'}</span></p>` +
+    (b.help ? `<details class="wpt-et-more"><summary>More</summary><p>${esc(b.help)}</p></details>` : '') + `</article>`;
 }
 
 // The same small app both ways (as App Builder prints it).
@@ -74,38 +80,80 @@ export const EVENT_TEXT_GUIDE_CSS = `.wpt-et-rules{display:grid;grid-template-co
 .wpt-et-view{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 4px;font-size:14px}.wpt-et-view button{font:inherit;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.wpt-et-view button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
 .wpt-et-hide-b .wpt-et-b>*,.wpt-et-hide-t .wpt-et-t>*{visibility:hidden}.wpt-et-hide-b .wpt-et-b,.wpt-et-hide-t .wpt-et-t{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 7px);border-radius:6px;min-height:28px;cursor:pointer}
 .wpt-et-foot{margin-top:28px;font-size:.85em;color:var(--muted)}
-@media(max-width:700px){.wpt-et-ex,.wpt-et-pair,.wpt-et-ev{grid-template-columns:1fr}.wpt-et-try{justify-self:start}.wpt-et-head{display:none}.wpt-et-pair{gap:4px;margin:8px 0}}`;
+.wpt-et-wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:start}@media(min-width:1240px){.wpt-et-wrap{margin-left:-232px}}
+.wpt-et-nav{position:sticky;top:calc(var(--nav,56px) + 16px);display:flex;flex-direction:column;gap:2px;font-size:14px;max-height:calc(100vh - var(--nav,56px) - 32px);overflow:auto}
+.wpt-et-nav b{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
+.wpt-et-nav a{color:var(--ink);text-decoration:none;padding:4px 8px;border-left:2px solid var(--line)}.wpt-et-nav a:hover,.wpt-et-nav a.wpt-on{border-left-color:var(--accent);color:var(--accent)}
+.wpt-et-jump{display:none}
+.wpt-et-top,.wpt-et-sec{scroll-margin-top:calc(var(--nav,56px) + 12px)}.wpt-et-item{scroll-margin-top:calc(var(--nav,56px) + 12px)}
+.wpt-et-sec{margin-top:34px}.wpt-et-sec>h2{margin-bottom:4px}
+.wpt-et-intro{margin:0 0 12px}.wpt-et-intro p{margin:0 0 8px}.wpt-et-intro pre{display:inline-block;min-width:60%;margin:0}
+.wpt-et-small{font-size:13px;padding:8px 12px}
+.ref-item p.wpt-et-what{margin:0 0 6px;color:var(--ink);font-size:16px}
+.ref-item p.wpt-et-watch{margin:6px 0 0;color:var(--ink);background:color-mix(in srgb,#e0a100 14%,transparent);border-radius:6px;padding:4px 10px}.ref-item .wpt-et-watch b{display:inline;margin:0}
+.wpt-et-meta a{color:var(--accent)}.wpt-et-more{margin-top:4px;font-size:.9em;color:var(--muted)}.wpt-et-more summary{cursor:pointer}.wpt-et-more p{margin:4px 0 0}
+.wpt-et-list{list-style:none;padding:0;margin:10px 0 18px;display:flex;flex-direction:column;gap:10px}.wpt-et-list li b{margin-right:4px}.wpt-et-list li{padding-left:12px;border-left:3px solid var(--accent)}
+#wpt-et-list.wpt-et-searching .wpt-et-intro{display:none}
+@media(max-width:900px){.wpt-et-wrap{grid-template-columns:1fr}.wpt-et-nav{display:none}.wpt-et-jump{display:block;position:sticky;top:calc(var(--nav,56px) + 6px);z-index:5;width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:0 0 12px}}
+@media(max-width:700px){.wpt-et-intro,.wpt-et-ex,.wpt-et-pair,.wpt-et-ev{grid-template-columns:1fr}.wpt-et-try{justify-self:start}.wpt-et-head{display:none}.wpt-et-pair{gap:4px;margin:8px 0}}`;
 
 const SCRIPT = `<script>(function(){
 var q=document.getElementById('ref-search'),none=document.getElementById('ref-none'),root=document.getElementById('wpt-et-list');
-q.addEventListener('input',function(){var w=q.value.toLowerCase().split(/\\s+/).filter(Boolean),n=0;root.querySelectorAll('.ref-section').forEach(function(sec){var any=false;sec.querySelectorAll('.ref-item').forEach(function(it){var t=it.dataset.text,hit=w.every(function(x){return t.indexOf(x)>=0});it.hidden=!hit;if(hit){any=true;n++}});sec.hidden=!any});none.hidden=n>0;none.textContent=n?'':'Nothing matches "'+q.value.trim()+'".'});
+q.addEventListener('input',function(){var w=q.value.toLowerCase().split(/\\s+/).filter(Boolean),n=0;root.querySelectorAll('.ref-section').forEach(function(sec){var any=false;sec.querySelectorAll('.ref-item').forEach(function(it){var t=it.dataset.text,hit=w.every(function(x){return t.indexOf(x)>=0});it.hidden=!hit;if(hit){any=true;n++}});sec.hidden=!any});none.hidden=n>0;none.textContent=n?'':'Nothing matches "'+q.value.trim()+'".';root.classList.toggle('wpt-et-searching',w.length>0)});
+var j=document.querySelector('.wpt-et-jump');j.addEventListener('change',function(){if(j.value){location.hash=j.value;j.value=''}});
+var links=[].slice.call(document.querySelectorAll('.wpt-et-nav a'));if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('wpt-on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-30% 0px -60% 0px'});document.querySelectorAll('.wpt-et-top,.wpt-et-sec').forEach(function(x){io.observe(x)})}
 var bs=document.querySelectorAll('.wpt-et-view button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});root.classList.toggle('wpt-et-hide-t',b.dataset.v==='b');root.classList.toggle('wpt-et-hide-b',b.dataset.v==='t')})});
 root.addEventListener('click',function(e){var c=e.target.closest('.wpt-et-hide-b .wpt-et-b,.wpt-et-hide-t .wpt-et-t');if(c){c.style.visibility='visible';c.style.background='none';[].forEach.call(c.children,function(k){k.style.visibility='visible'})}});
 })();</script>`;
 
-/** The page body (header included). data: data/appbuilder-blocks.json; courseHref: the App Builder course page. */
-export function eventTextGuideHtml(data, { courseHref = '../', courseTitle = 'App Builder apps' } = {}) {
-  const sections = data.groups.map((g) => {
-    const list = data.blocks.filter((b) => b.group === g.id);
-    const conds = list.filter((b) => b.kind === 'cond'), acts = list.filter((b) => b.kind === 'act');
-    const part = (title, bs) => (bs.length ? `<h3 class="wpt-et-sub">${title}</h3><div class="wpt-et-head"><span>Block</span><span>Event text</span><span></span></div>` + bs.map(blockRow).join('') : '');
-    return `<section class="ref-section"><h2 class="ref-group">${esc(g.title)}</h2>${part('Conditions', conds)}${part('Actions', acts)}</section>`;
+/**
+ * Every block in exactly one section of the guide's words, or the build stops (a new App Builder block needs a home).
+ * Returns the problems as text, [] when all is well.
+ */
+export function guideProblems(data, guide) {
+  const seen = new Map();
+  for (const sec of guide.sections || []) for (const w of sec.blocks || []) seen.set(w.type, (seen.get(w.type) || 0) + 1);
+  const known = new Set(data.blocks.map((b) => b.type));
+  return [
+    ...data.blocks.filter((b) => !seen.has(b.type)).map((b) => `${b.type}: in no section of data/appbuilder-guide.yml`),
+    ...[...seen].filter(([t, n]) => n > 1).map(([t]) => `${t}: in more than one section`),
+    ...[...seen.keys()].filter((t) => !known.has(t)).map((t) => `${t}: not an App Builder block`),
+  ];
+}
+
+/**
+ * The page body (header included). data: data/appbuilder-blocks.json; guide: data/appbuilder-guide.yml;
+ * firstUse: { type: { title, href } } (teacher view); courseHref, courseTitle: the App Builder course page.
+ */
+export function eventTextGuideHtml(data, guide, { courseHref = '../', courseTitle = 'App Builder apps', firstUse = {} } = {}) {
+  const byType = new Map(data.blocks.map((b) => [b.type, b]));
+  const sections = guide.sections.map((sec) => {
+    const items = sec.blocks.map((w) => byType.get(w.type) && blockRow(byType.get(w.type), w, firstUse[w.type])).filter(Boolean).join('');
+    return `<section class="ref-section wpt-et-sec" id="s-${esc(sec.id)}"><h2 class="ref-group">${esc(sec.title)}</h2>` +
+      `<div class="wpt-et-intro"><p>${esc(sec.intro)}</p>${sec.example ? `<pre class="wpt-et-md wpt-et-small" aria-label="Example in event text">${esc(sec.example.trim())}</pre>` : ''}</div>` +
+      `<div class="wpt-et-head"><span>Block</span><span>Event text</span><span></span></div>${items}</section>`;
   }).join('');
   const ex = EXAMPLE_BLOCKS.map(([cls, c, a]) => `<div class="wpt-et-ev ${cls}"><div>${c.join('')}</div><div>${a.join('')}</div></div>`).join('');
+  const menu = [['start', 'Start here'], ['read', 'Reading event text'], ...guide.sections.map((x) => [`s-${x.id}`, x.title])];
+  const nav = `<nav class="wpt-et-nav" aria-label="On this page"><b>On this page</b>${menu.map(([id, t]) => `<a href="#${esc(id)}">${esc(t)}</a>`).join('')}</nav>` +
+    `<select class="wpt-et-jump" aria-label="Jump to"><option value="">Jump to…</option>${menu.map(([id, t]) => `<option value="${esc(id)}">${esc(t)}</option>`).join('')}</select>`;
+  const start = `<section id="start" class="wpt-et-top"><h2>Start here</h2><ul class="wpt-et-list">${guide.start.map((x) => `<li><b>${esc(x.title)}.</b> ${esc(x.text)}</li>`).join('')}</ul>` +
+    `<h3>The same app, two ways</h3><p>On the Events tab, <b>Blocks / Text</b> switches between them (at Level 4). Text is for reading and copying, such as into a question for your teacher; you still build with blocks.</p>` +
+    `<div class="wpt-et-ex"><div class="wpt-et-sheet" aria-label="As blocks">${ex}</div><pre class="wpt-et-md" aria-label="As event text">${esc(EXAMPLE_TEXT)}</pre></div></section>` +
+    `<section id="read" class="wpt-et-top"><h2>Reading event text</h2><ul class="wpt-et-list">${RULES.map(([t, d]) => `<li><b>${t}.</b> ${d}</li>`).join('')}</ul></section>`;
   return `<header class="top"><a class="crumb" href="${esc(courseHref)}">← ${esc(courseTitle)}</a><h1>Blocks and event text</h1>` +
-    `<p class="lede">Every App Builder block two ways: as a block, in words, and as event text, the short lines the Text view shows. Event text is a step closer to code: what you learn here carries over to JavaScript, Python and Construct.</p></header>` +
-    `<p>On the Events tab, <b>Blocks / Text</b> switches between them (at Level 4). Text is for reading and copying, such as into a question for your teacher; you still build with blocks.</p>` +
-    `<h2>The same app, both ways</h2><div class="wpt-et-ex"><div class="wpt-et-sheet" aria-label="As blocks">${ex}</div><pre class="wpt-et-md" aria-label="As event text">${esc(EXAMPLE_TEXT)}</pre></div>` +
-    `<h2>How to read event text</h2><ul class="wpt-et-rules">${RULES.map(([t, d]) => `<li><b>${t}</b>${d}</li>`).join('')}</ul>` +
-    `<h2>Every block</h2><p>Grouped like the add menus: first what isn't about one object, then each kind of object. <b>Try it</b> opens a small working app that uses the block in App Builder, as your own copy to run and change. To test yourself, hide one side and say what it should be, then click to check.</p>` +
+    `<p class="lede">Every App Builder block: what it does, how it looks as a block and as event text, and a <b>Try it</b> app to play with. Event text is the short form the Text view shows, a step closer to code.</p></header>` +
+    `<div class="wpt-et-wrap">${nav}<div class="wpt-et-main">${start}` +
+    `<h2 class="wpt-et-all">Every block</h2><p>Grouped by what you want to do. <b>Try it</b> opens a small working app that uses the block in App Builder, as your own copy to run and change. To test yourself, hide one side and say what it should be, then click to check.</p>` +
     `<input type="search" id="ref-search" class="ref-search" placeholder="Search: a block, a word or a sign, such as clicked, list or +=" aria-label="Search the blocks">` +
     `<div class="wpt-et-view" role="group" aria-label="Show"><span>Show:</span><button type="button" data-v="both" aria-pressed="true">Both</button><button type="button" data-v="b" aria-pressed="false">Blocks only</button><button type="button" data-v="t" aria-pressed="false">Event text only</button></div>` +
     `<p id="ref-none" class="lede" hidden></p><div id="wpt-et-list">${sections}</div>` +
-    `<p class="wpt-et-foot">Made from App Builder ${esc(data.appBuilder)}'s own blocks (event text "${esc(data.eventText)}"), so it shows exactly what App Builder prints.</p>` +
+    `<p class="wpt-et-foot">The blocks, their event text and the Try it apps come from App Builder ${esc(data.appBuilder)} itself (event text "${esc(data.eventText)}"), so they show exactly what App Builder does.</p></div></div>` +
     `<style>${EVENT_TEXT_GUIDE_CSS}</style>${SCRIPT}`;
 }
 
 /** Words for the site search: every block's wording and line. */
-export function eventTextGuideSearchWords(data) {
-  return data.blocks.map(textOf).join(' ');
+export function eventTextGuideSearchWords(data, guide) {
+  const words = new Map(guide.sections.flatMap((x) => x.blocks).map((w) => [w.type, w]));
+  return data.blocks.map((b) => textOf(b, words.get(b.type))).join(' ') + ' ' + guide.sections.map((x) => `${x.title} ${x.intro}`).join(' ').toLowerCase();
 }

@@ -512,7 +512,15 @@ Builder (tools.learningwaypoints.com, whose Text view prints these lines) by its
 the link, opened as the student's own copy; their previous app goes to Recent). No Try it for the Embed and video blocks
 and the uploaded-picture example (a link can't carry them). The apps are App Builder's own (`src/core/block-try.js`),
 checked there by `tests/block-try.test.js` (names, formulas, link length) and `tests/browser/block-try.test.mjs`
-(each runs and answers Try it without a problem). `tools/event-text-guide.mjs`; data `data/appbuilder-blocks.json`, written by App Builder's own
+(each runs and answers Try it without a problem). **Organised for beginners** (14 Dec, Matthew: "lacking context
+for beginners"): a side menu (Jump to… on phones), Start here (three points: events, conditions, actions; the same app
+both ways), Reading event text, then 11 sections by what you want to do (Make something happen, Change what's on
+screen, Remember things, Make decisions, Lists, Tables, Repeat and timing, Pictures sounds drawing and camera,
+Functions, Screens links and embeds), each with a short intro and an event text example; each block has one plain
+sentence of what it does, a Watch out where students slip, its kind (Trigger, Check, Loop, Action) and level, App
+Builder's own help in a More fold, and in teacher view the lesson that first uses it (from the lessons' app.json files)
+or "Not in a lesson yet" (34 of 71 on 14 Dec). The words are `data/appbuilder-guide.yml` (editable; the build stops if a
+block is in no section or two). `tools/event-text-guide.mjs`; data `data/appbuilder-blocks.json`, written by App Builder's own
 exporter (waypoints-tools `app-builder/tools/export-blocks.mjs`, branch `export-blocks`), from the examples App Builder's
 tests check, so the page can't drift from what App Builder prints: re-run it after a catalog change
 (`node tools/export-blocks.mjs <tutorials>/data/appbuilder-blocks.json`).
