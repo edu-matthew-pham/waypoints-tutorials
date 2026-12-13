@@ -214,7 +214,8 @@ sections:
       - type: callFunction
         what: Runs a function, giving it any values it needs, such as text = Entry.text.
       - type: setReturn
-        what: Inside a function, gives back a value, so a formula can use the function, like {Double()}.
+        what: 'Inside a function, gives back a value, so a formula can use the function, like {Double()}.'
+        watch: 'Return ends the function there, as in code: nothing after it runs. Put it last when everything should run first, or early to stop ("if the box is empty, Return").'
 
   - id: screens
     title: Screens, links and embeds
