@@ -48,8 +48,16 @@
     var list = document.getElementById('course');
     if (!list) return;
     var p = load(), done = p.done || {}, rows = [].slice.call(list.querySelectorAll('.crow')), any = false;
+    var routeKeys = {}; try { routeKeys = JSON.parse(localStorage.getItem('wp-route-keys') || '{}') || {}; } catch (e) { /* storage unavailable */ }
     var info = rows.map(function (r) {
       var keys = r.dataset.keys ? r.dataset.keys.split('|') : [], hrefs = r.dataset.hrefs ? r.dataset.hrefs.split('|') : [], labels = r.dataset.labels ? r.dataset.labels.split('|') : [];
+      // Short view (14 Dec 2026): a lesson opened with a teacher's ?route= counts only the checks in the steps it shows.
+      var ra = document.createElement('a'); ra.href = r.dataset.href;
+      var only = routeKeys[ra.pathname.replace(/index\.html$/, '')];
+      if (only && only.length) {
+        var keepI = keys.map(function (k, i) { return only.indexOf(k) >= 0 ? i : -1; }).filter(function (i) { return i >= 0; });
+        if (keepI.length) { keys = keepI.map(function (i) { return keys[i]; }); hrefs = keepI.map(function (i) { return hrefs[i]; }); labels = keepI.map(function (i) { return labels[i]; }); }
+      }
       var n = 0, first = -1;
       keys.forEach(function (k, i) { if (done[k]) n++; else if (first < 0) first = i; });
       [].forEach.call(r.querySelectorAll('[data-key]'), function (d) { d.classList.toggle('on', !!done[d.dataset.key]); });

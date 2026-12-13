@@ -1,5 +1,5 @@
 ---
-order: 2
+order: 5
 unit: page
 introduces: [js-event]
 assumes: [js-query, text-content, style-prop]
@@ -164,7 +164,7 @@ check:
   q: "A page needs to count clicks. What does the handler need to keep between clicks?"
   options: ["A variable made outside the function", "A new variable made inside the function each time", "A second button", "Nothing: the browser counts"]
   answer: 0
-  explain: "A variable made inside the function starts over each click. A variable made above it keeps its value. Lesson 6."
+  explain: "A variable made inside the function starts over each click. A variable made above it keeps its value. Lesson 9."
 ```
 
 You can now run code on a click. Next: change how the **whole page looks** with classes.

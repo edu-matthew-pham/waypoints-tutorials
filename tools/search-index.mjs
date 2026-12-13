@@ -132,6 +132,7 @@ export function makeSearch({ lessons, dirNode, courses, subjects, pathwayOf, pla
     { t: 'My path', u: 'my-path/', d: 'Pick lessons, put them in your own order, add a note and share one link.' },
     { t: 'Choosing AI tools for learning', u: 'choosing-ai-tools/', d: 'A teacher guide to comparing AI tools fairly.' },
     { t: 'For science teachers', u: 'science-teachers/', d: 'How the science boards sit beside class practicals, and a draft list of common Year 7 to 10 practicals to correct.' },
+    { t: 'A fast web route: from a page to a synth', u: 'web-route/', d: 'Years 9–10: HTML, CSS, the DOM with a JavaScript warm-up, Web Audio and a MIDI synth project, with short-view links for every lesson.' },
     { t: 'For code teachers', u: 'code-teachers/', d: 'Which Code course to start with, how a lesson runs, what you need in the room, and a review sheet.' },
     { t: 'For How computers work teachers', u: 'systems-teachers/', d: 'Which course to start with and what each needs: data, networks, security, hardware and the command line.' },
     { t: 'For engineering teachers', u: 'engineering-teachers/', d: 'What each Engineering course needs (browser only, or kits and a printer) and where to start.' },

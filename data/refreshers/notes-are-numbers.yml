@@ -1,0 +1,27 @@
+title: Notes are numbers
+from: music
+summary: MIDI numbers every key, 60 is middle C; up 1 is the next key and up 12 is the same note an octave higher, at double the frequency.
+keywords: midi note number middle c octave semitone frequency hertz pitch 440
+covers: []
+fold: >-
+  Music software numbers every key: **60** is middle C, **61** the next key up, and **72** is C again, an octave
+  higher. Up 12 doubles the frequency: note 69 is 440 hertz, note 81 is 880.
+check:
+  type: question
+  q: "Note 64 is E. Which number is the E an octave higher?"
+  options: ["76", "65", "128", "74"]
+  answer: 0
+  explain: "An octave is 12 notes up: 64 + 12 = 76."
+page: |
+  **Every key has a number.** MIDI, the language music gear has used since 1983, numbers the keys from 0 to 127.
+  Middle C is **60**. Each key up, black or white, is one more.
+
+  **12 up is an octave.** The note sounds the same, only higher: 60 and 72 are both C. Its frequency doubles:
+  note 69 (the A an orchestra tunes to) is 440 hertz, note 81 is 880, and note 57 is 220.
+
+  **A scale is a pattern of steps.** C major from 60 is 60, 62, 64, 65, 67, 69, 71, 72. Start the same steps on
+  another note and you get another key.
+
+  **Numbers, not sound.** A note number is an instruction: which key. Whatever receives it (a synth on a page, a
+  music app, the Pico) makes the sound.
+lessons: [engineering/instrument/notes-are-numbers, code/dom/synth-note]

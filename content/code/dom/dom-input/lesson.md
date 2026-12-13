@@ -1,5 +1,5 @@
 ---
-order: 4
+order: 7
 unit: build
 introduces: [input-value]
 assumes: [js-event, text-content, js-query]

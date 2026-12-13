@@ -1,0 +1,30 @@
+title: Waveform and envelope
+from: music
+summary: A sound's waveform (the shape of one wave) sets its tone; its envelope (attack, decay, sustain, release) sets how loud it is over time.
+keywords: waveform envelope attack decay sustain release adsr sine square sawtooth triangle tone timbre synth
+covers: []
+fold: >-
+  A sound is a **waveform** and an **envelope**. The waveform's shape sets the tone (sine soft, square buzzy). The
+  envelope is how loud it is over time: **attack** is how fast it gets loud, **release** how long it fades.
+check:
+  type: question
+  q: "A plucked guitar string starts suddenly. What kind of attack does it have?"
+  options: ["A short attack", "A long attack", "A long release", "A square wave"]
+  answer: 0
+  explain: "Attack is how long the note takes to get loud. A pluck is loud straight away, so its attack is short."
+page: |
+  **The waveform** is the shape of one wave, repeated. How many times a second it repeats is the pitch; its shape
+  is the tone:
+  - **sine**: smooth and soft, like a whistle
+  - **triangle**: a little brighter
+  - **square**: hollow and buzzy, like an old video game
+  - **sawtooth**: bright and harsh, like a brass section
+
+  **The envelope** is how loud the note is from the moment you press to after you let go:
+  - **attack**: how quickly it gets loud (a pluck is quick, a bowed string slow)
+  - **decay**: how far it drops after that
+  - **sustain**: the level it holds while the key is down
+  - **release**: how long it fades after you let go
+
+  Change only the envelope and the same wave can sound like a pluck, a pad or an organ.
+lessons: [engineering/instrument/sound-from-the-pico, code/dom/synth-shape]

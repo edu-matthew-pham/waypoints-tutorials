@@ -125,3 +125,47 @@ projects:
       - "Show how many habits are done out of how many."
     teacher: |
       In the playground, "next time the page opens" means pressing Run again: the preview keeps each page's saved data as a stand-in for the browser's own storage. A downloaded copy opened in a real browser keeps its ticks for real. The list is saved as JSON, as in Saving between visits.
+  - id: synth
+    title: A synth for your instrument
+    after: synth-shape
+    goal: |
+      Build the **synth page for an instrument**: keys that play notes, controls that shape the sound, and a page that looks like it belongs to the instrument and the player it's for. At the end, a real MIDI instrument plays it.
+    example: synth.html
+    uses: [js-event, create-element, input-value]
+    milestones:
+      - text: "The page plays notes from buttons and from the laptop keys."
+        hints:
+          - "Which laptop key plays which note? Keep the pairs in an array."
+          - "A keydown event on the whole page tells you e.key, the key that was pressed. Find its note and play it."
+        way: |
+          document.addEventListener("keydown", function (e) {
+            for (const [letter, note] of layout) {
+              if (e.key === letter) play(note);
+            }
+          });
+      - text: "The player can change the sound: a wave and at least two sliders, each with a label."
+        hints:
+          - "Which controls would your player actually use?"
+          - "Read each control inside play, so a change counts on the very next note."
+      - text: "It looks like the instrument's page: a name, who it's for, and the keys laid out in a row."
+        hints:
+          - "What would someone need to read before they play?"
+          - "A section with display: flex puts the keys in a row; gap spaces them."
+      - text: "A MIDI instrument plays it."
+        hints:
+          - "midi.js is already beside your page: load it with a script tag, and start it from a button with midi.connect."
+          - "midi.onNote gives you each note number as it's played. Hand it to play."
+        way: |
+          document.querySelector("#connect").addEventListener("click", midi.connect);
+          midi.onNote(function (note) { play(note); });
+    reveal: true
+    stretch:
+      - "Hold a note while the key is down: start the release on keyup, or midi.onNoteOff."
+      - "Pitch bend from the instrument's joystick (midi.onBend gives -1 to 1)."
+      - "A chord button, or a key that changes the scale."
+    teacher: |
+      The project closes the Sound in the browser unit and can carry a whole term: the "page" milestone is where Structure and style a page and Layout and components come back. If students made an instrument page in the HTML and CSS lessons, this becomes its working synth.
+
+      **MIDI in the preview.** The playground's preview can't use MIDI (it is sandboxed), so `midi.connect` opens a pretend keyboard there: an octave of keys and a bend slider that send the same messages. For a real instrument (a Pico running Build an instrument's code, or any USB MIDI keyboard), students press Download and open the page in Chrome or Edge on a laptop. Safari and Firefox have no Web MIDI; the pretend keyboard opens there too. Not yet tried with a real Pico on a school laptop (Dec 2026): try it before the class does.
+
+      Students without hardware can finish every milestone with the pretend keyboard.

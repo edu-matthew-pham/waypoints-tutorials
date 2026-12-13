@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 6
 unit: page
 introduces: [class-list]
 assumes: [js-event, style-prop, class-selector]

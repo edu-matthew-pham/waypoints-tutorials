@@ -1,5 +1,5 @@
 ---
-order: 7
+order: 10
 unit: challenge
 assumes: [js-event, text-content, create-element, append-element, class-list]
 title: "Final challenge: a quiz page"

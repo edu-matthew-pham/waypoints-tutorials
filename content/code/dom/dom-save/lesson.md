@@ -1,5 +1,5 @@
 ---
-order: 10
+order: 13
 unit: challenge
 optional: true
 introduces: [local-storage]

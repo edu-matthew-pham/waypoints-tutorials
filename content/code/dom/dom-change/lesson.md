@@ -1,5 +1,5 @@
 ---
-order: 1
+order: 4
 unit: page
 introduces: [script, js-query, text-content, style-prop, console-log]
 assumes: [heading, paragraph]

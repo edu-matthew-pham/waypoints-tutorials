@@ -1,0 +1,91 @@
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f6f2fb; color: #221b2b; }
+  header { background: #2b2433; color: #fff; padding: 16px 20px; }
+  header h1 { margin: 0; font-size: 26px; }
+  header p { margin: 4px 0 0; color: #d8cfe4; }
+  main { padding: 16px 20px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 16px; }
+  .controls label { display: flex; flex-direction: column; font-size: 14px; gap: 4px; }
+  .keys { display: flex; gap: 4px; }
+  .keys button { flex: 1; height: 110px; border: 1px solid #9a93a6; border-radius: 0 0 8px 8px; background: #fff; font: 600 14px system-ui; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 8px; cursor: pointer; }
+  .keys button.on { background: #c9b6ea; }
+  .keys small { color: #6b6375; font-weight: 400; }
+  #connect { margin-top: 16px; font: inherit; padding: 8px 14px; border: 0; border-radius: 8px; background: #6b3fa0; color: #fff; cursor: pointer; }
+</style>
+
+<header>
+  <h1>Pebble pad</h1>
+  <p>A soft synth for my little brother, played from round buttons or the laptop keys.</p>
+</header>
+<main>
+  <section class="controls">
+    <label>Wave <select id="wave"><option>triangle</option><option>sine</option><option>square</option></select></label>
+    <label>Attack <input id="attack" type="range" min="0.01" max="1" step="0.01" value="0.05"></label>
+    <label>Release <input id="release" type="range" min="0.05" max="2" step="0.01" value="0.8"></label>
+    <label>Volume <input id="volume" type="range" min="0" max="1" step="0.01" value="0.4"></label>
+  </section>
+  <section class="keys" id="keys"></section>
+  <button id="connect">Play from a MIDI instrument</button>
+</main>
+
+<script src="midi.js"></script>
+<script>
+  const audio = new AudioContext();
+  const wave = document.querySelector("#wave");
+  const attackBox = document.querySelector("#attack");
+  const releaseBox = document.querySelector("#release");
+  const volumeBox = document.querySelector("#volume");
+  const keys = document.querySelector("#keys");
+
+  // Each key: the laptop key that plays it, and its note number (C major from middle C).
+  const layout = [["a", 60], ["s", 62], ["d", 64], ["f", 65], ["g", 67], ["h", 69], ["j", 71], ["k", 72]];
+
+  function noteToFreq(note) {
+    return 440 * Math.pow(2, (note - 69) / 12);
+  }
+
+  function play(note) {
+    audio.resume();
+    const attack = Number(attackBox.value);
+    const release = Number(releaseBox.value);
+    const volume = Number(volumeBox.value);
+    const now = audio.currentTime;
+    const osc = audio.createOscillator();
+    const amp = audio.createGain();
+    osc.type = wave.value;
+    osc.frequency.value = noteToFreq(note);
+    amp.gain.setValueAtTime(0, now);
+    amp.gain.linearRampToValueAtTime(volume, now + attack);
+    amp.gain.linearRampToValueAtTime(0, now + attack + release);
+    osc.connect(amp);
+    amp.connect(audio.destination);
+    osc.start(now);
+    osc.stop(now + attack + release);
+  }
+
+  // Light the key on the page for a moment, so the player sees what they played.
+  function light(note) {
+    const b = document.querySelector('[data-note="' + note + '"]');
+    if (!b) return;
+    b.classList.add("on");
+    setTimeout(function () { b.classList.remove("on"); }, 200);
+  }
+
+  for (const [letter, note] of layout) {
+    const b = document.createElement("button");
+    b.dataset.note = note;
+    b.innerHTML = letter.toUpperCase() + "<small>" + note + "</small>";
+    b.addEventListener("click", function () { play(note); light(note); });
+    keys.append(b);
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.repeat) return;
+    for (const [letter, note] of layout) {
+      if (e.key === letter) { play(note); light(note); }
+    }
+  });
+
+  document.querySelector("#connect").addEventListener("click", midi.connect);
+  midi.onNote(function (note) { play(note); light(note); });
+</script>

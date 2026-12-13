@@ -1,5 +1,5 @@
 ---
-order: 8
+order: 11
 unit: challenge
 optional: true
 assumes: [console-log, js-query, text-content]

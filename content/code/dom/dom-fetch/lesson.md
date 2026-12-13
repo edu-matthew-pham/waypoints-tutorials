@@ -1,5 +1,5 @@
 ---
-order: 9
+order: 12
 unit: challenge
 optional: true
 introduces: [fetch, async-await, json-data, try-catch]

@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 9
 unit: build
 assumes: [js-event, text-content, input-value]
 title: "A page that keeps score"

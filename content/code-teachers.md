@@ -11,7 +11,7 @@ Short, self-paced coding lessons for Years 6 to 10, in three pathways that share
 Pick the pathway that matches what you want students making. Any of the three is a complete start; none needs another first.
 
 - **[Python](../code/paths/python/)**: type real code. Start with [Python Foundations with Turtle](../code/python-foundations/) (drawing: commands, loops, variables, decisions, lists), then [Python functions and events](../code/python-functions/) (ending in a game), then the [console bridge](../code/console/). The extensions (data, machine learning, SQL, games, web apps) all come after the console bridge.
-- **[Web](../code/paths/web/)**: build pages. [Structure and style a page](../code/html/), then [Layout and components](../code/css/). JavaScript extensions follow (p5.js, the DOM, Vue, Bootstrap).
+- **[Web](../code/paths/web/)**: build pages. [Structure and style a page](../code/html/), then [Layout and components](../code/css/). JavaScript extensions follow (p5.js, the DOM, Vue, Bootstrap). For an older class short on time, the [fast web route](../web-route/) goes from a first page to a synth in a semester, with short-view links.
 - **[MakeCode](../code/paths/makecode/)**: blocks first, then Python, for younger students and anyone new to code. Start with [micro:bit Foundations](../code/microbit/) or [Arcade Foundations](../code/arcade/). Robotics, micro:bit and the computer, and Secret messages build on micro:bit.
 
 Each course page says "Usually Years 6–8" (or 7–9, or 9–10). That is a guide to typical fit, not a gate; a keen Year 7 can go further and an older class can start at the beginning.

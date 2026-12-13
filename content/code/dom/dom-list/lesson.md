@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 8
 unit: build
 introduces: [create-element, append-element]
 assumes: [input-value, js-event, text-content]

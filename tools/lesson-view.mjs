@@ -237,7 +237,7 @@ details.reveal[open] summary{border-bottom:1px solid var(--line);margin-bottom:6
 .wseg button{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--ink);border-radius:99px;padding:5px 12px;cursor:pointer}.wseg button[aria-pressed=true]{background:var(--accent);color:#fff}
 @media(prefers-color-scheme:dark){.wseg button[aria-pressed=true]{color:#0f141a}}.wseg button:disabled{opacity:.4;cursor:not-allowed}
 .tierchip{font-size:11px;letter-spacing:.06em;padding:1px 7px;border-radius:99px;border:1px solid currentColor;margin-left:6px}
-[data-tier][hidden]{display:none!important}footer code{overflow-wrap:anywhere}.srow{flex-wrap:wrap}.srow span{font-family:inherit;font-size:15px}.srow .swhy{flex-basis:100%;color:var(--muted)}
+[data-tier][hidden]{display:none!important}[data-route-off]{display:none!important}.wpt-route{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:12px 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--card);font-size:15px}.wpt-route button{font:inherit;font-weight:600;color:var(--accent);background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer}.wpt-introfold>summary{cursor:pointer;color:var(--accent);font-weight:600;padding:4px 0}footer code{overflow-wrap:anywhere}.srow{flex-wrap:wrap}.srow span{font-family:inherit;font-size:15px}.srow .swhy{flex-basis:100%;color:var(--muted)}
 ul.lessons{list-style:none;padding:0;display:grid;gap:14px}ul.lessons a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;text-decoration:none;color:inherit}
 .ctop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ctop h1{margin-bottom:0}
 .chips{display:flex;gap:8px}.chip{font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:99px;text-transform:none;letter-spacing:normal}.chip:hover{border-color:var(--accent)}
@@ -921,7 +921,7 @@ export function lessonPageHtml(lesson, deps) {
         : c.reveal ? `${body}${dia}${showCode}${shown}${tryHtml(s)}${compare}${hints}${expectedHtml(c, s.id)}${clip}${checks}`
         : `${body}${dia}${showCode}${shown}${clip}${tryHtml(s)}${compare}${hints}${expectedHtml(c, s.id)}${checks}`;
     }
-    return `<section class="step" id="${s.id}" style="--c:var(--${STAGE_INFO[c.stage] ? c.stage : 'info'})"${tierAttr(c)}><div class="chip">${FIVE_E.has(label) ? `<span class="wpt-t-only">${esc(label)}</span>` : esc(label)}${c.tier ? ` <span class="tierchip">${TIER_LABEL[c.tier]}</span>` : ''}<small>${esc(hint)}</small></div><h2>${heading(s.title)}</h2>${inner}</section>`;
+    return `<section class="step" id="${s.id}" data-stage="${esc(String(c.stage || 'info'))}" data-title="${esc(String(s.title || '').toLowerCase())}" style="--c:var(--${STAGE_INFO[c.stage] ? c.stage : 'info'})"${tierAttr(c)}><div class="chip">${FIVE_E.has(label) ? `<span class="wpt-t-only">${esc(label)}</span>` : esc(label)}${c.tier ? ` <span class="tierchip">${TIER_LABEL[c.tier]}</span>` : ''}<small>${esc(hint)}</small></div><h2>${heading(s.title)}</h2>${inner}</section>`;
   }).join('');
 
   // Course bar (prev / where am I / next) and the card at the end. course: { index, total, prev, next, list, pathHref, pathTitle, playground }
@@ -987,13 +987,13 @@ export function lessonPageHtml(lesson, deps) {
   return page(lesson.title, `
 ${mathsHead}${cb}<header class="top">${crumb ? `<a class="crumb" href="${esc(crumb.href)}">← ${esc(crumb.title)}</a>` : ''}<h1>${esc(lesson.title)}</h1>${lesson.summary ? `<p class="lede">${esc(lesson.summary)}</p>` : ''}${lesson.author ? `<p class="by">By ${esc(lesson.author)}</p>` : ''}</header>
 ${lesson.hook ? `<p class="hook">${esc(lesson.hook)}</p>` : ''}
-${BACKFROM_HTML}${linksHtml(conceptLinks)}${md.parse(lesson.intro)}
+${BACKFROM_HTML}${linksHtml(conceptLinks)}<div class="wpt-intro">${md.parse(lesson.intro)}</div>
 ${legendBox}
 ${widthBar}
 <nav class="steps">${explainBtn}${nav}</nav>
 ${explainHtml}
 ${steps}${tiered ? `<script>${WIDTH_JS}</script>` : ''}${extraHead}
-<p class="wpt-ldone" hidden role="status"><b>Lesson done.</b> You've finished every step you need.</p><script>${DONE_JS}</script>
+<script>${ROUTE_JS}</script><p class="wpt-ldone" hidden role="status"><b>Lesson done.</b> You've finished every step you need.</p><script>${DONE_JS}</script>
 ${recapHtml}${practiceCard}${recapCard}${nextCard}
 ${teachersHtml.replace(/<\/details>$/, mineHtml('wpt-s-only') + '</details>')}${createHref ? mineHtml(teachersHtml ? 'wpt-t-only' : '') : ''}${createHref ? `<style>.wpt-mine{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:2rem 0 .5rem;padding:.7rem 1rem;border:1px solid var(--line,#ddd);border-radius:10px;font-size:.9rem}.wpt-mine-btn{font-weight:600;padding:.4rem .8rem;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:8px;text-decoration:none;color:var(--accent)}.wpt-mine-btn:hover{background:var(--bg)}.wpt-mine span{color:var(--muted)}.teachers .wpt-mine{margin:1rem 0 0}.wpt-ldone{margin:34px 0 0;padding:12px 18px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:12px;background:var(--card)}.wpt-ldone b{color:var(--accent)}@media print{.wpt-mine{display:none}}</style>` : ''}${source && !siteNavHtml ? `<footer>Source: <code>${esc(source)}</code></footer>` : ''}${mk ? `<style>${MAKECODE_CSS}</style>` : ''}`, (siteRoot ? `<script src="${esc(siteRoot)}progress.js" data-root="${esc(siteRoot)}" defer></script>` : '') + (mk ? `<script>${MAKECODE_JS}</script>` : '') + (hasForms && maths.forms ? `<script src="${esc(siteRoot)}${esc(maths.forms.src)}" defer></script><script>${maths.forms.js}</script>` : ''), siteNavHtml);
 }
@@ -1059,9 +1059,31 @@ export { PLAYGROUNDS };
 
 /** "Lesson done" line: shown once every check outside extra-example steps (and folds such as Smaller step) is done. */
 const DONE_JS = `(function(){var el=document.querySelector('.wpt-ldone');if(!el)return;
-var ks=[].filter.call(document.querySelectorAll('.check[data-key]'),function(c){return !c.closest('[data-tier]')&&c.dataset.key.indexOf('~')<0}).map(function(c){return c.dataset.key});
+var ks=[].filter.call(document.querySelectorAll('.check[data-key]'),function(c){return !c.closest('[data-tier]')&&!c.closest('[data-route-off]')&&c.dataset.key.indexOf('~')<0}).map(function(c){return c.dataset.key});
 function chk(){if(!ks.length)return;var d={};try{d=(JSON.parse(localStorage.getItem('wp-progress'))||{}).done||{}}catch(e){}el.hidden=!ks.every(function(k){return d[k]})}
 chk();['click','input','change','keyup'].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(chk,300)},true)});window.addEventListener('storage',chk)})();`;
+/** Short view (14 Dec 2026): a teacher's link ?route=modify,make (stage names, step numbers, step ids or words from
+ *  step titles) shows only those steps, folds the intro behind "Read the idea", and keeps the choice per lesson in this
+ *  browser (localStorage wp-routes: { path: route }; ?route=full clears it). The checks in the shown steps are saved
+ *  (wp-route-keys: { path: [keys] }) so the course page and "Lesson done" count only them. "Show the full lesson" undoes it. */
+const ROUTE_JS = `(function(){var path=location.pathname.replace(/index\\.html$/,'');function rd(k){try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return {}}}
+function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}var R=rd('wp-routes'),K=rd('wp-route-keys');
+var q=new URLSearchParams(location.search).get('route');if(q!==null){if(!q||q==='full'){delete R[path];delete K[path]}else R[path]=q;wr('wp-routes',R);wr('wp-route-keys',K)}
+var r=R[path];if(!r)return;var want=r.toLowerCase().split(/[\\s,]+/).filter(Boolean);
+var steps=[].slice.call(document.querySelectorAll('section.step'));
+function on(s,i){return want.some(function(w){return w===s.dataset.stage||w===String(i+1)||w===s.id||(w.length>3&&(s.dataset.title||'').indexOf(w)>=0)})}
+var keep=steps.filter(on);if(!keep.length)return;
+steps.forEach(function(s,i){if(!on(s,i))s.setAttribute('data-route-off','')});
+[].forEach.call(document.querySelectorAll('nav.steps a[href^="#"]'),function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s&&s.hasAttribute('data-route-off'))a.setAttribute('data-route-off','')});
+K[path]=[].slice.call(document.querySelectorAll('section.step:not([data-route-off]) .check[data-key]')).map(function(c){return c.dataset.key}).filter(function(k){return k.indexOf('~')<0});wr('wp-route-keys',K);
+var intro=document.querySelector('.wpt-intro'),fold=null;if(intro&&intro.textContent.trim()){fold=document.createElement('details');fold.className='wpt-introfold';var sm=document.createElement('summary');sm.textContent='Read the idea';fold.append(sm);intro.parentNode.insertBefore(fold,intro);fold.append(intro)}
+var bar=document.createElement('div');bar.className='wpt-route';bar.setAttribute('role','note');
+var t=document.createElement('span');t.innerHTML='<b>Short version from your teacher:</b> '+keep.length+' of '+steps.length+' steps.';
+var b=document.createElement('button');b.type='button';b.textContent='Show the full lesson';bar.append(t,b);
+var nav=document.querySelector('nav.steps');(nav||steps[0]).parentNode.insertBefore(bar,nav||steps[0]);
+b.addEventListener('click',function(){R=rd('wp-routes');K=rd('wp-route-keys');delete R[path];delete K[path];wr('wp-routes',R);wr('wp-route-keys',K);
+[].forEach.call(document.querySelectorAll('[data-route-off]'),function(el){el.removeAttribute('data-route-off')});
+if(fold){fold.parentNode.insertBefore(intro,fold);fold.remove()}bar.remove();if(new URLSearchParams(location.search).has('route')){var u=new URL(location.href);u.searchParams.delete('route');history.replaceState(null,'',u)}})})();`;
 const TIERS_UI = ['minimum', 'typical', 'wider'];
 const TIER_WORDS = { minimum: 'Fewer', typical: 'Usual', wider: 'More' };
 /** Width control: hides steps above the chosen width. ?width= sets the floor (a teacher's link); the choice is kept per lesson in this tab. */
