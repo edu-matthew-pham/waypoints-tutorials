@@ -18,7 +18,26 @@ before: |
 
   Then save it as **endless-runner-part-1.c3p** in this lesson's folder (plain shapes only, no asset-pack art): the page links it as the starter for part 2 and for students whose game is broken. Take two screenshots for this page: the running game, and the finished event sheet.
 
-  Free edition: fits as a guest (8 events of 25, 2 layers of 2, no families, no effects). Assumes the Construct start (lessons 1–4). Dodge and catch isn't needed: Build 2 teaches "creating an object picks it" again. The game is our own; Scirra's platformer tutorial isn't used or linked.
+  Free edition: fits as a guest (8 events of 25, 2 layers of 2, no families, no effects). Assumes the Construct start (Spell Caster). Dodge and catch isn't needed: Build 2 teaches "creating an object picks it" again. The game is our own; Scirra's platformer tutorial isn't used or linked.
+
+  **Why each step** (the student page leaves the reasons out; say them as you go):
+  - Why Solid: the Platform behaviour treats anything solid as something to stand on.
+  - Why: now nothing moves it until an event says so.
+  - Why Destroy Outside Layout: blocks that slide off the left would pile up forever.
+  - Why X `LayoutWidth - 20`: the block starts just inside the right edge. A block that starts completely outside the layout would be destroyed at once.
+  - Why Y `Ground.BBoxTop - 16`: `BBoxTop` is the top edge of the ground, and 16 is half the block's height, so the block sits on the ground.
+  - Why angle 180: Bullet moves things the way they face, and 180 degrees is left.
+  - Why set the speed here: creating an object picks it, so this sets the speed of the new block only.
+  - Why Playing: the game needs to know whether it's still going, and a variable is how it remembers.
+  - Why a separate layer: the text stays on top of everything.
+  - Why two conditions in one event: every condition must be true for the actions to run. The score only goes up on the timer and while the game is playing.
+  - Why the game-over text comes after the every-tick text: the sheet runs top to bottom on every tick, so the last text set is the one you see.
+  - Why reset global variables: restarting the layout puts the objects back, but global variables keep their values, so the next game would start with Playing at 0 and the old score.
+  - Why `min` for Speed: it gives the smaller of the two numbers, so Speed never goes above 700, the cap.
+  - Why `max` for SpawnEvery: it gives the bigger of the two, so blocks never come closer than 0.7 seconds apart, the floor. Without a cap and a floor, the game keeps getting harder until nobody can play it.
+
+  **Ideas to name** (moved off the student page):
+  - This is a **difficulty curve**: how a game gets harder over time. Too flat is boring; too steep is unfair.
 running:
   - "Predict: take a show of hands on 'jumps once'. Trying Nib's change settles it."
   - "Build 2: ask why the speed is set in the create event and not in an every-tick event."

@@ -2,13 +2,11 @@
 order: 1
 unit: key
 title: Health bars
-summary: "Show health as a bar that shrinks: one over an enemy's head, and one for the player in the corner of the screen. You build a small reference version first, in a project of its own, then add health bars to your own game. It uses the two big ideas from the Construct start: an instance variable, so each enemy has its own health, and picking, so each bar shows the right enemy. The player's bar sits on a HUD layer that stays put."
+summary: "A bar that shrinks as health goes down: over each enemy, and for the player in the corner. Build a small reference version, then add it to your game."
 language: maths
 hook: "Players read a bar faster than a number. A health bar answers 'how close am I?' in a glance."
 ---
-A health bar is a coloured rectangle whose **width shows a fraction**: full health, full width; half health, half width. Each enemy keeps its own health in an **instance variable** (as the goblins did in Spell Caster), and an event sets the bar's width from it every tick.
-
-You'll build a **reference version** first: a tiny project with one enemy and its bar, so it works on its own, whatever state your game is in. Then you'll add health bars to your own game.
+Build a small **reference version** in its own project first, then add health bars to your own game.
 
 ## Predict: how wide?
 
@@ -33,8 +31,8 @@ check: { type: reflect, text: "My reference project has an enemy with a bar abov
 <!-- UNCHECKED in the editor: every Build step on this page (origin setting in the image editor, Mouse › On object clicked, Set width, layer parallax, Containers). -->
 
 1. Start a **new project** called *Health bars reference* and save it.
-2. Add a Sprite **Enemy** (any shape), with two instance variables: **Health** and **MaxHealth**, both 5. *Why two:* the bar needs a fraction, Health out of MaxHealth, and different enemies can have different maximums.
-3. Add a Sprite **Bar**: a red rectangle, 50 pixels wide and 6 high. In the image editor, move its **origin** to the middle of the **left** edge. *Why left:* when the width shrinks, it shrinks toward the origin, so the bar empties from the right like a real one. Add a grey copy called **BarBack**, also with the origin on the left, behind it (right-click › Z order › Send to back).
+2. Add a Sprite **Enemy** (any shape), with two instance variables: **Health** and **MaxHealth**, both 5.
+3. Add a Sprite **Bar**: a red rectangle, 50 pixels wide and 6 high. In the image editor, move its **origin** to the middle of the **left** edge. Make a grey copy, **BarBack**, with the same origin, and send it to the back (right-click › Z order › Send to back).
 4. Add the **Mouse** object, then these events:
 
 | Condition | Actions |
@@ -43,9 +41,7 @@ check: { type: reflect, text: "My reference project has an enemy with a bar abov
 | Mouse: on object clicked Enemy | Enemy: subtract 1 from Health |
 | Enemy: Health ≤ 0 | Enemy: destroy · Bar: destroy · BarBack: destroy |
 
-*Why every tick:* the bar follows the enemy and keeps up with its health, whatever changes it. *Why `- 25`:* the bar is 50 wide and starts at its left end, so starting 25 to the left centres it over the enemy.
-
-Press **Preview** and click the enemy five times. If you give the enemy a behaviour that moves it, the bar follows.
+**Test it:** click the enemy five times. The bar shrinks, then both disappear.
 
 ## Modify: change one thing and see
 
@@ -72,15 +68,13 @@ check: { type: reflect, text: "A player health bar sits in the corner on a HUD l
 ```
 
 5. Add a Sprite **Player** with **8 Direction**, and a global number **PlayerHealth** set to 10.
-6. Add a layer called **HUD** above the first, and set its **parallax** to 0, 0. *Why:* a layer with no parallax stays put when the view scrolls, so the bar stays in the corner. (That's your second layer, the free edition's limit.)
+6. Add a layer called **HUD** above the first, and set its **parallax** to 0, 0.
 7. On the HUD layer, add a Sprite **PlayerBar** (green, 200 wide, origin on the left) in the top-left corner, and these events:
 
 | Condition | Actions |
 |---|---|
 | System: every tick | PlayerBar: set width to `200 * PlayerHealth / 10` |
 | Player: on collision with Enemy | System: subtract 1 from PlayerHealth |
-
-*Why a global variable here:* there's one player and one bar, so one value for the whole game is enough.
 
 ## Investigate: two enemies, one bar
 
@@ -96,7 +90,12 @@ check:
   explain: "Nothing in the every-tick event picks an enemy, so Enemy.X and Enemy.Health read the first enemy. The bar sits over it and stays full. Each enemy needs its own bar, and an event that picks an enemy needs to pick its bar too."
 ```
 
-**One bar for each enemy.** Construct has a tool for this: a **container**. Put Bar and BarBack in the Enemy's container (select Enemy, then in the Properties panel find **Container** and add them). Now every enemy is created with its own bar, and when an event picks an enemy, it picks that enemy's bar too. Then change the every-tick event's condition to **System: for each Enemy**: it picks one enemy at a time, with its own bars, so each bar is set from its own enemy. Try it in your reference version with two or three enemies.
+**Fix it: one bar for each enemy.**
+
+1. Select Enemy. In Properties, find **Container** and add **Bar** and **BarBack**.
+2. Change the every-tick event's condition to **System: for each Enemy**.
+
+**Test it:** with two or three enemies, each bar follows and shows its own enemy.
 
 ## On your own: add it to your game
 

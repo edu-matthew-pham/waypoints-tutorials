@@ -10,6 +10,17 @@ before: |
   **Not yet checked in the real editor (1 Dec 2026).** Build the reference version from this page and check: moving the origin in the image editor, Mouse › On object clicked, Set width, the HUD layer's parallax property, and especially that **containers are available in the free edition** (families aren't) and that For each Enemy sets each enemy's own bar. If containers turn out to need seats, the free-edition fallback is a Bar with an EnemyUID instance variable and For each Bar → pick Enemy by UID; tell Matthew so the page can change. Save the finished project as **health-bars-reference.c3p** (with two or three enemies and containers) for students who need the last rung. Take a screenshot of the running reference version for the top of the page.
 
   Fits the free edition: about 6 events and 2 layers. Prerequisite: the Construct start (instance variables, picking, HUD layer). No particular game is assumed.
+
+  **Why each step** (the student page leaves the reasons out; say them as you go):
+  - Why two: the bar needs a fraction, Health out of MaxHealth, and different enemies can have different maximums.
+  - Why left: when the width shrinks, it shrinks toward the origin, so the bar empties from the right like a real one. Add a grey copy called BarBack, also with the origin on the left, behind it (right-click › Z order › Send to back).
+  - Why every tick: the bar follows the enemy and keeps up with its health, whatever changes it.
+  - Why `- 25`: the bar is 50 wide and starts at its left end, so starting 25 to the left centres it over the enemy.
+  - Why: a layer with no parallax stays put when the view scrolls, so the bar stays in the corner. (That's your second layer, the free edition's limit.)
+  - Why a global variable here: there's one player and one bar, so one value for the whole game is enough.
+
+  **Ideas to name** (moved off the student page):
+  - **One bar for each enemy.** Construct has a tool for this: a **container**. Put Bar and BarBack in the Enemy's container (select Enemy, then in the Properties panel find **Container** and add them). Now every enemy is created with its own bar, and when an event picks an enemy, it picks that enemy's bar too. Then change the every-tick event's condition to **System: for each Enemy**: it picks one enemy at a time, with its own bars, so each bar is set from its own enemy. Try it in your reference version with two or three enemies.
 running:
   - "Predict: ask for the fraction before the pixels."
   - "Investigate: let the class argue about the bar before anyone tries it."

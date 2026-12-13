@@ -43,6 +43,10 @@ export const RENAMED_LESSONS = {
   'learning/how-you-learn/noticing-your-thinking': 'learning/how-you-learn/what-you-believe',
   'learning/how-you-learn/who-is-steering': 'learning/how-you-learn/your-learning-coach',
   'learning/how-you-learn/your-strategies': 'learning/how-you-learn/knowing-vs-using',
+  'code/construct-start/first-game': 'code/construct-start/spell-caster',
+  'code/construct-start/how-the-sheet-runs': 'code/construct-start/spell-caster',
+  'code/construct-start/picking': 'code/construct-start/spell-caster',
+  'code/construct-start/variables-and-sub-events': 'code/construct-start/spell-caster',
 };
 
 // Every moved lesson: old slug -> new slug.

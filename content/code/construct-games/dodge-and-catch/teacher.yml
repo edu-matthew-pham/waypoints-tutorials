@@ -11,7 +11,27 @@ before: |
 
   Free edition: fits as a guest (9 events of 25, 2 layers of 2, no families, no effects). Art is plain shapes on purpose; students can draw their own. For nicer art, point students to Construct's built-in asset packs rather than putting pack art in starter files (whether the packs can be redistributed isn't stated).
 
-  Assumes the Construct start (lessons 1–4). The game is our own; nothing is taken from Scirra's tutorials.
+  Assumes the Construct start (Spell Caster). The game is our own; nothing is taken from Scirra's tutorials.
+
+  **Why each step** (the student page leaves the reasons out; say them as you go):
+  - Why a plain shape: you're making the rules now; art can come later.
+  - Why: the player should only slide, not fly up the screen. Add Bound to Layout too, so it can't slide off the edge.
+  - Why speed 0: otherwise it flickers between the two colours; you'll choose the frame with an event.
+  - Why an instance variable: every faller needs to know for itself whether it's good or bad.
+  - Why Destroy Outside Layout: fallers you miss would otherwise pile up below the screen forever. Then drag the Faller off the side of the layout, into the grey area: events will make every faller you play with, and this one is removed as soon as the game starts.
+  - Why Y 20, not above the top: Destroy Outside Layout would remove a faller that starts completely outside the layout.
+  - Why set angle to 90: Bullet moves things the way they face, and 90 degrees is straight down.
+  - Why `choose`: it picks one of the values at random, so about two in three are good.
+  - Why the parent has no actions: its job is to pick the faller you touched. The sub-event then asks about that faller's Kind.
+  - Why destroy in both: a caught faller should vanish either way.
+  - Why a separate layer: the text stays on top of everything. That's your second and last layer in the free edition.
+  - Why this order: the sheet runs top to bottom every tick, so when the game is over, the game-over text is set last and is the one you see.
+  - Why reset global variables: restarting the layout puts the objects back, but global variables keep their values, so the next game would start with 0 lives. (Add the Keyboard object to the project first.)
+  - Why `max`: it gives the bigger of the two numbers, so SpawnEvery never drops below 0.3 and the game stays possible. Before you play, work out how long until fallers come every 0.3 seconds. Then play and see.
+
+  **Ideas to name** (moved off the student page):
+  - **Creating an object picks it.** The actions after *create Faller* apply only to the new faller, not every faller on screen. That's picking again: the start's big idea.
+  - **Wait or Every X seconds?** *Every X seconds* is a condition: it makes an event happen again and again, on a timer. *Wait* is an action: it delays the actions after it in one event, once. Use Every for things that repeat; use Wait for "do this, then a moment later, that".
 running:
   - "Build 2: ask what 'creating an object picks it' means for the three actions after create."
   - "Predict: take a show of hands on 'the whole game freezes'. Build 3 settles it."

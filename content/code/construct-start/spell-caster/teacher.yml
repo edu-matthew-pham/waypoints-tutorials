@@ -1,0 +1,51 @@
+summary: "Students build all of Spell Caster with Scirra's Beginner's guide (pages 1–9), then answer four checks on this page and add one thing the guide doesn't teach: the health check moved into a sub-event of the hit event, with an Else that fades a hurt goblin. The student page is steps only; the ideas, the reasons and what to say are here."
+time: 150
+timing: "About two or three lessons. Lesson 1: Part 1 (guide pages 1–5). Lesson 2: Part 2 (pages 6–9) and the first check. Lesson 3 (or end of lesson 2): the extra step, the second check, Make it yours. Students who already know Construct can go faster; pace is your call."
+goals:
+  - I can build a game from objects, behaviours and events.
+  - I can explain that the event sheet is checked many times a second, and which instances a condition picks.
+  - I can put an if inside an if with a sub-event, and add an Else.
+struggle: "Following the guide is easy; understanding it isn't. Students copy events without knowing why they work. The checks are where you find out, so stop the class at each one and talk it through. The sub-event step is the one part not in the guide, so slow down there."
+before: |
+  **Not yet checked in the real editor (13 Dec 2026).** Build Spell Caster from the guide, then the extra step. Check: that page 6 adds a separate *Goblin health ≤ 0* event (the extra step moves its actions); the S and X shortcuts for sub-event and Else; that Set opacity takes 0 to 100; and the final event and layer count (about 10–11 events, 2 layers). Take a screenshot of the finished sheet for the page (credit: Spell Caster, from Scirra's Beginner's guide to Construct 3, CC BY 4.0).
+
+  **Why the guide, not our own walkthrough (13 Dec 2026):** Scirra's guide is clear and has screenshots; this page adds only what it doesn't: a few checks at the points students get wrong, and the sub-event. The in-editor guided tour builds the same game in one go; the written guide splits across lessons more easily.
+
+  **Ideas to name as you go** (the student page doesn't explain them):
+  - **Objects and instances:** Goblin is one object type; each goblin on the layout is an instance.
+  - **Behaviours move things without events** (8 Direction, Bullet). Adding an event to move the player as well makes it drift (`move-needs-event`).
+  - **The sheet runs every tick**, about 60 times a second, not once like a script (`sheet-runs-once`). Triggers (green arrow) happen once at the moment; other conditions are true every tick they hold (`overlap-fires-once`).
+  - **Picking:** a condition picks the instances it's true for, and actions apply only to those; with nothing picked, an action applies to all (`action-hits-all`).
+  - **Variables:** an instance variable belongs to each copy (every goblin's own health); a global variable to the whole game (Score) (`instance-var-shared`).
+  - **Sub-events and Else:** an if inside an if, checked only for what the parent picked; Else runs when the event above was false (`sub-event-independent`). Actions on the parent always run (`action-outside-subevent`).
+
+  Seats: paid seats remove the limits. In the free edition as a guest, Spell Caster fits (25 events, 2 layers).
+running:
+  - "Part 1: before students start, ask what they think will make the player move. Come back to it after page 3."
+  - "Check 1: ask who said 1 life. That's the belief that a condition happens once."
+  - "Extra step: draw the parent and sub-event as nested boxes on the board first."
+  - "Check 2: for Nib's bug, ask what the parent's actions wait for. (Nothing.)"
+stuck:
+  - see: "The player drifts on its own."
+    ask: "What already moves the player? Is there also an event that moves it?"
+    fix: "Delete the extra movement event; the 8 Direction behaviour does it."
+  - see: "Every goblin disappears on the first hit."
+    ask: "Which event is Goblin: destroy in?"
+    fix: "It's on the parent. Drag it into the health ≤ 0 sub-event."
+  - see: "Goblins never disappear after the extra step."
+    ask: "Is the sub-event indented under the collision event, and is its condition ≤ 0?"
+    fix: "A row that isn't indented is a separate event. Attach it to the parent."
+  - see: "The score moves off screen."
+    ask: "Which layer is the Text on?"
+    fix: "Put it on the HUD layer and check the layer's parallax is 0, 0, as the guide says."
+stretch: "Give goblins a speed instance variable with a random start, and use a sub-event so a hit goblin also slows down. How many events did that cost?"
+support: "Print the finished event table so students can compare row by row. Pair a student who's stuck with one who's a page ahead."
+leads: |
+  Next: one quick game in Construct games (Dodge and catch or the Endless runner), then your own game. The full Foundations lessons in the library go deeper on each idea.
+exit:
+  q: "Why is a goblin's health an instance variable but the score a global variable?"
+  a: "Each goblin needs its own health, so it's on each instance. There's one score for the whole game, so it's global."
+explain: |
+  The event sheet is checked about 60 times a second. A **condition picks** the instances it's true for, and actions apply only to those.
+
+  A **sub-event** is an if inside an if: it runs only when its parent is true, for the instances the parent picked. **Else** runs when the event above wasn't true.
