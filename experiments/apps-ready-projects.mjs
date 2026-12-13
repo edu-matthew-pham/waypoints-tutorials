@@ -40,7 +40,7 @@ function write(slug, title, regions) {
     o('ResetButton', 'button', 'r8', 229, 326, 165, 46, 'Reset'),
     o('ThemeButton', 'button', 'r9', 406, 326, 165, 46, '🌙 Dark'),
   ];
-  const P = (variables, events) => ({ version: 1, name: 'Reading tracker', features: { level: 2 }, variables, screens: [{ id: 'main', name: 'Reading', objects: objects(), events }], device: 'web' });
+  const P = (variables, events) => ({ version: 2, name: 'Reading tracker', features: { level: 2 }, variables, screens: [{ id: 'main', name: 'Reading', objects: objects(), events }], device: 'web' });
   const vars = () => [{ name: 'Pages', value: 0 }, { name: 'Goal', value: 100 }];
   const add = () => ev('a', [clicked('AddButton')], [addTo('Pages', 'int(PagesInput.text)')]);
   const tick = (bar) => ev('t', [{ type: 'everyTick' }], [setText('TotalText', '"Pages: " & Pages & " of " & Goal'), ...(bar ? [{ type: 'setSize', target: 'BarFill', prop: 'w', value: 'min(Pages / Goal * 300, 300)' }] : [])]);
@@ -86,7 +86,7 @@ function write(slug, title, regions) {
     ...(n >= 5 ? [o('Heading', 'text', 'm0', 229, 30, 342, 36, 'My team'), o('TeamList', 'list', 'm1', 229, 80, 342, 380, '', { source: 'Team' })] : []),
     ...(n >= 6 ? [o('HomeButton', 'button', 'm2', 229, 490, 342, 48, 'Home')] : []),
   ], events: [] });
-  const P = (variables, screens, extra = {}) => ({ version: 1, name: 'Team cards', features: { level: 4 }, variables, screens, device: 'web', ...extra });
+  const P = (variables, screens, extra = {}) => ({ version: 2, name: 'Team cards', features: { level: 4 }, variables, screens, device: 'web', ...extra });
   const carry = () => [{ name: 'Name', value: '' }, { name: 'Goals', value: 0 }, { name: 'Assists', value: 0 }];
   const pick = () => ev('k', [clicked('Player')], [setVar('Name', 'Player.name'), setVar('Goals', 'Player.goals'), setVar('Assists', 'Player.assists'), goTo('details')]);
   const show = (rating) => ev('s', [onStart()], [setText('NameText', 'Name'), setText('StatsText', '"Goals: " & Goals & "   Assists: " & Assists'), ...(rating ? [setText('RatingText', '"Rating: " & Rating(Goals, Assists)')] : [])]);

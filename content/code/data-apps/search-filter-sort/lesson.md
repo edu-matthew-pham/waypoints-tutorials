@@ -100,7 +100,7 @@ clip:
   - click: { selector: ".view-events .ev.sel [data-ab='add-condition']" }
   - click: { selector: "[data-ab='group:Variables']" }
   - click: { selector: "[data-ab='entry:compareValues']" }
-  - type: { selector: "dialog[open] [data-ab='param:left']", text: "contains(lower(LoopItem.title), lower(SearchInput.text))" }
+  - type: { selector: "dialog[open] [data-ab='param:left']", text: "contains(lower(row.title), lower(SearchInput.text))" }
   - type: { selector: "dialog[open] [data-ab='param:right']", text: "true" }
   - click: { selector: "dialog[open] [data-ab='done']" }
   - caption: { text: "A match? Copy the row into Results.", say: "A match? Copy the row into Results." }
@@ -110,9 +110,9 @@ clip:
   - click: { selector: "dialog[open] [data-ab='param:table']" }
   - press: R
   - press: Enter
-  - type: { selector: "dialog[open] [data-ab='value:title']", text: "LoopItem.title" }
-  - type: { selector: "dialog[open] [data-ab='value:artist']", text: "LoopItem.artist" }
-  - type: { selector: "dialog[open] [data-ab='value:length']", text: "LoopItem.length" }
+  - type: { selector: "dialog[open] [data-ab='value:title']", text: "row.title" }
+  - type: { selector: "dialog[open] [data-ab='value:artist']", text: "row.artist" }
+  - type: { selector: "dialog[open] [data-ab='value:length']", text: "row.length" }
   - click: { selector: "dialog[open] [data-ab='done']" }
   - expect: { selector: ".view-events event-sheet", contains: "Add a row to table Results" }
   - wait: 900
@@ -122,14 +122,14 @@ guide: locked
 check:
   type: code
   text: "Search clears Results, then for each row of Songs whose title contains the typed text, adds that row to Results."
-  rules: { event: [["when SearchButton is clicked", "Clear table Results"], ["when SearchButton is clicked > when For each row in table Songs", "contains(", "LoopItem.title", "SearchInput.text", "Add a row to table Results", "title = LoopItem.title"]] }
+  rules: { event: [["when SearchButton is clicked", "Clear table Results"], ["when SearchButton is clicked > when For each row in table Songs", "contains(", "row.title", "SearchInput.text", "Add a row to table Results", "title = row.title"]] }
 ```
 
 The *Results* table has the same fields as Songs, and *ResultsTable* shows it.
 
 1. Add an event: **SearchButton is clicked** → **Clear table** *Results* (so old results don't stay).
-2. Give it a sub-event: **For each row in table** *Songs*, and a second condition **Compare** `contains(lower(LoopItem.title), lower(SearchInput.text))` **=** `true`. `lower(...)` makes capitals not matter.
-3. The sub-event's action: **Add a row to table** *Results*, with *title* `LoopItem.title`, *artist* `LoopItem.artist`, *length* `LoopItem.length`.
+2. Give it a sub-event: **For each row in table** *Songs*, and a second condition **Compare** `contains(lower(row.title), lower(SearchInput.text))` **=** `true`. `lower(...)` makes capitals not matter.
+3. The sub-event's action: **Add a row to table** *Results*, with *title* `row.title`, *artist* `row.artist`, *length* `row.length`.
 4. Run it. Search for *an*, then *o*. Is *All songs* still complete?
 
 ## Build 3: filter the short songs
@@ -142,10 +142,10 @@ guide: open
 check:
   type: code
   text: "Short songs clears Results, then adds every row of Songs with a length of 3 or less."
-  rules: { event: [["when ShortButton is clicked", "Clear table Results"], ["when ShortButton is clicked > when For each row in table Songs", "LoopItem.length ≤ 3", "Add a row to table Results"]] }
+  rules: { event: [["when ShortButton is clicked", "Clear table Results"], ["when ShortButton is clicked > when For each row in table Songs", "row.length ≤ 3", "Add a row to table Results"]] }
 ```
 
-Build **Short songs** the same way as Search. Only the test changes: **Compare** `LoopItem.length` **≤** `3`.
+Build **Short songs** the same way as Search. Only the test changes: **Compare** `row.length` **≤** `3`.
 
 ## Check: keep the songs safe
 
@@ -187,7 +187,7 @@ tasks:
   - check:
       type: code
       text: "Search also finds songs whose artist contains the typed text."
-      rules: { event: [["when SearchButton is clicked > when For each row in table Songs", "{LoopItem.artist}", "SearchInput.text", "Add a row to table Results"]] }
+      rules: { event: [["when SearchButton is clicked > when For each row in table Songs", "{row.artist}", "SearchInput.text", "Add a row to table Results"]] }
   - check:
       type: code
       text: "Show all clears Results and copies every row of Songs into it."
@@ -196,7 +196,7 @@ tasks:
 
 ### Search artists too
 
-Change Search's test so it looks in the title and the artist. One way: `contains(lower("{LoopItem.title} {LoopItem.artist}"), lower(SearchInput.text))`
+Change Search's test so it looks in the title and the artist. One way: `contains(lower("{row.title} {row.artist}"), lower(SearchInput.text))`
 
 ### Show all
 
@@ -207,19 +207,19 @@ There's a **Show all** button. Make it copy every song into Results. Which part 
 ```step
 stage: modify
 tier: typical
-insight: "A field can hold the name of something to use, so the clicked row's sound field chooses which sound plays: the same ClickedItem read as before, put to a new job."
+insight: "A field can hold the name of something to use, so the clicked row's sound field chooses which sound plays: the same SongTable.clickedItem read as before, put to a new job."
 try: { playground: appbuilder, starter: "app.json#sound", keep: sound, level: 4, height: 680 }
 guide: open
 check:
   type: code
   text: "Clicking a song in SongTable sets Music's sound to that row's sound field, then plays it."
-  rules: { event: [["when An item in SongTable is clicked", "Set Music sound to the one named ClickedItem.sound", "Play Music"]] }
+  rules: { event: [["when An item in SongTable is clicked", "Set Music sound to the one named SongTable.clickedItem.sound", "Play Music"]] }
 ```
 
 Songs now has a **sound** field naming one of App Builder's built-in sounds (*calm*, *upbeat*, *sleepy*, *beat*), and there's a **Sound** object called *Music* under the tables.
 
 1. Add an event: **An item in SongTable is clicked**.
-2. Action: **Set Music sound to the one named** `ClickedItem.sound`.
+2. Action: **Set Music sound to the one named** `SongTable.clickedItem.sound`.
 3. Action: **Play Music**.
 4. Run it and click a few songs. Search still copies the sound field into Results, so a found song plays too if you do the same for ResultsTable.
 

@@ -1,4 +1,4 @@
-// Built from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js at 9e40e7a (App Builder 1.19.3; source unchanged from 2fa4361). Do not edit: see playground-appbuilder/README.md.
+// Built from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js at 780f84c (App Builder 2.0.0). Do not edit: see playground-appbuilder/README.md.
 // src/core/embed-bridge.js
 var MAX_TEXT = 1e3;
 var NAME = /^[A-Za-z][A-Za-z0-9_]{0,31}$/;
@@ -16,6 +16,18 @@ function plainValue(v) {
 }
 
 // src/core/components.js
+var PLACE = { width: "w", height: "h" };
+var READABLE_PROPS = {
+  button: { ...PLACE, colour: "color" },
+  text: { ...PLACE, colour: "color" },
+  shape: { ...PLACE, colour: "color" },
+  image: { ...PLACE, picture: "image" },
+  sound: { ...PLACE, sound: "sound" },
+  video: { ...PLACE, link: "link" },
+  drawing: { ...PLACE, penColour: "color", penSize: "pen", background: "background" },
+  list: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex" },
+  table: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex" }
+};
 var COMPONENTS = {
   button: { id: "button", label: "Button", category: "Basics", hint: "Something to tap or click.", base: "Button", props: { text: "Button", w: 150, h: 46 }, extra: { color: "" } },
   text: { id: "text", label: "Text", category: "Basics", hint: "Words on the screen. Events can change them.", base: "Text", props: { text: "Text", w: 220, h: 32 }, extra: { color: "" } },
@@ -100,20 +112,25 @@ var FUNCS = {
   str: { n: 1, f: (v) => fmt(v) }
 };
 var needList = (v, fn) => {
-  if (!Array.isArray(v)) throw new ExprError(`${fn}() needs a list, like ${fn}(myList${fn === "item" ? ", 1" : ""})`);
+  if (!Array.isArray(v)) throw new ExprError(`${fn}() needs a list, like ${fn}(myList${fn === "item" ? ", 0" : ""})`);
   return v;
 };
 FUNCS.count = { n: 1, f: (l) => needList(l, "count").length };
 FUNCS.item = { n: 2, f: (l, i) => {
   needList(l, "item");
   needNum(i);
-  if (i < 1 || i > l.length || !Number.isInteger(i)) throw new ExprError(`The list has ${l.length} item${l.length === 1 ? "" : "s"}, so there is no item ${fmt(i)}. Items are numbered from 1.`);
-  return l[i - 1];
+  if (i < 0 || i >= l.length || !Number.isInteger(i)) {
+    throw new ExprError(l.length ? `The list has ${l.length} item${l.length === 1 ? "" : "s"}, so there is no item ${fmt(i)}. Positions start at 0: the first is item 0, the last is item ${l.length - 1}.` : `The list is empty, so there is no item ${fmt(i)}`);
+  }
+  return l[i];
 } };
 FUNCS.contains = { n: 2, f: (t, part) => fmt(t).includes(fmt(part)) };
 FUNCS.join = { n: 2, f: (l, sep) => needList(l, "join").map(fmt).join(fmt(sep)) };
 FUNCS.uppercase = FUNCS.upper;
 FUNCS.lowercase = FUNCS.lower;
+var LOOP_WORDS = ["item", "row", "index"];
+var LOOP_NAMES = [...LOOP_WORDS, "LoopIndex", "LoopItem", "ClickedIndex", "ClickedItem"];
+var FUNCTION_NAMES = () => [...Object.keys(FUNCS), "random", "if"];
 
 // src/core/colour.js
 var NAMES = "black white red green blue yellow orange purple pink brown grey gray silver gold navy teal aqua cyan lime olive maroon magenta fuchsia violet indigo coral salmon tomato crimson khaki beige ivory lavender plum orchid tan chocolate turquoise skyblue lightblue darkblue lightgreen darkgreen lightgrey lightgray darkgrey darkgray dimgray dimgrey slategray slategrey whitesmoke gainsboro midnightblue royalblue steelblue dodgerblue deepskyblue seagreen forestgreen limegreen darkorange orangered hotpink deeppink lightpink lightyellow lemonchiffon mintcream honeydew aliceblue azure snow linen wheat peru sienna firebrick darkred darkviolet rebeccapurple transparent";
@@ -140,6 +157,7 @@ var KEYS = [
 ];
 var obj = (extra = {}) => ({ name: "target", type: "object", ...extra });
 var expr = (name = "value", def = "") => ({ name, type: "expr", default: def });
+var clickedDefault = (name, field, fallback) => ({ ...expr(name, `LIST.clickedItem.${field}`), fallback });
 var CONDITIONS = {
   onStart: {
     category: "Screen",
@@ -318,28 +336,28 @@ var CONDITIONS = {
     trigger: "itemClicked",
     object: "target",
     params: [obj({ kinds: ["list", "table"] })],
-    help: "ClickedItem is the item (or row) that was clicked, and ClickedIndex is its number (from 1). For a table, ClickedItem.title is one field of that row."
+    help: "Inside it, Results.clickedItem is the item (or row) that was clicked in Results, and Results.clickedIndex is its position (the first is 0). For a table, View.clickedItem.title is one field of that row."
   },
   forEachRow: {
     category: "Tables",
     label: "For each row in table {table}",
     loop: "each",
     params: [{ name: "table", type: "table" }],
-    help: "Runs the event once for every row. Inside it, LoopItem is the row (LoopItem.title is one field) and LoopIndex is its number (from 1)."
+    help: "Runs the event once for every row. Inside it, row is the row (row.title is one field) and index is its position (the first is 0)."
   },
   forEach: {
     category: "Lists",
     label: "For each item in list {list}",
     loop: "each",
     params: [{ name: "list", type: "list" }],
-    help: "Runs the event once for every item. Inside it, LoopItem is the item and LoopIndex is its number (from 1)."
+    help: "Runs the event once for every item. Inside it, item is the item and index is its position (the first is 0)."
   },
   repeat: {
     category: "System",
     label: "Repeat {count} times",
     loop: "repeat",
     params: [expr("count", "3")],
-    help: "Runs the event that many times. Inside it, LoopIndex counts 1, 2, 3 ..."
+    help: "Runs the event that many times. Inside it, index counts 0, 1, 2 ... (3 times is 0, 1, 2)."
   },
   listHas: {
     category: "Lists",
@@ -393,8 +411,8 @@ var ACTIONS = {
   setImageFrom: {
     category: "Object",
     label: "Set {target} picture to the one in {value}",
-    params: [obj({ kinds: ["image"] }), expr("value", "ClickedItem.picture")],
-    help: "Worked out when the app runs: a picture someone made (Drawing.picture, Photo.picture), a table field that holds one (ClickedItem.picture), or the name of a picture.",
+    params: [obj({ kinds: ["image"] }), clickedDefault("value", "picture", "Pictures.star")],
+    help: "Worked out when the app runs: a picture someone made (Drawing.picture, Photo.picture), a table field that holds one (View.clickedItem.picture), or a picture by name (Pictures.heart).",
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setProp(inst, "image", rt.pictureValue(rt.evalExpr(p.value, c))))
   },
   clearDrawing: {
@@ -485,8 +503,8 @@ var ACTIONS = {
   setSoundNamed: {
     category: "Object",
     label: "Set {target} sound to the one named {name}",
-    params: [obj({ kinds: ["sound"] }), expr("name", "ClickedItem.sound")],
-    help: "Worked out when the app runs: a recording (Recorder.sound), a table field that holds one or names a sound (ClickedItem.sound), or a sound's name.",
+    params: [obj({ kinds: ["sound"] }), clickedDefault("name", "sound", "Sounds.chime")],
+    help: "Worked out when the app runs: a recording (Recorder.sound), a table field that holds one or names a sound (View.clickedItem.sound), or a sound by name (Sounds.win, Sounds[Choice]).",
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => {
       const name = fmt(rt.evalExpr(p.name, c));
       if (!rt.hasSound(name)) throw new ExprError(`There is no sound called "${name}"`);
@@ -497,7 +515,7 @@ var ACTIONS = {
   setVideo: {
     category: "Object",
     label: "Set {target} video to {link}",
-    params: [obj({ kinds: ["video"] }), expr("link", "ClickedItem.link")],
+    params: [obj({ kinds: ["video"] }), clickedDefault("link", "link", '""')],
     help: "A link to a video file, such as one on Wikimedia Commons. The name is worked out when the app runs, so a table field can hold each row's link.",
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => {
       rt.media(inst, "stop");
@@ -595,12 +613,12 @@ var ACTIONS = {
   listRemoveAt: {
     category: "Lists",
     label: "Remove item {index} from list {list}",
-    params: [expr("index", "1"), { name: "list", type: "list" }],
+    params: [expr("index", "0"), { name: "list", type: "list" }],
     run: (rt, ctx, p) => {
       const i = num(rt.evalExpr(p.index, ctx));
       rt.listChange(p.list, (l) => {
-        rt.checkIndex(l, i);
-        l.splice(i - 1, 1);
+        rt.checkIndex(l, i, p.list);
+        l.splice(i, 1);
       });
     }
   },
@@ -619,13 +637,13 @@ var ACTIONS = {
   listSet: {
     category: "Lists",
     label: "Set item {index} of list {list} to {value}",
-    params: [expr("index", "1"), { name: "list", type: "list" }, expr()],
+    params: [expr("index", "0"), { name: "list", type: "list" }, expr()],
     run: (rt, ctx, p) => {
       const i = num(rt.evalExpr(p.index, ctx));
       const v = rt.evalExpr(p.value, ctx);
       rt.listChange(p.list, (l) => {
-        rt.checkIndex(l, i);
-        l[i - 1] = v;
+        rt.checkIndex(l, i, p.list);
+        l[i] = v;
       });
     }
   },
@@ -653,25 +671,25 @@ var ACTIONS = {
   tableSet: {
     category: "Tables",
     label: "Set {field} of row {index} in table {table} to {value}",
-    params: [{ name: "field", type: "field" }, expr("index", "1"), { name: "table", type: "table" }, expr()],
+    params: [{ name: "field", type: "field" }, expr("index", "0"), { name: "table", type: "table" }, expr()],
     run: (rt, ctx, p) => {
       const i = num(rt.evalExpr(p.index, ctx));
       const v = rt.toField(p.table, p.field, rt.evalExpr(p.value, ctx));
       rt.tableChange(p.table, (t) => {
         rt.checkRow(t, i, p.table);
-        t[i - 1] = { ...t[i - 1], [p.field]: v };
+        t[i] = { ...t[i], [p.field]: v };
       });
     }
   },
   tableRemove: {
     category: "Tables",
     label: "Remove row {index} from table {table}",
-    params: [expr("index", "1"), { name: "table", type: "table" }],
+    params: [expr("index", "0"), { name: "table", type: "table" }],
     run: (rt, ctx, p) => {
       const i = num(rt.evalExpr(p.index, ctx));
       rt.tableChange(p.table, (t) => {
         rt.checkRow(t, i, p.table);
-        t.splice(i - 1, 1);
+        t.splice(i, 1);
       });
     }
   },
@@ -737,16 +755,16 @@ var PARAM_HELP = {
   "compareText.value": 'The text to compare with, in "quotes", e.g. "\u2B1C".',
   "listHas.value": 'The item to look for, e.g. "Milk" or a variable.',
   "listAdd.value": 'The item to add: "text in quotes", a number, or something like Name.text.',
-  "listRemoveAt.index": "Which item: 1 is the first, count(list) is the last.",
+  "listRemoveAt.index": "Which item: 0 is the first, count(list) - 1 is the last.",
   "listRemoveValue.value": "The item to remove (the first one that matches).",
-  "listSet.index": "Which item: 1 is the first.",
+  "listSet.index": "Which item: 0 is the first.",
   "listSet.value": "The new value for that item.",
-  "tableSet.index": "Which row: 1 is the first, LoopIndex inside For each, ClickedIndex when a row is clicked.",
+  "tableSet.index": "Which row: 0 is the first, index inside For each row, View.clickedIndex when a row of View is clicked.",
   "tableSet.value": 'The new value for that field: a number, "text in quotes", or something like Name.text.',
-  "tableRemove.index": "Which row: 1 is the first, count(table) is the last, ClickedIndex is the clicked row.",
+  "tableRemove.index": "Which row: 0 is the first, count(table) - 1 is the last, View.clickedIndex is the row clicked in View.",
   "repeat.count": "How many times: a number or a variable.",
   "setSize.value": "A number of pixels, or a calculation like (water / goal) * 300.",
-  "setText.value": 'The text to show. Put words in "quotes" and join pieces with &, e.g. "Total: " & minutes',
+  "setText.value": 'The text to show. Put words in "quotes", with a value in curly brackets, e.g. "Total: {minutes} min"',
   "setSlider.value": "A number between the slider's smallest and largest. " + NUM_OR_CALC,
   "setInst.value": 'The new value: a number, "text in quotes", or a calculation like done + 1.',
   "addToInst.value": "How much to add. " + NUM_OR_CALC,
@@ -765,6 +783,9 @@ for (const table of [CONDITIONS, ACTIONS]) {
 
 // src/core/shared.js
 var allScreensEvents = (project) => project?.allScreens?.events || [];
+
+// src/core/rename.js
+var RESERVED2 = /* @__PURE__ */ new Set([...FUNCTION_NAMES(), ...LOOP_WORDS, "Pictures", "Sounds", "Screen", "true", "false", "and", "or", "not"]);
 
 // src/core/assets.js
 var svgUrl = (body, fill) => "data:image/svg+xml," + encodeURIComponent(

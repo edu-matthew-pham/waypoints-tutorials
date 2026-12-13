@@ -1,4 +1,4 @@
-summary: "Students rebuild the playlist as a table: Songs, with the fields title, artist and length (a number field), made in App Builder's sidebar spreadsheet. A Table object shows it; Add a row takes one value per field; clicking a row removes it with Remove row ClickedIndex. The Check traces row numbers after a removal and asks why a table can't split a song."
+summary: "Students rebuild the playlist as a table: Songs, with the fields title, artist and length (a number field), made in App Builder's sidebar spreadsheet. A Table object shows it; Add a row takes one value per field; clicking a row removes it with Remove row SongTable.clickedIndex. The Check traces row numbers after a removal and asks why a table can't split a song."
 time: 60
 timing: "Try 5 min · Build 1–4 30 min · Check 8 min · Make it yours 15 min"
 goals:
@@ -30,8 +30,8 @@ stretch: "Use Columns to show to hide length on the screen. Does the table still
 support: "Make the table together on the projector; pairs build the events."
 leads: "Next: Records and fields: read one field of a row, add up a column, find the longest song."
 exit:
-  q: "A table Books has the fields title, author and pages. What does one row hold, and what does item(Books, 3).author give?"
-  a: "One row holds one book's title, author and pages. item(Books, 3).author is the author of the third book."
+  q: "A table Books has the fields title, author and pages. What does one row hold, and what does Books[2].author give?"
+  a: "One row holds one book's title, author and pages. Books[2].author is the author of the third book."
 explain: |
   A **table** keeps records: one **row** per thing (here, a song), one **field** per detail (title, artist, length). Every row has the same fields, and each field holds text or a number.
 

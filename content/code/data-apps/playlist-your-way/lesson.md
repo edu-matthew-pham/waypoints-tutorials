@@ -34,11 +34,11 @@ guide: open
 check:
   type: code
   text: "Songs over 4 min goes through every song, counts the ones longer than 4 minutes, and shows the count in CountText."
-  rules: { event: [["when CountButton is clicked", "For each row in table Songs", "LoopItem.length", "Add 1 to variable"], ["when CountButton is clicked", "Set CountText text to"]] }
+  rules: { event: [["when CountButton is clicked", "For each row in table Songs", "row.length", "Add 1 to variable"], ["when CountButton is clicked", "Set CountText text to"]] }
 hint:
   - "Start a count at 0, go through every song, and add 1 for each one that's longer than 4 minutes. Show the count when the loop's done."
   - "You added up lengths with For each in [Records and fields, Build 2](../records-and-fields/#step-3) (there's a video there), and tested each row in [Search, filter and sort, Build 3](../search-filter-sort/#step-4)."
-  - "A variable *over*. On click: **Set variable over to 0**, a sub-event **For each row in table** Songs with **Compare** `LoopItem.length` **>** 4 that adds 1 to over, then a sub-event with no condition that sets CountText."
+  - "A variable *over*. On click: **Set variable over to 0**, a sub-event **For each row in table** Songs with **Compare** `row.length` **>** 4 that adds 1 to over, then a sub-event with no condition that sets CountText."
 ```
 
 Make **Songs over 4 min** count the songs longer than 4 minutes and show it in **CountText**, such as *Over 4 min: 2*. Click it twice: the count should stay the same.
@@ -53,11 +53,11 @@ guide: open
 check:
   type: code
   text: "By artist empties Results, then copies every song whose artist is what's typed in SearchInput into Results."
-  rules: { event: [["when ArtistButton is clicked", "Clear table Results"], ["when ArtistButton is clicked", "For each row in table Songs", "LoopItem.artist", "Add a row to table Results"]] }
+  rules: { event: [["when ArtistButton is clicked", "Clear table Results"], ["when ArtistButton is clicked", "For each row in table Songs", "row.artist", "Add a row to table Results"]] }
 hint:
   - "Go through every song and copy the ones whose artist matches what's typed into Results. Empty Results first, so old finds don't stay."
   - "You did this in [Search, filter and sort, Build 2](../search-filter-sort/#step-3): the search copied every matching song into Results. There's a video there."
-  - "The same shape as the Search event, with the test **Compare** `LoopItem.artist` **=** `SearchInput.text`. `lower(...)` on both sides means *mo* finds *Mo*."
+  - "The same shape as the Search event, with the test **Compare** `row.artist` **=** `SearchInput.text`. `lower(...)` on both sides means *mo* finds *Mo*."
 ```
 
 Type an artist's name in the search box and click **By artist**. Results should show only that artist's songs, and the songs table stays as it is.
@@ -72,11 +72,11 @@ guide: open
 check:
   type: code
   text: "After By artist fills Results, SummaryText says how many songs were found and their total minutes."
-  rules: { event: [["when ArtistButton is clicked", "Add LoopItem.length to variable"], ["when ArtistButton is clicked", "Set SummaryText text to"]] }
+  rules: { event: [["when ArtistButton is clicked", "Add row.length to variable"], ["when ArtistButton is clicked", "Set SummaryText text to"]] }
 hint:
   - "Add up the lengths of the songs that were found, then show it with how many there are."
   - "You did this in [Records and fields, Build 2](../records-and-fields/#step-3): a total that starts at 0 and adds each row's length."
-  - "In the By artist event: **Set variable minutes to 0**, then add `LoopItem.length` for each song found. `count(Results)` is how many. SummaryText: `\"{count(Results)} songs, {minutes} min\"`."
+  - "In the By artist event: **Set variable minutes to 0**, then add `row.length` for each song found. `count(Results)` is how many. SummaryText: `\"{count(Results)} songs, {minutes} min\"`."
 ```
 
 When **By artist** has filled Results, make **SummaryText** say how many songs were found and how long they are altogether, such as *2 songs, 8 min* for Mo.
@@ -91,19 +91,19 @@ guide: open
 check:
   type: code
   text: "By artist also keeps the longest song found so far, swapping in any longer one, and SummaryText ends with Longest: and its title."
-  rules: { event: [["when ArtistButton is clicked", "LoopItem.length >", "Set variable"], ["when ArtistButton is clicked", "Set SummaryText text to", "Longest"]] }
+  rules: { event: [["when ArtistButton is clicked", "row.length >", "Set variable"], ["when ArtistButton is clicked", "Set SummaryText text to", "Longest"]] }
 smaller:
   check:
     type: question
     q: "You type an artist with no songs and click By artist. Results is empty. Which way of starting the best so far still works?"
-    options: ["Start the length at 0 and the title at \"none\"", "Start with item(Results, 1)", "Start with item(Songs, 1)", "Don't start it at all"]
+    options: ["Start the length at 0 and the title at \"none\"", "Start with Results[0], the first song found", "Start with Songs[0], the first in the playlist", "Don't start it at all"]
     answer: 0
-    feedback: [null, "Results has no row 1 when nothing was found, so App Builder stops with an error.", "That's the first song in the whole playlist, which might not be by this artist at all.", "Then it keeps whatever was left from the last click."]
-    explain: "A length of 0 is beaten by any real song, and \"none\" is a sensible answer when nothing is found. item(Results, 1) only works when there's at least one row."
+    feedback: [null, "Results has no row 0 when nothing was found, so App Builder stops with an error.", "That's the first song in the whole playlist, which might not be by this artist at all.", "Then it keeps whatever was left from the last click."]
+    explain: "A length of 0 is beaten by any real song, and \"none\" is a sensible answer when nothing is found. Results[0] only works when there's at least one row."
 hint:
   - "Keep the best so far: go through the songs found, and whenever one is longer than the best, it becomes the best."
   - "You did this in [Records and fields, Build 3](../records-and-fields/#step-4): the longest song. Here, think about what happens when nothing is found."
-  - "Variables *best* (0) and *bestTitle*. For each row in Results with **Compare** `LoopItem.length` **>** best: set best to `LoopItem.length` and bestTitle to `LoopItem.title`. Add ` Longest: {bestTitle}` inside the quotes at the end of SummaryText."
+  - "Variables *best* (0) and *bestTitle*. For each row in Results with **Compare** `row.length` **>** best: set best to `row.length` and bestTitle to `row.title`. Add ` Longest: {bestTitle}` inside the quotes at the end of SummaryText."
 ```
 
 Make the summary end with the longest song found: *2 songs, 8 min. Longest: Arc*. Then try an artist with no songs at all: the app shouldn't stop with an error.

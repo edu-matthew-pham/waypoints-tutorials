@@ -14,7 +14,7 @@ app:
   readySelector: "[data-ab='tab:design']"
   layout: full
 ---
-Today's playlist keeps its songs in **two lists**: one for titles and one for artists. A song's title and its artist sit at the **same place** in each list: item 1 of *Titles* goes with item 1 of *Artists*, item 2 with item 2, and so on. The place number is the only thing linking them.
+Today's playlist keeps its songs in **two lists**: one for titles and one for artists. A song's title and its artist sit at the **same place** in each list: item 0 of *Titles* goes with item 0 of *Artists*, item 1 with item 1, and so on. Places count from 0, as in Python and JavaScript: a place is how far from the start, so the first item is 0 steps away. The place number is the only thing linking them.
 
 ![A playlist app: boxes for a title and an artist, an Add song button, and two lists side by side: Blue Sky, Arc, Cove and Kai, Mo, Lu.](app.svg)
 
@@ -82,17 +82,17 @@ The lists *Titles* and *Artists* are made for you (left side, under Lists), and 
 
 ```step
 stage: run
-insight: "Removing the same place from both lists keeps every pair together; ClickedIndex is the place of the clicked title."
+insight: "Removing the same place from both lists keeps every pair together; TitleList.clickedIndex is the place of the clicked title."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 3, height: 600 }
 guide: open
 check:
   type: code
-  text: "When a title is clicked, item ClickedIndex is removed from Titles and from Artists."
-  rules: { event: [["when An item in TitleList is clicked", "Remove item ClickedIndex from list Titles", "Remove item ClickedIndex from list Artists"]] }
+  text: "When a title is clicked, item TitleList.clickedIndex is removed from Titles and from Artists."
+  rules: { event: [["when An item in TitleList is clicked", "Remove item TitleList.clickedIndex from list Titles", "Remove item TitleList.clickedIndex from list Artists"]] }
 ```
 
-1. Add an event: **TitleList**, **An item in TitleList is clicked**. Inside it, **ClickedIndex** is the place of the title that was clicked: 1 for the first, 2 for the second.
-2. Add the action **Lists**, **Remove item … from list**: index `ClickedIndex`, list *Titles*.
+1. Add an event: **TitleList**, **An item in TitleList is clicked**. Inside it, **TitleList.clickedIndex** is the place of the title that was clicked: 0 for the first, 1 for the second.
+2. Add the action **Lists**, **Remove item … from list**: index `TitleList.clickedIndex`, list *Titles*.
 3. Add the same action for *Artists*.
 4. Run it and remove the middle song. Check every title still sits next to its own artist.
 
@@ -104,11 +104,11 @@ insight: "Predicting what goes wrong when only one list changes, then finding Ni
 tasks:
   - check:
       type: question
-      q: "Titles is Blue Sky, Arc, Cove. Artists is Kai, Mo, Lu. An event removes item 2 from Titles only. Who does the app now say sang Cove?"
+      q: "Titles is Blue Sky, Arc, Cove. Artists is Kai, Mo, Lu. An event removes item 1 (Arc) from Titles only. Who does the app now say sang Cove?"
       options: ["Mo", "Lu", "Kai", "Nobody: the app shows an error"]
       answer: 0
-      feedback: [null, "Lu was at place 3 in Artists, and still is. Where is Cove in Titles now?", "Kai is still at place 1, beside Blue Sky.", "Nothing stops it: each list is fine on its own. The mistake is only in how they line up."]
-      explain: "Cove moves up to place 2 in Titles, but Artists didn't change, so place 2 there is still Mo. Every song after the removed one now has the wrong artist."
+      feedback: [null, "Lu was at place 2 in Artists, and still is. Where is Cove in Titles now?", "Kai is still at place 0, beside Blue Sky.", "Nothing stops it: each list is fine on its own. The mistake is only in how they line up."]
+      explain: "Cove moves up to place 1 in Titles, but Artists didn't change, so place 1 there is still Mo. Every song after the removed one now has the wrong artist."
   - check:
       type: bug
       code: "working.txt#nib"
@@ -134,7 +134,7 @@ tasks:
   - check:
       type: code
       text: "A list Lengths, shown by LengthList; Add puts the minutes on the end of it, and clicking a title removes that place from it too."
-      rules: { contains: ["list Lengths =", "object LengthList (list) text \"\" shows Lengths"], event: [["when AddButton is clicked", "to the end of list Lengths"], ["when An item in TitleList is clicked", "Remove item ClickedIndex from list Lengths"]] }
+      rules: { contains: ["list Lengths =", "object LengthList (list) text \"\" shows Lengths"], event: [["when AddButton is clicked", "to the end of list Lengths"], ["when An item in TitleList is clicked", "Remove item TitleList.clickedIndex from list Lengths"]] }
   - check: { type: reflect, text: "I wrote one sentence: what would go wrong if I sorted Titles A to Z but didn't move the other two lists the same way?" }
 ```
 
@@ -144,7 +144,7 @@ This screen now has a *Minutes* box and a third List object, *LengthList*.
 
 1. Add a list called *Lengths* (left side, under Lists), and set *LengthList* to show it (click it, then **Shows** in Properties).
 2. In the AddButton event, add `int(LengthInput.text)` to the end of *Lengths*. `int(...)` turns the typed text into a number.
-3. In the title-clicked event, remove item `ClickedIndex` from *Lengths* too.
+3. In the title-clicked event, remove item `TitleList.clickedIndex` from *Lengths* too.
 
 ### What about sorting?
 

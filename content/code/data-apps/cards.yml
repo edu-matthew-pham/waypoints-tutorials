@@ -6,10 +6,10 @@ cards:
     title: "Lists that must agree"
     unit: lists
     lesson: two-lists
-    idea: "Two lists can describe the same things when item 1 of one goes with item 1 of the other. Their place number is the only link."
+    idea: "Two lists can describe the same things when item 0 of one goes with item 0 of the other (positions count from 0). Their place number is the only link."
     steps:
       - "Add to the end of every list in the same event."
-      - "Remove the same item number (such as ClickedIndex) from every list."
+      - "Remove the same position (such as TitleList.clickedIndex) from every list."
       - "If the lists need sorting or more details, use a table instead."
     watch: "While the app runs, the number of items in each list shows on the left: they should always match."
     apps:
@@ -34,7 +34,7 @@ cards:
     steps:
       - "Add a Table object (Data)."
       - "In Properties, set Shows table, and choose the columns to show."
-      - "An item in ... is clicked runs when a row is clicked: ClickedIndex is its number, ClickedItem the row."
+      - "An item in ... is clicked runs when a row is clicked: SongTable.clickedIndex is its position (0 for the first), SongTable.clickedItem the row."
     apps:
       "App Builder": "Table is under Data in + Add object (Level 4). Columns to show can hide a field on screen; the table still keeps it."
   - id: add-row
@@ -55,19 +55,19 @@ cards:
     lesson: records-and-fields
     idea: "A row is a record; a dot and a field name read one detail of it."
     steps:
-      - "item(Songs, 2).artist is the artist of row 2."
-      - "ClickedItem.title is the title of the clicked row."
-      - "Inside For each row, LoopItem.length is this row's length."
+      - "Songs[1].artist is the artist of row 1, the second (rows count from 0)."
+      - "SongTable.clickedItem.title is the title of the row clicked in SongTable."
+      - "Inside For each row, row.length is this row's length."
     apps:
-      "App Builder": "A variable can hold a whole row: Set variable best to item(Songs, 1), then best.title."
+      "App Builder": "A variable can hold a whole row: Set variable best to Songs[0], then best.title."
   - id: running-total
     title: "Total or best so far: For each row"
     unit: tables
     lesson: records-and-fields
     idea: "For each row in table runs a sub-event once per row. A running total adds each row's value; a best so far keeps the row that beats the rest."
     steps:
-      - "On the event: start the total at 0 (or the best at item(Table, 1))."
-      - "Sub-event: For each row in table, then add LoopItem.field (or a Compare and Set variable best to LoopItem)."
+      - "On the event: start the total at 0 (or the best at Table[0])."
+      - "Sub-event: For each row in table, then add row.field (or a Compare and Set variable best to row)."
       - "A sub-event after it, with no condition, shows the answer."
     watch: "Starting the total inside the loop wipes it every row."
     apps:
@@ -102,8 +102,8 @@ cards:
     idea: "Go through every row and copy the ones that match into a second table. The original table stays whole."
     steps:
       - "On the event: Clear table Results."
-      - "Sub-event: For each row in table, and a Compare test, such as contains(lower(LoopItem.title), lower(Search.text)) = true."
-      - "Its action: Add a row to table Results, each field from LoopItem."
+      - "Sub-event: For each row in table, and a Compare test, such as contains(lower(row.title), lower(Search.text)) = true."
+      - "Its action: Add a row to table Results, each field from row."
     watch: "Never remove the rows that don't match from the original table: they'd be gone for good."
     apps:
       "App Builder": "lower(...) makes capitals not matter. Find expressions lists contains() and lower()."
@@ -139,7 +139,7 @@ cards:
     steps:
       - "Add a Sound object (Media) and choose its sound in Properties. Listen plays it there."
       - "Actions: Play, Stop, Set sound to. Conditions: is playing, finishes playing."
-      - "To play a row's own sound, give the table a sound field and use Set sound to the one named ClickedItem.sound."
+      - "To play a row's own sound, give the table a sound field and use Set sound to the one named SongTable.clickedItem.sound."
     watch: "A browser plays sound only after the user has clicked or pressed something in the app."
     apps:
       "App Builder": "The built-in sounds are made for App Builder and free to use. + Upload sound adds your own (under about 5 MB)."

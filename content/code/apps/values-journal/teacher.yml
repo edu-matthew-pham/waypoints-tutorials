@@ -13,13 +13,13 @@ before: |
 
   Run starts on the screen you were editing. To test the whole flow, open the Choose screen first.
 
-  The List object shows a list variable by itself (its Shows property), so no loop is needed to fill it. Loops (For each, LoopIndex) come up in the Check step, and for real in the next lesson.
+  The List object shows a list variable by itself (its Shows property), so no loop is needed to fill it. Loops (For each, index) come up in the Check step, and for real in the next lesson.
 
   The journal forgets entries when the project is restarted. That's fine for a prototype.
 running:
   - "Before Build 2 (whole class, on the deck): will screen 2 know which value was clicked on screen 1? Ask what 'whole app' might mean."
   - "Build 2: checkpoint: does screen 2 show the chosen value? Fix that before lists."
-  - "Check: write LoopIndex 1, 2, 3 under three entries on the board, and point to item(Journal, 1), item(Journal, 2), item(Journal, 3)."
+  - "Check: write index 0, 1, 2 under three entries on the board, and point to Journal[0], Journal[1], Journal[2]. Why 0: a position is how far from the start, as in Python and JavaScript; the count is still 3."
   - "Make it yours: pair students from different tables, so the tester hasn't seen the app built."
 stuck:
   - see: "A screen's buttons do nothing."
@@ -31,7 +31,7 @@ stuck:
   - see: "The question says 'What did you do to show ?'"
     ask: "Did you run from the Choose screen?"
     fix: "Open the Choose screen, then Run, so a value is chosen first."
-stretch: "Show only the Courage entries: on the Journal screen, use For each item in list Journal with a condition on LoopItem, and add matching ones to a second list."
+stretch: "Show only the Courage entries: on the Journal screen, use For each item in list Journal with a condition on item, and add matching ones to a second list."
 support: "Build screens 1 and 2 as a class first, then let students build screen 3 in pairs."
 leads: "Next: Creature stats, where one object has many copies, each with its own values."
 exit:

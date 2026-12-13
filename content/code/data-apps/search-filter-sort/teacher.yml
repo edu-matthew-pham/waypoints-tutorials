@@ -5,7 +5,7 @@ goals:
   - I can sort a table by a field, and explain why whole rows move together.
   - I can search or filter a table by copying the rows that match into a second table.
   - I can explain why a filter shouldn't remove rows from the original table.
-struggle: "The search condition: contains(lower(LoopItem.title), lower(SearchInput.text)) = true is long. Build it in parts in the Find expressions browser, and test with a single letter."
+struggle: "The search condition: contains(lower(row.title), lower(SearchInput.text)) = true is long. Build it in parts in the Find expressions browser, and test with a single letter."
 before: |
   Search and filter are the same algorithm (a **linear search**: test every row, keep the matches), with a different test. Name it as an algorithm students will meet again in Python and SQL.
 
@@ -19,7 +19,7 @@ running:
 stuck:
   - see: "Search finds nothing."
     ask: "What does the condition compare, and with what?"
-    fix: "Compare contains(lower(LoopItem.title), lower(SearchInput.text)) = true, inside the For each row sub-event."
+    fix: "Compare contains(lower(row.title), lower(SearchInput.text)) = true, inside the For each row sub-event."
   - see: "Results keeps the last search's songs too."
     ask: "Where is Results cleared?"
     fix: "Clear table Results as the parent event's action, before the loop."

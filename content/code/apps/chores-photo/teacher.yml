@@ -30,7 +30,7 @@ stuck:
     fix: "Put each one in its own sub-event: ForChore = \"Bed\", \"Feed\" or \"Homework\"."
 stretch: "Keep the photos in a table instead (chore, photo), so the app could show a history: that's how Data apps' A journal with drawings works."
 support: "Do Build 3's first sub-event together; pairs copy it for Feed and Homework."
-leads: "Next: Creature stats. A variable that remembers which one (ForChore here, ClickedItem later) comes back whenever an app handles several things with one event."
+leads: "Next: Creature stats. A variable that remembers which one (ForChore here, a list's clickedItem later) comes back whenever an app handles several things with one event."
 exit:
   q: "A parcel app takes a photo for whichever parcel was tapped last. What does the app need to remember, and where does it check it?"
   a: "A variable with the tapped parcel (set when it's tapped), checked in the photo event's sub-events so the photo goes with the right parcel."

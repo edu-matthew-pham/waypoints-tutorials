@@ -53,7 +53,7 @@ clip:
   - click: { selector: ".view-events .ev.sel [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:Variables']" }
   - click: { selector: "[data-ab='entry:setVar']" }
-  - type: { selector: "dialog[open] [data-ab='param:value']", text: "ClickedItem.name" }
+  - type: { selector: "dialog[open] [data-ab='param:value']", text: "PlaylistTable.clickedItem.name" }
   - click: { selector: "dialog[open] [data-ab='done']" }
   - click: { selector: ".view-events .ev.sel [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:Tables']" }
@@ -77,7 +77,7 @@ clip:
   - click: { selector: ".view-events .ev.sel [data-ab='add-condition']" }
   - click: { selector: "[data-ab='group:Variables']" }
   - click: { selector: "[data-ab='entry:compareValues']" }
-  - type: { selector: "dialog[open] [data-ab='param:left']", text: "LoopItem.playlist" }
+  - type: { selector: "dialog[open] [data-ab='param:left']", text: "row.playlist" }
   - type: { selector: "dialog[open] [data-ab='param:right']", text: "Chosen" }
   - click: { selector: "dialog[open] [data-ab='done']" }
   - click: { selector: ".view-events .ev.sel [data-ab='add-action']" }
@@ -87,11 +87,11 @@ clip:
   - press: S
   - press: h
   - press: Enter
-  - type: { selector: "dialog[open] [data-ab='value:title']", text: "LoopItem.title" }
-  - type: { selector: "dialog[open] [data-ab='value:artist']", text: "LoopItem.artist" }
-  - type: { selector: "dialog[open] [data-ab='value:playlist']", text: "LoopItem.playlist" }
+  - type: { selector: "dialog[open] [data-ab='value:title']", text: "row.title" }
+  - type: { selector: "dialog[open] [data-ab='value:artist']", text: "row.artist" }
+  - type: { selector: "dialog[open] [data-ab='value:playlist']", text: "row.playlist" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - expect: { selector: ".view-events event-sheet", contains: "LoopItem.playlist = Chosen" }
+  - expect: { selector: ".view-events event-sheet", contains: "row.playlist = Chosen" }
   - wait: 900
 insight: "Remembering the clicked name, then copying the songs whose playlist field matches it, joins the two tables with the filter pattern."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 640 }
@@ -99,14 +99,14 @@ guide: guided
 check:
   type: code
   text: "Clicking a playlist sets Chosen to its name, clears Shown, and copies every song whose playlist is Chosen into Shown."
-  rules: { event: [["when An item in PlaylistTable is clicked", "Set variable Chosen to ClickedItem.name", "Clear table Shown"], ["when An item in PlaylistTable is clicked > when For each row in table Songs", "LoopItem.playlist = Chosen", "Add a row to table Shown"]] }
+  rules: { event: [["when An item in PlaylistTable is clicked", "Set variable Chosen to PlaylistTable.clickedItem.name", "Clear table Shown"], ["when An item in PlaylistTable is clicked > when For each row in table Songs", "row.playlist = Chosen", "Add a row to table Shown"]] }
 ```
 
 Why clear *Shown* first? It should hold only the clicked playlist's songs, so the last playlist's songs have to go before the new ones are copied in.
 
-1. Add an event: **An item in PlaylistTable is clicked** → **Set variable Chosen to** `ClickedItem.name`, then **Clear table** *Shown*.
-2. Give it a sub-event: **For each row in table** *Songs*, and **Compare** `LoopItem.playlist` **=** `Chosen`.
-3. Its action: **Add a row to table** *Shown*, with each field from `LoopItem`.
+1. Add an event: **An item in PlaylistTable is clicked** → **Set variable Chosen to** `PlaylistTable.clickedItem.name`, then **Clear table** *Shown*.
+2. Give it a sub-event: **For each row in table** *Songs*, and **Compare** `row.playlist` **=** `Chosen`.
+3. Its action: **Add a row to table** *Shown*, with each field from `row`.
 4. Run it and click each playlist.
 
 ## Build 2: a heading with a count
