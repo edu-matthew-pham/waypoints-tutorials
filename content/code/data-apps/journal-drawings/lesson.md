@@ -130,7 +130,7 @@ clip:
   - click: { selector: "[data-ab='prop:source']" }
   - press: ArrowDown
   - press: Enter
-  - caption: { text: "A row is clicked: show its drawing in LastImage, from ClickedItem.drawing.", say: "When a row is clicked, show its drawing. ClickedItem dot drawing." }
+  - caption: { text: "A row is clicked: show its drawing in LastImage, from EntriesTable.clickedItem.drawing.", say: "When a row is clicked, show its drawing. EntriesTable dot clicked item dot drawing." }
   - click: { selector: "[data-ab='tab:events']" }
   - click: { selector: ".view-events [data-ab='add-event']" }
   - click: { selector: ".view-events .ev.sel [data-ab='add-condition']" }
@@ -140,23 +140,23 @@ clip:
   - click: { selector: ".view-events .ev.sel [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:object:LastImage']" }
   - click: { selector: "[data-ab='entry:setImageFrom']" }
-  - type: { selector: "dialog[open] [data-ab='param:value']", text: "ClickedItem.drawing" }
+  - type: { selector: "dialog[open] [data-ab='param:value']", text: "EntriesTable.clickedItem.drawing" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - expect: { selector: ".view-events event-sheet", contains: "ClickedItem.drawing" }
+  - expect: { selector: ".view-events event-sheet", contains: "EntriesTable.clickedItem.drawing" }
   - caption: { text: "Next, in On start: count Entries, and delete the old LastDrawing action.", say: "Next, in On start, count Entries, and delete the old LastDrawing action." }
   - wait: 1500
-insight: "ClickedItem is the row that was clicked, so ClickedItem.drawing is that entry's own picture, whichever row it is."
+insight: "EntriesTable.clickedItem is the row that was clicked, so EntriesTable.clickedItem.drawing is that entry's own picture, whichever row it is."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 680 }
 guide: open
 reveal: "Show me how"
 hint:
   - "A Table shows every row of Entries. When a row is clicked, the app knows which row it was, and so which drawing."
   - "You did both in the playlist: a Table in [One table instead, Build 2](../one-table/#step-3), and a click on a row in [Records and fields, Build 1](../records-and-fields/#step-2)."
-  - "The event is **An item in EntriesTable is clicked**, and its action is **Set LastImage picture to the one in** `ClickedItem.drawing`. The count is `\"Entries: {count(Entries)}\"`."
+  - "The event is **An item in EntriesTable is clicked**, and its action is **Set LastImage picture to the one in** `EntriesTable.clickedItem.drawing`. The count is `\"Entries: {count(Entries)}\"`."
 check:
   type: code
   text: "The Journal shows Entries in a Table, counts Entries, and clicking a row shows that row's drawing in LastImage."
-  rules: { contains: ["object EntriesTable (table) text \"\" shows Entries"], event: [["when On start of screen", "count(Entries)"], ["An item in EntriesTable is clicked", "Set LastImage picture to the one in ClickedItem.drawing"]] }
+  rules: { contains: ["object EntriesTable (table) text \"\" shows Entries"], event: [["when On start of screen", "count(Entries)"], ["An item in EntriesTable is clicked", "Set LastImage picture to the one in EntriesTable.clickedItem.drawing"]] }
 ```
 
 **No video first this time:** a Table and a click on a row are things you built in the playlist. Have a go; the hints and a video are there if you need them.
@@ -198,7 +198,7 @@ tasks:
       answer: 3
       fault: logic
       misconception: one-variable-for-all-rows
-      explain: "Line 3: LastDrawing is one variable, holding the drawing from the last Add. The clicked row's own drawing is ClickedItem.drawing."
+      explain: "Line 3: LastDrawing is one variable, holding the drawing from the last Add. The clicked row's own drawing is EntriesTable.clickedItem.drawing."
   - check:
       type: question
       q: "Kai finishes the journal, adds five entries with drawings, and sends the teacher a Share link. What does the teacher see?"

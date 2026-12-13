@@ -167,25 +167,25 @@ clip:
   - click: { selector: "[data-ab='group:object:SongTable']" }
   - click: { selector: "[data-ab='entry:onItemClicked']" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - caption: { text: "Remove row ClickedIndex: the number of the clicked row.", say: "Remove row ClickedIndex. The number of the clicked row." }
+  - caption: { text: "Remove row SongTable.clickedIndex: the place of the clicked row.", say: "Remove row SongTable dot clicked index. The place of the clicked row." }
   - click: { selector: ".view-events .ev.sel [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:Tables']" }
   - click: { selector: "[data-ab='entry:tableRemove']" }
-  - type: { selector: "dialog[open] [data-ab='param:index']", text: "ClickedIndex" }
+  - type: { selector: "dialog[open] [data-ab='param:index']", text: "SongTable.clickedIndex" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - expect: { selector: ".view-events event-sheet", contains: "Remove row ClickedIndex" }
+  - expect: { selector: ".view-events event-sheet", contains: "Remove row SongTable.clickedIndex" }
   - wait: 900
-insight: "Removing row ClickedIndex takes the whole record away, so one action does what needed two in the parallel lists."
+insight: "Removing row SongTable.clickedIndex takes the whole record away, so one action does what needed two in the parallel lists."
 try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, level: 4, height: 640 }
 guide: locked
 check:
   type: code
   text: "When a row of SongTable is clicked, that row is removed from Songs."
-  rules: { event: [["when An item in SongTable is clicked", "Remove row ClickedIndex from table Songs"]] }
+  rules: { event: [["when An item in SongTable is clicked", "Remove row SongTable.clickedIndex from table Songs"]] }
 ```
 
-1. Add an event: **SongTable**, **An item in SongTable is clicked**. **ClickedIndex** is the number of the clicked row.
-2. Add the action **Tables**, **Remove row … from table**: row `ClickedIndex`, table *Songs*.
+1. Add an event: **SongTable**, **An item in SongTable is clicked**. **SongTable.clickedIndex** is the place of the clicked row: 0 for the first, as with lists.
+2. Add the action **Tables**, **Remove row … from table**: row `SongTable.clickedIndex`, table *Songs*.
 3. Run it and remove the middle song. One action, and the whole song is gone.
 
 ## Check: rows and fields
@@ -196,11 +196,11 @@ insight: "Tracing row numbers after a removal and reading one field of one row c
 tasks:
   - check:
       type: question
-      q: "Songs has three rows: Blue Sky, Arc, Cove. Row 2 is removed. What is item(Songs, 2).title now?"
-      options: ["Cove", "Arc", "Blue Sky", "Nothing: row 2 is empty now"]
+      q: "Songs has three rows: Blue Sky, Arc, Cove. Row 1 (Arc) is removed. What is Songs[1].title now?"
+      options: ["Cove", "Arc", "Blue Sky", "Nothing: row 1 is empty now"]
       answer: 0
-      feedback: [null, "Arc was row 2, and that row was removed.", "Blue Sky is still row 1.", "The rows below move up, so there is no gap."]
-      explain: "The rows below the removed one move up, so Cove is row 2 now. item(Songs, 2) is the whole row, and .title is one field of it."
+      feedback: [null, "Arc was row 1, and that row was removed.", "Blue Sky is still row 0.", "The rows below move up, so there is no gap."]
+      explain: "The rows below the removed one move up, so Cove is row 1 now. Songs[1] is the whole row, and .title is one field of it."
   - check:
       type: question
       q: "In the table, can removing a song leave the wrong artist beside a title, as in the two lists?"
@@ -210,7 +210,7 @@ tasks:
       explain: "A row is one record. Removing a row removes all its fields at once, so a title can't lose its artist."
 ```
 
-### Which song is row 2?
+### Which song is row 1?
 
 ### Can they get out of step?
 

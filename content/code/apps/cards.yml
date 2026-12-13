@@ -130,8 +130,8 @@ cards:
       - "In the sidebar under Lists, add a list, such as Journal."
       - "Add an entry: Lists, Add … to the end of list."
       - "Add a List object and set its Shows property to the list."
-      - "count(Journal) is how many; item(Journal, 1) is the first."
-    watch: "Items are numbered from 1. For each item in list runs once per item, with LoopItem and LoopIndex."
+      - "count(Journal) is how many; Journal[0] is the first."
+    watch: "Positions count from 0: Journal[0] is the first, Journal[count(Journal) - 1] the last. For each item in list runs once per item, with item and index."
     apps:
       "App Builder": "A list can start with items: type them in the sidebar, separated by commas."
   - id: object-variables

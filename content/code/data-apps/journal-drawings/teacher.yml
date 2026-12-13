@@ -1,10 +1,10 @@
-summary: "Students give every values-journal entry its own drawing: a table Entries with a picture field, an Add a row action, a Table object on the Journal screen and a row click that shows ClickedItem.drawing big. They remember the table between visits, delete the old list and variable, and hand in a .zip made by Save with what the app kept."
+summary: "Students give every values-journal entry its own drawing: a table Entries with a picture field, an Add a row action, a Table object on the Journal screen and a row click that shows EntriesTable.clickedItem.drawing big. They remember the table between visits, delete the old list and variable, and hand in a .zip made by Save with what the app kept."
 time: 50
 timing: "Try 5 min · Build 1 8 min · Build 2 7 min · Build 3 12 min · Build 4 8 min · Check 5 min · Hand in 5 min"
 goals:
   - I can make a table with a picture field.
   - I can add a row that keeps a value, some words and a drawing together.
-  - I can show a clicked row's own picture with ClickedItem.
+  - I can show a clicked row's own picture with EntriesTable.clickedItem.
   - I can hand in an app with what it kept, and say why a Share link doesn't include it.
 struggle: "Build 3 changes three things on one screen (the Table, the count, the row click). Students who skip the count change see 'Entries: 0' forever; students who keep the old LastDrawing action see the newest drawing on every row. Point them back to step 3 of Build 3."
 before: |
@@ -23,7 +23,7 @@ running:
 stuck:
   - see: "Every row shows the same big picture."
     ask: "Which variable does your row click read?"
-    fix: "Use ClickedItem.drawing, the clicked row's own drawing, not LastDrawing."
+    fix: "Use EntriesTable.clickedItem.drawing, the clicked row's own drawing, not LastDrawing."
   - see: "The Journal says Entries: 0 though the table has rows."
     ask: "What does the count count?"
     fix: "Change count(Journal) to count(Entries) in On start of screen."
@@ -44,7 +44,7 @@ explain: |
 
   **Add a row to Entries** with value `Chosen`, note `NoteInput.text` and drawing `Drawing.picture` keeps all three together.
 
-  When a row is clicked, **ClickedItem** is that row, so **ClickedItem.drawing** is its own drawing.
+  When a row is clicked, **EntriesTable.clickedItem** is that row, so **EntriesTable.clickedItem.drawing** is its own drawing.
 
   **💾 Remember** keeps the rows and their drawings in this browser. A **Share** link carries the app, not what it kept; **Save** with what the app kept gives one file with everything.
 solutions: {}

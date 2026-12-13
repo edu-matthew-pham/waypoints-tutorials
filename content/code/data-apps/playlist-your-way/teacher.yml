@@ -11,7 +11,7 @@ before: |
 
   Goal 3 passes two ways: a second loop over Results after the filter, or adding each length inside the filter's own loop. Both are worth showing; the second does it in one pass.
 
-  Goal 4's new thinking is the starting value. Records and fields started the longest at item(Songs, 1), which is safe there because the playlist always has songs. Here Results can be empty (an artist with no songs), and item(Results, 1) then stops the app with an error. Starting at 0 and "none" works every time. The fold above the hints asks about it.
+  Goal 4's new thinking is the starting value. Records and fields started the longest at Songs[0], which is safe there because the playlist always has songs. Here Results can be empty (an artist with no songs), and Results[0] then stops the app with an error. Starting at 0 and "none" works every time. The fold above the hints asks about it.
 
   Hints link back to the earlier lesson's step, which still has its video. Help never goes away, it just comes later.
 
@@ -31,14 +31,14 @@ stuck:
     ask: "What happens to Results before the loop?"
     fix: "Clear table Results first."
   - see: "The app stops with an error for an artist with no songs."
-    ask: "What is item(Results, 1) when Results is empty?"
+    ask: "What is Results[0] when Results is empty?"
     fix: "There isn't one. Start the best at 0 and the title at \"none\"."
 stretch: "A Clear search button that empties Results and SummaryText, and forgets the last artist (set it back to \"\")."
 support: "Point to the hint links first: each opens the step where they built that algorithm, with its video. Pair a student who's stuck with someone on the same goal, not someone who's finished."
 leads: "Next: the challenge, a data app of their own for a real user. It has no checks either: they choose the table and the algorithms."
 exit:
-  q: "Why does starting the longest at item(Results, 1) break when nothing is found?"
-  a: "Results has no rows, so there is no row 1 and App Builder stops with an error. Starting at 0 and \"none\" works whether or not anything is found."
+  q: "Why does starting the longest at Results[0] break when nothing is found?"
+  a: "Results has no rows, so there is no row 0 (no Results[0]) and App Builder stops with an error. Starting at 0 and \"none\" works whether or not anything is found."
 explain: |
   This lesson has no new ideas: it puts together algorithms from the earlier lessons.
 

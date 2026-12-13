@@ -2,7 +2,7 @@
 order: 3
 unit: tables
 title: Records and fields
-summary: "Use the songs in a table: show the clicked song as Now playing, add up every song's length with For each row, and find the longest song by keeping the best one so far. Each row is a record, and LoopItem.length or ClickedItem.title reads one field of it."
+summary: "Use the songs in a table: show the clicked song as Now playing, add up every song's length with For each row, and find the longest song by keeping the best one so far. Each row is a record, and row.length or SongTable.clickedItem.title reads one field of it."
 language: maths
 shape: build
 hook: "A music app tells you the playlist's total time and its longest track. Somewhere, a loop goes through every song and keeps a running total."
@@ -16,9 +16,9 @@ app:
 ---
 A table is a list of **records**. Today you'll read the fields of one record:
 
-- `ClickedItem.title` is the title of the row that was clicked.
-- `item(Songs, 2).artist` is the artist of row 2.
-- Inside **For each row in table**, `LoopItem` is the row this time round, so `LoopItem.length` is that song's length.
+- `SongTable.clickedItem.title` is the title of the row that was clicked.
+- `Songs[1].artist` is the artist of row 1, the second song (rows count from 0, like list items).
+- Inside **For each row in table**, `row` is the row this time round, so `row.length` is that song's length.
 
 Then you'll use two common patterns: a **running total** (add each song's length) and a **best so far** (keep the longest song seen).
 
@@ -39,17 +39,17 @@ This is the app you'll build, open on the **Run** tab. Click a song, then the tw
 
 ```step
 stage: run
-insight: "ClickedItem is the whole clicked row, so a dot and a field name pick out the one detail the screen needs."
+insight: "SongTable.clickedItem is the whole clicked row, so a dot and a field name pick out the one detail the screen needs."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 640 }
 guide: open
 check:
   type: code
   text: "Clicking a song sets NowText to its title and artist."
-  rules: { event: [["when An item in SongTable is clicked", "Set NowText text to", "ClickedItem.title", "ClickedItem.artist"]] }
+  rules: { event: [["when An item in SongTable is clicked", "Set NowText text to", "SongTable.clickedItem.title", "SongTable.clickedItem.artist"]] }
 ```
 
 1. Add an event: **An item in SongTable is clicked**.
-2. Add the action **NowText**, **Set NowText text to** `"Now playing: {ClickedItem.title} by {ClickedItem.artist}"`
+2. Add the action **NowText**, **Set NowText text to** `"Now playing: {SongTable.clickedItem.title} by {SongTable.clickedItem.artist}"`
 3. Run it and click a few songs.
 
 ## Build 2: a running total
@@ -83,17 +83,17 @@ clip:
   - click: { selector: ".view-events .ev.sel [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:Variables']" }
   - click: { selector: "[data-ab='entry:addTo']" }
-  - type: { selector: "dialog[open] [data-ab='param:value']", text: "LoopItem.length" }
+  - type: { selector: "dialog[open] [data-ab='param:value']", text: "row.length" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - expect: { selector: ".view-events event-sheet", contains: "LoopItem.length" }
+  - expect: { selector: ".view-events event-sheet", contains: "row.length" }
   - wait: 900
 insight: "Starting the total at 0, adding one length per row, then showing it after the loop is the accumulator pattern; For each row makes the event run once per song."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }
 guide: guided
 check:
   type: code
-  text: "Total length sets total to 0, adds LoopItem.length for each row, then shows the total."
-  rules: { event: [["when TotalButton is clicked", "Set variable total to 0"], ["when TotalButton is clicked > when For each row in table Songs", "Add LoopItem.length to variable total"], ["when TotalButton is clicked > always", "Set TotalText text to", "total"]] }
+  text: "Total length sets total to 0, adds row.length for each row, then shows the total."
+  rules: { event: [["when TotalButton is clicked", "Set variable total to 0"], ["when TotalButton is clicked > when For each row in table Songs", "Add row.length to variable total"], ["when TotalButton is clicked > always", "Set TotalText text to", "total"]] }
 ```
 
 Why start at 0? The loop adds every length on each click, so total has to be emptied first or it keeps growing.
@@ -101,7 +101,7 @@ Why start at 0? The loop adds every length on each click, so total has to be emp
 The variable *total* is made for you.
 
 1. Add an event: **TotalButton is clicked** → **Set variable total to** `0`.
-2. Give it a **sub-event** (the event's ⋯ menu, **Add a sub-event**). Its condition: **Tables**, **For each row in table** *Songs*. Its action: **Add** `LoopItem.length` **to variable** *total*.
+2. Give it a **sub-event** (the event's ⋯ menu, **Add a sub-event**). Its condition: **Tables**, **For each row in table** *Songs*. Its action: **Add** `row.length` **to variable** *total*.
 3. Add a second sub-event below it, with **no condition** and the action **Set TotalText text to** `"Total: {total} min"`. It runs after the loop has finished.
 4. Run it. Check the answer by adding up the lengths yourself.
 
@@ -114,14 +114,14 @@ try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, leve
 guide: open
 check:
   type: code
-  text: "Longest song starts with row 1, swaps in any longer row inside For each row, then shows its title."
-  rules: { event: [["when LongestButton is clicked", "Set variable longest to item(Songs, 1)"], ["when LongestButton is clicked > when For each row in table Songs", "LoopItem.length > longest.length", "Set variable longest to LoopItem"], ["when LongestButton is clicked > always", "longest.title"]] }
+  text: "Longest song starts with row 0 (the first), swaps in any longer row inside For each row, then shows its title."
+  rules: { event: [["when LongestButton is clicked", "Set variable longest to Songs[0]"], ["when LongestButton is clicked > when For each row in table Songs", "row.length > longest.length", "Set variable longest to row"], ["when LongestButton is clicked > always", "longest.title"]] }
 ```
 
 A variable can hold a whole row. *longest* will hold the longest song found so far.
 
-1. Add an event: **LongestButton is clicked** → **Set variable longest to** `item(Songs, 1)` (the first song is the best so far, to begin with).
-2. Add a sub-event: **For each row in table** *Songs*, and a second condition **Compare** `LoopItem.length` **>** `longest.length`. Its action: **Set variable longest to** `LoopItem`.
+1. Add an event: **LongestButton is clicked** → **Set variable longest to** `Songs[0]` (the first song is the best so far, to begin with).
+2. Add a sub-event: **For each row in table** *Songs*, and a second condition **Compare** `row.length` **>** `longest.length`. Its action: **Set variable longest to** `row`.
 3. Add a sub-event with no condition: **Set LongestText text to** `"Longest: {longest.title}"`
 4. Run it. Then add a song longer than all the others, and try again.
 
@@ -137,7 +137,7 @@ tasks:
       options: ["8", "5", "3", "14"]
       answer: 0
       feedback: [null, "That's the second song on its own. total keeps what was added before.", "That's after the first row only.", "That's after all four rows."]
-      explain: "total starts at 0. Row 1 adds 3 (total 3), row 2 adds 5 (total 8). Rows 3 and 4 bring it to 14."
+      explain: "total starts at 0. Row 0 adds 3 (total 3), row 1 adds 5 (total 8). Rows 2 and 3 bring it to 14."
   - check:
       type: bug
       code: "working.txt#nib"
@@ -167,7 +167,7 @@ tasks:
   - check:
       type: code
       text: "Shortest song finds the row with the smallest length and shows its title."
-      rules: { event: [["when ShortestButton is clicked > when For each row in table Songs", "LoopItem.length < shortest.length", "Set variable shortest to LoopItem"], ["when ShortestButton is clicked > always", "shortest.title"]] }
+      rules: { event: [["when ShortestButton is clicked > when For each row in table Songs", "row.length < shortest.length", "Set variable shortest to row"], ["when ShortestButton is clicked > always", "shortest.title"]] }
 ```
 
 ### The average

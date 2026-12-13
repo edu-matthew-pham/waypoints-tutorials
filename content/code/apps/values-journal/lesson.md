@@ -194,15 +194,15 @@ check:
 
 ```step
 stage: investigate
-insight: "Tracing LoopIndex and finding Nib's Clear check how a list holds entries, using the whole-app variables the move depends on."
+insight: "Tracing index and finding Nib's Clear check how a list holds entries, using the whole-app variables the move depends on."
 tasks:
   - check:
       type: question
-      q: "Journal has 3 entries. An event For each item in list Journal runs once per item. What is LoopIndex each time?"
+      q: "Journal has 3 entries. An event For each item in list Journal runs once per item. What is index each time?"
       options: ["1, then 2, then 3", "0, then 1, then 2", "3 each time", "1, then 2, then 3, then 4"]
-      answer: 0
-      feedback: [null, "Some languages count from 0. App Builder counts items from 1, so the first is item(Journal, 1).", "LoopIndex goes up by one each time round.", "That would be four times round, but there are three items."]
-      explain: "For each runs once per item, and LoopIndex counts 1, 2, 3. LoopItem is that item, the same as item(Journal, LoopIndex)."
+      answer: 1
+      feedback: ["Positions in App Builder count from 0, as in Python and JavaScript: the first item is 0 steps from the start.", null, "index goes up by one each time round.", "That would be four times round, but there are three items."]
+      explain: "For each runs once per item, and index counts 0, 1, 2: a position is how far from the start, so the first item is at 0. item is that item, the same as Journal[index]. Three items, positions 0 to 2: the last is Journal[count(Journal) - 1]."
   - check:
       type: bug
       code: "working.txt#nib"
@@ -213,7 +213,7 @@ tasks:
       explain: "Line 2: Clear list Journal runs on every click, just before the new entry is added, so the list only ever holds one entry. Adding to the end is enough: the list keeps the old entries."
 ```
 
-### Count with LoopIndex
+### Count with index
 
 ### Find Nib's mistake
 
