@@ -65,17 +65,17 @@ tasks:
 ```step
 stage: make
 insight: "Building the chosen design on the Pico, with its notes and expression arriving on the board, is the working prototype the test needs."
-try: { playground: board, starter: "board.yml#create", height: 520 }
+try: { playground: board, starter: "board.yml#create", height: 820 }
 tasks:
-  - check: { type: reflect, text: "I built my design: the inputs are wired (I kept a wiring list), my new input is calibrated (I printed its readings at rest and at full), the feature follows my state diagram, and I've played it myself." }
-  - check: { type: board, text: "Connect your instrument and play it: some notes, and some expression.", when: "n_device >= 1 and n_notes >= 4 and n_expr >= 1", explain: "Notes and expression from your own instrument. Now give it to your player." }
+  - check: { type: reflect, text: "I built my design: the feature follows my state diagram and I've played it myself. On a Pico, the inputs are wired (I kept a wiring list) and my new input is calibrated (I printed its readings at rest and at full); without one, I built it on the pretend Pico and said which input I would add." }
+  - check: { type: board, text: "Play your instrument into the board, from your Pico (Connect) or the pretend Pico above it (Run): some notes, and some expression.", when: "n_instrument >= 1 and n_notes >= 4 and n_expr >= 1", explain: "Notes and expression from your own instrument. Now give it to your player." }
 ```
 
 ### Build
 
 Start from the lesson 6 program and change what your design needs: the pins, `KEY` and `SCALE`, what each input sends, then the feature's modes (lesson 9). For the new input, find its datasheet or guide, wire it on its own first, and print its readings before it sends anything. Keep the parts you didn't change working; change one thing at a time and test it.
 
-No Pico yet, or waiting for a part? [Prototype the program on a pretend Pico](../../../_playground-picosim/index.html?parts=keypad&key=engineering/instrument/instrument-for-a-player/whole&starter=engineering/instrument/add-expression/pico/whole.py) (starting from the lesson 6 program): it has the keypad, the joystick and its press, so you can try your feature's modes before the new input arrives. Your new input itself needs the real Pico.
+No Pico yet, or waiting for a part? The board has a pretend Pico above it, with the keypad, the joystick and its press, starting from the lesson 6 program: build and test your feature there (paste your own program in if you have one). A new input needs the real Pico, so say which one you would add.
 
 ### Notes and expression
 

@@ -20,7 +20,8 @@
 //                          columns GP6–GP9), both with the joystick and its press on GP16. Its MIDI arrives here and plays
 //                          through this board's sound (needs tools: sound to hear it), counted as n_sim, never n_device.
 //   simcode: one-note      the simulator's starting program: that region of the lesson's pico.py (the build copies each
-//                          region to <lesson>/pico/<region>.py). The student's edits are kept per step.
+//                          region to <lesson>/pico/<region>.py), or lesson:region for another lesson of the same course
+//                          (add-expression:whole). The student's edits are kept per step.
 //   simwith: grid          more regions of pico.py put on the simulator's drive beside code.py, each as <region>.py
 //                          (a module the program imports); comma-separated.
 //   demo: stick, lever, channel    for clips (the recorder can only click): buttons that play a move a clip can't make by
@@ -31,7 +32,7 @@
 // The connection is kept when a task loads a new setup.
 // state: { scope: { vars } } (every name has an underscore or is one word):
 //   connected (1 or 0), n_inputs, n_msgs (all messages), n_device (from a real instrument), n_pretend, n_sim (from the
-//   Pico simulator),
+//   Pico simulator), n_instrument (n_device + n_sim: a real Pico or the simulator, for checks that accept either),
 //   n_on (note ons), n_off (note offs, including note on with velocity 0), n_notes (different notes played),
 //   last_note, last_vel, low_note, high_note, held (notes held now), note_<n> (times note n was started),
 //   n_bend, bend (latest, −1 to 1), max_bend, min_bend, n_cc, cc_<n> (latest value of control n), max_cc_<n>,
@@ -148,7 +149,7 @@
     if (s.demo.indexOf('channel') >= 0 && !s.chooseChannel) throw new Error('demo: channel needs channel: choose.');
     s.sim = s.sim === undefined ? '' : String(s.sim).toLowerCase();
     if (s.sim && ['buttons', 'keypad'].indexOf(s.sim) < 0) throw new Error('sim: use buttons or keypad.');
-    if (s.simcode !== undefined && !/^[\w-]+$/.test(s.simcode)) throw new Error('simcode: name a region of the lesson\'s pico.py, such as one-note.');
+    if (s.simcode !== undefined && !/^([\w-]+:)?[\w-]+$/.test(s.simcode)) throw new Error('simcode: name a region of the lesson\'s pico.py, such as one-note (or another lesson\'s in the same course: add-expression:whole).');
     if (s.simcode !== undefined && !s.sim) throw new Error('simcode: needs sim: buttons or sim: keypad.');
     s.simwith = s.simwith === undefined ? [] : String(s.simwith).split(',').map(function (x) { return x.trim(); }).filter(Boolean);
     s.simwith.forEach(function (x) { if (!/^[\w-]+$/.test(x)) throw new Error('simwith: name regions of the lesson\'s pico.py, such as grid.'); });
@@ -481,7 +482,10 @@
     panel.classList.add('mdsimpanel');
     var slug = B.id.replace(/\/[^/]*$/, '');
     var q = new URLSearchParams({ embed: '1', sound: 'off', parts: spec.sim, key: B.id });
-    if (spec.simcode) q.set('starter', slug + '/pico/' + spec.simcode + '.py');
+    if (spec.simcode) {
+      var sc = spec.simcode.split(':'), from = sc.length > 1 ? slug.replace(/[^/]*$/, sc[0]) : slug;
+      q.set('starter', from + '/pico/' + sc[sc.length - 1] + '.py');
+    }
     spec.simwith.forEach(function (x) { q.append('with', slug + '/pico/' + x + '.py'); });
     var box = h('div', 'mdsim'), head = h('div', 'mdsimhead');
     head.appendChild(h('b', '', 'Run your code here'));
@@ -512,7 +516,7 @@
 
   function report() {
     var v = {
-      connected: midi.access ? 1 : 0, n_inputs: midi.names.length, n_msgs: st.n, n_device: st.nDevice, n_pretend: st.nPretend, n_sim: st.nSim,
+      connected: midi.access ? 1 : 0, n_inputs: midi.names.length, n_msgs: st.n, n_device: st.nDevice, n_pretend: st.nPretend, n_sim: st.nSim, n_instrument: st.nDevice + st.nSim,
       n_on: st.on, n_off: st.off, n_notes: Object.keys(st.played).length, held: Object.keys(st.held).length,
       n_bend: st.nBend, bend: Math.round(st.bend * 100) / 100, max_bend: Math.round(st.maxBend * 100) / 100, min_bend: Math.round(st.minBend * 100) / 100,
       n_cc: st.nCc, n_expr: st.nBend + st.nCc, ch: st.ch, n_channels: Object.keys(st.chans).length,

@@ -27,9 +27,10 @@ for (const dir of lessonDirs) {
   }
   for (const f of readdirSync(dir).filter((x) => /\.ya?ml$/.test(x))) {
     const text = readFileSync(join(dir, f), 'utf8');
-    for (const [, code] of text.matchAll(/^simcode:\s*([\w-]+)/gm)) {
+    for (const [, other, code] of text.matchAll(/^simcode:\s*(?:([\w-]+):)?([\w-]+)/gm)) {
       setups++;
-      if (!regs || !(code in regs)) problems.push(`${dir}/${f}: simcode: ${code} is not a region of this lesson's pico.py`);
+      const r = other ? regionsOf(join(dir, '..', other)) : regs;
+      if (!r || !(code in r)) problems.push(`${dir}/${f}: simcode: ${other ? other + ':' : ''}${code} is not a region of ${other || "this lesson"}'s pico.py`);
     }
     for (const [, list] of text.matchAll(/^simwith:\s*(.+)$/gm)) for (const name of list.split(',').map((x) => x.trim()).filter(Boolean)) {
       if (!regs || !(name in regs)) problems.push(`${dir}/${f}: simwith: ${name} is not a region of this lesson's pico.py`);

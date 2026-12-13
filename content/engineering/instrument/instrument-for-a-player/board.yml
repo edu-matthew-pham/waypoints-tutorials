@@ -4,6 +4,8 @@
 widget: midi
 tools: sound
 keys: C3-C6
+sim: keypad
+simcode: add-expression:whole
 # endregion
 
 # region: test
