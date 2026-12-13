@@ -19,28 +19,28 @@ projects:
     example: settings.py
     reveal: true
     milestones:
-      - text: "My modes are drawn: what each pad does in each mode, and how the player knows which mode they're in."
+      - text: "My state diagram shows how my player gets into settings and back, what they can change there, and how they know which mode they're in."
         hints:
-          - "Start with two boxes, play and settings, and the arrow between them. What does the player press?"
-          - "In settings, write which pad chooses which thing. Leave room: you'll want more settings later."
-          - "Decide how the player hears or sees the mode: a low note going in and a higher one coming out works on any keypad."
+          - "What would your player want to change, and how often? Ask them, or watch them play."
+          - "Draw a box for each mode and an arrow for each press that moves between them. Label every arrow."
+          - "On a keypad with no lights, sound can show the mode: a different note going in and coming out."
         way: |
           #   play --press pad 15--> settings
           #   settings --press pad 15--> play (and save)
-      - text: "In settings mode, pads change the scale and the octave, and the player hears each choice."
+      - text: "My player can change at least two things in settings, and can tell what they changed without looking at a laptop."
         hints:
-          - "Keep the scales in a list of lists, and remember which one is chosen as a number (an index)."
-          - "In play mode, a note is the chosen octave plus the chosen scale's step for that pad."
-          - "After each choice, play the first note of the new setting, so the player hears what changed."
+          - "How can one number stand for a whole choice, such as which scale? Lists help."
+          - "Play mode then works from the chosen settings, not from fixed numbers."
+          - "After each choice, let the player hear or see the result straight away."
         way: |
           elif mode == "settings" and event.pressed:
               if k < 4:
                   scale_i = k
               elif k < 8:
                   octave_i = k - 4
-      - text: "The settings survive unplugging, and my player tried changing them."
+      - text: "The settings are still there after unplugging, and my player tried changing them."
         hints:
-          - "Files on CIRCUITPY can't be written by your code while the laptop has the drive. Look up microcontroller.nvm: a few bytes the Pico keeps with the power off."
+          - "Where could a Pico keep a few numbers with the power off? Your code can't write files on CIRCUITPY while the laptop has the drive. Look up microcontroller.nvm."
           - "Save when leaving settings, not on every press: the memory wears out if written thousands of times."
           - "When the program starts, check the saved number is a sensible one before using it (a new Pico's memory holds 255)."
         way: |
@@ -57,7 +57,7 @@ projects:
     goal: |
       Make your instrument a **looper**: the player records a few bars, and the recording plays round and round while they play over the top.
 
-      It needs at least three modes (waiting, recording, looping), a way to start and stop each, and the loop must keep time: no drifting, no stuck notes when it stops.
+      Your player decides when recording starts and stops, and when the loop ends. The loop must keep time: no drifting, and no stuck notes when it stops.
 
       **Hand in, as part of the challenge:** your state diagram, your code, and a recording of the player looping and playing over it.
     uses: [list-change, list-index, compare]
@@ -67,26 +67,26 @@ projects:
     example: looper.py
     reveal: true
     milestones:
-      - text: "My modes are drawn: waiting, recording and looping, and which press moves between them."
+      - text: "My state diagram shows every mode my looper has, the presses that move between them, and what happens to the recording at each."
         hints:
-          - "Use one pad for the whole looper: each press moves to the next mode."
-          - "What happens to the notes the player plays in each mode? (In most loopers they always play live.)"
-          - "Write what happens to the recording at each arrow: cleared, kept, or stopped."
+          - "Think about a looper you've seen or used: what is it doing before, during and after a recording?"
+          - "For each arrow, ask what the player presses, and whether the recording is cleared, kept or stopped."
+          - "One pad that steps through the modes is simple for a player; separate pads are clearer. Which suits yours?"
         way: |
           #   idle --press pad 15--> recording
           #   recording --press pad 15--> looping
           #   looping --press pad 15--> idle (the loop stops)
-      - text: "Recording keeps every note on and note off with the time it happened."
+      - text: "A recording keeps every note the player played, and when."
         hints:
-          - "time.monotonic() gives the seconds since the Pico started. Remember it when recording starts."
-          - "Keep a list of entries, each (time since the start, note, on or off)."
+          - "What would you need to write down to play a performance back exactly: which notes, and what else?"
+          - "time.monotonic() gives the seconds since the Pico started. Keep a list of entries: the time since recording began, the note, on or off."
           - "When recording stops, add note offs for any notes still held, or they'll stick in the loop."
         way: |
                 if mode == "recording":
                     loop.append((now - start, playing[k], True))
-      - text: "The loop plays round and round in time while I play over it, and stops cleanly."
+      - text: "The loop plays back in time while my player plays over it, and stops cleanly."
         hints:
-          - "Don't sleep in the loop: on every pass, check whether the next entry's time has come."
+          - "If the program waits with time.sleep, can the player still play over it? Try it and see."
           - "Keep a number for the next entry to play; when the loop's length has passed, start again from 0."
           - "When the loop stops, send a note off for every note it might be playing."
         way: |
@@ -106,7 +106,7 @@ projects:
     goal: |
       Turn your instrument into a **music game** for your player: a memory game (the instrument plays a tune and the player copies it, one note longer each round), a rhythm game (press as the beat comes), or your own idea.
 
-      It needs modes (showing, waiting for the player, game over), clear feedback for right and wrong, and a score. It should be winnable at first and get harder.
+      Your player should understand what to do without being told, know at once whether they got it right, see or hear their score, and find it winnable at first and harder later.
 
       **Hand in, as part of the challenge:** your state diagram, your code, and your player's scores over several games.
     uses: [random, list-index, list-change]
@@ -116,28 +116,28 @@ projects:
     example: game.py
     reveal: true
     milestones:
-      - text: "My modes are drawn: showing, waiting and game over, with what a right press and a wrong press do."
+      - text: "My state diagram shows every mode of my game and what moves between them, including how a round ends and how a new game starts."
         hints:
-          - "Play the game on paper with a partner first: one of you is the instrument."
-          - "From waiting there are three arrows: right and not finished, right and finished, wrong."
-          - "How does the player start again? That's an arrow out of game over."
+          - "Play your game on paper with a partner first: one of you is the instrument. What happens next, each time?"
+          - "Look at each mode in turn: what can the player do there, and what does the instrument do?"
+          - "Check every way out of each mode has an arrow, including mistakes and starting again."
         way: |
           #   showing --tune played--> waiting
           #   waiting --right pad, tune finished--> showing (one note longer)
           #   waiting --wrong pad--> over
-      - text: "The instrument plays the tune, then waits for the player, ignoring presses made while it played."
+      - text: "The game gives my player something to respond to, and only counts what they do at the right time."
         hints:
-          - "Keep the tune as a list of pads; random.choice adds one at the end each round."
-          - "Play each note with a short gap, so the player can tell repeated notes apart."
-          - "Presses made during the tune are still waiting in keys.events: empty it before the player's turn."
+          - "What does the player need to see or hear before it's their turn?"
+          - "Presses made at the wrong moment still arrive later, waiting in keys.events. What should happen to them?"
+          - "For a memory game, keep the tune as a list and add to it each round (random.choice)."
         way: |
                 while keys.events.get():
                     pass               # forget any presses made while the tune was playing
-      - text: "Right and wrong presses are judged, the score is shown, and the game gets longer."
+      - text: "My player can tell right from wrong straight away, knows their score, and the game gets harder."
         hints:
-          - "Keep a step number: which note of the tune the player is up to."
-          - "Compare the pad pressed with the tune at that step."
-          - "Make wrong sound wrong: a low, long note the player can't mistake."
+          - "How will the program know what the right answer is at this moment? Keep track of where the player is up to."
+          - "Make right and wrong impossible to confuse, for this player."
+          - "What makes it harder: longer, faster, or more choices? Try it on your player."
         way: |
                 if k == tune[step]:
                     step += 1
@@ -153,7 +153,7 @@ projects:
     goal: |
       Let one press play **more than one note**: a **chord** (several notes together) or an **arpeggio** (the same notes one after another). Useful for a player with limited movement, or for accompanying a singer.
 
-      Build the chord from the scale, so it always fits the key, and give the player a mode to switch between chord and arpeggio. Arpeggios must keep time while the player holds the pad.
+      The notes must fit the key your instrument plays in, the player chooses when they get a chord and when an arpeggio (or another way of spreading the notes), and arpeggios keep time while the pad is held.
 
       **Hand in, as part of the challenge:** your state diagram, your code, and a recording of the player using both modes.
     uses: [param, return-value, for-of]
@@ -163,24 +163,24 @@ projects:
     example: chords.py
     reveal: true
     milestones:
-      - text: "My modes are drawn: chord and arpeggio, and what a held pad does in each."
+      - text: "My state diagram shows how my player chooses between chords and arpeggios, and what a held pad does in each."
         hints:
-          - "Two boxes and the press that switches between them."
-          - "What should happen to notes already sounding when the player switches mode?"
+          - "What would your player want: to switch often while playing, or choose once?"
+          - "What should happen to notes still sounding when the mode changes?"
         way: |
           #   chord --press pad 15--> arpeggio
           #   arpeggio --press pad 15--> chord
-      - text: "One pad plays a chord built from the scale: its note, and the notes two and four steps up."
+      - text: "One pad plays several notes that sound good together, all from the instrument's key."
         hints:
-          - "Write a function that takes a pad number and returns a list of three notes."
-          - "Two steps up the scale is SCALE[k + 2]. Make SCALE long enough for the top pads."
-          - "Note off must stop all three notes: remember the chord each pad started."
+          - "Which notes sound good with a pad's note? Try some on the board and listen."
+          - "A function that takes a pad and returns a list of notes keeps this in one place. Skipping a step of the scale each time (SCALE[k], SCALE[k + 2], SCALE[k + 4]) makes the usual chords."
+          - "Letting go must stop every note the pad started."
         way: |
           def chord_of(k):
               return [KEY + SCALE[k], KEY + SCALE[k + 2], KEY + SCALE[k + 4]]
-      - text: "Arpeggio mode steps through the held notes in time, and nothing sticks when I switch."
+      - text: "Arpeggios keep time while the pad is held, and nothing sticks when my player switches."
         hints:
-          - "Don't sleep: keep the time the next arpeggio note is due, and check it each pass."
+          - "If the program waits with time.sleep between notes, can it still notice the player letting go?"
           - "Turn the last arpeggio note off before playing the next one."
           - "When switching mode, stop every note that might be sounding."
         way: |
@@ -190,3 +190,39 @@ projects:
       - "Change the arpeggio's speed with the stick."
     teacher: |
       Chords are the 1st, 3rd and 5th of the scale from the pressed pad, so they always fit the key. The arpeggio runs without blocking (time.monotonic()). Logic checked in Python with a pretend keypad (12 Dec 2026): chords on and off, arpeggio cycles 52, 55, 59 for pad 2, no stuck notes. Not yet on a Pico.
+
+  - id: own
+    title: "Your own feature"
+    after: modes
+    goal: |
+      Invent a feature **your player needs** that isn't on this page: a practice mode, a drum mode, an accompaniment, a way to switch instruments, a feature for one hand… It must be built from **modes**, and your player must be able to tell which mode they're in.
+
+      **Hand in, as part of the challenge:** why your player needs it, your state diagram, your code, and how you tested it with them.
+    uses: [if, elif, compare]
+    links:
+      - { label: "Modes: an instrument that remembers", href: "https://tutorials.learningwaypoints.com/engineering/instrument/modes/", note: "the mode variable and state diagrams" }
+    example: own.py
+    reveal: true
+    milestones:
+      - text: "I can say in one sentence what my player needs, and how my feature helps."
+        hints:
+          - "Watch your player use the instrument. Where do they struggle, or what do they wish it did?"
+          - "Write it as: my player wants to ___, so my instrument will ___."
+      - text: "My state diagram shows every mode, every press or event that moves between them, and how the player knows the mode."
+        hints:
+          - "Act it out with a partner before drawing: one of you is the instrument."
+          - "Check every mode has a way out, including mistakes."
+        way: |
+          #   play --press pad 15--> key
+          #   key --press a pad--> play (that pad chose the key)
+      - text: "It works as my diagram says, and my player has tried it."
+        hints:
+          - "Build one mode and one arrow at a time, and test after each."
+          - "Print the mode every time it changes, so you can see what the program thinks."
+          - "Look back at the Modes lesson's loop: check the mode pad first, then ask which mode you're in."
+        way: |
+                  mode = "key" if mode == "play" else "play"
+    stretch:
+      - "Add a second feature from this page, and draw how the two sets of modes fit together."
+    teacher: |
+      For features not on the list. The example is the Modes lesson's key-choosing mode, shown only as a reminder of the shape (mode pad first, then which mode). Judge the feature by the player's need and the state diagram, not by size.
