@@ -1,6 +1,6 @@
 // Sequencer: a grid of notes and beats, after MakeCode's music editor. Rows are the notes of a scale (lowest at the
 // bottom, each labelled with its name and note number), columns are beats; click a cell to put a note on that beat.
-// Optional drum rows. Play loops the grid at the tempo, with a playhead. For basic music theory: beats and tempo,
+// A piano under the grid marks the scale's keys and lights each note as it plays. Optional drum rows. Play loops the grid at the tempo, with a playhead. For basic music theory: beats and tempo,
 // how a scale sits in note numbers, melody (one note a beat) and chords (several notes on one beat).
 // First used by Code › The DOM and the browser console › Notes on a grid (14 Dec 2026).
 //   widget: sequencer
@@ -58,6 +58,15 @@
       '.sqbar2 select{font:inherit;padding:5px 6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}' +
       '.sqbar2 label{display:flex;align-items:center;gap:6px}' +
       '.sqnote{margin:2px 0 0;color:var(--muted);font:14px system-ui,sans-serif}' +
+      '.sqpiano{position:relative;display:flex;height:74px;margin-top:12px;min-width:min-content;user-select:none}' +
+      '.sqw{flex:1 0 26px;position:relative;border:1px solid var(--line);border-radius:0 0 5px 5px;background:#fff;cursor:pointer;padding:0;display:flex;align-items:flex-end;justify-content:center;font:600 10px/1.1 system-ui,sans-serif;color:#5d6675;padding-bottom:3px}' +
+      '.sqb{position:absolute;top:0;height:46px;border-radius:0 0 4px 4px;background:#2b2433;border:1px solid #2b2433;cursor:pointer;padding:0;z-index:1}' +
+      '.sqw.sqin{box-shadow:inset 0 -6px 0 var(--accent)}' +
+      '.sqb.sqin{box-shadow:inset 0 -9px 0 var(--accent)}' +
+      '.sqw.sqlit,.sqb.sqlit{background:var(--accent)}' +
+      '.sqw.sqlit{color:#fff}' +
+      '.sqw:focus-visible,.sqb:focus-visible{outline:3px solid var(--accent);outline-offset:1px}' +
+      '.sqkey{margin:4px 0 0;color:var(--muted);font:13px system-ui,sans-serif}' +
       '@media (prefers-color-scheme: dark){.sqbar2 button:not(.quiet){color:#14181f}}';
     document.head.appendChild(s);
   }
@@ -162,6 +171,9 @@
   function head(b) {
     if (!ui.cells) return;
     ui.cells.forEach(function (c) { c.classList.toggle('sqnow', Number(c.dataset.beat) === b); });
+    var on = [];
+    if (b >= 0) for (var r = 0; r < spec.nr; r++) if (st.cells[b + ':' + r]) on.push(rowNote(r));
+    light(on);
   }
 
   function draw() {
@@ -187,7 +199,7 @@
         var map = drum ? st.drums : st.cells, k = c.dataset.key;
         if (map[k]) delete map[k]; else {
           map[k] = true;
-          var a = wake(); if (a && !st.playing) { if (drum) playDrum(k.split(':')[1], a.ctx.currentTime); else playNote(rowNote(Number(k.split(':')[1])), a.ctx.currentTime, 0.3); }
+          var a = wake(); if (a && !st.playing) { if (drum) playDrum(k.split(':')[1], a.ctx.currentTime); else { var pn = rowNote(Number(k.split(':')[1])); playNote(pn, a.ctx.currentTime, 0.3); light([pn]); setTimeout(function () { if (!st.playing) light([]); }, 300); } }
         }
         B.moved = true; paintCells(); report();
       });
@@ -204,11 +216,46 @@
         for (var b2 = 0; b2 < spec.nb; b2++) grid.appendChild(cell(b2 + ':' + k, DRUM_LABEL[k], true, b2));
       });
     }
-    wrap.appendChild(grid); el.appendChild(wrap);
+    ui.piano = document.createElement('div'); ui.piano.className = 'sqpiano'; ui.piano.setAttribute('role', 'group');
+    ui.pianoNote = document.createElement('p'); ui.pianoNote.className = 'sqkey';
+    wrap.append(grid, ui.piano, ui.pianoNote); el.appendChild(wrap);
     ui.grid = grid;
     labels(); paintCells();
   }
+  // The piano under the grid: every key from the bottom row's note to the top row's, black keys included, so the keys a
+  // scale skips can be seen. Keys in the scale have an orange edge; a key lights while it plays. Clicking a key plays it.
+  function piano() {
+    var lo = rowNote(0), hi = rowNote(spec.nr - 1), inScale = {};
+    for (var r = 0; r < spec.nr; r++) inScale[rowNote(r)] = true;
+    if (NAMES[lo % 12].length > 1) lo--;                // start and end on white keys
+    if (NAMES[hi % 12].length > 1) hi++;
+    var whites = [], blacks = [];
+    for (var n = lo; n <= hi; n++) (NAMES[n % 12].length > 1 ? blacks : whites).push(n);
+    ui.piano.replaceChildren(); ui.keys = {};
+    ui.piano.setAttribute('aria-label', 'Piano keys ' + noteName(lo) + ' to ' + noteName(hi) + '; the keys in the scale are marked');
+    var w = 100 / whites.length;
+    function key(n, black) {
+      var k = document.createElement('button'); k.type = 'button'; k.className = (black ? 'sqb' : 'sqw') + (inScale[n] ? ' sqin' : '');
+      k.setAttribute('aria-label', noteName(n) + ', note ' + n + (inScale[n] ? ', in the scale' : ', not in the scale'));
+      if (!black && n % 12 === 0) k.textContent = noteName(n) + ' ' + n;
+      k.addEventListener('click', function () { var a = wake(); if (a) playNote(n, a.ctx.currentTime, 0.3); light([n]); setTimeout(function () { light([]); }, 300); });
+      ui.keys[n] = k; return k;
+    }
+    whites.forEach(function (n) { ui.piano.appendChild(key(n, false)); });
+    blacks.forEach(function (n) {
+      var before = whites.filter(function (x) { return x < n; }).length;   // white keys to its left
+      var k = key(n, true); k.style.left = 'calc(' + (before * w) + '% - ' + (w * 0.3) + '%)'; k.style.width = (w * 0.6) + '%';
+      ui.piano.appendChild(k);
+    });
+    var skipped = 0; for (var m = rowNote(0); m <= rowNote(spec.nr - 1); m++) if (!inScale[m]) skipped++;
+    ui.pianoNote.textContent = 'The ' + NAMES[st.root % 12] + ' ' + st.scale + ' scale uses the marked keys. Every key is one note number (a semitone), black keys too' + (skipped ? '; this scale skips ' + skipped + ' of them.' : '.');
+  }
+  function light(notes) {
+    if (!ui.keys) return;
+    Object.keys(ui.keys).forEach(function (n) { ui.keys[n].classList.toggle('sqlit', notes.indexOf(Number(n)) >= 0); });
+  }
   function labels() {
+    piano();
     ui.grid.querySelectorAll('.sqlab[data-row]').forEach(function (l) {
       var n = rowNote(Number(l.dataset.row)); l.innerHTML = '<b>' + noteName(n) + '</b>' + n;
     });

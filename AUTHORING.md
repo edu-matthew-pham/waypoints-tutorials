@@ -1482,7 +1482,9 @@ Vary, Practise, Make).
   - `widget: sequencer` (a grid of notes and beats, after MakeCode's music editor, 14 Dec 2026; first for Code › The DOM
     and the browser console › Notes on a grid): rows are a scale's notes (name and number beside each, lowest at the
     bottom), columns are beats (every 4th marked as a bar); click a cell to put a note on that beat (it sounds when
-    clicked), Play loops the grid at the tempo with a playhead, scheduled on the audio clock. `beats:` 4–16, `tempo:`
+    clicked), Play loops the grid at the tempo with a playhead, scheduled on the audio clock. A piano under the grid
+    covers the rows' range, black keys included: keys in the scale have an orange edge, keys light as they play, and a
+    line says how many keys the scale skips. `beats:` 4–16, `tempo:`
     40–200, `scale: major | minor | pentatonic`, `root:` (default 60), `rows:` (default 8), `drums: on` (kick, snare,
     hi-hat rows), `tools: tempo scale key | none` (key: a menu of the 12 starting notes, a key change), `notes: 0:0 1:2` (beat:row from 0), `beatsdrum: 0:kick`, `lock: on`.
     Values: `tempo_bpm`, `n_beats`, `n_notes`, `n_drums`, `n_kick`, `n_snare`, `n_hat`, `melody_beats`, `max_chord`,

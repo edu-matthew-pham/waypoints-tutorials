@@ -14,7 +14,7 @@ Music is **notes over time**. On this grid:
 - one note a beat makes a **melody**; several notes on one beat make a **chord**;
 - the **key** is the note the scale starts on; changing key moves every note by the same amount.
 
-Click a cell to put a note on it, then **Play**.
+Click a cell to put a note on it, then **Play**. The piano under the grid shows which keys the scale uses: every key is one note number, black keys too.
 
 ## Predict
 
