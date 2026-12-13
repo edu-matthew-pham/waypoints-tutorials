@@ -499,7 +499,17 @@ Matthew's brief (24 Nov): a new course for App Builder (`edu-matthew-pham/waypoi
 - **Inputs named for what they hold** (27 Nov 2026): the practice tracker's text input is *MinutesInput* and the values journal's *NoteInput* (renamed in the step, checked as `object MinutesInput (text input)`), carried through Record your practice, Draw how you showed it, Tidy up the journal and Data apps' A journal with drawings. App Builder 1.9's Samples use the same names.
 - **A chores checklist rebuilt** (28 Nov 2026, App Builder 1.11.0, vendored at ee37e85): the jobs are Toggles with the Tick box look (1.10; Build 1 only sets Look), and the if/Else move is taught on a 🌙 Dark / ☀️ Light *ModeButton* with a true/false variable *Dark* and the 1.11 colour actions (Set screen background, Set Title colour): Build 2 goes dark and stays dark, Build 3 two flat events cancel, Build 4 a sub-event (Variable Dark = false), Build 5 an Else; then a line saying a tick box is the built-in version. Toggles can't be coloured, so the jobs sit on a light *Card* (a Box) that stays light in dark mode. Make it yours counts Done with *BedJob is switched* > *BedJob is on* / Else. "Show it's done: photos" now sets ForChore in *BedJob is switched* > *BedJob is on* and hides the photo in its Else. Projects from `make-chores.py` and `make-chores-photo.py` (session scripts, not in the repo; the app.json regions are the source). Clips recorded locally without problems. Not yet tried with a class.
 
-## App Builder event text guide (13 Dec 2026, Matthew asked for it; drafted on branch event-text-guide, not published)
+## App Builder event text guide (13 Dec 2026, Matthew asked for it; moved into App Builder 14 Dec 2026)
+
+**Moved (14 Dec 2026, Matthew: "like robotsim, on its own").** The guide is now built and published with App Builder
+itself: https://tools.learningwaypoints.com/app-builder/guide/ (waypoints-tools `app-builder/guide-src/` and `guide/`,
+App Builder 2.3.0; README › The guide), linked from App Builder's Events tab. This site keeps only links: both App
+Builder courses' Reference pages (new tab), the search entry, and `/code/apps/event-text/`, now a page that forwards
+there (keeping a `#block`). Removed here: `tools/event-text-guide.mjs`, `data/appbuilder-guide.yml`,
+`data/appbuilder-blocks.json`, `data/appbuilder-guide/`. Dropped: teacher view's "First used in" lesson per block (App
+Builder doesn't know the lessons; issue log 20 tracks the 34 blocks no lesson uses). The history below describes the
+draft as built here.
+
 
 `/code/apps/event-text/` "Blocks and event text": every App Builder block two ways, the block as the editor draws it
 (its English wording, values in code type, amber conditions with ⚡ for triggers, blue actions) and its event text (the
