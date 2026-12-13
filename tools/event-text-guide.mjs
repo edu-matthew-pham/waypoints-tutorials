@@ -40,9 +40,9 @@ const icon = (id) => (ICON_PATHS[id] ? `<svg class="wpt-et-ic" viewBox="0 0 24 2
 const textOf = (b, w = {}) => [b.label, b.template, b.help, w.what, w.watch, ...b.examples.flatMap((x) => [x.text, x.english.map((p) => p.text).join('')])].join(' ').toLowerCase();
 
 function blockRow(b, w = {}, first) {
-  const draw = (x) => (x.nest === 'sub' ? `<div class="wpt-et-elsepair"><span class="wpt-et-nest" aria-hidden="true">↳</span>${blockHtml(b.kind, false, x.english)}</div>`
+  const draw = (x) => (x.nest === 'sub' ? `<div class="wpt-et-subdraw">${blockHtml(b.kind, false, x.english)}</div>`
     : x.nest === 'always' ? '<div class="wpt-blk wpt-blk-else wpt-et-always">(always)</div>'
-    : x.else ? `<div class="wpt-et-elsepair"><div class="wpt-blk wpt-blk-else">Else</div>${x.english.length ? blockHtml(b.kind, false, x.english) : ''}</div>` : blockHtml(b.kind, b.trigger, x.english));
+    : x.else ? `<div class="wpt-et-elsepair wpt-et-elsebar"><div class="wpt-blk wpt-blk-else">Else</div>${x.english.length ? blockHtml(b.kind, false, x.english) : ''}</div>` : blockHtml(b.kind, b.trigger, x.english));
   const rows = b.examples.map((x) => `<div class="wpt-et-pair"><div class="wpt-et-b">${draw(x)}</div><div class="wpt-et-t"><code>${esc(x.text)}</code></div>` +
     (x.open ? `<a class="wpt-et-try" href="${TRY_BASE}#open=${esc(x.open)}" target="_blank" rel="noopener" aria-label="Try it: ${esc(x.text)}">Try it ›</a>` : '<span></span>') + `</div>`).join('');
   const kindWord = b.examples[0]?.nest ? 'Event' : b.examples[0]?.else ? 'Else' : b.trigger ? '⚡ Trigger' : b.kind === 'cond' ? (['repeat', 'forEach', 'forEachRow'].includes(b.type) ? 'Loop' : 'Check') : 'Action';
@@ -59,7 +59,7 @@ const EXAMPLE_BLOCKS = [
   ['', [blockHtml('cond', true, [{ text: 'AddBtn', value: 'target' }, { text: ' is clicked' }])], [blockHtml('act', false, [{ text: 'Add ' }, { text: '10', value: 'value' }, { text: ' to variable ' }, { text: 'minutes', value: 'var' }])]],
   ['wpt-sub', [blockHtml('cond', false, [{ text: 'Variable ' }, { text: 'minutes', value: 'var' }, { text: ' ' }, { text: '≥', value: 'op' }, { text: ' ' }, { text: 'goal', value: 'value' }])],
     [blockHtml('act', false, [{ text: 'Set ' }, { text: 'Msg', value: 'target' }, { text: ' text to ' }, { text: '"Goal reached!"', value: 'value' }]), blockHtml('act', false, [{ text: 'Show', value: 'visible' }, { text: ' ' }, { text: 'Star', value: 'target' }])]],
-  ['wpt-sub', ['<div class="wpt-blk wpt-blk-else">Else</div>'], [blockHtml('act', false, [{ text: 'Set ' }, { text: 'Msg', value: 'target' }, { text: ' text to ' }, { text: '"{goal - minutes} minutes to go"', value: 'value' }])]],
+  ['wpt-sub wpt-else', ['<div class="wpt-blk wpt-blk-else">Else</div>'], [blockHtml('act', false, [{ text: 'Set ' }, { text: 'Msg', value: 'target' }, { text: ' text to ' }, { text: '"{goal - minutes} minutes to go"', value: 'value' }])]],
 ];
 const EXAMPLE_TEXT = `## AddBtn clicked
 - minutes += 10
@@ -84,14 +84,14 @@ const RULES = [
 export const EVENT_TEXT_GUIDE_CSS = `.wpt-et-rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:14px 0 22px;padding:0;list-style:none}
 .wpt-et-rules li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.wpt-et-rules b{display:block;margin-bottom:3px}
 .wpt-et-ex{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start;margin:10px 0 26px}
-.wpt-et-sheet{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}.wpt-et-ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px;padding:6px 0;border-top:1px dashed var(--line)}.wpt-et-ev:first-child{border-top:0}.wpt-et-ev.wpt-sub{margin-left:22px}.wpt-et-ev>div{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.wpt-et-sheet{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}.wpt-et-ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px;padding:6px 0;border-top:1px dashed var(--line)}.wpt-et-ev:first-child{border-top:0}.wpt-et-ev.wpt-sub{margin-left:28px;padding-left:12px;border-left:2px solid var(--line)}.wpt-et-ev.wpt-else{box-shadow:inset 3px 0 #7c3aed}.wpt-et-ev>div{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .wpt-et-md{margin:0;background:var(--code);color:var(--codeink);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 .wpt-blk{display:inline-block;font-size:14px;line-height:1.45;padding:4px 10px;border-radius:6px;border-left:3px solid;max-width:100%;overflow-wrap:anywhere}
 .wpt-blk code,.wpt-et-t code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:600}
 .wpt-blk code{background:rgba(255,255,255,.7);border-radius:4px;padding:0 4px;color:#1d2430}
 .wpt-blk-cond{background:#f4f6fa;border-color:#c3cad8;color:#1d2430}.wpt-blk-cond.wpt-trig{background:#fff3d6;border-color:#e0a100}
 .wpt-blk-act{background:#e8f0fe;border-color:#2f6fdd;color:#1d2430}.wpt-blk-act .wpt-arrow{color:#2f6fdd;font-weight:700}
-.wpt-blk-else{background:#f4f6fa;border-color:#c3cad8;color:#1d2430;font-weight:600}
+.wpt-blk-else{background:#f1eafe;border:0;color:#7c3aed;font-weight:700;font-size:12px;padding:2px 10px;border-radius:99px;align-self:center}
 .wpt-et-item.ref-item{display:block;padding:12px 0;border-top:1px solid var(--line)}.wpt-et-item.ref-item[hidden]{display:none}
 .wpt-et-sub{font-size:1rem;margin:18px 0 0;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .wpt-et-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 5.5em;gap:16px;align-items:center;margin:4px 0}
@@ -117,7 +117,7 @@ export const EVENT_TEXT_GUIDE_CSS = `.wpt-et-rules{display:grid;grid-template-co
 .wpt-et-small{font-size:13px;padding:8px 12px}
 .ref-item p.wpt-et-what{margin:0 0 6px;color:var(--ink);font-size:16px}
 .ref-item p.wpt-et-watch{margin:6px 0 0;color:var(--ink);background:color-mix(in srgb,#e0a100 14%,transparent);border-radius:6px;padding:4px 10px}.ref-item .wpt-et-watch b{display:inline;margin:0}
-.wpt-et-meta a{color:var(--accent)}.wpt-et-nest{font-weight:700;color:var(--muted);font-size:18px}.wpt-et-always{font-weight:400;font-style:italic;color:#5b6474}.wpt-et-elsepair{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.wpt-et-more{margin-top:4px;font-size:.9em;color:var(--muted)}.wpt-et-more summary{cursor:pointer}.wpt-et-more p{margin:4px 0 0}
+.wpt-et-meta a{color:var(--accent)}.wpt-et-subdraw{margin-left:20px;padding-left:12px;border-left:2px solid var(--line)}.wpt-et-elsebar{padding-left:10px;box-shadow:inset 3px 0 #7c3aed}.wpt-blk-else.wpt-et-always{background:#f4f6fa;color:#5b6474;font-weight:400;font-style:italic;font-size:14px;padding:4px 10px;border-radius:6px}.wpt-et-elsepair{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.wpt-et-more{margin-top:4px;font-size:.9em;color:var(--muted)}.wpt-et-more summary{cursor:pointer}.wpt-et-more p{margin:4px 0 0}
 .wpt-et-list{list-style:none;padding:0;margin:10px 0 18px;display:flex;flex-direction:column;gap:10px}.wpt-et-list li b{margin-right:4px}.wpt-et-list li{padding-left:12px;border-left:3px solid var(--accent)}
 #wpt-et-list.wpt-et-searching .wpt-et-intro{display:none}
 @media(max-width:900px){.wpt-et-wrap{grid-template-columns:1fr}.wpt-et-nav{display:none}.wpt-et-jump{display:block;position:sticky;top:calc(var(--nav,56px) + 6px);z-index:5;width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:0 0 12px}}
