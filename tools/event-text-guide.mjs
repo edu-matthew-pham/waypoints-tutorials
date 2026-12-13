@@ -113,7 +113,11 @@ export const EVENT_TEXT_GUIDE_CSS = `.wpt-et-rules{display:grid;grid-template-co
 .wpt-et-intro{margin:0 0 12px}.wpt-et-intro>p{margin:0 0 12px}
 .wpt-et-app{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:18px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
 .wpt-et-app figure{margin:0}.wpt-et-app img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}.wpt-et-app figcaption{font-size:13px;color:var(--muted);margin-top:6px}
-.wpt-et-app pre{margin:0 0 10px}.wpt-et-app .wpt-et-try{display:inline-block}
+.wpt-et-app pre{margin:0 0 10px}.wpt-et-app .wpt-et-sheet{margin:0 0 10px;padding:8px}
+.wpt-et-tabs{display:inline-flex;gap:4px;margin:0 0 8px;font-size:13px}.wpt-et-tabs button{font:inherit;padding:3px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.wpt-et-tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.wpt-et-exv[data-v=b] .wpt-et-vt,.wpt-et-exv[data-v=t] .wpt-et-vb{display:none}
+.wpt-et-kids{margin-left:28px;padding-left:12px;border-left:2px solid var(--line)}
+.wpt-et-fn{font-size:13px;color:var(--muted);margin:10px 0 2px;padding-top:8px;border-top:1px dashed var(--line)}.wpt-et-fn b{color:var(--ink)}.wpt-et-app .wpt-et-try{display:inline-block}
 .wpt-et-small{font-size:13px;padding:8px 12px}
 .ref-item p.wpt-et-what{margin:0 0 6px;color:var(--ink);font-size:16px}
 .ref-item p.wpt-et-watch{margin:6px 0 0;color:var(--ink);background:color-mix(in srgb,#e0a100 14%,transparent);border-radius:6px;padding:4px 10px}.ref-item .wpt-et-watch b{display:inline;margin:0}
@@ -121,23 +125,40 @@ export const EVENT_TEXT_GUIDE_CSS = `.wpt-et-rules{display:grid;grid-template-co
 .wpt-et-list{list-style:none;padding:0;margin:10px 0 18px;display:flex;flex-direction:column;gap:10px}.wpt-et-list li b{margin-right:4px}.wpt-et-list li{padding-left:12px;border-left:3px solid var(--accent)}
 #wpt-et-list.wpt-et-searching .wpt-et-intro{display:none}
 @media(max-width:900px){.wpt-et-wrap{grid-template-columns:1fr}.wpt-et-nav{display:none}.wpt-et-jump{display:block;position:sticky;top:var(--nav,56px);z-index:5;width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:0 0 12px;box-shadow:0 -8px 0 8px var(--bg,#faf8f5)}}
-@media(max-width:700px){.wpt-et-ev>div+div{padding-left:18px}.wpt-et-ev .wpt-blk-else{align-self:flex-start}.wpt-et-app{grid-template-columns:1fr}.wpt-et-app figure{max-width:280px}.wpt-et-intro,.wpt-et-ex,.wpt-et-pair,.wpt-et-ev{grid-template-columns:1fr}.wpt-et-try{justify-self:start}.wpt-et-head{display:none}.wpt-et-pair{gap:4px;margin:8px 0}}`;
+.wpt-et-ev .wpt-blk-else{align-self:flex-start}
+@media(max-width:700px){.wpt-et-ev>div+div{padding-left:18px}.wpt-et-app{grid-template-columns:1fr}.wpt-et-app figure{max-width:280px}.wpt-et-intro,.wpt-et-ex,.wpt-et-pair,.wpt-et-ev{grid-template-columns:1fr}.wpt-et-try{justify-self:start}.wpt-et-head{display:none}.wpt-et-pair{gap:4px;margin:8px 0}}`;
 
 const SCRIPT = `<script>(function(){
 var q=document.getElementById('ref-search'),none=document.getElementById('ref-none'),root=document.getElementById('wpt-et-list');
 q.addEventListener('input',function(){var w=q.value.toLowerCase().split(/\\s+/).filter(Boolean),n=0;root.querySelectorAll('.ref-section').forEach(function(sec){var any=false;sec.querySelectorAll('.ref-item').forEach(function(it){var t=it.dataset.text,hit=w.every(function(x){return t.indexOf(x)>=0});it.hidden=!hit;if(hit){any=true;n++}});sec.hidden=!any});none.hidden=n>0;none.textContent=n?'':'Nothing matches "'+q.value.trim()+'".';root.classList.toggle('wpt-et-searching',w.length>0)});
 var j=document.querySelector('.wpt-et-jump');j.addEventListener('change',function(){if(j.value){location.hash=j.value;j.value=''}});
 var links=[].slice.call(document.querySelectorAll('.wpt-et-nav a'));if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('wpt-on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-30% 0px -60% 0px'});document.querySelectorAll('.wpt-et-top,.wpt-et-sec').forEach(function(x){io.observe(x)})}
-var bs=document.querySelectorAll('.wpt-et-view button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});root.classList.toggle('wpt-et-hide-t',b.dataset.v==='b');root.classList.toggle('wpt-et-hide-b',b.dataset.v==='t')})});
+function exv(box,v){box.dataset.v=v;box.querySelectorAll('.wpt-et-tabs button').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.v===v))})}
+document.querySelectorAll('.wpt-et-exv').forEach(function(box){box.querySelectorAll('.wpt-et-tabs button').forEach(function(x){x.addEventListener('click',function(){exv(box,x.dataset.v)})})});
+var bs=document.querySelectorAll('.wpt-et-view button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});document.querySelectorAll('.wpt-et-exv').forEach(function(box){exv(box,b.dataset.v==='t'?'t':'b')});root.classList.toggle('wpt-et-hide-t',b.dataset.v==='b');root.classList.toggle('wpt-et-hide-b',b.dataset.v==='t')})});
 root.addEventListener('click',function(e){var c=e.target.closest('.wpt-et-hide-b .wpt-et-b,.wpt-et-hide-t .wpt-et-t');if(c){c.style.visibility='visible';c.style.background='none';[].forEach.call(c.children,function(k){k.style.visibility='visible'})}});
 })();</script>`;
 
 // A section's example: a real small app (App Builder's src/core/guide-apps.js), as a picture taken after its button
-// was pressed, beside its event text, with Try it. Pictures sit beside the page (build-site copies them).
+// was pressed, beside its events, which a Blocks | Text switch shows as blocks (first: what students build with) or as
+// event text; the page's Show switch flips them all. Then Try this app. Pictures sit beside the page (build-site
+// copies them). Blocks are drawn as the editor draws them: sub-events stepped in with a joining line, Else in purple.
+function sheetHtml(events, inFunction = false) {
+  return events.map((e) => {
+    const conds = e.conds.map((c) => blockHtml('cond', c.trigger, c.english)).join('');
+    const left = (e.else ? '<div class="wpt-blk wpt-blk-else">Else</div>' : '') + conds +
+      (!e.else && !e.conds.length && !inFunction ? '<div class="wpt-blk wpt-blk-else wpt-et-always">(always)</div>' : '');
+    const row = `<div class="wpt-et-ev${e.else ? ' wpt-else' : ''}"><div>${left}</div><div>${e.acts.map((a) => blockHtml('act', false, a)).join('')}</div></div>`;
+    return row + (e.children ? `<div class="wpt-et-kids">${sheetHtml(e.children)}</div>` : '');
+  }).join('');
+}
 function exampleHtml(a) {
   if (!a) return '';
+  const fns = (a.blocks?.functions || []).map((f) => `<div class="wpt-et-fn">Function <b>${esc(f.name)}</b>(${esc(f.params.join(', '))})</div>${sheetHtml(f.events, true)}`).join('');
+  const blocks = a.blocks ? `<div class="wpt-et-sheet wpt-et-v wpt-et-vb">${sheetHtml(a.blocks.events)}${fns}</div>` : '';
   return `<div class="wpt-et-app"><figure><img src="${esc(a.picture)}" alt="The app ${esc(a.after.toLowerCase())}" loading="lazy"><figcaption>${esc(a.after)}</figcaption></figure>` +
-    `<div><pre class="wpt-et-md wpt-et-small" aria-label="Its events, as event text">${esc(a.text)}</pre>` +
+    `<div class="wpt-et-exv" data-v="b"><div class="wpt-et-tabs" role="group" aria-label="Show this app as"><button type="button" data-v="b" aria-pressed="true">Blocks</button><button type="button" data-v="t" aria-pressed="false">Text</button></div>` +
+    blocks + `<pre class="wpt-et-md wpt-et-small wpt-et-v wpt-et-vt" aria-label="Its events, as event text">${esc(a.text)}</pre>` +
     `<a class="wpt-et-try" href="${TRY_BASE}#open=${esc(a.open)}" target="_blank" rel="noopener">Try this app ›</a></div></div>`;
 }
 
