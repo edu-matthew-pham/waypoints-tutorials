@@ -751,5 +751,6 @@
   "overlap-fires-once": {"home": "code/construct-start/how-the-sheet-runs", "text": "\"Is overlapping\" is thought to fire once when two objects touch, like a trigger; it is true on every tick they still touch, so its actions run again and again."},
   "instance-var-shared": {"home": "code/construct-start/variables-and-sub-events", "text": "An instance variable is thought to be one value shared by every copy of an object; each instance keeps its own value, so hurting one goblin leaves the others' health as it was."},
   "sub-event-independent": {"home": "code/construct-start/variables-and-sub-events", "text": "A Construct sub-event is thought to run on its own, checking every instance; it runs only when its parent event is true, and only for the instances the parent picked."},
-  "wait-pauses-all": {"home": "code/construct-games/dodge-and-catch", "text": "In Construct, Wait is thought to pause the whole game; it delays only the actions after it in that event, while the rest of the sheet keeps running every tick."}
+  "wait-pauses-all": {"home": "code/construct-games/dodge-and-catch", "text": "In Construct, Wait is thought to pause the whole game; it delays only the actions after it in that event, while the rest of the sheet keeps running every tick."},
+  "ramp-without-limit": {"home": "code/construct-games/endless-runner", "text": "A value that a game changes over time (speed, time between enemies) is thought to stay sensible by itself; without a cap or floor (min, max) it keeps going until the game breaks or becomes impossible."}
 }

@@ -110,4 +110,4 @@ hint:
   - "Several enemies? Put the bars in the enemy's container and use For each Enemy as the condition that sets them."
 ```
 
-Have a go first: you've got a working reference version. Bring it into your game: the objects, the instance variables, the events. Check it with more than one enemy if your game has more than one.
+Have a go first: you've got a working reference version. Bring it into your game: the objects, the instance variables, the events. Check it with more than one enemy if your game has more than one. If your reference version doesn't work, download a finished one to compare: [health-bars-reference.c3p](health-bars-reference.c3p).

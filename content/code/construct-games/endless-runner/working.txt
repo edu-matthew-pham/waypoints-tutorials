@@ -1,0 +1,9 @@
+# Nib's event sheet for the "find the mistake" task. Plain text: students click the wrong line, nothing runs.
+
+# region: nib
+Nib wants the game to get harder as it goes.
+Event: System: every 5 seconds → System: set SpawnEvery to SpawnEvery - 0.2
+Event: System: every 5 seconds → System: set Speed to min(700, Speed + 25)
+Event: System: every SpawnEvery seconds → System: create Block at the right, on the ground
+Nib plays: fine for a minute, then blocks pour out on top of each other.
+# endregion

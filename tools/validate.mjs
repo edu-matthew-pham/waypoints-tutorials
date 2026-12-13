@@ -84,6 +84,13 @@ import { diagramItems, diagramWarnings } from './diagram-core.mjs';
   }
   if (n && !w) console.log(`✓ diagrams: ${n}, each within the size limits`);
 }
+// Downloads beside a lesson (Construct .c3p starters): a link to one that isn't in the lesson folder yet is a warning,
+// since the starter is made by hand in the real editor and the page would link a missing file.
+import { existsSync as pexists } from 'node:fs';
+for (const l of lessons) {
+  const src = (() => { try { return readFileSync(pjoin(l.dir, 'lesson.md'), 'utf8'); } catch { return ''; } })();
+  for (const [, f] of src.matchAll(/\]\(([\w.-]+\.c3p)\)/g)) if (!pexists(pjoin(l.dir, f))) console.warn(`⚠ ${l.slug}: links ${f}, which isn't in the lesson folder yet (make it in Construct and add it)`);
+}
 // Teacher notes: a lesson in a course with units should have teacher.yml, and every code-checked task a solution.
 import { workItems } from './lesson-core.mjs';
 for (const l of lessons) {

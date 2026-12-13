@@ -164,4 +164,4 @@ check: { type: reflect, text: "I made at least one change of my own, counted my 
 
 Change something about the game and say what it changes for the player: faster falling, a rarer bad faller, a bonus faller worth 3 points (a third Kind and a third frame), or your own drawings instead of shapes. Count your events: you should be at 9, so you have room.
 
-Keep your project file. **Part 2** puts this game inside a story, and your teacher has a starter file of the finished part 1 if yours is broken or you built a different quick game.
+Keep your project file. **Part 2** puts this game inside a story. If yours is broken, or you built a different quick game, start part 2 from the finished part 1: [dodge-and-catch-part-1.c3p](dodge-and-catch-part-1.c3p).

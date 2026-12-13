@@ -234,7 +234,8 @@ function buildLesson(lesson, parentTitle, course) {
   mkdirSync(dir, { recursive: true });
   // A lesson's own pictures (screenshots, photos) sit beside lesson.md and are linked by name: ![alt](event-sheet.png).
   // Not in source.json (text only), so Create's copy of the lesson shows the alt text instead.
-  for (const name of readdirSync(lesson.dir)) if (/\.(png|jpe?g|webp|gif|svg|mp4|webm)$/i.test(name)) copyFileSync(join(lesson.dir, name), join(dir, name));
+  // Construct starter projects (.c3p) are copied the same way and linked as downloads: [file](dodge-and-catch-part-1.c3p).
+  for (const name of readdirSync(lesson.dir)) if (/\.(png|jpe?g|webp|gif|svg|mp4|webm|c3p)$/i.test(name)) copyFileSync(join(lesson.dir, name), join(dir, name));
   // Pico simulator starting programs: each region of the lesson's pico.py becomes <lesson>/pico/<region>.py, which the
   // midi board's "Run your code here" (sim:, simcode:) loads into the simulator (playground-picosim/README.md).
   if (existsSync(join(lesson.dir, 'pico.py'))) {

@@ -1,0 +1,54 @@
+summary: "Students build an endless runner from scratch with plain shapes: a Player with the Platform behaviour (default controls off) standing on a Solid ground, a jump on a trigger (On Space pressed → simulate Jump), blocks created on a timer at the right edge and slid left with Bullet, a score that rises while a Playing flag is 1, a crash, a HUD layer, game over and restart, then a difficulty curve: Speed and SpawnEvery changed every 5 seconds, kept within a cap and a floor with min() and max(). Three checks: Is down vs On pressed for the jump, which blocks a speed change affects (picking on create), and Nib's curve with no floor. Ends with the finished part 1, which becomes the starter file for part 2 (the platformer adventure)."
+time: 100
+timing: "Two lessons. Lesson 1: Build 1 15 min · Predict 5 min · Build 2 20 min · Build 3 (start) 10 min. Lesson 2: Build 3 (finish) 10 min · Build 4 10 min · Investigate 8 min · Modify 10 min · Make 12 min."
+goals:
+  - I can make a character jump with the Platform behaviour and a trigger event.
+  - I can make objects appear on a timer and set up each new one as it's created.
+  - I can make a game get harder over time, and keep it possible with a cap and a floor.
+struggle: "The first build from scratch for students who didn't do Dodge and catch: menus have to be found without the guide's screenshots, so the 'why' lines are the support. The idea students get wrong is that changing Speed changes blocks already moving; Investigate settles it. Tuning the curve is the design half: students tend to make it either flat or impossible."
+before: |
+  **Not yet checked in the real editor (13 Dec 2026).** Build the whole game from this page before class and check every step, especially:
+  - the layout-size step (making the layout the window size);
+  - the Platform behaviour's **Default controls** property and the **Simulate control** action's name;
+  - the predict: does holding Space with **Is down** really jump again on each landing (the page says yes; if the Platform behaviour needs the jump released first, change the predict and its answer);
+  - that `Ground.BBoxTop - 16` puts a 32 px block on the ground (origin in the centre) and that a block created at `LayoutWidth - 20` survives Destroy Outside Layout;
+  - that an off-layout Block is destroyed at start and creating still works;
+  - that Space both restarts the game and doesn't break anything when the Player is destroyed;
+  - the event and layer count (expected 8 events, 2 layers).
+
+  Then save it as **endless-runner-part-1.c3p** in this lesson's folder (plain shapes only, no asset-pack art): the page links it as the starter for part 2 and for students whose game is broken. Take two screenshots for this page: the running game, and the finished event sheet.
+
+  Free edition: fits as a guest (8 events of 25, 2 layers of 2, no families, no effects). Assumes the Construct start (lessons 1–4). Dodge and catch isn't needed: Build 2 teaches "creating an object picks it" again. The game is our own; Scirra's platformer tutorial isn't used or linked.
+running:
+  - "Predict: take a show of hands on 'jumps once'. Trying Nib's change settles it."
+  - "Build 2: ask why the speed is set in the create event and not in an every-tick event."
+  - "Build 3: ask what each of the two conditions in the score event does on its own."
+  - "Modify: ask students to say their prediction out loud before they change Jump strength or Gravity."
+  - "Make: ask each student to say what their change does for the player, not just what they changed."
+stuck:
+  - see: "The runner falls through the ground."
+    ask: "What tells the Platform behaviour that the ground is something to stand on?"
+    fix: "Give the Ground the Solid behaviour."
+  - see: "The runner still walks with the arrow keys, or jumps on the up arrow."
+    ask: "Which property lets the Platform behaviour read the keyboard by itself?"
+    fix: "Set Default controls to No on the Player's Platform behaviour."
+  - see: "Blocks go right, or float in the air."
+    ask: "Which way do blocks face when they're created, and where is Y?"
+    fix: "Set the angle to 180 in the create event, and check Y is Ground.BBoxTop - 16 for a 32 px block."
+  - see: "No blocks ever appear."
+    ask: "Where does each new block start, and what does Destroy Outside Layout do to it?"
+    fix: "Create at X LayoutWidth - 20, inside the layout, not past its right edge."
+  - see: "The new game starts with Game over, or the old score."
+    ask: "What does Restart layout put back, and what doesn't it?"
+    fix: "Add System: reset global variables before restart layout."
+stretch: "Add a second kind of block, high up, that the runner must stay under (or duck under with a second key). Use one Block object with a Kind instance variable, as in Dodge and catch. How many events did it cost?"
+support: "Print the finished event table for students who need it, and have them build one row at a time, ticking it off. For the curve, give them the numbers to try and ask only which version felt fairer."
+leads: |
+  Part 2 (planned): a platformer adventure with tilemaps, solid tiles, a player hitbox, animations and levels as chapters. Other quick games: Dodge and catch, Top-down shooter, Rhythm game. Then Your own game.
+exit:
+  q: "Your runner game gets impossible after two minutes. What would you check, and how would you fix it?"
+  a: "Check the variables the curve changes (how often blocks come and how fast). Something has no limit. Add a floor with max() (for example, max(0.7, SpawnEvery - 0.1)) or a cap with min()."
+explain: |
+  **The Platform behaviour** does running, jumping and falling; **Solid** objects are what it stands on. With default controls off, an event decides when to jump. **On Space pressed** is a trigger: once, when the key goes down. **Space is down** is true on every tick the key is held.
+
+  **Creating an object picks it**, so a block's speed is set once, when it's made; changing Speed later only affects blocks made after that. A **difficulty curve** changes variables over time; **min()** caps a value and **max()** keeps it above a floor, so the game stays possible.

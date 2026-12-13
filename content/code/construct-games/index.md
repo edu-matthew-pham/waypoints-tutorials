@@ -10,7 +10,6 @@ units:
     title: Quick games (do at least one)
     summary: "One screen, one mechanic, a game you can finish in a lesson or two. Each ends with a starter file."
     planned:
-      - { title: "Endless runner, part 1", summary: "Jump over obstacles that come faster and faster: the Platform behaviour and a difficulty curve." }
       - { title: "Top-down shooter, part 1", summary: "Grow Spell Caster into a shooter with feedback and juice." }
       - { title: "Rhythm game, part 1", summary: "Notes fall on the beat; hit them in time." }
   - id: longer
