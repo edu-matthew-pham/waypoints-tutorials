@@ -1,5 +1,5 @@
 ---
-order: 14
+order: 15
 unit: sound
 optional: true
 assumes: [js-event, js-query]

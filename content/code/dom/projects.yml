@@ -133,10 +133,11 @@ projects:
     example: synth.html
     uses: [js-event, create-element, input-value, local-storage]
     milestones:
-      - text: "The page plays notes from buttons and from the laptop keys."
+      - text: "Notes play from buttons and the laptop keys, laid out in a row on a page that says what the instrument is and who it's for."
         hints:
           - "Which laptop key plays which note? Keep the pairs in an array."
           - "A keydown event on the whole page tells you e.key, the key that was pressed. Find its note and play it."
+          - "A section with display: flex puts the keys in a row; gap spaces them. What would someone need to read before they play?"
         way: |
           document.addEventListener("keydown", function (e) {
             for (const [letter, note] of layout) {
@@ -155,10 +156,6 @@ projects:
         way: |
           presets[name] = { wave: wave.value, attack: attackBox.value, release: releaseBox.value };
           localStorage.setItem("presets", JSON.stringify(presets));
-      - text: "It looks like the instrument's page: a name, who it's for, and the keys laid out in a row."
-        hints:
-          - "What would someone need to read before they play?"
-          - "A section with display: flex puts the keys in a row; gap spaces them."
       - text: "A MIDI instrument plays it."
         hints:
           - "midi.js is already beside your page: load it with a script tag, and start it from a button with midi.connect."
@@ -171,6 +168,7 @@ projects:
       - "Hold a note while the key is down: start the release on keyup, or midi.onNoteOff."
       - "Pitch bend from the instrument's joystick (midi.onBend gives -1 to 1)."
       - "A chord button, or a key that changes the scale."
+      - "A step sequencer, like the Notes on a grid board: a grid of buttons stored as an array (beats × notes), played by a timer at a tempo the player chooses."
     teacher: |
       **Saved sounds** need Saving between visits (localStorage and JSON) first; on the fast web route it comes just before the sound lessons. This milestone is the project's data app: create (save), read (the list), update (save over a name) and delete. In the playground, "next visit" means pressing Run again; a downloaded page in a real browser keeps them for real.
 

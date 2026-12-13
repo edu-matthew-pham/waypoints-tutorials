@@ -1479,6 +1479,15 @@ Vary, Practise, Make).
     that sends the line happy; any number), `text: on` (a box to send any line). Values: `n_lines`, `n_sent`,
     `n_names`, and per value `in_`, `min_`, `max_`, `n_<name>`; per word sent `sent_<word>`. The connection is shared
     by all of a board's widgets (`B.serial` in `core.js`) and survives a task's new setup.
+  - `widget: sequencer` (a grid of notes and beats, after MakeCode's music editor, 14 Dec 2026; first for Code › The DOM
+    and the browser console › Notes on a grid): rows are a scale's notes (name and number beside each, lowest at the
+    bottom), columns are beats (every 4th marked as a bar); click a cell to put a note on that beat (it sounds when
+    clicked), Play loops the grid at the tempo with a playhead, scheduled on the audio clock. `beats:` 4–16, `tempo:`
+    40–200, `scale: major | minor | pentatonic`, `root:` (default 60), `rows:` (default 8), `drums: on` (kick, snare,
+    hi-hat rows), `tools: tempo scale key | none` (key: a menu of the 12 starting notes, a key change), `notes: 0:0 1:2` (beat:row from 0), `beatsdrum: 0:kick`, `lock: on`.
+    Values: `tempo_bpm`, `n_beats`, `n_notes`, `n_drums`, `n_kick`, `n_snare`, `n_hat`, `melody_beats`, `max_chord`,
+    `low_row`, `high_row`, `key_root`, `is_minor`, `is_pentatonic`, `n_plays`, `n_loops`, `secs_beat`. Styles live in the widget file, so
+    other board clips keep their hash.
   - `widget: midi` (a MIDI instrument on USB, first for Engineering › Build an instrument, 10 Dec 2026): **Connect an
     instrument** (Web MIDI: Chrome or Edge, not Safari; every input on the computer is heard, one plugged in later
     joins, and the connection survives a task's new setup), then a keyboard that lights the keys held (a dot on keys

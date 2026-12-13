@@ -47,6 +47,8 @@ for (const l of lessons) {
     const items = s.tasks.length ? s.tasks.map((t, i) => ({ t, i, k: t.config.check, id: t.id })) : [{ t: null, i: 0, k: s.config.check, id: s.id }];
     for (const { t, i, k, id } of items) {
       if (!k) continue;
+      // Board checks (a grid of notes in the DOM course's sound unit) are tested by experiments/sequencer-smoke.mjs.
+      if (k.type === 'board') continue;
       if (t) await sec.locator('.taskpills [role=tab]').nth(i).click();
       // By key, not position: a smaller: lead-in sits above the real check in the same step.
       const scope = sec.locator(`.check[data-key="${l.slug}/${id}"]`);

@@ -64,24 +64,26 @@ Skipped: style the links in the menu (Flexbox's Mix it up step uses `nav a`: say
 
 Also worth one lesson: [Pages for everyone](../code/site/site-everyone/) (labels, contrast, keyboard use), before the synth's controls go on.
 
-**4. Sound in the browser** (2 lessons, then the project)
+**4. Sound in the browser** (3 lessons, then the project)
 
 | Lesson | Link |
 |---|---|
-| 14 A note from a number | [open](../code/dom/synth-note/) (already short) |
-| 15 Shape the sound | [open](../code/dom/synth-shape/) (already short) |
+| 14 Notes on a grid | [open](../code/dom/notes-grid/) (basic music theory on a grid like MakeCode's music editor: beats, tempo, scales, chords, drums; no code) |
+| 15 A note from a number | [open](../code/dom/synth-note/) (already short) |
+| 16 Shape the sound | [open](../code/dom/synth-shape/) (already short) |
 | Project: A synth for your instrument | [projects](../code/dom/projects/) |
 
 The project's milestones: keys from buttons and the laptop keyboard, controls that shape the sound, **saved sounds** (name, list, load and delete, kept between visits: the route's data app), the instrument's page, and a MIDI instrument playing it. The last needs the downloaded page in Chrome or Edge; in the preview a pretend keyboard stands in.
 
 ## Timing
 
-About 36 lessons with the milestone and project: roughly one semester at three lessons a week.
+About 37 lessons with the milestone and project: roughly one semester at three lessons a week.
 
 If it runs long, cut in this order:
 1. Set the quick lessons as homework.
 2. Drop the DOM quiz challenge; the synth project replaces it. (Keep Building a list: the saved sounds are built the same way.)
 3. Fold Shape the sound into the project.
+4. Run Notes on a grid as a short demo instead of a lesson.
 
 Keep Saving between visits and the saved-sounds milestone: they are the route's only data app (saving, listing, changing and deleting records).
 
