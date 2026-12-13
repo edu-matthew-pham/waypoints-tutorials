@@ -18,6 +18,25 @@ export function blockHtml(kind, trigger, parts) {
   return `<div class="wpt-blk wpt-blk-${kind === 'cond' ? 'cond' : 'act'}${trigger ? ' wpt-trig' : ''}">${kind === 'act' ? '<span class="wpt-arrow" aria-hidden="true">→</span> ' : trigger ? '<span aria-hidden="true">⚡</span> ' : ''}${words}</div>`;
 }
 
+// Small line icons for the side menu and section headings (14 Dec 2026): one colour (currentColor, so they follow
+// light and dark mode), drawn on a 24-unit grid like the "How coding ideas build" drawings, not emoji. Keyed by
+// section id in data/appbuilder-guide.yml (start and read are the page's own); a section without one gets none.
+const ICON_PATHS = {
+  start: '<path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/>',
+  read: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  happen: '<path d="M13 2 5 13h6l-1 9 8-11h-6z"/>',
+  screen: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/><path d="M9 7h6M9 10.5h4"/>',
+  remember: '<path d="M4 8h16v12H4z"/><path d="M3 4.5h18V8H3z"/><path d="M10 12h4"/>',
+  decide: '<path d="M12 21v-7"/><path d="M12 14 6 6.5"/><path d="M12 14l6-7.5"/><path d="M5 11V5.5h5.5"/><path d="M19 11V5.5h-5.5"/>',
+  lists: '<circle cx="5" cy="6" r="1.2" fill="currentColor"/><circle cx="5" cy="12" r="1.2" fill="currentColor"/><circle cx="5" cy="18" r="1.2" fill="currentColor"/><path d="M9 6h11M9 12h11M9 18h11"/>',
+  tables: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M10 4v16"/>',
+  repeat: '<path d="M4 11a8 8 0 0 1 14-4.5L20 9"/><path d="M20 4v5h-5"/><path d="M20 13a8 8 0 0 1-14 4.5L4 15"/><path d="M4 20v-5h5"/>',
+  media: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.8"/><path d="m3 17 5-5 4 4 3-3 6 6"/>',
+  functions: '<path d="M8.5 3C5 3 6.5 10 3.5 12c3 2 1.5 9 5 9"/><path d="M15.5 3c3.5 0 2 7 5 9-3 2-1.5 9-5 9"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>',
+  screens: '<rect x="2.5" y="5" width="11" height="14" rx="2"/><rect x="10.5" y="3" width="11" height="14" rx="2"/><path d="M15 21h5m-2-2 2 2-2 2"/>',
+};
+const icon = (id) => (ICON_PATHS[id] ? `<svg class="wpt-et-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[id]}</svg>` : '');
+
 const textOf = (b, w = {}) => [b.label, b.template, b.help, w.what, w.watch, ...b.examples.flatMap((x) => [x.text, x.english.map((p) => p.text).join('')])].join(' ').toLowerCase();
 
 function blockRow(b, w = {}, first) {
@@ -83,7 +102,8 @@ export const EVENT_TEXT_GUIDE_CSS = `.wpt-et-rules{display:grid;grid-template-co
 .wpt-et-wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:start}@media(min-width:1240px){.wpt-et-wrap{margin-left:-232px}}
 .wpt-et-nav{position:sticky;top:calc(var(--nav,56px) + 16px);display:flex;flex-direction:column;gap:2px;font-size:14px;max-height:calc(100vh - var(--nav,56px) - 32px);overflow:auto}
 .wpt-et-nav b{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
-.wpt-et-nav a{color:var(--ink);text-decoration:none;padding:4px 8px;border-left:2px solid var(--line)}.wpt-et-nav a:hover,.wpt-et-nav a.wpt-on{border-left-color:var(--accent);color:var(--accent)}
+.wpt-et-nav a{color:var(--ink);text-decoration:none;padding:4px 8px;border-left:2px solid var(--line);display:flex;gap:8px;align-items:flex-start}.wpt-et-nav .wpt-et-ic{flex:none;margin-top:1px;color:var(--muted)}.wpt-et-nav a:hover .wpt-et-ic,.wpt-et-nav a.wpt-on .wpt-et-ic{color:var(--accent)}
+.wpt-et-h{display:flex;align-items:center;gap:10px}.wpt-et-h .wpt-et-ic{width:24px;height:24px;color:var(--accent);flex:none}.wpt-et-nav a:hover,.wpt-et-nav a.wpt-on{border-left-color:var(--accent);color:var(--accent)}
 .wpt-et-jump{display:none}
 .wpt-et-top,.wpt-et-sec{scroll-margin-top:calc(var(--nav,56px) + 12px)}.wpt-et-item{scroll-margin-top:calc(var(--nav,56px) + 12px)}
 .wpt-et-sec{margin-top:34px}.wpt-et-sec>h2{margin-bottom:4px}
@@ -129,18 +149,18 @@ export function eventTextGuideHtml(data, guide, { courseHref = '../', courseTitl
   const byType = new Map(data.blocks.map((b) => [b.type, b]));
   const sections = guide.sections.map((sec) => {
     const items = sec.blocks.map((w) => byType.get(w.type) && blockRow(byType.get(w.type), w, firstUse[w.type])).filter(Boolean).join('');
-    return `<section class="ref-section wpt-et-sec" id="s-${esc(sec.id)}"><h2 class="ref-group">${esc(sec.title)}</h2>` +
+    return `<section class="ref-section wpt-et-sec" id="s-${esc(sec.id)}"><h2 class="ref-group wpt-et-h">${icon(sec.id)}${esc(sec.title)}</h2>` +
       `<div class="wpt-et-intro"><p>${esc(sec.intro)}</p>${sec.example ? `<pre class="wpt-et-md wpt-et-small" aria-label="Example in event text">${esc(sec.example.trim())}</pre>` : ''}</div>` +
       `<div class="wpt-et-head"><span>Block</span><span>Event text</span><span></span></div>${items}</section>`;
   }).join('');
   const ex = EXAMPLE_BLOCKS.map(([cls, c, a]) => `<div class="wpt-et-ev ${cls}"><div>${c.join('')}</div><div>${a.join('')}</div></div>`).join('');
-  const menu = [['start', 'Start here'], ['read', 'Reading event text'], ...guide.sections.map((x) => [`s-${x.id}`, x.title])];
-  const nav = `<nav class="wpt-et-nav" aria-label="On this page"><b>On this page</b>${menu.map(([id, t]) => `<a href="#${esc(id)}">${esc(t)}</a>`).join('')}</nav>` +
+  const menu = [['start', 'Start here', 'start'], ['read', 'Reading event text', 'read'], ...guide.sections.map((x) => [`s-${x.id}`, x.title, x.id])];
+  const nav = `<nav class="wpt-et-nav" aria-label="On this page"><b>On this page</b>${menu.map(([id, t, ic]) => `<a href="#${esc(id)}">${icon(ic)}<span>${esc(t)}</span></a>`).join('')}</nav>` +
     `<select class="wpt-et-jump" aria-label="Jump to"><option value="">Jump to…</option>${menu.map(([id, t]) => `<option value="${esc(id)}">${esc(t)}</option>`).join('')}</select>`;
-  const start = `<section id="start" class="wpt-et-top"><h2>Start here</h2><ul class="wpt-et-list">${guide.start.map((x) => `<li><b>${esc(x.title)}.</b> ${esc(x.text)}</li>`).join('')}</ul>` +
+  const start = `<section id="start" class="wpt-et-top"><h2 class="wpt-et-h">${icon('start')}Start here</h2><ul class="wpt-et-list">${guide.start.map((x) => `<li><b>${esc(x.title)}.</b> ${esc(x.text)}</li>`).join('')}</ul>` +
     `<h3>The same app, two ways</h3><p>On the Events tab, <b>Blocks / Text</b> switches between them (at Level 4). Text is for reading and copying, such as into a question for your teacher; you still build with blocks.</p>` +
     `<div class="wpt-et-ex"><div class="wpt-et-sheet" aria-label="As blocks">${ex}</div><pre class="wpt-et-md" aria-label="As event text">${esc(EXAMPLE_TEXT)}</pre></div></section>` +
-    `<section id="read" class="wpt-et-top"><h2>Reading event text</h2><ul class="wpt-et-list">${RULES.map(([t, d]) => `<li><b>${t}.</b> ${d}</li>`).join('')}</ul></section>`;
+    `<section id="read" class="wpt-et-top"><h2 class="wpt-et-h">${icon('read')}Reading event text</h2><ul class="wpt-et-list">${RULES.map(([t, d]) => `<li><b>${t}.</b> ${d}</li>`).join('')}</ul></section>`;
   return `<header class="top"><a class="crumb" href="${esc(courseHref)}">← ${esc(courseTitle)}</a><h1>Blocks and event text</h1>` +
     `<p class="lede">Every App Builder block: what it does, how it looks as a block and as event text, and a <b>Try it</b> app to play with. Event text is the short form the Text view shows, a step closer to code.</p></header>` +
     `<div class="wpt-et-wrap">${nav}<div class="wpt-et-main">${start}` +

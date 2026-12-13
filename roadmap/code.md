@@ -519,7 +519,7 @@ screen, Remember things, Make decisions, Lists, Tables, Repeat and timing, Pictu
 Functions, Screens links and embeds), each with a short intro and an event text example; each block has one plain
 sentence of what it does, a Watch out where students slip, its kind (Trigger, Check, Loop, Action) and level, App
 Builder's own help in a More fold, and in teacher view the lesson that first uses it (from the lessons' app.json files)
-or "Not in a lesson yet" (34 of 71 on 14 Dec). The words are `data/appbuilder-guide.yml` (editable; the build stops if a
+or "Not in a lesson yet" (34 of 71 on 14 Dec). Small one-colour line icons (`ICON_PATHS`) mark each section in the side menu and on its heading (14 Dec; not emoji, which clash with ⚡ and →). The words are `data/appbuilder-guide.yml` (editable; the build stops if a
 block is in no section or two). `tools/event-text-guide.mjs`; data `data/appbuilder-blocks.json`, written by App Builder's own
 exporter (waypoints-tools `app-builder/tools/export-blocks.mjs`, branch `export-blocks`), from the examples App Builder's
 tests check, so the page can't drift from what App Builder prints: re-run it after a catalog change
