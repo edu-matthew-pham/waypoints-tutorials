@@ -499,6 +499,36 @@ Matthew's brief (24 Nov): a new course for App Builder (`edu-matthew-pham/waypoi
 - **Inputs named for what they hold** (27 Nov 2026): the practice tracker's text input is *MinutesInput* and the values journal's *NoteInput* (renamed in the step, checked as `object MinutesInput (text input)`), carried through Record your practice, Draw how you showed it, Tidy up the journal and Data apps' A journal with drawings. App Builder 1.9's Samples use the same names.
 - **A chores checklist rebuilt** (28 Nov 2026, App Builder 1.11.0, vendored at ee37e85): the jobs are Toggles with the Tick box look (1.10; Build 1 only sets Look), and the if/Else move is taught on a 🌙 Dark / ☀️ Light *ModeButton* with a true/false variable *Dark* and the 1.11 colour actions (Set screen background, Set Title colour): Build 2 goes dark and stays dark, Build 3 two flat events cancel, Build 4 a sub-event (Variable Dark = false), Build 5 an Else; then a line saying a tick box is the built-in version. Toggles can't be coloured, so the jobs sit on a light *Card* (a Box) that stays light in dark mode. Make it yours counts Done with *BedJob is switched* > *BedJob is on* / Else. "Show it's done: photos" now sets ForChore in *BedJob is switched* > *BedJob is on* and hides the photo in its Else. Projects from `make-chores.py` and `make-chores-photo.py` (session scripts, not in the repo; the app.json regions are the source). Clips recorded locally without problems. Not yet tried with a class.
 
+## App Builder event text guide (13 Dec 2026, Matthew asked for it; drafted on branch event-text-guide, not published)
+
+`/code/apps/event-text/` "Blocks and event text": every App Builder block two ways, the block as the editor draws it
+(its English wording, values in code type, amber conditions with ⚡ for triggers, blue actions) and its event text (the
+short, code-shaped line App Builder 2.1's Text view prints). The same small app both ways, the rules for reading event
+text (headings are events, `- ` lines are actions, `=` changes and `==` checks, `Object.property`, positions from 0,
+triggers vs checks, quotes and `{}`, `Pictures.heart`), then all 71 blocks grouped like the add menus (general groups,
+then each kind of object), each with its help line and the level it appears at; search, and Show: Both, Blocks only or
+Event text only to test yourself (click a hidden side to check). Linked from both App Builder courses' Reference pages
+and found by search. **Try it** (13 Dec, Matthew: "like W3Schools"): 74 of the 78 examples open a small working app
+that uses the block (title = its line, a hint, the objects it names, a Try it button, a Show line) in the live App
+Builder (tools.learningwaypoints.com, whose Text view prints these lines) by its share link (`#open=`, the whole app in
+the link, opened as the student's own copy; their previous app goes to Recent). No Try it for the Embed and video blocks
+and the uploaded-picture example (a link can't carry them). The apps are App Builder's own (`src/core/block-try.js`),
+checked there by `tests/block-try.test.js` (names, formulas, link length) and `tests/browser/block-try.test.mjs`
+(each runs and answers Try it without a problem). **Organised for beginners** (14 Dec, Matthew: "lacking context
+for beginners"): a side menu (Jump to… on phones), Start here (three points: events, conditions, actions; the same app
+both ways), Reading event text, then 10 sections by what you want to do (Make something happen, Change what's on
+screen, Remember things, Make decisions, Lists, Tables, Repeat and timing, Pictures sounds drawing and camera,
+Functions, Screens links and embeds), each with a short intro and a real small app from App Builder (`src/core/guide-apps.js`): a picture of it after its button is pressed (drawn by App Builder's `tools/guide-pictures.mjs` into `data/appbuilder-guide/`), its event text printed from the app, and Try this app; each block has one plain
+sentence of what it does, a Watch out where students slip, its kind (Trigger, Check, Loop, Action) and level, App
+Builder's own help in a More fold, and in teacher view the lesson that first uses it (from the lessons' app.json files)
+or "Not in a lesson yet" (34 of 71 on 14 Dec). Small one-colour line icons (`ICON_PATHS`) mark each section in the side menu and on its heading (14 Dec; not emoji, which clash with ⚡ and →). The words are `data/appbuilder-guide.yml` (editable; the build stops if a
+block is in no section or two). `tools/event-text-guide.mjs`; data `data/appbuilder-blocks.json`, written by App Builder's own
+exporter (waypoints-tools `app-builder/tools/export-blocks.mjs`, on main since 14 Dec, 9b2b133), from the examples App Builder's
+tests check, so the page can't drift from what App Builder prints: re-run it after a catalog change
+(`node tools/export-blocks.mjs <tutorials>/data/appbuilder-blocks.json`).
+Caveat: the lessons' own copy of App Builder is still 2.0.0, whose Text view prints the old English lines, so lessons
+at Level 4 (Data apps) show different text from this guide until the next re-vendor. Needs a whole-site publish.
+
 ## Data apps (25 Nov 2026, on the pathway; not yet tried with a class)
 - **Count from 0 and the event-text forms (13 Dec 2026, merged to main with App Builder 2.0.0 at 780f84c and published; Matthew reviewed and approved).** App Builder 2.0 (waypoints-tools branch `count-from-0`) counts positions from 0 and teaches one form each: `Songs[0]` (not `item(Songs, 1)`), the clicked item on its list (`TitleList.clickedIndex`, `SongTable.clickedItem.title`, not `ClickedIndex`/`ClickedItem`), and loop names `item` / `row` / `index` (not `LoopItem`/`LoopIndex`). Both App Builder courses are converted on this branch: projects via `experiments/data-apps-projects.mjs` (now writes version 2 and the new forms) and `experiments/count-from-0-lessons.mjs` (hand-written regions, through App Builder's own converter); checks, clip typing and captions, prose, teacher notes, class plans, both `cards.yml`, misconception `one-variable-for-all-rows`. "Why 0" is taught where positions first appear (App Builder apps › values journal Check: index counts 0, 1, 2; Data apps › Two lists: a place is how far from the start) with the `count - 1` hint. `experiments/apps-ready-projects.mjs` is stale (it writes `&` joins; reading-tracker and team-cards keep the `{}` versions on disk): don't rerun it without updating it first. `experiments/apps-smoke.mjs` fails at practice-tracker Build 1 with the old App Builder too (not from this change).
 

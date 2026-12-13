@@ -1,0 +1,3218 @@
+{
+ "appBuilder": "2.2.0",
+ "eventText": "events v2",
+ "groups": [
+  {
+   "id": "Screen",
+   "title": "Screen"
+  },
+  {
+   "id": "System",
+   "title": "System"
+  },
+  {
+   "id": "Keyboard",
+   "title": "Keyboard"
+  },
+  {
+   "id": "Variables",
+   "title": "Variables"
+  },
+  {
+   "id": "Lists",
+   "title": "Lists"
+  },
+  {
+   "id": "Tables",
+   "title": "Tables"
+  },
+  {
+   "id": "Functions",
+   "title": "Functions"
+  },
+  {
+   "id": "any",
+   "title": "Any object"
+  },
+  {
+   "id": "input",
+   "title": "Text input"
+  },
+  {
+   "id": "shape-text-button",
+   "title": "Box, Text or Button"
+  },
+  {
+   "id": "image",
+   "title": "Image"
+  },
+  {
+   "id": "sound",
+   "title": "Sound"
+  },
+  {
+   "id": "sound-video",
+   "title": "Sound or Video"
+  },
+  {
+   "id": "video",
+   "title": "Video"
+  },
+  {
+   "id": "drawing",
+   "title": "Drawing"
+  },
+  {
+   "id": "photo",
+   "title": "Photo"
+  },
+  {
+   "id": "recorder",
+   "title": "Recorder"
+  },
+  {
+   "id": "embed",
+   "title": "Embed"
+  },
+  {
+   "id": "list-table",
+   "title": "List or Table"
+  },
+  {
+   "id": "toggle",
+   "title": "Toggle"
+  },
+  {
+   "id": "slider",
+   "title": "Slider"
+  }
+ ],
+ "blocks": [
+  {
+   "kind": "cond",
+   "type": "onStart",
+   "group": "Screen",
+   "trigger": true,
+   "level": 1,
+   "help": "",
+   "label": "On start of screen",
+   "template": "Screen starts",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "On start of screen"
+      }
+     ],
+     "text": "Screen starts",
+     "open": "z.nZJNTsMwEIWvYr0VSBYqIQXJWzYskRqxoRVyk4EYXBvZk7RVlWtwFA7ESZAT6A8IhNjOvHnzvdFs0FKIxjuoTMLpBUGhCGthWIlJGYiciKwDR0hU1JoyCZ5r7wgS96S5CRShNrDUkoXKO4lWB6PnNtVvN5-ml75xjNS0DUGNuplE7BcMMlNBIZ5iS3HlF2mHnz9SyQdWhWGbWk_GpSGmVTI2LrJ2Jd3okNSzXWVvgb_jj-EVVJZLrKGykcQS6izPJGqoPJeDpcLXA7QmmrklKA4N9TlT9K6bdXILd2X6mP9iq4fZHdpFdoA2Pt-iXQeKUby9vAr2IjROCa5JxH1g4V1JJ3_EntR--V_sOMzusMdno5-4f8WZSVBLjvfcOX0E2UhQ99pGkii9qwYBr58TuneTlBdpXJdsvDto66oqfP944fsb4hTpCB_SSFwMyVmHB-LdXT7lUxRfzkyV2PSmnWCzoKN4PEWPUtbGVoFcOlzK1r0D"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onClicked",
+   "group": "any",
+   "trigger": true,
+   "level": 1,
+   "help": "",
+   "label": "{target} is clicked",
+   "template": "{target} clicked",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "SaveButton",
+       "value": "target"
+      },
+      {
+       "text": " is clicked"
+      }
+     ],
+     "text": "SaveButton clicked",
+     "open": "z.nZPNbtswEIRfRZhTCxCFrcgtwGNySa-J0UtjFDS5qdjQpEGulBiG3r2gFEtRkxRGjiRnZ7_94REtxWSDhywFvNoRJNbxUFiWxa1q6bJhDr7QzuoHMhAw1FqdVfs6eILAPSluIiXIIxy15CCrTqBV0aqty_c_jyfnq9B4Rn50DUEuuo1A0pHIDzJrIJGWGFGuwy7nCNs_pHlmtbbs8tOD9TmI6SkbW59YeU0_VMzqzXTzIkH4xc_BT5BlJXCALBcCj5AXVSlQQ1aVGCwl3uxCa5PdOoLk2FBfbK6_6zadGAmvbV_rhwDrIXbi-1bO-FZfR76bxheWC-XNwNeP7cuZjLd1ePwoYxpiJ8bVxeI9yHNxxl5PUNvT-Vws1c5Hu1z9g1XOZvtftI0AteT5RQbO60kuEeS9cokEdPBmEPBhn8sI_mrcFFbxN833CNlWabbBz8KUMevQ_474-q9gidyoZ2kiXg_DmvyHcZzkd_jORa32e_JkimPv1hVsd_Qpfb5Dz6Br60wkn7uZi-3-Ag"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onChanged",
+   "group": "input",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "{target} text changes",
+   "template": "{target}.text changes",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Name",
+       "value": "target"
+      },
+      {
+       "text": " text changes"
+      }
+     ],
+     "text": "Name.text changes",
+     "open": "z.nZLNTsMwEIRfxZqzhSANIPnKhRMHQEgIKuQmCzG468rehFZV3h25adMiAQKOcWZmv_1Zo6OYXGCYQoPtnGBwG1fKiVFXdk5HQktRVWP5hRI0aupclUWLJjBB45mstJESzBqeOvIwZa_R2ejszOf3h6lGqiIR5481XA2DdIKx3mWY56Qwe6VKBs2OxInPv94cZ1NmgYbjJJYrurNxG797OSgQnmRrXsIUpcYKpjjWeIeZlIVGA1OWeog0-KrVziU38wQjsaVNR7nJvp_2egS8dCz_5WsG7x7vvPiEd3o24l23rJwoy7WS1YKUYyUNqVlYHv0S9KYJ7_8FTYN3D3o6Of6O9Jc4ed57HMeL9g88PJgP9nry7WJv7PxHpKkGdcRyUEDyaZJPBPNsfSKNKnA9CPL0MwNfbM6khobY-EK7G0IOtJW4wJ8MieR2mPko326ks77Nikfch3az3dqo9XiP_SM2mVXjfB2J81gydv8B"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onPressed",
+   "group": "any",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "{target} is pressed",
+   "template": "{target} pressed",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Pad",
+       "value": "target"
+      },
+      {
+       "text": " is pressed"
+      }
+     ],
+     "text": "Pad pressed",
+     "open": "z.nZNRa9swFIX_ijh76UCMxHU20Ote2rewhb20ZijWbaxVkYwkOw3B_33Idu2aMhbqR91zj77je3VBSz5oZyEyDiuPBIGdPzMdBdtKxWpPIZACh6JWl6lcV84SOJ5IxsZTgLjAUEsGIu84Wum13Jt0_nB5tfzuGhuRiqYhiFVXcITSE9lBphUEwhoTw507pjvc_g-VcWG109Gk0rO2qSnSSzLWNkRpS_olfVIX88mbC9zvODa_QGQ5xxkiW3GcIG7zjKOCyHM-WAos47c66L0hiOgb6lOm4F1XdHxCu9N9yA-RVUPvDPYtW4Btvk5gPxrLdGTSjnzMWRYrYsrLk7YHFmpZ0pcrmX9W7vRR5jD0zsyb29W_oK_E2Uo104yBrgeq--6ZZ71Z8mRp2v8F4iidcR4Cn7L-A0dNFiLn2Mvy-eBd0_OhK9IiU0s2vuGIaY_JBIJ4kiZQ8rNqEMRznWI6u502K0p_oHHhkPxkGbWzC71Uauf69-Pfvyaskf7gKA0Ud8MUJ-Nxxq_yR9xHVsm6JkuKXXq3jkV9pJvw-RE9Q1lpo3wK_VCklN1f"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onReleased",
+   "group": "any",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "{target} is released",
+   "template": "{target} released",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Pad",
+       "value": "target"
+      },
+      {
+       "text": " is released"
+      }
+     ],
+     "text": "Pad released",
+     "open": "z.nZPBbtswEER_hZheWoAobEVuAV57SW5BavSSGAUtbiwmNCmQKzmGoX8vKDlWnKKoER25O8M32uUBHcVkg4cqJLzeEhSWcS8sK3GrjYjkSCcykDDU2SrXmzp4gsQjaW4jJagDHHXkoMpeotPR6rXL5_eHV88fofWMXHQtQc36lUSqIpEf26yBQprjBHEdtvmOsH6iis-slpZdLj1bn0VML9nY-sTaV_RLx9y9mk7eXBB-81H8AlWUEnuoYiaxg7oqC4kaqizlaKnwLn9nk107guLY0hAzJ-_7VS9PbNd2SPkhtHrUTmTfizOyxbcT2V3rhWUpmkgpieAF1yRM1DvrNyI1uiKhvRGOWGzC1wvZf9Zh91H2NGon9sXV7F_wF-LcajPRHLNdDtQM6olnvjjnKfLY_wskUQUXIhQ-FcMHiYY8VCmx1tXzJoZ24EO_yhtNHXl-w8F5ocklgnrULlH282Zs4H2TYwZ_N60Y67ih4-ohG-qKbfBnAm3MMgwvKf79rjBH_oXH1kS8HMd4Mj4O-bX9ATcsat005MmIw-DWC7Zb-py-PGBgqGrrTMyp71c5Zv8H"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onToggled",
+   "group": "toggle",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "{target} is switched",
+   "template": "{target} switched",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "BedJob",
+       "value": "target"
+      },
+      {
+       "text": " is switched"
+      }
+     ],
+     "text": "BedJob switched",
+     "open": "z.nZNNb9swDIb_isDTBghD4rodoGN36Qbsshm7rMEgW2ysRZECiXYaBP7vA-XUTlB0CHqVyJfPy48j9BiTDR5UIcHrLYKCKh6EJSXu0XwLtUh7S02LBiQY7G3DIbs2eAQJT6ipi5hAHcFhjw5UOUjodbS6dvz--_gi-yV0noA_XYegFsNKQmoioh_DrAEFaQkTx0PYco1Q_8WGLqQqS46_NtZzEuEzC1ufSPsGf-nI0av55axA-EOn5GdQRSnhAKpYSNiDuikLCS2ospSjpILXLehtsrVDUBQ7zE7Z_DCsBjnhPdhs9F107Zg7w30uLuBu7ya4H50XloT25gQoLH26EvFnG_bvRUxj7ox4e7N4i_FKnLHPZ0Bhvc5DuhKpzrOZiZZ3b470u96g2B5E_b9xSuCTeNIuoQQXwoZXM_cYhhUvLvbo6QyBeG_RJZyymuDNGECHHXsMvsquuCzpuMZ5wYAldUM2-IsUbUwV8snE1wcES-AOnkITUjVOcdI-zfgl_BG-kmj1bocejThmtUGQ3eKH9PERMkPTWmciem41Gx3-AQ"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onSlid",
+   "group": "slider",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "{target} is moved",
+   "template": "{target} moved",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Volume",
+       "value": "target"
+      },
+      {
+       "text": " is moved"
+      }
+     ],
+     "text": "Volume moved",
+     "open": "z.nZLRTsMwDEV_pbrPEeq6AlK-gGdAvMCEstZQQ5qgxC2bpv47ylI2hoQ08ZbE9vW5sXcYKUT2DrpScKYnaNyHbcGiiwdvh56K3o_UQqGlkZsU_-i8Iyi8kJEhUITewdJIFrqeFEYT2Kxten9cKcQmELl02YFbaMQFDq1ufJ-U_PqNGsk53xAsNoXe2aUioY1AgV0U4xp6MGGW_3750cA_y1y8ga5qhS10VSp8Qi_rSqGDrmuVJTV-uRw58toStISB9maSv2laTerAdsNO_ovW5doj2XV1QnZ5dSC7HVzBUhjX7ukK6aiIllsKF2eC3nX-87-gMdceQS-X5V-kZ-Lkrz4CZTPnI43enhAtrn9NtTyDSKFnB10q9GYDvSjLFLMDpfO0mlYKNJKTH50lbSzZSNAvxkZSaLxrc4JsP5I17-4sp_0RE17puFdIeqYR9u4kP5Lc53EcCuZhzSx4mhV0scuHi31kesJes-nYtoFc-q5EPX0B"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onSubmitted",
+   "group": "input",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "Enter is pressed in {target}",
+   "template": "Enter in {target}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Enter is pressed in "
+      },
+      {
+       "text": "Name",
+       "value": "target"
+      }
+     ],
+     "text": "Enter in Name",
+     "open": "z.nZJBT8MwDIX_SvA5QlAKSLkj7cSBIS4woaw11JA5U-IWpqn_HXntxkACwY5133v-bGcNHaZMkcEVFtgvEBzcppUhceaKBZMhNtdat1BjR5UKlk1kLTyhlzZhBreGgB0GcGVvofOJ_Dxo_X5mIVcJkfVjDVSDg3wKu16TuImO8xesZNBsKUiC_nolVpPgu4AF4iyeK7zzaYzfVvYaxEcZze_gitLCClxxYuEN3FlZWGjAlaUdIh18H7OjTPOA4CS1uJlGB-z7WW93cBNiOZStGbyfaJfFF7Tzix3aTcuGxBpZLdF4o82N59osE-Y83Of4j8TTJr4dSpwH7yfx-dnJT8h_xBl3PeIQL9t_8PBg3jvu6Y_XnfrFr0gzC9ghy14D0feJISO4Jx8yWqgi14NAL6EMPG3nCxLBGiyIT88o26k00ldCkb9YMsrtsPWdfLxJ50OrigeYYAjRrDXmWPn7owfY5FUNhToh61IUuv8A"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onDrawn",
+   "group": "drawing",
+   "trigger": true,
+   "level": 3,
+   "help": "Runs each time the user finishes a line. Drawing.lines is how many lines there are.",
+   "label": "{target} is drawn on",
+   "template": "{target} drawn on",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Pad",
+       "value": "target"
+      },
+      {
+       "text": " is drawn on"
+      }
+     ],
+     "text": "Pad drawn on",
+     "open": "z.nZPBbtswEER_hZheWoAobEVuAV6bQ3oLWqOXxChocWMxoZcCSckxDP17Qcmx4hRFjejInR2-0S4P6ChE6xmqkGC9JSgsw17YpMStNsIEvWPhGRKGOlvlelN7Jkg8kE5toAh1gKOOHFTZS3Q6WL12-fzu8OL5zbeckIuuJahZv5KIVSDiUWYNFOIcJ4gbv813-PUjVenMammTy6Uny7kp0XM2thyT5op-6ZDVq-nk1QX-dzo2P0MVpcQeqphJ7KCuykKihipLOVoqvMnf2WjXjqBSaGmImZP3_aqXJ7YbO6R8F1o99k5kX4szssWXE9mPloVNQvMIKLRwlunzhZA_a797L2QceyfIxdXsX5QX4txqM9HkOJY3lwM1Q_fEM1-c8xR5vv8Fkqi88wEKH4rhg0RDDFVKrHX1tAm-HfjQr_LqUkecXnGkvLnkIkE9aBcp-7EZBWnf5Jier_MuQSLpsKHjgiG76SpZz2dqbczSD-8l_P16MEf-f0dppLQcZ3gyPk74RX6P70nUummIyYjD4NaLZLf0MX66x8BQ1daZkCPfrXLG_g8"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onPhotoTaken",
+   "group": "photo",
+   "trigger": true,
+   "level": 3,
+   "help": "Runs when the user taps the Photo's own take-photo button. Photo.picture is the photo. (A photo taken by the \"Take a photo with\" action doesn't run this: put what comes next in that same event.)",
+   "label": "A photo is taken with {target}",
+   "template": "{target} photo taken",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "A photo is taken with "
+      },
+      {
+       "text": "Cam",
+       "value": "target"
+      }
+     ],
+     "text": "Cam photo taken",
+     "open": "z.nZNBa-MwEIX_iphTC2JJXGcXdM2leytds5c2LBN7WmkjS0YaOw3B_73IduOGUhp61cx7-t5odISOQjTegcokOKwJFBThIAwrscZaNNqzF4w7ciChos6UqaXR3hFIeCLkNlAEdQRLHVlQeS-hw2Bwa9P5w_HNdu1bx5CKtiVQi34jIZaByI1tpgIFcQknjltfpzv89j-VfGZVGLaptDMuiZhekrFxkdGV9BdD6t7MJ-8u8P94Er-AynIJB1DZQsIe1E2eSdCg8lyOlgo-jqAz0WwtgeLQ0pA0he_7TS9PeLdmCPotOj1qZ7hf2Rnc6ucJ7r51wrBAVw10AifUq4Nvg9gGv48UBMZdFOxFG0mwJlFiTQGvf1yY5Y_2--9miaN2zrK6WXwW5kKcNdYzzRD3cpxy0M40y9U5TZb24EscCVG3zBTGQr9Je0wdOX53Gac1JhsJ1BPaSBJK76qxgQ9NSuLdXcIvpr1iDM80rRwkSyzZeHcmwaoq_PCDwsf_BEtIc5paI3ExvtXJeHrJt_ZH-M1CY9OQo0ocB7desKnpKl4_wsBQamOrQC4NNQXtXwE"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onRecorded",
+   "group": "recorder",
+   "trigger": true,
+   "level": 3,
+   "help": "Runs when the user stops recording (or it reaches 20 seconds). Recorder.sound is the recording, ready for a Sound or a table; Recorder.length is how long it is, in seconds.",
+   "label": "{target} finishes a recording",
+   "template": "{target} recording finished",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Mic",
+       "value": "target"
+      },
+      {
+       "text": " finishes a recording"
+      }
+     ],
+     "text": "Mic recording finished",
+     "open": "z.nZNBa-MwEIX_yjCnFsSSuG4XdN1L99BLN-xlGxZFmtSztSUjje2G4P--yE6ThlIIPUp68_S9GWmPPcXEwaMuFHrTEGpcxR2waHhgC5FsiI79M2zZc6rIoUJHPdusbKvgCRVuyUgXKaHeY0091ajLUWFvIptNnff_7N_cf4TOC-bDuiPUi3GtMNlI5GcZO9SYlnjEuQ9NviNs_pGVM6sVS52PXtjnIqHXbMw-ifGWfpuY1evTzrsLwl85FL-iLkqFO9TFQuGA-qYsFFaoy1LNlho_7UTPiTc1oZbY0RQ492Ac16M6Ut7zlPdLkNVce2L8Xpwx3t4dGR87DyzqwAkGtjTAEKJLYLyDJKGFq13oImxiGBJFMOklgQToEoFUBA3bGKaRXn-7MNuvKgxfzZbm2lO225vFZ-EuxHlge6KZG0HxcqJmKj8BLe_OgfLyEqC1QurJyztzyQ-a6kSot6ZOpNAG72aB7NoMH_zjTJwflpj4TIenh9nQWOHgzwqMc6sw_aT48V_hEnNjDtJEspqHczQ-jO5N_oQ_BSrTtuTJwX5yG0G4oat0_YQTg624dpF8bmGOOf4H"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onEmbedSends",
+   "group": "embed",
+   "trigger": true,
+   "level": 4,
+   "help": "Runs when the Embed's page sends this value (list the names it sends in its Properties). Sim.period is the latest value it sent.",
+   "label": "{target} sends {message}",
+   "template": "{target} sends {message}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Sim",
+       "value": "target"
+      },
+      {
+       "text": " sends "
+      },
+      {
+       "text": "period",
+       "value": "message"
+      }
+     ],
+     "text": "Sim sends period"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onKey",
+   "group": "Keyboard",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "Key {key} is pressed",
+   "template": "Key {key} pressed",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Key "
+      },
+      {
+       "text": "Space",
+       "value": "key"
+      },
+      {
+       "text": " is pressed"
+      }
+     ],
+     "text": "Key Space pressed",
+     "open": "z.nZJBa9wwEIX_ininFkTZOE4LuvaSkFuz9NIsRStPaiVayUhjJ2bxfy9jJ7tZmpaSm5DePH3vMXsMlItPEabSiHZHMFjnUXk26ppGddNZR6rLVAo10Gho8E5EXZsiQeOOLPeZCswegQYKMPWkMdjs7TbI_Y_9i_HX1EeGPIaeYFbTRqO4TBQXmW9gUM5wILlMO_kjbe_J8YnV2nOQpwcfZYjpSYx9LGyjo-82i3pzvHn1QfrJz8NPMFWtMcJUK41HmPO60mhh6lovlgZvlTD44reBYDj3NGeV-NO0mfQB8NLPUd_F1y6zR7wv1QnexecD3rc-Ks9aueDdg-KWlO06LYe4AC_wn_6T-qZNj--lLsvskfrifPU37H_ibDRooMiv3FmWgkIhmDsbCmm4FJtFwGMn6Cle0yjsNEoQSQ2xso59iidS2zTrNO9h_nMrcQYp5FlaiNdLC2zzL-JjRy_yW1yxam3XUaRG7We3SbHf0Yfy8RYzg2t9aDJFaU8CTr8B"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onKeyUp",
+   "group": "Keyboard",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "Key {key} is released",
+   "template": "Key {key} released",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Key "
+      },
+      {
+       "text": "Up arrow",
+       "value": "key"
+      },
+      {
+       "text": " is released"
+      }
+     ],
+     "text": "Key ArrowUp released",
+     "open": "z.nZJRa9swFIX_ijhPG4iRuu4Geht76ejbluxlDUORb2qtiiSka6cm-L8P2WnSMDpG34x07tF3ju8BPaVsg4eqJLzeERSWaRCWlbijQXxOKexXUSRypDM1kGiot6boYhs8QWJLmrtEGeoARz05qHqU6HWyeuPK-c_Ds_eX0HlGuXQdQS3GtUQ2icjPMttAIV_hBHMbduWNsPlNhi-slpZduXq0vgwxPRVj6zNrb-iHTkW9Pp-8eCD84uPwE1RVSwxQ1UJiD3VdVxItVF3L2VLhlR56m-3GERSnjqa4pYFxXI_yxHhrp7RvQmzn2TPhp-qC8ObjifBb54VlKYyz5lFwS0LHKMuHFzFRzkL7Rjhi8RBE2E6KVRS6hPrwn1G-t2H_1ih5nj1HublevJblnzhrCerJ8wt3LstCLhPUVrtMEib4ZhbwEAt68Hc0rGKhpwEKx5-JYqcN2-Av5LpplmHa0fT3xuIKpZSjNBMv5yZYpwfic0_P8nt8ZdHqGMlTIw6T2yjY7uhdfn-PicG01jWJfGmwhBz_AA"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "keyHeld",
+   "group": "Keyboard",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "Key {key} is held down",
+   "template": "Key {key} held",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Key "
+      },
+      {
+       "text": "Any key",
+       "value": "key"
+      },
+      {
+       "text": " is held down"
+      }
+     ],
+     "text": "Key Any held",
+     "open": "z.pZJPbxshEMW_CppLL6hK15tU4tabq94aK5fEqjA7KdMlsILZdZDl7x5h7LUb9Z9S7YWFN29-b2AHE8ZEwYNqJHj9hKBgFbMgVuILZvHJZ2HRdSChw4lMOR9s8AgSHlHzGDGB2oHDCR2odi9h0pH0xpX9-7WEZCKiLz87oA4UpA8wt1qGp-IUNj_QcNWcIIhdOerJlyLGZwYJ5BNrb_BOx6P9aeeiQfjGx-JnUE0rIYNqriRsQS3aRoIF1bayWip4lXKiRBuHoDiOeAhT8u33672c2Zbk-a1ottaeyT42P5Fd38xkX0cviKUwjkwv2KLQwyDLwgsbXCduB21QdGHrlSAWSeckCrbYWnIochirjvj9Pya7tWH71mSp1p6TXS-ufhftjzhrCTih5wv3vrwZdAlBPWqXUIIJvqsCzkNBxwljXpHpoRhowxT8EddYcl1Ef-HX_NWvx7ysT6LHDAq0z6-cZ2lCXtVRsY7fkc-DnLQbi-IBPvO7ejkPcLC5YDpcQMVazFh1Kieq_-x7yPirxvV7AQ"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "compareText",
+   "group": "any",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "{target} text {op} {value}",
+   "template": "{target}.text {op} {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Msg",
+       "value": "target"
+      },
+      {
+       "text": " text "
+      },
+      {
+       "text": "=",
+       "value": "op"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "\"\"",
+       "value": "value"
+      }
+     ],
+     "text": "Msg.text == \"\"",
+     "open": "z.pZLNbtswEIRfRZhLL0SQyEoLEPA9vfTQGL00RkHTm4oxRQrkSrFh-N0LmrLkFPlrCl0kamfm213u0VOIxjvIUsCphiCxCLvCsCy-qYYumLZczOfFHe4AgTX1RqeitvaOIHBPirtAEXIPSz1ZyOog0Ktg1Mqm859LgagDkUsfe5g1JOIVxrwb3yQnv3ogzbnmRGLYpl8b45IosUDAuMjKafqhwmB_OjkL8L94EG8hy0pgB1leCjxCzqpSoIasKpEtJZ5rtTfRrCxBcujo2FFq8nBYHsQIeGMcf5SvztoJ70v5BO_684j3vXOFYVFwTa7QllRIr8XKby_eCXpb-8ePgsasnUCvZ5cvkb4TJ817wjGu7f6Bx2Xx2V6vXlzsrWpeRVoKUE-OzwI26WqSjQR5r2wkAe3dOhfwrk341FPYLYzeIBkozca7gVjXxq4DuTO_8k0_7ZtWBVrktbAKv4mnKfkWEvPUhrJdKj9e0KfJo1Uk_ttm2P2k_sqfYpFGMdicMR-XlLFnI3ae2on6P3OPM3guOD9_AA"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "isOn",
+   "group": "toggle",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "{target} is {state}",
+   "template": "{target}.on == {state}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "BedJob",
+       "value": "target"
+      },
+      {
+       "text": " is "
+      },
+      {
+       "text": "on",
+       "value": "state"
+      }
+     ],
+     "text": "BedJob.on == true",
+     "open": "z.pZJNa9wwEIb_iphLLyIkXicFQS49pYVSaJdemqXI8mQ9tVYK0qw3ZvF_L7J2HSdk6ZLik8bzvvPMxx46DJG8A1VIcHqDoGAZekGsxCesv_jqwjtxeys4bBEk1NiRSUmPjXcp8ICatwEjqD1Y7NCCKgcJnQ6kK5viv1YSogmILj32QDUoiFcw1bvzm-Tkqz9oOOccSYht-tWSSyLGJwYJ5CJrZ_CnDgf7Y2RWwP_mg_gJVFFK6EEVlxJ2oBZlIaEBVZYyWyp4q9WOIlUWQaX32FFqchhWg5wA78jxe_marH3G-1i8wLu-mfC-b50gFtrVIu6ITSOIL85E_NH43XsRY9Y-I14vLk8xnomTJz0D8uv1uKYzkSqsXxBd3Zxc6lfdotj0IktOwElIx_-gbUQJ1vs2Hec4YxhWw0oCduh4htCmy0UbcVIZ7-qcwP1j6hE7DP2STAvJQBsm7w49mYZsHdDN_Ip_-lH85kAC67BGns8wsuaU4N2rSpM0Ii_zyif14SA6bbcp4x4-84c4Hv09jDYzxnFzGXMxYeYBHin_s-7Y81uF8_cX"
+    },
+    {
+     "english": [
+      {
+       "text": "BedJob",
+       "value": "target"
+      },
+      {
+       "text": " is "
+      },
+      {
+       "text": "off",
+       "value": "state"
+      }
+     ],
+     "text": "BedJob.on == false",
+     "open": "z.pZJNa-MwEIb_ipjLXkRpHbcLgl721C0sC23opQ2LLE_iqR2pSBOnJvi_L7IS1y0NG7r45NG87zzzsYMWfSBnQWUSrF4jKJj7ThAr8QPLW1ecOSuur8VSNwFBQoktmZj1UjkbA0vUvPEYQO2gwRYbUHkvodWedNHE-ONCQjAe0cafHVAJCsIFjAVv3Do6ueIZDaecAwpxE59qslHE-MoggWxgbQ0-aL-3P0QmBdwf3otfQWW5hA5Udi5hC2qWZxIqUHkuk6WCT3ttKVDRICj2Gxxail32_aKXI-ENWf4qYJW0b3zfs3d8l1cj393GCmKhbSnClthUgvjsRMT7ym2_ihiS9g3xcnZ-jPFEnDTqCZBbrYY9nYhUYPmO6OLq6FZ_6RrFuhNJcgROQjz_YecSGufqeJ3DjKFf9AsJ2KLlCUIdTxfjiRxUxtkyJXD3EnvEFn03J1NDNNCGydl9T6aipvRoJ37ZP_0o_LYggbVfIU9nGFhzTHDL5YdSozYgz9POR_n-IlrdbGLGE_zkb0HEsTzBYDOBHFaXOGcjZ5rgAfM_6w5Nf1Y4fX8B"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "isPlaying",
+   "group": "sound-video",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "{target} is playing",
+   "template": "{target}.playing == true",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Cheer",
+       "value": "target"
+      },
+      {
+       "text": " is playing"
+      }
+     ],
+     "text": "Cheer.playing == true",
+     "open": "z.pZLBbtswEER_hZhLL0SQyEoKEMipl-RWtEYvjVHQ0iZizJAGuZIjGPr3gqIsu0GDGil0IrU782a5e3QUovEOqpBw-oWgsAy9MKzEl4YoXGyt7o17Ere3gkNLkKipM1Uq3DbepYtH0twGilB7WOrIQpWDRKeD0Wub7n-uJGIViFw67GFqKMQrzJ53_iUp-fUzVZxrDjSGbfq1MS41Mb0yJIyLrF1FP3SY5A83Jwb-F0_Nr1BFKdFDFZcSO6hFWUg0UGUps6TCe3E7E83aElQ6j6lS0GFYDXKGvDOOP8rY5N4j4ufiD8TrmxnxW-uEYaFdLRKn4IZE9K2rL87k_N743Uc5Y-49cl4vLt8DPRNnHPmRZ4xyPlA1dR-Jrm7eEJVnEMnJV2FnHCTSZCnkqmE1rCSoI8cn1pu0uGQjQT1qG0mi8q7OBdxvUzLqKPRLU22QBHTFxrspS9UYWwdyJ3rFP_VM_JoXExKswxPNG_vGYO6IxMv8vnP99Pqdtm2qeMA9f4rjmj9glDlBG58p0y1mujy4A9x_-o5R_2acv98"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onEnded",
+   "group": "sound-video",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "{target} finishes playing",
+   "template": "{target} finished",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Cheer",
+       "value": "target"
+      },
+      {
+       "text": " finishes playing"
+      }
+     ],
+     "text": "Cheer finished",
+     "open": "z.nZPRa9swEMb_FXFPG4iRuG4Hei2D7nULe1nDUKzLpE05GensNAT_70Oyazctg9BHy9999_tOpzP0GJMLBKqSQPqAoGATT8KxEvcWMYq9I5csGpBgsHdNVrQ2EIKEPWruIiZQZ_DYowdVDxJ6HZ3e-Xz-8_zseh86Ysg_fYegVsNWQmoiIo0yZ0BBWsOM8RAOuUfY_cGGL6w2jn3-9ddRLmJ8ysaOEmtq8IeOWb1dTl40CL94Kn4CVdUSTqCqlYQjqJu6kmBB1bUcLRW8mUDvktt5BMWxwxI0Zx-G7SBnugdXcr4Lzo61C9vn6oLt9m5m-9aRcCw0GdF6fRJsUaTQkREcygeS-XQl8ncbju9FTmPtgnx7s_of85U4ZewLT0l1PVAzVS9E67tXRPUVRHLqq-DoCCTkIWMcVcM2by_2SPyiNeflRZ8Q1F77hBKaQGYU8KnNyQJ9IVM2iXX8jfOOQfbTDbtAF3ptzCaURxPfPiFYQx7aJE3Im_HiZuvpWp_lj_CVhdVti4RGnIvbINgd8EP6-AiFobHOm4iU55tTDv8A"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onEvery",
+   "group": "System",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "Every {seconds} seconds",
+   "template": "Every {seconds} seconds",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Every "
+      },
+      {
+       "text": "2",
+       "value": "seconds"
+      },
+      {
+       "text": " seconds"
+      }
+     ],
+     "text": "Every 2 seconds",
+     "open": "z.nZJPSwMxEMW_SngnhSDtdlXIVYR61eLFFkl3RzeaJiWZ3baU_e6S3f5FFPGaefPymzezRUMhGu-gMgmnFwSFSdgIw0rcNxQ2IhORCu_KCImSGlMkybLyjiDxRprrQBFqC0sNWai8lWh0MHpu0_vLdm9752vHSEVbE9SgnUnEIhC5XmZKKMQhDhxjv0h_-PkHFXxmNTFsU-nTuNTEtE7GxkXWrqBnHZJ6dnw5-cC_8q55DZXlEhuobCCxghrlmUQFleeyt1T4HkFjoplbguJQUzdpGr5tZ6084I1NN-i_6Kq-9wh3m53BXd8c4B5rJwwL7Uqx0oav_kj3VPnVf-li33ukux4NfsL7FWcmQQ05PnHntHqykaDetI0k0WeeBLxZJnTvuoVAYr8QhQzJTBdsvDsT67Kc-O7ewvfrwxApkp00Ek_6HFiHd-JjSnv5FA8sKr1ckqNSbDu3VrBZ0EW8nKJjKCpjy0Au5ZdGbL8A"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onAfter",
+   "group": "System",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "After {seconds} seconds",
+   "template": "After {seconds} seconds",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "After "
+      },
+      {
+       "text": "2",
+       "value": "seconds"
+      },
+      {
+       "text": " seconds"
+      }
+     ],
+     "text": "After 2 seconds",
+     "open": "z.nZJBSwMxEIX_SngnhSB1XRVyEy961eLFFkl3p240TUoyu7WU_e-S3bbbIor0Onnz5puX2aChEI13UJmE0wuCwjishWEl7uZMQWQiUuFdGSFRUmOKJFlW3hEk5qS5DhShNrDUkIXKW4lGB6NnNtVfNzvbe187Rnq0NUGN2qlELAKR62WmhEK8xJ7jwS_SDD_7oIKPrMaGbXr6NC41MX0lY-Mia1fQiw5JPR0qBwP8G2-bv6CyXGINlY0kVlBXeSZRQeW57C0VfkbQmGhmlqA41NRtmpZv22kr93gPplv0JLqq7x3gbrMjuOubPdxT7YRhoV0pVtrwgHnxT87nyq9O5Yx978B5fTX6DfRPnKkENeT4wJ3TEZCNBDXXNpJEn34S8HqZ0L3rvgYSu69RyJDMdMHGuyOxLsux7y4v_LxDXCJFspVG4nGfA-vwTjyktJNP8Mii0sslOSrFpnNrBZsFncXzCTqGojK2DORSfmnF9hs"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "triggerOnce",
+   "group": "System",
+   "trigger": false,
+   "level": 2,
+   "help": "Runs the event once when the conditions above become true, then waits until they are false again. Once for the whole event, not once per copy. Keep it last.",
+   "label": "Trigger once while true",
+   "template": "Once while true",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Trigger once while true"
+      }
+     ],
+     "text": "Once while true",
+     "open": "z.nZTBbtswDIZfReB1QuE4aQfomsO6wzBgM3ZZg0GRmViLIgWS7NQw_AB7kL3YnmSjnThO26BZ4UssiuT3_ybTQIU-aGdBpBys3CIIyHzNdBTss1XI9oU2yKIvETjkWGlFV3aFs3SwQhlLjwFEAwYrNCBmLYdKei2Xhs6_N8eyn7QtIwagsCkRRNLyIfjBSXOKTMehuSttHGctOATlEW1fXucgIExg4L93W2Jzy5-o4hlCpqOh0EZbSor4SIW1DVFahd-kp9uL08mogfsRD8mPINIZhxpEmnDYg5jOUg4FiNmM9yUFPLeu0kEvDYKg984hMq1tFyOl97oT-ia6os89wb1Pz-Bu7wa4L6VlOjJpc7bzGAJ7N0lYaaM27PCNmEepCgyMPougy6pA9IE5q5Az6yLDCn3NolabmyvVfS3c_q3qQp97Unc7TS7JuxIn8_XHkdvLMkZn_2MafH0GdJc8AUoHILJ3exr-i2wLDlihjaM-kcYaTUAQK2kCclDO5v2FWO9Ih7Nzo9UGc-AQpV9jHMRRRamidvYsQ-Z55rqF8i-tJUySLlMV2uQeLZlAvvVA6atAym130pN_L_Rwu39e__n1e9SuW31qcMiPXq_X6GmFrlPw5A8CJpfx96_72Q12ptXmUvOAMeuHd7D7MNpHgIejYMGaw6-WuRVrSGp7w-bdMgnWdOTtAzwHpucv"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onItemClicked",
+   "group": "list-table",
+   "trigger": true,
+   "level": 3,
+   "help": "Inside it, Results.clickedItem is the item (or row) that was clicked in Results, and Results.clickedIndex is its position (the first is 0). For a table, View.clickedItem.title is one field of that row.",
+   "label": "An item in {target} is clicked",
+   "template": "{target} item clicked",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "An item in "
+      },
+      {
+       "text": "Results",
+       "value": "target"
+      },
+      {
+       "text": " is clicked"
+      }
+     ],
+     "text": "Results item clicked",
+     "open": "z.nZNBaxsxEIX_ininBkRINnYLugZK0lNJTUtJTJGlSVa1LBlpdmNj9r8XeTf2mhKa5jozb-bTzNMOLaXsYoCqJIJeERRmaSscK3FHufGchWNaCeOdWZKFhKXWmVK3rmMgSDyS5iZRhtrBU0seatJJtDo5vfAlfr976f0lNiloj5L2DUHd44f2S7KCaxI2PkHijrQVWixiXELia9KGXSYrWhe9C5D4PJQbzZh3c4lsElHoBzkLhXyJw3Nu4qpQxsVvMnwCM3PsS2rpQhExbRgSLmTWwdB3nUr1_BgZDYi_eBBvoKqJxBaqupB4hrqaVBI11GQi-5YKr2yyddktPEFxami_sLLDrpt38sB44wK_F7HutUfCT9UJ4fTjkbAJwrHQwfZ8Qoc97fkbMb_V8fm9mLnXHjGnVxevcb4RZ1j4kci7_B9ExcxjoMvpKVBVTv1PIokcm2TGtu_2dqWWAo8GcnEr-UxQj9pnkjAx2L6At-vSIIZbptX1wTqs0xONrIXSt3yUGE50mXjWH-OgGE41_D884GdsXkwpdkO_8yFQpnbiwzpmV3r_nQ-WNt3ZA_YApnbeJgplteWp3R8"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "forEachRow",
+   "group": "Tables",
+   "trigger": false,
+   "level": 4,
+   "help": "Runs the event once for every row. Inside it, row is the row (row.title is one field) and index is its position (the first is 0).",
+   "label": "For each row in table {table}",
+   "template": "For each row in {table}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "For each row in table "
+      },
+      {
+       "text": "Songs",
+       "value": "table"
+      }
+     ],
+     "text": "For each row in Songs",
+     "open": "z.pZTPbtswDMZfReBZKDIn6QAdN6zoDrukwS6rMSgyE2tVqECSnRqGn2v3Pdkg_4vdoVvbwSeL4qcfP4qqoUTntSUQCQeSRwQBW1cxHQS7sY6hVDlz9sw0sTtLBw8cMiy1ihtPuSUEDnuUoXDoQdRgsEQDYtVwKKXTcmfi-rd6EB9EQozEhL1Gk822BB1MlA3Vqf3FxwANH8MG6RDyS5yK4w4dNGl7pCmw1epEBHyxjjQdgA95Yhm1hvBGaprE1tPYB1uQwkk0adIm5eCVQ6QOWWcgwL-D0bxbe4wpdvcDVZiVte3LetCUDWVx0OSDJIVfpYu708vK5AD7ffDkEUSy4lCBSBYcziCWq4RDDmK14p2kgOf6VmqvW9ODK7BtT-xYE40bIW81hbcy5l3uBfF9MkNcX4-Im4KYDkxSxk4OvWfDnbOkkO0nBVy9EPwut-e3gvsu9wK-Xi6eI38hztZVnydG7ooQLL2i3a6aAV0vngAlI1Dn3F-xUg5YIoXJESZeWTQeQeyl8chBWerHsJ8rSx-NVg-YtdPqDhjGuqKiVEFbmmV4DNvO-HF_35Z-LuEe7qHNVrk2mUOaECX_JNpb90mqfNNK9g9I_6D8B1EdV66imw2r441rZ61hv37-yZo23fcb"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "forEach",
+   "group": "Lists",
+   "trigger": false,
+   "level": 3,
+   "help": "Runs the event once for every item. Inside it, item is the item and index is its position (the first is 0).",
+   "label": "For each item in list {list}",
+   "template": "For each item in {list}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "For each item in list "
+      },
+      {
+       "text": "Journal",
+       "value": "list"
+      }
+     ],
+     "text": "For each item in Journal",
+     "open": "z.pZPBbtswDIZfRfjPQpG5bgfoOqzodhq6YDu0xqDITK1FkQKJdhsEfq7d92SD6tRxOqzrOvhG8yc__iJ36CgmGzxUIeH1mqAwj1thWYmLEAVp0wjLtBbWi4-hjV47SNTUWZNzN03wBIklaW4jJagdHHXkoMpeotPR6oXL8evdY_1DmU67lqCu8VW7FdWCGxJ1uIXEFelaaLEIYQWJT1Ebtolq0dngrIfExT7daEbVVxLJRCI_NLI1FNIbjCNdhnWmDIvvZPgIZm7Z5V8r67OI6Z4hYX1i7Q190TFnV4fIpEH4xnvxPVRRSmyhipnEHdRpWUg0UGUph5IKz7jZ2WQXjqA4tvRgWvax76tejpyX1vNrMZtBe6B8WxxRnp2PlFetF5aF9rXYREpJPC5D8IbEcjrDyQvJPzfh7rXkadAeyM9OZ39CfyHOPG4_TJxctMzB_8OTx-0R0PnsCVAxAg3WPYtVSVBHnictXF5bcomgltolkjDB10MCbzd5hODfOWtWVEOCdbwlHufKFfOtBH-kSMTzwfgxf_8s-xPEDW7woDaNdXUkPyEq_kq0DPG9Ng0knE08ufH_4NnlyEn2she7vHC9-Pnjd8iqH75f"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "repeat",
+   "group": "System",
+   "trigger": false,
+   "level": 3,
+   "help": "Runs the event that many times. Inside it, index counts 0, 1, 2 ... (3 times is 0, 1, 2).",
+   "label": "Repeat {count} times",
+   "template": "Repeat {count} times",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Repeat "
+      },
+      {
+       "text": "3",
+       "value": "count"
+      },
+      {
+       "text": " times"
+      }
+     ],
+     "text": "Repeat 3 times",
+     "open": "z.pZJPb9swDMW_ivDOQpE6bgfoukt37YJd1mBQbHbWqlCBRLsxDH_3QXH-rljbdfDJFB_5eyQHdBSTCwxTaLBdEwwWsVdOjLqnDVlRcyVuTQkaNXWuyhmbJjBB45GstJESzABPHXmYctTobHR25XP8-1IjVZGI888AV8MgXePY7C6sc6Ww-kWVTDkHDCc-Pz05ziKhrUDDcRLLFX2zcV_-EDlrEH7IXryFKUqNHqaYaTzDzMtCo4EpSz2VNHjhs3PJrTzBSGxpZyc7HMflqI90d47lo3DNpD2xfSou2G5uT2wtKyfKcq02kVJSh-U4rmmrqtCyJDXT6lqr4uqd7F-b8PxR9jRpT-w389nf4N-Js4j9l7NZrlqRwP-w6thfAN3O_gAqjkDT8F7FWmpQRyxnLXw-V_KJYB6tT6RRBa6nBOk32ULgz95VT1RDQ2z8SXL0lSvaSlzgC0UiWUyDP-bv19JZ3-aMBzxgp64a5-tIfEZUvEkUd0eN_NJyrj7_H5IhR67yFEc17E5vfAm3HKfvNw"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "listHas",
+   "group": "Lists",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "List {list} contains {value}",
+   "template": "{list} contains {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "List "
+      },
+      {
+       "text": "Journal",
+       "value": "list"
+      },
+      {
+       "text": " contains "
+      },
+      {
+       "text": "\"x\"",
+       "value": "value"
+      }
+     ],
+     "text": "Journal contains \"x\"",
+     "open": "z.pZTNbtswEIRfhdhLL0ThyHYK8FqgcHoqXCM9JEJBU5uIFU0G5EqxYOjdC0qOfoykjtOryN35dmapA1Tog3YWRMLByh2CgI2vmSbBvrvSW2mYcpaktoHdwxplxiTbOlfcA3DIsNIq1jzlziJweEBJpccA4gAGKzQgFg2HSnottyZ-vzu86Bz7Qzw2JYK4g1_SFJgxypFl7hH4WBA4_PBSkQ6YsUo7oy1w-Ha8riRB2qQcgvKIthPSGQgIV9CPtnK7SOm2f1DRBGajycSjQttYRLgn4KBtIGkV3kofb6fDl5GA-03H4j2IZMGhBpHMODyDmC8SDjmIxYJ3Lfup_-VqpYPeGgRBvsTWvOhn06QN73lX2tJHcfOudqD9kkxol9c97bq0TBOPFlvmcecqbO3WhLvP70T9mbvnj6KGrnZAXc5nb7G-E2eNoTQUBiKjwwVEcbnHQFfLKVASoz9LxCG40qvxM5hAbnx9M8p3WxI5e8FC-noCeT07cS0ZEu5CvWQLUw5YoaWRZBEfGZqAIB6kCchBOZt1F6h-iiNhhb7eaFVAbBAfsrPHGVSuTebRjvolZ_vF2FYyhtEG-Mr_BE6Hmgr3nQLSpttKkv4RadjZodENfQosOnFsM0Juc-uo5z11Z9oL9H_qtha8JjxI788H4OxXo1WB2ViwW7Q3jInGdvtx2wJdaPUJatr8BQ"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "everyTick",
+   "group": "System",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Every tick",
+   "template": "Every tick",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Every tick"
+      }
+     ],
+     "text": "Every tick",
+     "open": "z.nZJBS8QwEIX_SngnhSBrrQq5iuBZixddJNvO2mg2kWRaXZb-d5lWd11EEY9J3rz53mQ26CllFwNMoRHsimBQpbVybNRlT2mt2NXP0Giod7W8vrQxEDSWZLlLlGE28NSThykHjd4mZxde7u82n44XsQsMefQdwcyGuUauE1GYZK6BQT7GFuEqrqRHXDxRzXtWlWMvT88uSBHTmxi7kNmGmm5tEvV8d_OlQXzgj-I3mKLUWMMUM41XmJOy0GhhylJPlgZ76XuX3cITDKeOxpCSexjmg96SXbkx47_A2ql2x3Ve7HGdnm25rrsw_g5t-ZTLamWDHFaUlVWZ6hiaoz9y37Tx9b_ceardcZ-ezH4C_xVnrkE9Bf7izrIP5DPBLK3PpCGpJgGvXwR9nEElXyQGtmYXw57ANk0Vx8VL39cQx5AxfEgzcTVlZ5seiXeT-ZTfQ1pllaNa2mTUZvQbxrEf5MN7jBR163yTKMjUJNjwDg"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "compareVar",
+   "group": "Variables",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Variable {var} {op} {value}",
+   "template": "{var} {op} {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Variable "
+      },
+      {
+       "text": "Minutes",
+       "value": "var"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "≥",
+       "value": "op"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "Goal",
+       "value": "value"
+      }
+     ],
+     "text": "Minutes >= Goal",
+     "open": "z.pZNBbtswEEWvQsymixKFLDspQKDddJFk0U0rdNMYBU1NItY0aZAj2YKhA_QgvVhP0tKSJbmwkcTZESTn_zefwx1U6IN2FkTKwcoVgoDM10yTYJ-1LQkD-_iB3ThpgEOOlVbxyrpwFoHDA0oqPQYQOzBYoQExazhU0mu5MHH_--4g28lBPDYlgkga3h92Bt3JNGnmHILyiLbV0DkICBPoIW_dKgK4xU9UdOSTaTLxaKltLCLcEnDQNpC0Cr9JH2_Ph52RgftBXfEWRDrjUINIEw4bENNZyqEAMZvxVrJvaJRPpYNeGARBvsR9DDGZppmPOr3Vli6lK9raAe59egR3dd3DfSkt08SkzdnaYwjs7SRhpSVt4rYqpH3E8O6ZzF8Lt7mUObS1A_PVNDkH_UyczNd3owwXJZGzL3hjXx8BXSf_AaU9UAxtNcztWbY5B6zQ0shnGYcVTUAQD9IE5KCczdsLVK9jH1ihrzOtlhAFpCLtbAeuCm1yj3aklz6pp9xqLX1sf_-V_NGnc-t_Uf359Xv4Ze2nO7butQJS1r4zSf-INEzBofoe7uhNYDGLe9jLjKD3z9VyT3vuNrYD9it99yGcMh6st08_gbOfjFZLzMeG7XydCUbmeeZO5HvAmyTns9hcPhMvCqijEmzXrZrTQc2bvw"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "compareValues",
+   "group": "Variables",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Compare {left} {op} {right}",
+   "template": "{left} {op} {right}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Compare "
+      },
+      {
+       "text": "5",
+       "value": "left"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": ">",
+       "value": "op"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "Total",
+       "value": "right"
+      }
+     ],
+     "text": "5 > Total",
+     "open": "z.pZTBbtswDIZfReBlF2FIHKcDdCgw7NJeO6OX1RgUmYnVKFIg0U6MwO8-yM4cp2vQNDsZkMifH39SPkCNPmhnQSQcrNwgCMh8wzQJNmf3LHMkDXAosNYqXm5LZxE4LFFS5TGAOIDBGg2ItOVQS6_lwsTzX4dB8ChSS1NhjMs5BOURbR-mCxAQpjAQPLhNrOEWr6joXEqTiVdrbWMS4Z6Ag7aBpFX4LH2Mzk8nowLuNx2T9yCSlEMDIplw2IGYpQmHEkSa8l5SwLj5Wge9MAiCfIVdj7Htts1bPoA9aEu3cpV97gnrW3KGNb8bsJ4qyzQxaQsmi4JNWWVJm3ikSmlXGL5eyfuzdLtbeUOfe-KdzyaXgK_EyXzzOPJvURE5-4nJ-uYM6G7yBigZgL53tpG7Yro5B6zR0qjUOm4pmoAgltIE5KCcLfoAaraxFazRN5lWa4gCUpF29siuSm0Kj3akl3yop9xmKz0-x8cTgIPBZbeg8YFsQcA9cPB6VdLw0s7rDkIBKevnTNKvkE5bcHyY8AKP9CWwaMQLdDIj4m5cPfRsgO49-8v8n3U7B94rfCq9_9h_Z38YrdZYjAv2-3XBGFkUmetw_L9_K5heNmJ3-zZ8yp0OSbBD923fdyhv_wA"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "compareInst",
+   "group": "any",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "{target}: {var} {op} {value}",
+   "template": "{target}.{var} {op} {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Chore",
+       "value": "target"
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "done",
+       "value": "var"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "≠",
+       "value": "op"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "1",
+       "value": "value"
+      }
+     ],
+     "text": "Chore.done != 1",
+     "open": "z.pZRBbtswEEWvws6mGzaQZScFCHSVTbJtjXbRGAVNTSLWNGmQY9mGoQP0Fj1bT9JSlCU1jhHXXYqa-fP-50h7qNAH7SyInIOVSwQBU79jmgS7LZ3Hq8JZZG8-sBFwKLDSKpasSmcRODyipLXHAGIPBis0ICY1h0p6Lecmnn-dcQjKI9r4sAddgIAQxdppd24Zldz8OypKNQcOTSa-Wmgbmwi3BBy0DSStws_St_KHk8EA943a5i2IfMJhByLPOGxAjCc5hxLEZMKTpIBjo5UOem4QBPk1Nn6ixbqe1bzDu9OWLqUrU28P9z7_C-76poP7uLZME5O2YMpotWBUIlORWMTzsNGkSgyswZ8jbRAty5r60dWZVj6VbnOplZB6eyvX4-yUlzNxmvvoeeZrImePibr6Ii1jJc0aQWT1KVTV6vaso5tnrHnH-kWalHXhnk5yp9Eii_wzDlihpcHIRdwlNAFBPEoTkINytkgFtFtFdqzQ76ZaLSAKSEXa2TZuVWpTeLQDvfxVPeWWK-nx3oZ4hyT9E9Ig0kr6PjC3-pPurx8_--xg9Ayj0w1I07QXnWa7NYfWB7int4HFfB6gkRkYaK43eRh3HlKUBwv_ObcJ5KXB_ejt69fh7G38yLA4Du90MGeF3SXM3g3-rKdz2ly-O_8UXqQQbN8j1S-HOKt_Aw"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setText",
+   "group": "any",
+   "trigger": false,
+   "level": 1,
+   "help": "",
+   "label": "Set {target} text to {value}",
+   "template": "{target}.text = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Msg",
+       "value": "target"
+      },
+      {
+       "text": " text to "
+      },
+      {
+       "text": "\"Hi {Name.text}\"",
+       "value": "value"
+      }
+     ],
+     "text": "Msg.text = \"Hi {Name.text}\"",
+     "open": "z.nZNNb9swDIb_isCzUCSu0wECdtolO3SHNdhlDQbFZmOtMhVItNsg8H8fGLVOUqxbmqMovuTDrx30GJMLBKbQQLZFMLCIW-XYqNu0vmJ8ZvVZ3cPcqd032-LeMtwDaKixd5UINk0gBA0PaLmLmMDswGOPHkw5aOhtdHblxf5zqSFVEZHksQNXg4E0hTH3PLQSKax-Y8XZ55XKsZevR0ciEgzQ4CixpQp_2PgS_tVylCD84hfxM5ii1LAFU0w0PIG5LgsNDZiy1Dmkgf-V3bvkVh7BcOxwX50UPAzLQY-wc0d8KWuTtQfUT8UJ6uxmRP3ekXKsFW83qKyS5MpSrTYRU1J5jldnIt814elS5JS1B-TZ9eQ95jNxpOkHHEeb7gM8lMVH056-O-47256JdJvWlzao3UsPPNPZG57JyDNH78OZRIu4_Xq0Z6uOOdAHriJuT6huJm-mVoxUeZf-ibXUgD0SH6WwctnoE4J5sD6hhipQnR1kZ4WCvnhXPWINGtjGNfJYl0S0FbtAJ4qEvMjNH_3zZHrrO3H4y9VKqKpxvo5I0hDBHf4A"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setImage",
+   "group": "image",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Set {target} picture to {image}",
+   "template": "{target}.picture = {image}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Pic",
+       "value": "target"
+      },
+      {
+       "text": " picture to "
+      },
+      {
+       "text": "heart",
+       "value": "image"
+      }
+     ],
+     "text": "Pic.picture = Pictures.heart",
+     "open": "z.nZNNbtswEIWvQsyaMGRFTgACXXWT7AIkyKYwCpqaRNPQpECOFQuGrtGj9EA9SUHRlu0AbdysxJ95M9_ME3fQYYjkHahSgtNrBAWPoRfEStyTmbVkeBNQfEm7tIqzBnVgkFBjRybFt413CBKeUY8RoHZgsUMLqhokdDqQXtl0_m0pIZqA6NJmB1SDgjiHqfStX6dMfvUDDeeYAxSxTVev5JKIcZsYyEXWzuCTDvv0h5OTAv4778VbUGUloQdVFhLeQF1VpYQGVFXJnFLBB113FGllERSHDY7NpX6HYTnIifWWHH8WtcnaI-lNeUa6uD6SBoxR_P75S7AXYeMEsRTcoBPteJN9nF0I_dD4t89Cx6w9Qi-uir9RX4hzT-ZIQ2v9gpfjtKN2C2peLbLbNxlnXhQjzvj9kEfu6yqIrAOc4T2G_u7E49WG2bv_-CFDfzav6-LdvMqJL7v4z6ktJWCHjk9K6PSo0EYE9axtRAnGuzoHcN-mFrz7asm8Yg0SWIcX5KmvlFEbJu_OFBH5bu_EJMg-HQaVX0mSm4ZsHdClISTE4Q8"
+    },
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Pic",
+       "value": "target"
+      },
+      {
+       "text": " picture to "
+      },
+      {
+       "text": "my dog",
+       "value": "image"
+      }
+     ],
+     "text": "Pic.picture = Pictures[\"my dog\"]"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setImageFrom",
+   "group": "image",
+   "trigger": false,
+   "level": 3,
+   "help": "Worked out when the app runs: a picture someone made (Drawing.picture, Photo.picture), a table field that holds one (View.clickedItem.picture), or a picture by name (Pictures.heart).",
+   "label": "Set {target} picture to the one in {value}",
+   "template": "{target}.picture = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Pic",
+       "value": "target"
+      },
+      {
+       "text": " picture to the one in "
+      },
+      {
+       "text": "Pad.picture",
+       "value": "value"
+      }
+     ],
+     "text": "Pic.picture = Pad.picture",
+     "open": "z.nZRRa9swEMe_irm9ipK4TgeCPQ1G-xa2spcShiJf41sUyUhnJyHku4-zEycerEvrF6GT_ne_01_yAVqMiYIHnSvwZoOg4TnuM2Kdzcne1WS5iZh9yeamPM9AQYktWdlcV8FL4BWNLCXQB3DYogNdHBW0JpJZOom_LBQkGxG9TA5AJWhIUxjqPoaNZArL32i533MmInaytCYvIsYdgwLyiY23-NPEU_pz5KpA-MUn8Q50XijYg84nCrag74tcQQW6KFSfUsNbLbeUaOkQNMcGu86k2eNxcVQD6CN5_ihn1WsvmJ_zEebsYcD83viMWGVlNNsshQ1yRX6lMq7QZ3XElLLexLsbuX9UYftR7tRrL9yz-8m_wG_EmZvyQiNNkl_dDlR36gvPdDbmycX__wIpsMGFCBo-5d0HCmr0oAsFS2PXqxiajg_G6GQv6LQxK3wHeKfdgZ4Ws468mPTkUxmr03gDeV9XQ2ITx3jPcf90dUOXDXPw73hLcT862ofJX1bnA19_Ad80fKEAW_R8VcLI_wBdQtCvxiUUF3zZb-B9LS0E_9WRXaOYzCaukIe-JKOxTMGPFAn5SU7kWwyba1HvVWtcc7p0w2uXRLYiV0Zx_GUhsMc_"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "clearDrawing",
+   "group": "drawing",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "Clear {target}",
+   "template": "Clear {target}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Clear "
+      },
+      {
+       "text": "Pad",
+       "value": "target"
+      }
+     ],
+     "text": "Clear Pad",
+     "open": "z.nZNPT-MwEMW_SvS4WqsSUlbyFQ5wW-2ivaBq5ThD462xI3uSElX57is3JW2QgC65-c-b-b158Q4dhWi8g8wFnHomSDyEPjMssxtLKmQ_VAWBijqj02FTe0cQeCLFbaAIuYOljixkMQh0KhhV2rT_uBKIOhC5tNjBVJCIl5j63PnnVMmXf0nzeOeVwLBNRxvjkojphSFgXGTlNP1W4VD-deekgf_DB_ELZF4I9JD5QmALeVXkAjVkUYixpMSpxc5EU1qC5NDS3kkyNwyrQUxgd8bxV7nqUXvE-p7PsJbXE9bP1mWGRVYFtRUZ1-SyJlCM2RjNtzNpf9V--1XaOGqPtMurxXu4Z-KMYz7QJGvGrc8HavbqI8_lcs6Tp5Q_BRLQ3voAiYt8_0GgIQdZCJRKb9bBt3s-zNAfQn9_EnzZMnv3H79k6Gfs14s3s8wn9DHhDye6EqCOHJ-0UOlZkY0E-aRspGTTVeMF7ptkwbsba_SG0hRZhTXx5CtVVJqNdzOFTo_jdsppEqUck0TXxlYhDe9xlbCGfw"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "undoDrawing",
+   "group": "drawing",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "Undo the last line on {target}",
+   "template": "Undo {target}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Undo the last line on "
+      },
+      {
+       "text": "Pad",
+       "value": "target"
+      }
+     ],
+     "text": "Undo Pad",
+     "open": "z.nZPNbtswEIRfhZheicJR5BTgtTmkt6JNcwmMgpLWFmtmKZCUHMHQuwe0HNkqkMaNbvyZ3W9mqT068sE4hsokWD8RFO59L0xU4hdXTnzXFSQq6kyZzpraMUFiTTq2ngLUHpY6slD5INFpb3Rh0_7jSiKUnojTYg9TQSFcYWpz555SJVf8oTKOd14BTLTpaGs4iSI9R0gYDlFzSQ_aH8u_7pw1cL_jUfwMleUSPVS2kNhBXeeZRA2V53IsqXDmsDPBFJagom_pYCR5G4bVICeuO8Pxo1j1qD1RfclmVMubiepHy8JEKSqvd0KLNe2ENUxBilgTi8ZTCGIc0ucLyX_WbvdR8jBqT-TL68Vb6BfijJEfaZJNw5vLgZqD-sRztZzzZGng7wJJlM46D4VP2eGDREMMlUsUutxuvGsPfJih3_v-29kjKNoYHf_H6_T9jP1m8VeW2YQ-Tvifia4kqCOOZy10-sPIBoJaaxso2eRqvBD7Jllw_NWackspxaj9huLkK1XUZTSOZ4qWK3c7jWnSpDEmRVkbW_mU3eMqUQ0v"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setColour",
+   "group": "shape-text-button",
+   "trigger": false,
+   "level": 2,
+   "help": "A colour name in quotes, like \"black\" or \"light blue\", or a code like \"#1c2333\". For a Text it is the colour of the words; for a Box or a Button, its fill.",
+   "label": "Set {target} colour to {value}",
+   "template": "{target}.colour = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Card",
+       "value": "target"
+      },
+      {
+       "text": " colour to "
+      },
+      {
+       "text": "\"red\"",
+       "value": "value"
+      }
+     ],
+     "text": "Card.colour = \"red\"",
+     "open": "z.nZNBbtswEEWvIvxuiUBWZAcg0JU36a5Ag24ao6ClccWGIQ1ypFgwdI0epQfqSQqKtmwXSOtmJYicP_P-DGePjnzQzkIWAlY9EyQefJ9pltlS-fqmcsa1PnufPcJT_QgI1NTpKgZuG2cJAhtS3HoKkHsY6shAloNAp7xWaxPPv6wEQuWJbPzZQ9eQCDNMNe_dc8zk1t-p4hRzpNFs4tWTtlHEtGMIaBtY2Yo-K39Ifzw5K-C-8kG8gyxKgR6yyAVeIG_LQqCBLEuRUkq8ZrfTQa8NQbJvaXQVjQ7DahAT5L22_FbGJmlPiHfFBeJ8MSF-9BRC9uvHz4xd5lubaRYZN2Sz7XiTJndzJfSnxr28FTok7Ql6fpu_Rn0lTuz_CSc0akvX81RJvIOclfM06LsENMvzEWj8_pNIIL4AD4l3xWaxqWtcMD74_sPZoNcts7P_8Rx9f9G0Rf5H04oJMY3yr61bCVBHls9KqLhSZAJBbpQJFO3YOgVwv40WnF0aXT1RbBcr_4148hUzqoq1sxeKQLwc1-JccZhWp0wbY47rElNUjTa1JxsbETGH3w"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setBackground",
+   "group": "Screen",
+   "trigger": false,
+   "level": 2,
+   "help": "A colour name in quotes, like \"black\" or \"white\", or a code like \"#1c2333\". It stays until it is set again, on every screen.",
+   "label": "Set screen background to {value}",
+   "template": "Screen.background = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set screen background to "
+      },
+      {
+       "text": "\"white\"",
+       "value": "value"
+      }
+     ],
+     "text": "Screen.background = \"white\"",
+     "open": "z.nZJNTuQwEIWvYr21hXpCAMkSG9gwu5FAs4EWcpzqjmljt-xKIGrlGhxlDjQnGbkDoXskfpcu13v1Pbs26CgmGzxUIeH1PUHhKvbCshKXJhL5g0qb1TKG1tfiVNxgGVx9A0jU1FmT-9dN8ASJBWluIyWoDRx15KDKQaLT0erK5fr1XCJtXfNhA1tDIf3ANPoi3GenUN2R4bHnBcqyy1cr67OI6ZEhYX1i7Q391vHZ_qWyMyDc8rP4EaooJXqoYibxAHVYFhINVFnK0VLhg9SdTbZyBMWxpW24nHcY5oOcWC-s5--iNqP2lfSk2CM9Op5If0VKSfx9-iM4iNh6YVkKbsiL9fZm_MeDT0JfNuHhu9Bp1L5CHx3O3qL-JM5V7H_uPGLVMgf_hR-P_R7Q8ew_oGICGp_pXay5BHXkeWeEzltLLhHUQrtEEib4emzgfp0jBH_urFlRDQnWcUk85cqO2rANfk-RiM-mvctE2rW5Pu1f1pnGujqSz-kz2_AP"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setPenColour",
+   "group": "drawing",
+   "trigger": false,
+   "level": 3,
+   "help": "A colour name in quotes, like \"red\" or \"blue\", or a code like \"#2f6fdd\". Lines already drawn keep their colour.",
+   "label": "Set {target} pen colour to {value}",
+   "template": "{target}.penColour = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Pad",
+       "value": "target"
+      },
+      {
+       "text": " pen colour to "
+      },
+      {
+       "text": "\"red\"",
+       "value": "value"
+      }
+     ],
+     "text": "Pad.penColour = \"red\"",
+     "open": "z.nZNBb9swDIX_ivF2FYrUdTpAwE69dLdgK3Zpg0GW2ViLKhkS7dQI_N8HxY0TD-iWVTfLfOT3SHGPjkI03kHmAk69ECQeQp8ZltlKVVcNuTtvfRuyL9kTAlVPgEBFndEptKm9Iwg8k-I2UITcw1JHFrIYBDoVjCptun9cC0QdiFz62MNUkIjXmKre-5eUyZe_SPMYc-QxbNOvrXFJxPTKEDAusnKafqjwlv54c1bA_-Q38StkXgj0kPlCYAd5U-QCNWRRiDGlxPuGOxNNaQmSQ0sHX8nqMKwHMWHeG8cfpaxH7Qnycz6DXN5OkN9alxkWWRMoxmyclci4JpdVQe2uLqT9XvvdR2njqD3RLm8W7-FeiLNS1Ykm-TBuczlQc1CfeK6Xc548zfyfQALaWx8g8Sk_HAg05CALgVLp7Sb49sCHGfpD6L-eDb5smb37jwca-hn77eKPXuYT-jjsv3Z0LUAdOT4rodKSkY0E-axspGTTVWMA902y4N2dNXpLqYuswoZ48pUyKs3Gu5kiEq-Om3IuGufYKdumqOMCpSS6NrYKqZ2P6wQ6_AY"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setPenSize",
+   "group": "drawing",
+   "trigger": false,
+   "level": 3,
+   "help": "How thick the next lines are, in pixels: 1 to 40.",
+   "label": "Set {target} pen size to {value}",
+   "template": "{target}.penSize = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Pad",
+       "value": "target"
+      },
+      {
+       "text": " pen size to "
+      },
+      {
+       "text": "6",
+       "value": "value"
+      }
+     ],
+     "text": "Pad.penSize = 6",
+     "open": "z.nZNBb5wwEIX_Cnq9WtGGsFvJUk-9pLdVE_USrSIDk8Vdx0b2wIas-O-VIWGXRGm34YaZN_O9efiAlnzQzkKmAlY9EiRufZdolslalRc12Rv9TMm3ZAWBklpdxJK6cpYg8ECKG08B8gBDLRnIrBdoldcqN_H8biMQCk9k48sBuoREuMQ07do9xk4u_00FjzWvHJpN_LTTNoqYnhgC2gZWtqBfyr-0fz05GeDu-UX8BJlmAh1kuhDYQ15lqUAFmWVibCnx3mirg84NQbJvaPATLfb9phcT3rW2_Fm6atQe4b6mM7jlaoL72dhEs0hqTyEkYzYi4YpsUnq1vziT9qZy-8_ShlF7pF1eLT7CPRNnrcojTfSh7fZ8oHpQH3kul3OeNGb9TyCBwhnnIfElHR4I1GQhM4FcFbutd83Ahxn6re9-nASfN8zO_seP6bsZ-2rxZpfphD6G_deNbgSoJcsnI1S8XGQCQT4oEyjatOVYwF0dLTj73ehiR3GLrPyWePIVO6qCtbMzRSBejzfkVDKm2CrTxJrVIC4qbUof13i3iYD9Hw"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setDrawingBackground",
+   "group": "drawing",
+   "trigger": false,
+   "level": 3,
+   "help": "A picture to draw on top of, such as a photo to label. Drawing.picture then includes it. Use \"\" for none.",
+   "label": "Set {target} background to the picture in {value}",
+   "template": "{target}.background = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Pad",
+       "value": "target"
+      },
+      {
+       "text": " background to the picture in "
+      },
+      {
+       "text": "Cam.picture",
+       "value": "value"
+      }
+     ],
+     "text": "Pad.background = Cam.picture",
+     "open": "z.pZTBbtswDIZfReCuQuC4bgYI2GXZobsVW7FLEQyyzMZaFMmQaKdGkHcfZKV2XGBr1vlimNJPfT9J-Qgd-qCdBZFzsHKPIODB90yTYPeyWpRS7bbetbZin9ha7heNVtR6BA4VdlrF_U3tbAw8oYxLAcQRDHZoQBQnDp30WpYmxh83HILyiDZ-HEFXICAsYTz6zu1jJlf-QkVpzwuUJhOXdtpGEeEzAQdtA0mr8If05_QvkYsD3E86i59B5AWHHkSecTiAuClyDjWIouAppYA3XHc66NIgCPItDuai39Npc-Ij65229F7UOmkn0o_5jPR2NZJ-ay3TxBnJHTLJmtqR44xqtKzxGAJLjVxcSf29dof3Uoeknahvb7I_YV-Js5b7iWbwdj2OGrQTzbJINMtVNtAM7zdxOIS6JUKfFmZ097Ka6CovD9pur-drBnXky1b_BaiccR4EfMiHBzg0aEEUHKYRjilm7A--_3oxn2VL5Ow_XCbfz4q7yl61Oh_R0wD-teEbDtihpYsjZPwhoAkI4kmagNGmrdIG6ptowdm10WqHsYwk_RZp9BUzSkXa2ZkiIH1Jbfo8VeZCnBraSdOeh2-88zGhqrWpfCzt4yZCn34D"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "takePhoto",
+   "group": "photo",
+   "trigger": false,
+   "level": 3,
+   "help": "Photo.picture is then the photo, ready to show in an Image or keep in a table. The camera must be on first: the user taps the Photo to start it.",
+   "label": "Take a photo with {target}",
+   "template": "Take photo with {target}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Take a photo with "
+      },
+      {
+       "text": "Cam",
+       "value": "target"
+      }
+     ],
+     "text": "Take photo with Cam",
+     "open": "z.nZNBb9swDIX_isDTCghD6jodoGsv3a3ogl2GYKBlttKsSIFEOzUC__dBcerEQ7elPVriI7-nR--ho5hs8KAKCR43BApWsReWlVhhQ2JrAgexs2zEHW5AQk2d1blsa4InkPBEyG2kBGoPjjpyoMpBQofRYuXy-Y-1hKQjkc8fe7A1KEjXME28D5vcKVS_SPNY88pi2eWrxvosYnphkGB9YvSavmM8tn89ORsQfvJR_AKqKCX0oIqFhB2om7KQYECVpRxbKnjbbGeTrRyB4tjSwVO2OQzrQU6I99bzRwnNqD0BfilmgMvbCfCx9cKyQF-LbaSUxBiT-NSHNooqhl2iKDA1SXAQbSLBhoTGDUW8-nyhl28m7D7qJY3ak5flzeJvZi7EGUM40hzCuRxHH7QnmuvlnKbIu_BfHAnJtMwUx4sZ3Sr2X8-Sr1rm4N-xnbGfAd4u_niu4rSch6j_-WhrCdSR57MRmP8wcolAPaFLJEEHX48F3G-zheDvnNUN1SCBMT4TT75yR9Rsg58pGBt6OCYxKXJOuV4b6-pIPrvOTMNv"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "playSound",
+   "group": "sound-video",
+   "trigger": false,
+   "level": 2,
+   "help": "Plays from the start. A browser only plays sound after the user has clicked or pressed something in the app.",
+   "label": "Play {target}",
+   "template": "Play {target}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Play "
+      },
+      {
+       "text": "Cheer",
+       "value": "target"
+      }
+     ],
+     "text": "Play Cheer",
+     "open": "z.nZNBbtswEEWvQvw1UTiK4gLcZpPuCiTopjAKmppUbBjSIEdyBEPX6FF6oJ6kYCjLVoAWbpbkzJ95f4Y8oKeYbPBQlYTXzwSFhzgIy0p8dnoQty1RhERDvTU5umuDJ0g8kuYuUoI6wFFPDqoeJXodrd66fP91I5FMJPL5cIBtoJCuMDe6C8-5Utj-IMMl54hg2eXQk_VZxPTCkLA-sfaGvug4lT_enDUI33gSv0BVtcQAVa0k9lDXdSXRQtW1LCUVFh57m-zWERTHjl6tZHfjuBnlTHZnPb8XrC3aE9fHasF1sz5xRUpJ_P75S3AQsfPCshTckhe710jZ0YcLoe_bsH8vdCraE_TN9epv1BfiHOc98aTQ-eZyIDOpT0RX6zdE9QVEcuqrsLceEjunB4ola0H7EIdPZyvfdszB_8drjMMCdr16A1vNsGWp_xziRoJ68nzWQucfRS4R1KN2iSRM8E1J4GGXLQR_66x5ojxl1vE78ewrV9SGbfALRZ7G_bSXWVH2lhWmta6J5LPvTDX-AQ"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "stopSound",
+   "group": "sound-video",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Stop {target}",
+   "template": "Stop {target}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Stop "
+      },
+      {
+       "text": "Cheer",
+       "value": "target"
+      }
+     ],
+     "text": "Stop Cheer",
+     "open": "z.nZNBT-MwEIX_ivXO1qqEUCRfubDXLdoLqpDrDMSLa0f2JBBV-e_ImzRtkBZ1uSX2vJnvzUsO6CgmGzxUIeH1nqDwEHthWYkNh0bc1UQREhV11uTbpg6eIPFMmttICeoARx05qHKQ6HS0eufy-eNWIplI5PPLAbaCQrrCPOg-7HOnsPtDhseaI4Jll69erc8ipneGhPWJtTf0W8ep_fHkbEB44kn8DlWUEj1UsZJ4g7ouC4kaqizl2FJh4bGzye4cQXFs6a-V7G4YtoOcye6t5--C1aP2xHVbLLhu1jPXr9YLy1I0TveCaxL7Nlkj86MXTaSUxBjTjwu5N3V4-y53GrUn7pvr1b_AL8Q5rnziSaH11eVAZlKfiK7Wn4jKC4jkNFfBaLeHRN42xbFsgfsQ-59nse9a5uD_44uM_YJ2vfpEW8y0Y6pfbnErQR15Phuh819FLhHUs3aJJEzw1VjAfZMtBH_nrHmlvGbW8YV49pU7asM2-IUicWg2UzCzYgwuK0xtXRXJZ9-ZavgA"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setSound",
+   "group": "sound",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Set {target} sound to {sound}",
+   "template": "{target}.sound = {sound}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Cheer",
+       "value": "target"
+      },
+      {
+       "text": " sound to "
+      },
+      {
+       "text": "win",
+       "value": "sound"
+      }
+     ],
+     "text": "Cheer.sound = Sounds.win",
+     "open": "z.nZPBbtswDIZfReBZCFLXzQABO_XSXZeilyIYFJmdtapUINFOjcDvPtB2nKTAiqwnWTJ_8vtJ6QAtpuwjgSk0kH1DMPCYOuXZqPsaMS1ybKhS39Va1rzYewINFbbeSeyujoSg4QUtNwkzmAMEbDGAKXsNrU3eboOcP280ZJcQSTYH8BUYyDcwl32Ib5Ipbv-g4zHmCOQ5yK9XTyJifGfQ4CmzJYdPNk3pjydnBeIvnsTvYIpSQwemWGrYg7ktCw01mLLUY0oDnzhuffbbgGA4NTgYE699v-n1zPngib-KWY_aE-W34oLybjVT_mxIedZqlzBnNU5LK66R1C7YTr7U4GFxJfe6jvuvcudRe-K-u13-C_xKnGEKJ57ByvVAblKfiG5WH4jKK4j0VNeAq_1wMaW3mMa4C97H1P04m_u2YY70Hxc0dRe4q-UH3GLGHWf9aRs3GrBF4rMSVh4ZhoxgXmzIqMFFqsYA7nZiIdJ98O4Vpc9s02_k2ZdktI59pAtFRl5Pg5kFx8EdOycvR-Su9qFKSNIEQez_Ag"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setSoundNamed",
+   "group": "sound",
+   "trigger": false,
+   "level": 3,
+   "help": "Worked out when the app runs: a recording (Recorder.sound), a table field that holds one or names a sound (View.clickedItem.sound), or a sound by name (Sounds.win, Sounds[Choice]).",
+   "label": "Set {target} sound to the one named {name}",
+   "template": "{target}.sound = {name}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Cheer",
+       "value": "target"
+      },
+      {
+       "text": " sound to the one named "
+      },
+      {
+       "text": "Sounds[Choice]",
+       "value": "name"
+      }
+     ],
+     "text": "Cheer.sound = Sounds[Choice]",
+     "open": "z.nZPBbtswDIZfReBZCFLXzQABO-XSXXZog15aY1BkdtKqSIEkOzUCv_tAK7HjAiuynmxI_MnvJ6kjtBii8Q5EwcHJHYKATeiYSYKtNWJYRN-4mn1nj_SNz2vtjcIKONTYGkXxe-0dAodXlKkJGEEcwWKLFkTZc2hlMHJr6fz5eK6R0wDd2oYODsZBX3GIKiC6HGtqEBBvYCS79zvS-O0fVGmWb2OSpas340iU8D0BB-Nikk7hkwwUXU0nFwX8r3QSv4MoSg4diGLJ4QDitiw4aBBlyXNKAv-0Ka2JZmsRRAoNDt6pHX1f9XxkvTcufRVVZ-1E-q2Ykd6tRtKHxjGTONsHjJHloXKWNDq2t7KjPzb4WLDMz7S3dWQvNIsXWFzp5lH7w1fdxKyd3NzdLv9l50qcYT4Tz2DweiB1Uk9EN6sPROUVRPxUV4DSZlhZ6jiGHDfj3YTux8U2bJuUvPuP1Q3dDHe1_IBbjLh5Az5tY8UBW3TpooSk54c2IohXaSNyUN7VOSB1e7Lg3doa9YbU5yTDb0yjL8ooVTLezRQR0_ByfsrdXHWe3nm35s-LsiltbB3QUU-IuP8L"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setVideo",
+   "group": "video",
+   "trigger": false,
+   "level": 2,
+   "help": "A link to a video file, such as one on Wikimedia Commons. The name is worked out when the app runs, so a table field can hold each row's link.",
+   "label": "Set {target} video to {link}",
+   "template": "{target}.link = {link}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Clip",
+       "value": "target"
+      },
+      {
+       "text": " video to "
+      },
+      {
+       "text": "\"https://x.org/a.webm\"",
+       "value": "link"
+      }
+     ],
+     "text": "Clip.link = \"https://x.org/a.webm\""
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "sendToEmbed",
+   "group": "embed",
+   "trigger": false,
+   "level": 4,
+   "help": "Sends one value (a number, text, true or false) to the Embed's page (list the names it listens for in its Properties). The page decides what to do with it.",
+   "label": "Send {message} = {value} to {target}",
+   "template": "Send {message} = {value} to {target}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Send "
+      },
+      {
+       "text": "period",
+       "value": "message"
+      },
+      {
+       "text": " = "
+      },
+      {
+       "text": "2",
+       "value": "value"
+      },
+      {
+       "text": " to "
+      },
+      {
+       "text": "Sim",
+       "value": "target"
+      }
+     ],
+     "text": "Send period = 2 to Sim"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "openLink",
+   "group": "System",
+   "trigger": false,
+   "level": 2,
+   "help": "Opens a web page in a new browser tab (the app keeps running). Only http and https links open.",
+   "label": "Open link {link} in a new tab",
+   "template": "Open {link}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Open link "
+      },
+      {
+       "text": "\"https://x.org\"",
+       "value": "link"
+      },
+      {
+       "text": " in a new tab"
+      }
+     ],
+     "text": "Open \"https://x.org\"",
+     "open": "z.nZJRa9swFIX_irjPIslctwO97qWDQWEre1nDkOXb-C7KlZGunZrg_z40N25S6GjzJCzrHH3n6B6gx5goMJhCA9sdgoH7OCgSo-5aZPUAjUibzHIpnYRI1qeFRxuZeLO3QxuIJS1c2C0fADTU2JPLJm0TGEHDI1rpIiYwB_DYowdTjhp6G8lWPu__WmtILiJy_jgA1WAgfYKZ5zbsslOo_qCT6cyRlMTnX1viLBJ8EtBAnMSyw582Ptsfd04uCL_lWfwEpig1DGCKlYY9mKuy0NCAKUs9WRq4pIqeElUewUjs8F_iXMI4rkc9B7gllkv5m0n7gv-5OMO_vpnxv3esSJTlWrURU1LHJ5YGVWs3qEKLnBSxsopxr8RWi3dG-NGE_aUR0qR9iXB9tXorwztx7uPw9aTSqhMJ_IGhiMMZ0M3qFVAxA00d_hdrrQF7ZDm5wubBRp8QzKP1CTW4wPV0QIY2Rwj8xZPbYg0axMYNypwrO1onFPhc0SJ_I96CBp8XAx-a1ezqGvJ1RM7dZPLxLw"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setSize",
+   "group": "any",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Set {target} {prop} to {value}",
+   "template": "{target}.{prop} = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Card",
+       "value": "target"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "width",
+       "value": "prop"
+      },
+      {
+       "text": " to "
+      },
+      {
+       "text": "50",
+       "value": "value"
+      }
+     ],
+     "text": "Card.width = 50",
+     "open": "z.nZNBbtswEEWvIvxuiUBWJAcg0FU2ya5Agm4Ko6ClccWGIQVyJFs1dI0epQfqSQpKjmy3aOtkJZCcP3z_D7VHRz5oZyEzAaueCRKPvk80y-RW-epqqyuuk_dJkUKgok6XsaSpnSUIbEhx6ylA7mGoIwOZDwKd8lqtTdz_tBIIpSeycbGHriARFphvu3PPsZNbf6WSp5oXDs0mHj1pG0VMO4aAtoGVLemj8of2LzsnF7jPfBDvILNcoIfMUoEt5HWeCdSQeS6mlhJ_Gu100GtDkOxbGv1Ei8OwGsSMd6ctv5WunrRHuJvsDK5YznAfPIWQ_Pz-I2GX-NYmmkXCNdmkGU-maV1dCP1Qu-1bocOkPUIX1-nfqC_EickfcUKtGrqcp5zEO8hFXkwjvpmAFmk6Ao3f_xIJlM44D4l32Wa5qSqcMT76_v5k0OuW2dlXPETfn4W2TH8LLZsRp1H-M7qVAHVk-eQKFX8mMoEgN8oEinZsNRVw30QLzt4aXT5RjIuV_0I8-4odVcna2TNFIH7Q3-i0_jCrxrsGEvEldMq0sbhIxzZlrU3lycYwIurwCw"
+    },
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Card",
+       "value": "target"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "y position",
+       "value": "prop"
+      },
+      {
+       "text": " to "
+      },
+      {
+       "text": "Card.y + 10",
+       "value": "value"
+      }
+     ],
+     "text": "Card.y = Card.y + 10",
+     "open": "z.nZNNbtswEIWvIrwuSwSyIjsAga6ySXcFEnRTGAUtjSM2DCmQI8WqoWv0KD1QT1JQ9G-BtG5Wksj5-d4bzRY9-aCdhSwErHomSDz4IdMss1vl66sh-7B_eZ_NcgjU1OsqxrWNswSBNSnuPAXILQz1ZCDLUaBXXquViedflgKh8kQ2fmyha0iEGQ4t79xzrORW36jiFLOH0Wzi1ZO2MYlpwxDQNrCyFX1Wfld-f3LSwH3lXfIGsigFBsgiF3iBvC4LgQayLEUqKfGK2l4HvTIEyb6jSVTUOY7LURwY77TltyI2KfdIeFOcEc4XB8JPnkLIfv34mbHLfGczzSLjhmzWTjdpblcXQt837uWt0CHlHqHn1_lr1BfiRNePOKFRLV3OU6XkDeSsnKc53ySgWZ5PQNPzn0QClTPOQ-JdsV6s6xpnjA9--Hgy6FXH7Ox__I1-ODNtkf9hWnFATKP8q3VLAerJ8kkLFTeKTCDItTKBohxbpwAe2ijB2VujqyeKdrHyj8QHXbGiqlg7e5YRiO_1dzqN382q9a6FRBTVK9PRcYmm3Yn1qkab2pONrkTm8Tc"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setOn",
+   "group": "toggle",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Turn {target} {state}",
+   "template": "{target}.on = {state}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Turn "
+      },
+      {
+       "text": "BedJob",
+       "value": "target"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "off",
+       "value": "state"
+      }
+     ],
+     "text": "BedJob.on = false",
+     "open": "z.nZNRa9swEMe_irhnUVLXzUCwl-2lHYzBVvYywpDlS6xGOQXp4tQEf_chq3Xtsoysjz7f_-53_zudoMUQrSdQhQTSOwQFD6ETlpX4hPUXX115Eh_FWruIIKHG1pqUtG88pcAaNR8CRlAncNiiA1X2ElodrK5civ9aSYgmIFL6OIGtQUG8hrHfnd-lSr56RMM554XEsku_tpaSiPGJQYKlyJoM_tThufxLZNLA_-Zn8ROoopTQgSoWEo6gbspCQgOqLGUuqeBvo7Y22sohKA4HHCZKQ_b9qpcj4J0lfi9fk7WveB-KGd7tcsT7fiBhWYp4tGwaYVl4koIbJLEPGKPIK7u6kPpH44_vpY5Z-0p9e7M4h30hTjZ_AuQ3m2FzFyJVWM-Irpdn9_xVb1HsOpElZ-AkpPeQY877bTrXwXiYYT-E7n6y_OrA7Ok_zjN0M-rl4o2PxUidt_tPN1cSsEXiSQudnhimW1bDSUswnuqcwN0-jeDps7NmO5jBOmyQx7lSRW3YepopIvI3mmaPy4useai5Xg9i01hXB6RkQQLs_wA"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setSlider",
+   "group": "slider",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Set {target} value to {value}",
+   "template": "{target}.value = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Volume",
+       "value": "target"
+      },
+      {
+       "text": " value to "
+      },
+      {
+       "text": "50",
+       "value": "value"
+      }
+     ],
+     "text": "Volume.value = 50",
+     "open": "z.nZNLbtswEIavQvxrIpAVJ0EIdNVNuisQI5vGKGhpUrGmSIMcyRYMX6NH6YF6koKWLdt51Q20oTjzz3zz4BothWi8g8olnK4JCpPQCcNKPHjb1HTRatuQ-CRuM0iU1JoiOS0q7wgST6S5CRSh1rDUkoUabyRaHYye2XT_bSoRi0Dk0s8apoRCHGHId-frFMnPflLBvc-exLBNprlxScS0YkgYF1m7gh502IXf3xwl8N95J15B5WOJDirPJJZQl-NcooIaj2UfUuG1UlsTzcwSFIeGthWlIjeb6UYOgHfG8Uf5ql57wLvJT_Curge8r4FiFH9-_RbsRWicMCwFV-TEYmvpJ3ZxJvR95ZcfhY699gB9dZm9RX0mTt_7A1C0pqRwPlLr7QnR6ObZmLMziCRq46AyiVqvoEZZlmy2oXQ-wZ2E7svRzGcNs3f_sZWhO6G9zp71Lx9o-6m-28WpBLXk-CiFTi-LbCSoJ20jSRTelb0Dd4tUgnefrSnmVEKCdfhBPNSVIuqCjXcnikh8vx_LoBgGt2sUbrOtvqiMLQO51IXUuC3W8t9Y1FLoJqaYv0Mx6bd1YNjt8p7gcQelxPr4SW8e8ZIsfX8B"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setVisible",
+   "group": "any",
+   "trigger": false,
+   "level": 1,
+   "help": "",
+   "label": "{visible} {target}",
+   "template": "{visible} {target}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Show",
+       "value": "visible"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "Pic",
+       "value": "target"
+      }
+     ],
+     "text": "Show Pic",
+     "open": "z.nZNBbtswEEWvIvw1EciKnADcdpPsAjTIJjAKmppETGTSIMeKBUPXyFFyoJ6koKjIctEWblaCOJw_78-XDmjJB-MsZCFg1YYgce-7zLDMvtfuLbszGgIVtUbH2rZ2liDwRIp3ngLkAQ211ECWvUCrvFHrJp4_rgSC9kQ2vhxgKkiEBaYxN24Tldz6hTSnO58AhptYejU2NjHtGQLGBlZW04Pyo_znyWyA-8Fj8x6yKAU6yCIXeIO8LAuBGrIsRZKUmDlsTTDrhiDZ72gwEr31_aoXE9eNsfxVrDr1HqmuixOq5dVEdecphOzn-0fGLvM7mxkWGddks-1QSflcnAkdPX4VOqTeI_TyMv8b9Zk4adsjjdmoZzofZzv07iEX5TIle51wFnk-4AzPP_A8qSbMgMQ4WCKw8jjhu_fd7Szk9Y7Z2f_4-nx3srCr_LeFFRNgivGfa1sJUEuWZyNU_IOoCUdX2tkqXeBuGy04-60x-pUqCLDyz8STr6ioNBtnTzoC8cMIMcPBGP-kEbOLCro2TeXJxj1Eyv4X"
+    },
+    {
+     "english": [
+      {
+       "text": "Hide",
+       "value": "visible"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "Pic",
+       "value": "target"
+      }
+     ],
+     "text": "Hide Pic",
+     "open": "z.nZNBbtswEEWvIvw1EciKnADcduPuAjTIJjAKWppE08ikQY4VC4au0aP0QD1JQVFx5AJt3awEcfj_vD8jHdGRD-wsdKFgzZagce_7jEVnK64pu-MKCjV1XMXarnGWoPBERvaeAvQRLXXUQpeDQmc8m00bzx_XCqHyRDa-HME1NMICpzYrt41ObvONKkl33gBY2lh6YRtFQgeBAtsgxlb0YPxk_3Yya-C-yiQ-QBelQg9d5Aqv0NdlodBAl6VKlhqzhB0H3rQELX5PY5CYbRjWgzpxrdjKR7GapH2nui3OqJY3J6o7TyFkP7__yMRlfm8zFpVJQzbbjZW0n6sLob807vWj0CFp36GX1_mfqC_ESdOeaHhrnulynN2oPUAvymXa7G3CWeT5iDM-_8mjpr4aQYzHGd697z_PdrzZizj7Hx-f78_mdZP_Nq_ixJe2-NeprRWoIyuzFib-QNQGgn4ybSCFytk6XZB-FyM4-6nl6oVqKIjxzySnXNHRVMLOnikCycMEMcNBwzXNPeLqokPVcFt7snEOkXL4BQ"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setInst",
+   "group": "any",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "Set {target} {var} to {value}",
+   "template": "{target}.{var} = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Chore",
+       "value": "target"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "done",
+       "value": "var"
+      },
+      {
+       "text": " to "
+      },
+      {
+       "text": "1",
+       "value": "value"
+      }
+     ],
+     "text": "Chore.done = 1",
+     "open": "z.ndPBbtswDADQXxF4FgrHdTNAwE69tLcBC7bDGgyKzNZaVCmQaKdG4N_Yp-yD9iWDLMdOFrgtipxsk9QjxRygQR-0syByDlY-IwhY-ZZpEuy2ch6vSmeRfWYL4FBio1WM2FXOInB4REm1xwDiAAYbNCCKjkMjvZYbE9__WHMIyiPa-HAAXYKAEIsNh92551jJbX6hohRzZGgy8dNW25hE-ELAQdtA0ir8Jv1Q_vjm5AD3k4bkFxB5waEFkWcc9iCui5xDBaIoeCop4KLPRge9MQiCfI19O7HDrlt3fNTdaUsfxVUpd7J9ys9sN8vR9sVjCOzv7z-MHPO1ZZo4owot2_Vf0l1dvRP9tXL7j6JDyp3QN9fZnPqdnH7wk2dTEzl7KRrjy7R1jTQ1gsi6Oaoa6k7WxfI_az5av0uzjRNlpXuadaejRXbuX_n2nt72z-6ob8-Qy2wWma751bGuOWCDlk6OkHGZ0QQE8ShNQA7K2TIFULuLLTh7a7TaYgkcSPonpLGvWFEq0s6eZQSkexvoNP54j430F7cEi76QqrQpPdo4jjjB3rd_24cN-nal1fYVzirt8cgZtvwIeOhFgh2m_3n3AJeq-PsH"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "addToInst",
+   "group": "any",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "Add {value} to {target} {var}",
+   "template": "{target}.{var} += {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Add "
+      },
+      {
+       "text": "1",
+       "value": "value"
+      },
+      {
+       "text": " to "
+      },
+      {
+       "text": "Chore",
+       "value": "target"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "done",
+       "value": "var"
+      }
+     ],
+     "text": "Chore.done += 1",
+     "open": "z.ndPBbtswDADQXxF4nVA4rpsBAnbqpb0NmLEd1mBQZLbWokqBRDs1Av_GPmUftC8ZZCV2ssBrUfhkS6QeKXoPLfqgnQWRc7DyGUFA6TumSbDb2nm8qpxF9uETWwCHClut4pZt7SwCh0eU1HgMIPZgsEUDoug5tNJruTbx-_cVh6A8oo0ve9AVCAgx2eG0O_ccM7n1T1SU9hwdmkxc2mgbgwhfCDhoG0hahV-lP6Q_fjk5wP2gQ_ALiLzg0IHIMw47ENdFzqEGURQ8pRRwWWirg14bBEG-waGeWGLfr3o-8u60pffq6hQ74T7mZ7ib5Yj77DEE9ufXb0aO-cYyTZxRjZZth5V0W1dvRH-p3e696JBiJ_TNdTanfiNn6PzkWTdEzl6Kxv1VGrtWmgZBZP0cVR3yTtbF8h9rPlq_SbOJHWWVe5p1p6NFdu4vfXdPr_tnh9R3Z8hlNotM1_zftq44YIuWTo6QcZjRBATxKE1ADsrZKm2gbhtLcPbWaLXBCjiQ9E9IY10xo1SknT2LkFVVunsb6DTieJOt9Bf3BIshlaq1qTza2JDYw0G4e12ILfqu1GozBwpIZZrkkXOY8yPgYRAJtp9-9f4BLlXx-Qs"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setVar",
+   "group": "Variables",
+   "trigger": false,
+   "level": 1,
+   "help": "",
+   "label": "Set variable {var} to {value}",
+   "template": "{var} = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set variable "
+      },
+      {
+       "text": "Dark",
+       "value": "var"
+      },
+      {
+       "text": " to "
+      },
+      {
+       "text": "true",
+       "value": "value"
+      }
+     ],
+     "text": "Dark = true",
+     "open": "z.nZPNTtwwEMdfxZqzhbYhUMlST-0BbkiNuJQV8jqzxKyxV_YkS7TKa_RReKA-STUxm90FFSjKwcqM_zO_-fAWOozJBg-qkOD1A4KCKvbCkhI_dFyJb4JiiyChxs4adq-b4NmwRE1txARqCw47dKDKQUKno9ULx_Zf211IDgXscy2CWmqXcJhLSCYi-nzT1qAgfYEJ4yI8cJqwuEdDR9EqS45dK-tZRPhIIMH6RNobvNaRb8_3loME4ZaexY-gilJCD6qYSdiAOi0LCQ2ospQ5ZMbed6CzyS4cguL_sVCufRjmg5zQLqynz5I1WbsH-1ocgZ2dT2BXEVMSf34_CQoitl5YkoIa9GI9evIITz4I_bMJm89Cp6zdQ5-dzv5F_UGcKvaXB01ctETB_8eAY38EdD57AVRMQLlNb2LNJWCHng5SaF5SdGm3yRJM8HW-QP2aSwj-u7NmhTVIIB3vkKa6OKI2ZIM_UiSkax3HNxJfPRgYN5CVprGujui5fm7ZCLR5Hwg7jH1lzeqN_FUe_MT7vBY7hpsRSoktH8MNvObh7y8"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "addTo",
+   "group": "Variables",
+   "trigger": false,
+   "level": 1,
+   "help": "",
+   "label": "Add {value} to variable {var}",
+   "template": "{var} += {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Add "
+      },
+      {
+       "text": "10",
+       "value": "value"
+      },
+      {
+       "text": " to variable "
+      },
+      {
+       "text": "Minutes",
+       "value": "var"
+      }
+     ],
+     "text": "Minutes += 10",
+     "open": "z.nZPPjtMwEMZfxfquWCjNZhfJEicuywEJiYgLWyE3mSWmXruyJ-lGVV6DR-GBeBLkpE1bYP-wyiXyzPfNb2bsHToK0XgHlUs4fUdQKEMvDCvxwbiWKYpXb8Uig0RNnalSwqbxjiBxS5rbQBFqB0sdWahikOh0MHpl0_mX3cF0b4YUti1BZcNSIlaByE2JpoZCXGDmuPZ3qYpffaeKz8xKwzaF1sYlEdM9Q8K4yNpV9FmHlL08npwU8F95L76HyguJHirPJLZQF0Uu0UAVhZwsZ-p5BJ2JZmUJikNLY6ep-WFYDnKGuzaOX8rWTNoj2pv8DO3yakb7GChG8evHT8FehNYJw1JwQ05sxsi0xdfPhP7U-O1LoeOkPUJfXmQPUT8Tpwz9-5Mhrlpm7_5jxaE_A7rK_gDKZ6BpTI9iLSWoI8cnJXS6pmQjQd1qG0mi8q6eErjfpBa8e2dNtaYaEqzDN-K5r-SoKzbenSl0XZd-fCDhXw8Gi2xUVo2xdSCX-k8jG4G2TwNRR6EvTbV-qH4kLqfFz7z7a3EguDlQKbHb_w03-Jsqfb8B"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "subtractFrom",
+   "group": "Variables",
+   "trigger": false,
+   "level": 1,
+   "help": "",
+   "label": "Subtract {value} from variable {var}",
+   "template": "{var} -= {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Subtract "
+      },
+      {
+       "text": "1",
+       "value": "value"
+      },
+      {
+       "text": " from variable "
+      },
+      {
+       "text": "Minutes",
+       "value": "var"
+      }
+     ],
+     "text": "Minutes -= 1",
+     "open": "z.nZPBbtswDIZfReBZGxLX7QABOxUYusOAATN2WYNBltlZjSIFFO3UCPwae5Q90J5kkO04SbduXeGLIfL_-ZGU9tAiRRs8qEyC1xsEBQV1wrISH6xvGKN49VYsQUKFrTUpvq2DR5Bwh5obwghqDw5bdKDyXkKryerSpfMv-4Pn5AUp7BoEtVz0KwnREKIfM20FCmKqNGluwiaVCeU9Gj5zKyy7FFpbn0SMDwwSrI-svcHPmlL26nhyUiB85Un8ACrLJXSgsoWEHaiLPJNQg8pzOVrO2IcRtDba0iEopgaHTlPzfb_q5cx2Yz2_FK0etUeyN9kZ2eXVTPaRMEbx8_sPwUFQ44VlKbhGL7ZDZFzi62dCf6rD7qXQcdQeoS8vFk9RPxOnoO79yRDLhjn4_9gwdWdAV4tHQNkMNI7pr1grCdii55MSOl0GdBFB3WkXUYIJvhoTuNumFoK_dtassQIJrOkb8txXctSGbfBnitiUTNrwOwqb4Z3Qn94NLAe9qa2rCH2aQhrcgLX7Nxa2SF1hzfpJCuRiXP9MPV2OA8DtAUqJ_fTX38LvVOn7BQ"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "listAdd",
+   "group": "Lists",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "Add {value} to the end of list {list}",
+   "template": "Add {value} to {list}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Add "
+      },
+      {
+       "text": "\"x\"",
+       "value": "value"
+      },
+      {
+       "text": " to the end of list "
+      },
+      {
+       "text": "Journal",
+       "value": "list"
+      }
+     ],
+     "text": "Add \"x\" to Journal",
+     "open": "z.nZRNbtswEIWvQrw1UdiKnQLcBQWKNKsgMdpFYhS0OIkY06RBjuQYhq7Ro_RAPUlBK7WloG1-tuS8mY9vZrhDQzHZ4KEKCa9XBIVZ3ArLSpwZI25xvdErMR4Jp9fpFoKDuAh19NpBwlBjyyxZV8ETJO5Icx0pQe3gqCEHNWklGh2tXrh8frP7U-aYptGuJqgbfNNuSUZwRcKEe0hckTZCi0UIS0hcRl2yTWREY4OzHhKfn8JLzZi3c4lURiLfFbIGCmmMw8vOwypThsUDlTyAmVl2-WppfRYxPTIkrE-sfUlfdczR8-NJr0D4zk_iR6hiIrGFKkYSG6iTSSFRQU0mskup8LKpjU124QiKY01777KdbTtv5QH33Hp-L23VaY-wH4sB7PT0AHsZKSXx68fPTBhrLyzLbLcX6_1NNykfXgl9XYXNe6FTpz1CT09G_6J-Jc4VpdpxOhI5m95AlKe8DzSeDoGKPAMvEkmkUMeyvw8DyFncful1elEzB_-GyYzbAeTp6JlrxYGx6-V_vZtLUEOeeyV03i5yiaDutEskUQZvugDervMTgv_kbLkkAwnW8Z748K6cMa908ANFbsSZyfH7lvzlq8DzFdqnKivrTCSfDcm47W8"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "listRemoveAt",
+   "group": "Lists",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "Remove item {index} from list {list}",
+   "template": "Remove {list}[{index}]",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Remove item "
+      },
+      {
+       "text": "2",
+       "value": "index"
+      },
+      {
+       "text": " from list "
+      },
+      {
+       "text": "Journal",
+       "value": "list"
+      }
+     ],
+     "text": "Remove Journal[2]",
+     "open": "z.nZTbitswEIZfRfzXomS9yRZ0U0ph2bY3JQ3tRTBFsWdjNcrISLKTEPzuRXGa2KXtHm5Hc_j-OeiIlnwwjqEyCdZbgsLCH4SJSsxp61oSn1zjWdtllkOipNYUyamuHBMkHknHxlOAOsJSSxZq2km02hu9ssm-PP5OfM6E9Gwbglriu7YbKkWsSJRuDYk56VJosXJuA4kvXhfRBCpFa5w1DIn7s3uhI_IulwiFJ-K-kCmhEG5w0fLgtonSrX5SEUcwCxNtetoYTkGR9hEShkPUXNA37ZN3frUMCrgf8Ry8h8qmEgeobCKxg7qdZhIV1HQq-5QKf2tja4JZWYKKvqFTt1IDuy7v5AXwwXB8LV_Vx17x3mYjvNndFa9hYaLQXIraUwiiH_8b8Zmo7k2G10rsKh1FpeuaOIhdRZym4EmYINgJE2krsnfPlPa1crvXSgt97FXa7HbyL23PxJlTaGwMVyJrwguI0vYPgW5mY6As7caTRBLBNb4Y3skIcuEPHwf7sGpidPyCjfWHEeTd5I-uZRfGfgH-27tcglriOCih09WRDQT1qG0gicJx2TvEQ50kOP5gTbGhEhJR-zXFi66UMZ2641FEGkR_P-8T0Gkuw3_EcEl7KGSnBEVlbOmJUxsSZPcL"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "listRemoveValue",
+   "group": "Lists",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "Remove {value} from list {list}",
+   "template": "Remove {value} from {list}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Remove "
+      },
+      {
+       "text": "\"x\"",
+       "value": "value"
+      },
+      {
+       "text": " from list "
+      },
+      {
+       "text": "Journal",
+       "value": "list"
+      }
+     ],
+     "text": "Remove \"x\" from Journal",
+     "open": "z.nZRBbtswEEWvQvw1UTiKnALcFijSrALXSBeJUdDSOGJMkwY5UmIYukaP0gP1JAWtVJaCtHWyJfln3vyZ4R4NhWi8g8oknN4QFOZhJwwrMaONb0jcYUa6FFosvV_fQayC34grXwenLSRKakyRZNvKO4LEijTXgSLUHpYaslB5K9HoYPTSpvPb_Z9UxzCNtjVB3eKbtmsqBVckSn8POcwOieugCzaRStEYb42DxOfn54VmLNqFRCwCkesSmRIK8Qx9dZd-kyj98oEKHsHMDdt0tTYuiZieGBLGRdauoBsd0uvF8WSQwH_nZ_ETVJZL7KCyicQj1HmeSVRQeS67kAqnGduYaJaWoDjUdPAvWdq2i1b2yJfG8XuJq057BP6YjYCnFz3wdaAYxa8fPwV7EWonDMtkuRPbw003MR9OhP5a-cf3QsdOe4Senk_-Rn0izoxibTkeiayJbyBKkz4EOpuOgbI0B_8lkoi-DsVwJ0aQ87D7Muj0smb27g3TGXYjyIvJC9eynrHr5T-9W0hQQ44HKXTaMLKRoFbaRpIovCu7B7zbphK8-2RNsaYSEqzDPXFfV4qY1tq7kSI1otuVm8PvILvWvPJt4MUuHSIWlbFlIJd8SdTtbw"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "listSet",
+   "group": "Lists",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "Set item {index} of list {list} to {value}",
+   "template": "{list}[{index}] = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set item "
+      },
+      {
+       "text": "2",
+       "value": "index"
+      },
+      {
+       "text": " of list "
+      },
+      {
+       "text": "Journal",
+       "value": "list"
+      },
+      {
+       "text": " to "
+      },
+      {
+       "text": "\"x\"",
+       "value": "value"
+      }
+     ],
+     "text": "Journal[2] = \"x\"",
+     "open": "z.nZRNbtswEIWvQrw1UTiKnQIEuipQpF0FidEsHKGgpXHEmiENcqTYMHSNHqUH6kkKWo4sFW2aZMv5--bNDPdoKETjHVQm4fQDQWEedsKwEl98HZy2iywXH8QdbsmxWPkgtAi1uwMkSmpMkUI2lXcEiRVprgNFqD0sNWShpq1Eo4PRS5veF_unMsf0SGZbE9QCt9quqRRckSj9PSSuSZdCi6X3a0hcBV2wiVSKxnhrHCQ-Hd0LzcjbXCIWgch1hUwJhXiGvrNL_5Ao_fI7FTyCmRu2ybQ2LgUxbRkSxkXWrqCvOiTv_PQyKOC_8TF4C5VNJXZQ2UTiEep8mklUUNOp7FL2XT8jamOiWVqC4lDTQbskZ9vmrexxL43jt9JWXewJ9n02gp1d9LBXgWIUv378FOwTnzAsk9xObA6WblPevRD6pvKPb4WOXewJenY--Rf1C3GuKdaW44nImvgKorTlQ6Cz2RgoSzvwXyKJ6OtQDO9hBDkPu8-DSS9rZu9esZlhN4K8mPyhWtYzdrN8VrtcghpyPCih03WRjQS10jaSROFd2TnwbpNa8O6jNcWaSkiwDvfEfV8pYzpp70YRaRA3lFgOIxl-FcaVtIVCdvo28JcrSomLytgykEvyJPj2Nw"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "listClear",
+   "group": "Lists",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "Clear list {list}",
+   "template": "Clear {list}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Clear list "
+      },
+      {
+       "text": "Journal",
+       "value": "list"
+      }
+     ],
+     "text": "Clear Journal",
+     "open": "z.nZPBbtswDIZfRfjPRJG6SQfoWmDoeiq6YDsUwaDYbK1FlQKJdhsEfo09yh5oTzIo7mK7wLa2V4k_-fEnuUfLMdngoQuCNw8MjWXcKStaXTg2UV2FJnrjQKi4tWUO2NbBMwh3bKSJnKD3cNyyg553hNZEa9Yuv9_u_yQd0rTGNQx9i6_GbbhSUrOqwj0IN2wqZdQ6hA0I19GUYhNXqrXBWQ_Cx-fw0ghW3YqQysjs-0K2gkY6xbGPy_CQKcP6O5cygVlacflrY30WCT8JCNYnMb7kLybm6NXwMioQvsmz-Am6mBN20MWM8Ah9Ni8INfR8Tn1KjZcWtjbZtWNoiQ0fnMrmdd2qoyPcpfXyXra61w5oH4oJ2uL8iHYdOSX168dPJUHFxisrlM31anv46bfg5JXQn-vw-F7o1GsH6MXZ7G_Ur8S54dQ4SQORs-kNRHmnx0CniylQkSf-XyJCCk0sx9s_gVzG3afRpNeNSPBv2MO4m0Cez164VhwZ-1n-07sVgVv2Miph8i2xSwx9Z1xiQhl81QfIbptbCP7C2XLDFQhi4j3Lsa-cMR9w8BNFHsThKkD9UMbmEMrauiqyz31nqu43"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "tableAdd",
+   "group": "Tables",
+   "trigger": false,
+   "level": 4,
+   "help": "",
+   "label": "Add a row to table {table}: {values}",
+   "template": "Add row to {table}: {values}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Add a row to table "
+      },
+      {
+       "text": "Songs",
+       "value": "table"
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "title = \"x\", length = 3",
+       "value": "values"
+      }
+     ],
+     "text": "Add row to Songs: title = \"x\", length = 3",
+     "open": "z.nZTNjtMwEMdfxZqzhbpJukiW9rBwWQ4gxFZc2AqlyTQx644r20k3qvIaPAoPxJMgO99IQOnRHs_M7z8znjPUaKzUBCLiQOkBQcDGNEw6we7znBl9Yk6zR02FFcxJp5DdsSf4gCdmNRVPwJlCKlzJ7lgMHHKsZeajHEtNCBz2mLrKoAVxBoU1KhBJy6FOjUx3yt9_OQ-ZQxrg4LzFO-wlqnzxJCD4J80xHPHFQctHc8cy2ak67NBAuw0pVYUhVhdEwHttSFIBfPATsY81mD-lkma29dz2RleU4cwatdt2y8FmBpE6ZJmDAHsDY2Uf9MG76N03zNxC1qaX9SwpH2RxkGRdShl-To1_vZ1uZgn016EmLyCihEMDIlpxOIGIk4hDCSJJeBdSwFVNraWVoSPOVBh659vZ-qqOCh4kuWsFlJ3vxP86WvCvb0f-jwatZT-___AKTEVMOs5cicSOwdIN76sLoR9LfboW2na-E_Q6Xv2J-lIcTcUmzP7E1B8vhep_0ER1s15SRX42_onFwerKZPNPmWlVHfxkAyygN6Z5N-v8rnJO038Mr2kWvLer36oYjbhdb_9ayy0HrJHcLEXqPyAqiyD2qbLolVC_VPotoemtktkz5mH3mALdqMtHTDMnNS08Qlvu83xaVmOdwpoJ627YFfOfNdsYEEPrw2elVLlB8kXyEtpf"
+    },
+    {
+     "english": [
+      {
+       "text": "Add a row to table "
+      },
+      {
+       "text": "Songs",
+       "value": "table"
+      },
+      {
+       "text": ": "
+      }
+     ],
+     "text": "Add row to Songs",
+     "open": "z.nZTNjtMwEMdfxZqzhbpJukiW9rBwWQ4gxFZc2AqlyTQx644r20k3qvIaPAoPxJMgO99IQOnRHs_M7z8znjPUaKzUBCLiQOkBQcDGNEw6we7znBl9Yk6zR02FFcxJp5DdsSf4gCdmNRVPwJlCKlzJ7lgMHHKsZeajHEtNCBz2mLrKoAVxBoU1KhBJy6FOjUx3yt9_OQ-ZQxrg4LzFO-wlqnzxJCD4J80xHPHFQctHc8cy2ak67NBAuw0pVYUhVhdEwHttSFIBfPATsY81mD-lkma29dz2RleU4cwatdt2y8FmBpE6ZJmDAHsDY2Uf9MG76N03zNxC1qaX9SwpH2RxkGRdShl-To1_vZ1uZgn016EmLyCihEMDIlpxOIGIk4hDCSJJeBdSwFVNraWVoSPOVBh659vZ-qqOCh4kuWsFlJ3vxP86WvCvb0f-jwatZT-___AKTEVMOs5cicSOwdIN76sLoR9LfboW2na-E_Q6Xv2J-lIcTcUmzP7E1B8vhep_0ER1s15SRX42_onFwerKZPNPmWlVHfxkAyygN6Z5N-v8rnJO038Mr2kWvLer36oYjbhdb_9ayy0HrJHcLEXqPyAqiyD2qbLolVC_VPotoemtktkz5mH3mALdqMtHTDMnNS08Qlvu83xaVmOdwpoJ627YFfOfNdsYEEPrw2elVLlB8kXyEtpf"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "tableSet",
+   "group": "Tables",
+   "trigger": false,
+   "level": 4,
+   "help": "",
+   "label": "Set {field} of row {index} in table {table} to {value}",
+   "template": "{table}[{index}].{field} = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "title",
+       "value": "field"
+      },
+      {
+       "text": " of row "
+      },
+      {
+       "text": "2",
+       "value": "index"
+      },
+      {
+       "text": " in table "
+      },
+      {
+       "text": "Songs",
+       "value": "table"
+      },
+      {
+       "text": " to "
+      },
+      {
+       "text": "\"x\"",
+       "value": "value"
+      }
+     ],
+     "text": "Songs[2].title = \"x\"",
+     "open": "z.nZTNbtswDMdfxeBZKFLH6QABu6yX7jBgWIxdWmNwbMbWqlCBPtwYgV9jj7IH2pMMkh1_DOiW9ShRJH_8k-IZGtRGKAIeM6D8gMAh1W0kLI-2iirzGGc3VliJ0fvoCdLaUYn6CYBBiY0o_PtjrQiBwR5z6zQa4GeQ2KAEnnQMmlyLfCf9_eP5kiPEBgbWW7zDXqAsF09CVv-kPYYjnix0bDRLpMrWk53cYYcauiyklA5DrD4Ih09Kk6AK2MWPr32si_lLLmhm28xtH5SjAmfWuMu6jIEpNCL1yKIEDuYWRg0f1MG7qN13LOyirHQo61lQeSmLgSBjcyrwa67962y6mSVQ3y6anIDHCYMWeLxi8AJ8ncQMauBJwvqQg8Svt68RRgTtrXYYuuQb13n9RtYHQfatqHXvO5G-ixekm7uR9LNGY6JfP35GVkXaUSQsi2yNFB2DpR_Imyuht7V6eSu06X0n6M169Rr1tTiKqjRM-cQ0HK-FGv7KRHW7WVLFfgr-icXAKKeL-fcrlHQHP8MAC-hUtx9nnd85axX9x5jqdsF7t_pDxXjE7Xv7Vy0zBtgg2VmK3H81lAaB73Np0FdCw_oY9oGieymKZyzDltEV2rEuHzEvrFC08Aht2aKd1tKok6AST8Ah9mvOb6rZfhqWDcy_l89Q1EKWGsnr5KvofgM"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "tableRemove",
+   "group": "Tables",
+   "trigger": false,
+   "level": 4,
+   "help": "",
+   "label": "Remove row {index} from table {table}",
+   "template": "Remove {table}[{index}]",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Remove row "
+      },
+      {
+       "text": "Results.clickedIndex",
+       "value": "index"
+      },
+      {
+       "text": " from table "
+      },
+      {
+       "text": "Songs",
+       "value": "table"
+      }
+     ],
+     "text": "Remove Songs[Results.clickedIndex]",
+     "open": "z.nZTBbtswDIZfxeBZKFrH2QAdt0t72KUNdimMQZGZmK1MFZLsJgj87oNkO7YPw4JeDNgUf36kfvoCHTpPlkHmAlg1CBJ27pxRkNkzNrbD7MXy0b_G507tDd5pQ_odqyeu8FSCgAo70jHvo7aMIOCAKrQOPcgLGOzQgCx6AZ1yFAU8yNfLVCuJg4AQIzHhQGiq1ZFAwUTZcP5Ir3gK0Itr2CAfQz3HuW326KAvU0nTYtIaRCT8so6JjyCmPLmJWlP4WREvYttl7IdtWeMimvdlXwrw2iHygEwVSPAPcJ3lo21iit2_oQ6rtnZjW-_E1dSWAGIfFGv8rVw8Xc5fFgXsn2kmJ5B5IeAMMr8X8AlyU-QCapBFIQZJCTdeY0ee0h0E12K6rXiBfZzjlfmROHwVuR5yZ-Lv-Yp4-20mbjmjkCmuskSZqcxbPmbBZm5ohsLdjcgvtf38KrIfcmfk7eb-X8y34kzzXzCNr7dCjRszUz1s11R59MJ_sQR42zq9XEJtTdtEJwMM1sYOOSyqq-hsNB5BHpTxGFN43NZx_Sw_BWx-DuZKi-2OGFadR2WlA1leZaY5DGadfwhXNoo-XcqsDJw0dU2mcshxeJG__ws"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "tableClear",
+   "group": "Tables",
+   "trigger": false,
+   "level": 4,
+   "help": "",
+   "label": "Clear table {table}",
+   "template": "Clear {table}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Clear table "
+      },
+      {
+       "text": "Songs",
+       "value": "table"
+      }
+     ],
+     "text": "Clear Songs",
+     "open": "z.nZRNbtswEIWvIsyaKBxZTgEum02yKFA0RjeFUNDUWGJCDw2SUiIYukaP0gP1JAWp_wJt3SzJxxl-M2_ICzRonTIEPGVA4oTAYW_bRHme3GkUNnk0VDpgUGCjZJDPlSEEBkcUvrbogF9AY4MaeNYxaIRV4qDD_tfLmHJM4oMSAo4KdbE64pXXIa1vz3GJrx46NskaqfTVrFN9OqCFLo9X6hpjrj4Jh4_GkqIS2BjHtyHXKH8Wihbabql9MDVJXKhpl3c5AyctIvXIqgAO7gamlt2bUwgxhyeUflXWfijrWVExlsVAkfOCJH4RNpzO553FBebb2JNX4GnGoAWebhi8AN9mKYMKeJaxPiWHtVuNciq22tsaoynBpy60a0K7V-TfSlb1sTPY-3QFtrudwD5ZdC75-f1H4k1ia0qUZ4mvkJJzVPpxe3cl9GNlXt4K7frYGXq33fyJ-locQ-U-DvXMNCyvhRocm6ludmuqNJj-TywGztRWLl-bNLo-hZEFWEHvbfuwcP5Qe2_oP6bStive281vXUwn3N7bv_YyZ4ANkl9cIcLLQu0Q-FFoh6ESGn6L4fkbutNKPmMRPxVbop_qChmF9MrQKiLaEh_J_A8NnQoRslK6sEih7kDV_QI"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "tableSort",
+   "group": "Tables",
+   "trigger": false,
+   "level": 4,
+   "help": "",
+   "label": "Sort table {table} by {field} {dir}",
+   "template": "Sort {table} by {field}{dir}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Sort table "
+      },
+      {
+       "text": "Songs",
+       "value": "table"
+      },
+      {
+       "text": " by "
+      },
+      {
+       "text": "length",
+       "value": "field"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "A to Z, smallest first",
+       "value": "dir"
+      }
+     ],
+     "text": "Sort Songs by length",
+     "open": "z.nZRLjtswDIavInAtFBknmQJatpvpokDRBN0URuEHE6ujUIFEe8YIfI0epQfqSQrJjh9FH-ksJYq_Pv6UeIEGndeWQCUSKDshKNi7VmhWYmcdi52loxd5KwzSkSuQUGKji3DuXFlCkHDAjGuHHtQFDDZoQG06CU3mdJabsP_5ctWOciCBQyQkHDSacnGENZsgy-05LvGZoZNjeOQY4lSfcnTQpfFKU2PU6kUUvLeONB1BXvPUOmhdwx8zTbPYdh57Y2sqcBZNurRLJfjCIVKPrEtQ4O9g9O7BnkKKzb9iwYuy9kNZj5rKa1kSNHnOqMBPmQun02lndoH9cvXkGVSykdCCSlYSnkCtN4mECtRmI3vJYPFv29Zor6Pn7GqM3QkN64JvI-ODJn4pYtXnToSvkwXh9n4k_ODQe_Hj23fBVriahGYpuEIS5xjpH-CrG6F3lX16KbTvcyfo7Xr1J-pbcSwd9_F1T0zD8lao4Y9MVHfbJVUSuv9PLAne1q6Yf7vCmvoU3i7AAnrv2nezzuc1s6X_eJ6uXfDer35xMRlx-97-1ctUAjZIPLsiC18MjUdQh8x4DJXQMDaGOWDprdHFI5Zxurgj8lhXUMwK1pYWGbEt4bdM82g0Ko6l-bQptQMF9TmKFZU2pUMKlgTg7ic"
+    },
+    {
+     "english": [
+      {
+       "text": "Sort table "
+      },
+      {
+       "text": "Songs",
+       "value": "table"
+      },
+      {
+       "text": " by "
+      },
+      {
+       "text": "length",
+       "value": "field"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "Z to A, biggest first",
+       "value": "dir"
+      }
+     ],
+     "text": "Sort Songs by length, biggest first",
+     "open": "z.nZRLbtswEIavQsyaKBzZTgEu2026CFDURjeFUegxlpjQQ4McyREMXaNH6YF6koKUrUeAtm6W5HB-fvM8Q4POa0ugEgmUHhAUbF0rNCuxsY7FxlLpRdYKg1RyJUWmyxI9i712nkFCgY3Og9uxsoQgYY8p1w49qDMYbNCAWnUSmtTpNDPh_tv5-lVUBwkcLMFhr9EUsyes2QRZbo_xiC8MnRzMPdZop_qQoYNuF780NUatXkTBo3WkqQR59VPLoHU1f0k1TWzrqe2DrSnHiTXpdt1Ogs8dIvXIugAF_g6GVD7YQ3Cx2RPmPAtrewnrWVNxDUuCJs8p5fg1deH1bryZfGC_X3PyAipZSWhBJQsJJ1DLVSKhArVayV4ypPiWKjba61gCdjXGYoX6dSGNA_KDJn4rcdX7jsDvkxnw-n4A_uzQe_Hrx0_BVriahGYpuEISx2jp2_PdjdCbyp7eCu173xF6vVz8ifpWHEvlNjb7yHQ53gp1GZmR6m49p0pCM_wTS4K3tcunU5hbUx9CKwPMoLeu_TSpfFYzW_qPbnXtjPd-8SqLyYDb1_avudxJwAaJJ1-kYeLQeAS1T43HEAldtshlLVj6aHT-jEVcNq5EHuIKimnO2tLMI5YlDM-4noZExS01XT6FdqCgsCeKcnmlTeGQQlICcvcb"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "callFunction",
+   "group": "Functions",
+   "trigger": false,
+   "level": 4,
+   "help": "Runs the function's actions now, then carries on with this event. Each value you give is a parameter: a plain name inside the function.",
+   "label": "Call {fn} {args}",
+   "template": "{fn}({args})",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Call "
+      },
+      {
+       "text": "SaveEntry",
+       "value": "fn"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "with text = Name.text",
+       "value": "args"
+      }
+     ],
+     "text": "SaveEntry(text = Name.text)",
+     "open": "z.nZTfa9swEMf_FXFPG4iSuGkLgj2MstLtYYw0bA8lDMW-xFrkU5Bkt6H4fx8Xp_4x0izpm7Huvvp8T3f3AhX6YByBSiSQLhAUzPxWmKjEg67wC0W__RDxOYpP4rsu8IK_P4KEDCuTcvgmd4QgYYk6lh4DqBewWKEFNaklVNobvbD8__Hl9YpvrvSkLfCxLRHUI_zSdo2ZiDmKzK1AwhR1JrRYOLcGCT-8TqMJmInKOGsIJNztw1MdYV7LVvzWlRQ76VE9lxBSj0gNg8lAQRhDa_jeFWzALf5gGgecMxMtH60NcRJ7BwmGQtSU4k_tOXre_eld4H7HffIzqGQiYQsqGUl4AnU5SSTkoCYT2UgqOF7rygSzsAgq-hJ3JeUq13Xf9b3ZmX4Xad7kdqA3yQD06roFnZYkTJQibjcogisw5oZWQlMmNh5DEE33XJxI_ZC7p_dShya3o766HL2FfSIOV73DMbQpz-ChJrn33OMj712ciDTFUNoYOiprwhlQPJADppshU8I9-d8iSQiu9Gl_dAeQM7_92uu-RRmjozMmxW8HkNejfx4yaRmb9jpau7kErJBi7wrN0442IKiltgElpI6yJoA7mSno1pp0jRlIiNqvMLa-WJG3j6NBRqqtvStpd8D7j_pzDBK0X-2W4Z68nWioWTDNjc08EpelgV7utXrcy96W6ktvtNcFxzXiBxwvx_iW5cNuuK0-Z-x-12AHdnRz1yH2-i8"
+    },
+    {
+     "english": [
+      {
+       "text": "Call "
+      },
+      {
+       "text": "Refresh",
+       "value": "fn"
+      },
+      {
+       "text": " "
+      }
+     ],
+     "text": "Refresh()",
+     "open": "z.nZRdT9swFIb_ivVegWRNbSgg-RYJsV1MU6m2C6gmNzltvDp2ZTuBqsp_n9ykTQJ0A259Pvy852uHipxX1kAkHEYWBIGZ2zIVBJvS0pHPz87BkVGl0mjc5NYQOJYkQ-nIQ-ygqSINMak5KumUXOj4_rA7JPxmS2ekRjTrkiAe8EvqNWUs5MQyuwLHlGTGJFtYuwbHDyfToDxlrFJWKwOO29Y9lQHzmh-T39jShC71qJ5z-NQRmYZBZRDwYxzl3dkiCrCLP5SGAedMBR1Na2ViUKDnmFgZH6RJ6ad00XvevfQ-sL9DG_wMkUw4thDJiOMJ4mKScOQQkwlvUgr0K1sprxaaIIIraV_AWNO67mu8U3uJn-LKm9gO6zoZYF1edVilYSpwFrYbYt4WFHJlVkyajG0cec-ayfjyTur73D59lto3sR315cXoFPY7cb7LotdcZTblB3hME9xr7vhkd-9l8U6kKflSB99RaeU_ABXXb8B0PWRK4gT-t0gc3pYu7S_qAHLmtl9707coQ7DmA3vhtgPIq9GLRiZHxma8_lm7OQdVZELvCxl3m7QniKXUnjhSa7LGIU5ypDA3WqVrysARpFtROOqKGeOtsWYQkUqtb0uzN8RrZ7qtBYd0qxaII82VzhyZWIIGcNnG9RiXvfvTpdlIJ4u2di9VLcd0StbbxDLLZnZ_B93rq4gxYkdbV09h1mzjsRjtrh7cHw-UzEnDdvtsNQuqoDN__gi8Jbz-Cw"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setReturn",
+   "group": "Functions",
+   "trigger": false,
+   "level": 4,
+   "help": "Only inside a function. Gives back the value and ends the function there, as return does in code: nothing after it runs. The value is what the function gives back when it is used in a value box, like Total(price, qty).",
+   "label": "Set return value to {value}",
+   "template": "Return {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set return value to "
+      },
+      {
+       "text": "Total * 2",
+       "value": "value"
+      }
+     ],
+     "text": "Return Total * 2",
+     "open": "z.nZNBb9swDIX_ivBO2yAMqZt2gK7bobtuwS5rMMg2E2tRpECi3QaB__ugKLWdoim6Xiny8X2keEBHIRrvoAoJp7cEhUXYC8NK_CBugxMLz9qKT6KARE2dqVLOrvGOILEizW2gCHWApY4s1LyX6HQwurQp_vsw6CYhpEfbUspbSsQqELmcZmooxCsMRu78NvXw5V-q-FzKsE1PG-NSEdMjQ8K4yNpV9EuHlL0cI5MG_g-fih-hirnEHqqYSTxAXc8LiQZqPpdZUuGFGXQmmtISFIeWjqiJvu-XvRz83RnH77XX5NrR3ZfizN3N7eiudcKw0K4Wu0AxiqfVffNtaUmsTUdRlLrajASf34jws_EP70WIuXZEuLmeXWJ4o51F2H-fjLRsmb37j52H_Zmh29kzQ8VgKM_wVVtLCerI8aSFTv-WbCSolbaRJCrv6pzA-11C8O6rNdWGakiwDmvigSsp6oqNd2cVkXiRBz_kn9ZyuiHcI6_6w0ex1h3lXR-eYv09jtJVY2wdyKUBZfur1k3aHQlWk8vLApDY6aC3p8E-R15d0SXmizj5niYA42W9ZLT_Bw"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "goToScreen",
+   "group": "Screen",
+   "trigger": false,
+   "level": 1,
+   "help": "",
+   "label": "Go to screen {screen}",
+   "template": "Go to {screen}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Go to screen "
+      },
+      {
+       "text": "Home",
+       "value": "screen"
+      }
+     ],
+     "text": "Go to Home",
+     "open": "z.nZNBi9swEIX_iniXXkRxvN4UdO2h6bUJhbKEotiza3W1UpDG3jUh_70oSpy4dEuao8czmu896e3QU4jGO6hSwukXgsIqDMKwEl-8YC8W_oUg0VBv6vR323qXCo-kuQsUoXaw1JOFqvYSvQ5Gb2yqP6wlYh2IXPrYwTRQiAXGRUvWgSHhN7-o5tx0YjBs05Zn49IU01tqNC6ydjV91-F4_qlyscH_5OPwG1RZSQxQZSHxCnVXlRItVFXJfKTCRGRvotlYguLQ0UFLkrffr_dyJFsYx7eCtXn2zPWpnHDdz0eub50ThoV2jdgGilHkW_l4JeWy9a-3UsY8e6a8vyvew7wSZxWGrxeubTpm7_7jQsMwAZoXfwCVI1C26Z9YawnqyfHFCj2DBNlIUI_aRpKovWtyAw_bJMG7z9bUz9RAgnV4Ih51pRN1zca7ycSTX_nl4f3jFIQUgNmhv26NbUKqPKyzVTkes3M8jo_yL-lYULg5HG2evczG1Mx5MZr5w3cfAgnvBLd0CImIJ0HX-Zu0_QY"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "else",
+   "group": "System",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Else",
+   "template": "Else",
+   "examples": [
+    {
+     "else": true,
+     "english": [],
+     "text": "Else",
+     "open": "z.nZPBjtMwEIZfxcwVC6Vpu0i-rhCL0F6g4sJWyHVmG7PuOLKd7FZVHoAH4cV4EnCcJu3SFaXKJRrPzP_9Hs8OGnReWwKRcyC5QRCwcFumg2DvjEfgUGCjVYxXpaUYuEcZaocexA4MNmhAzFoOjXRarkyMf93te91qqgN6iMemRhBZu-TglUOklKgLEOAnMMjf2E1UsavvqMJRs4UOJh49aIpFAZ8CcNDkgySFX6SL2csxciBgv4W--AlEPuOwBZFnHB5BTGc5hxLEbMZTSwG980Z7vTIIIrgaO4PRc9suWz4w3WgKlyKVqXYkepsfEc2vBqJPNTEdmKSCVQ69Z68nGZNrqamLdX9pYszV5FlNQRvW3z5zKFWJnk2zN2fauvXrS11tutLR1GT-7J6zwdWZMJ9L-3gpjU-1I858mr10yWfiLNz2w8HMV3UIlv7jIbrtEdBV9gwoH4DikDfjBr3ItuSADVI40JFxozC-Y3EvjUcOylKREsK2ij4sXRutHrAADkG6NYbBXOwoVdCWjipkUSxst8vu1G7DJIN4T322x7BIsxq695Pc59_tewi26__aO-jUValN4ZBGR-rfjpTdVNLFAZyAtNWfYf368fNAf5q95PQEe1qJEf29labfrOLV39Tdi0ng0wE8TW7PfbH0R8SKra2m9Snd9P0G"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "elseIf",
+   "group": "System",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Else, then a condition",
+   "template": "Else if {condition}",
+   "examples": [
+    {
+     "else": true,
+     "english": [
+      {
+       "text": "Variable "
+      },
+      {
+       "text": "Minutes",
+       "value": "var"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "≥",
+       "value": "op"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "20",
+       "value": "value"
+      }
+     ],
+     "text": "Else if Minutes >= 20",
+     "open": "z.pZTPjtMwEMZfZZgrFkrTdpEswQUhFqHlABUXtkJuMm3MOnZkO-lGVR6AB-HFeBLWSZu0Swulq1wse_78Pn-ebLAi66TRyGOGWuSEHGe2Buk5vFWOQC7hRurSk4PXryCOkGFKlUxCYJEZTchwScKXlhzyDSqqSCGfNAwrYaVYqLD_dbMrvi2G4ViVhDxq5gxdYol0FyhT5OhG2PNcmzx0MYvvlPiDYjPpVTi6kzokebr3yFBq54VO6IuwIXo-7Ow1MN_8NvkeeTxhWCOPI4Zr5ONJzDBDPpmwriTHU1dRSScXipB7W1KrOFxC08wb1kNeS-0vZcy63AHxZXyAOL3qET-VGqQHoVMoLDkHz0cRiJWQut1rVxyMVjUYTWCW4DMCn1kiyMk5sSIHLjNrBySSDLzM6cWZEm_c6lKFeZs6CBxNH5kQ9QrPhPmcmfWlNK7LHXCm4-jUhZ-JM7P1-z3_F6X3Rv_HK7X1AdBV9Ago7oGC4fkwXifZ5gypIu33-ogwbqQcIV8K5YhhYnTaBfi6CDqMfqNkckcpMvTCrsj34kJFkXhp9EGGSNOZaQfdHht8HEUY7mkb7cjPOq_66lsnd_G3uxocNttVc4tt9ySTKrWkB0XJvxUlJi-EDQYcgTTFg1m_fvzc6z-OTik9wt6NxID-zggFNkwWpc_-pG5fTAce9-Cdc0_mjp_C_ZGEVXX4V1j6K_b4BPbFnT8QFbAyUq-O9e2-3w"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "subEvent",
+   "group": "System",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Sub-event",
+   "template": "### {condition}",
+   "examples": [
+    {
+     "nest": "sub",
+     "english": [
+      {
+       "text": "Variable "
+      },
+      {
+       "text": "Minutes",
+       "value": "var"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "≥",
+       "value": "op"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "30",
+       "value": "value"
+      }
+     ],
+     "text": "### Minutes >= 30",
+     "open": "z.nVTNjtMwEH6V0fQCwqzSny2SJZBQL8thL1BxYSvkOtPGbGJXtpNuVOUBeBBejCcBJ2mTlqLtVrk4nplvvu8b2zssyDplNPIRQy0yQo5zW4LyHAaDAdwrnXty8OE9jCNkGFOhZEjaJEYTMlyR8Lklh3yHKRWUIp9UDAthlVimYf_bbg_cgmEIpzkhjyp2CM5Mrn0_tGDopCXSDYaKkaMb4oHmnckCAbP8QdIf9Zkrn4bQo9KhyNNTAFbaeaElfRU2ZC-6nV4D8923xU_IRxOGJfJRxHCLfDwZMUyQTyasgeR4zqFCObVMCbm3OdVGBG-qatHTeqdqqVfxS5rajt670RG98NvS-5xrUB6EjmFjyTl4M4xArIXS9V69uoGPK08WxhH4hMDly7dUkPYgEyLrwGhJQEImDQQPgEanJdhcO9gmpOu6Ze690dCUhtDNhVbcu_W1TmR1aWfEcHoyqOjgxIVkviRmey0b19R2dG7Hx3Rupy-lM7flp945aTx-wUm25RGhaXRCqDsp4WBk3e38L7cFw3rEvT4iXElKHSFfidQRQ2l03CT4chN0GD1LlXykGBl6YdfkD-ICopBeGX1UIeJ4burHwJ57N3AYYfCpzXbk582sDujtJPf5D3sMDrt2VT1g3V0mKo0t6Z6i0bOKpMk2woYBnCFpNn-H9fvnr17_cXSZ0pNHEIfPyGxuT6dyFi4txbCrgSrwKqNX7vW_UhdV8_0B"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "always",
+   "group": "System",
+   "trigger": false,
+   "level": 1,
+   "help": "",
+   "label": "(always)",
+   "template": "## Always",
+   "examples": [
+    {
+     "nest": "always",
+     "english": [],
+     "text": "## Always",
+     "open": "z.nZNNb6MwEIb_ijU91loBpVnJt6qX7qGXXdRLG60cmBZvHBvZAymK-O8rA4HQD6mNuJjxvDPPa3sO0KDzyhoQCQcjdwgCMtcyRYJdXLAbvZetBw4FNioPm1VpDQKHZ5RUO_QgDqCxQQ0i7Tg00im50SH-eDgWvFemJgxlGqlrBBF1aw4-d4hmSFQFCPAxTAx3dhe62M0_zGlRLFOkw9ZWmSAifCXgoIwnaXJ8kC5kr-fISQP7l0bxK4gk5dCCSCIOexBXacKhBJGmfCgp4NR-o7zaaARBrsbeZTDedeuOT2B3ytC5XOWgnbF-Jgus8Dti_a4NU8SkKVjl0Ht2GUeCUYkjLcMGDbEtYuX7sFYGWV0xsqyQhDwkuJaRyrc_vmjt3r-c62zXS2dj8erNgUeTsy_C_Cnt_lwaP2hnnOurJc716rs4mWt_ndz7piay5hsv0rULoFX0Bmi--cs4Yrt5lD5lW3Po38BJHxlGC7VHEM9Se-SQW1MMCdRWwYc1t1rlWyyAA0n3gjSZCxVlTsqahUIWRWb7oXYfDTnEUa_MS6ULhyYcQji3ASj5DOjjXh4pG256YhvfwbHb05FAsMO46p7gPUH4_gM"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "happen",
+   "text": "## SaveButton clicked\n- Msg.text = \"Saved!\"",
+   "blocks": {
+    "events": [
+     {
+      "conds": [
+       {
+        "trigger": true,
+        "english": [
+         {
+          "text": "SaveButton",
+          "value": "target"
+         },
+         {
+          "text": " is clicked"
+         }
+        ]
+       }
+      ],
+      "acts": [
+       [
+        {
+         "text": "Set "
+        },
+        {
+         "text": "Msg",
+         "value": "target"
+        },
+        {
+         "text": " text to "
+        },
+        {
+         "text": "\"Saved!\"",
+         "value": "value"
+        }
+       ]
+      ]
+     }
+    ],
+    "functions": []
+   },
+   "open": "z.jZExT8MwEIX_SnizB2gjVHmEhQUWEAutKsc5GlPXjuyLaVXlvyM3NG0WxGTd6b13352PSBSi8Q5yJuDUjiDxrLZURL8jbozbFI1qW3IQqCkZnQVt4x1B4JMUd4Ei5BGWElnIshdIKhhV2dz_WAlEHYhcLo4wNSTiHcZZT36Xk3z1RZoHzZkibiCwNS5bmPYMAeMiK6fpXYXf8HPnKp7Xg3UPOSsFDsPzDTkvZwIN5PxeDIESL56LqBLVxYHygGSiqSxBcujotEleru9XvRjBXlWih47Zuwtfda7_RVitJxkX0MXtBLRcjKDZ8CffSoASOb4aQ_nOZCNBfiobSUB7Vw8CPrR5F-8erdFbqiHAKmyIpwvmWKXZeDexReK34UdG03DzpGyXBctTSH2zxClCN8bWgVy-SGbtfwA",
+   "picture": "happen.png",
+   "after": "After pressing Save"
+  },
+  {
+   "id": "screen",
+   "text": "## DarkButton clicked\n- Screen.background = \"#1d2430\"\n- Title.colour = \"white\"\n- Show Star",
+   "blocks": {
+    "events": [
+     {
+      "conds": [
+       {
+        "trigger": true,
+        "english": [
+         {
+          "text": "DarkButton",
+          "value": "target"
+         },
+         {
+          "text": " is clicked"
+         }
+        ]
+       }
+      ],
+      "acts": [
+       [
+        {
+         "text": "Set screen background to "
+        },
+        {
+         "text": "\"#1d2430\"",
+         "value": "value"
+        }
+       ],
+       [
+        {
+         "text": "Set "
+        },
+        {
+         "text": "Title",
+         "value": "target"
+        },
+        {
+         "text": " colour to "
+        },
+        {
+         "text": "\"white\"",
+         "value": "value"
+        }
+       ],
+       [
+        {
+         "text": "Show",
+         "value": "visible"
+        },
+        {
+         "text": " "
+        },
+        {
+         "text": "Star",
+         "value": "target"
+        }
+       ]
+      ]
+     }
+    ],
+    "functions": []
+   },
+   "open": "z.jZJBT-MwEIX_SvS4-kDbsEI-UiS4g7gsVeUkQ2zq2siepEVV_vvKTdKkWglxsmzPe_O9sU9oKUTjHeRSwKk9QWKtlaspO2jFmYmZd1ksA5GDQEWtKVPNl_aOIPBBiptAEfIESy1ZyLwTaFUwqrDp_O9GoNenzQmmgkRc4NLu2e-Tky8-qeS-Zrh5NWzT1c64JGI6MgSMi6xcSW8qDPbjyawBb0fxEXKZC3z3ywFylS8FNOTqj-gtJZ68rzJnap38WxNNYQmSQ0PnKCld1206cSF7YRUmMLNXNf2WzGxjLz5CLu7uzmT3t2eytOh-GcDmOB_KxhmPGNpKnP2u8B5V2D00zN5NkMW4_xVlsb3ymIa4GFjHKeb3F9ikyPa-oh-HuBGglhzPmlH6DWTjFLL0ruoL-PsrJfJubU25owoCrEJNfB0z2aqSjXdXskj8oMpdHXzjkrRVtknn77hZVMt8dfsOpLlN5WtvfRPmXcaPNGkP2jD9p3wbIs_CI2p_mHu99E8lUGpjq0AuPUAaSvcP",
+   "picture": "screen.png",
+   "after": "After pressing Dark mode"
+  },
+  {
+   "id": "remember",
+   "text": "## AddButton clicked\n- Minutes += 10\n- Total.text = \"{Minutes} minutes\"",
+   "blocks": {
+    "events": [
+     {
+      "conds": [
+       {
+        "trigger": true,
+        "english": [
+         {
+          "text": "AddButton",
+          "value": "target"
+         },
+         {
+          "text": " is clicked"
+         }
+        ]
+       }
+      ],
+      "acts": [
+       [
+        {
+         "text": "Add "
+        },
+        {
+         "text": "10",
+         "value": "value"
+        },
+        {
+         "text": " to variable "
+        },
+        {
+         "text": "Minutes",
+         "value": "var"
+        }
+       ],
+       [
+        {
+         "text": "Set "
+        },
+        {
+         "text": "Total",
+         "value": "target"
+        },
+        {
+         "text": " text to "
+        },
+        {
+         "text": "\"{Minutes} minutes\"",
+         "value": "value"
+        }
+       ]
+      ]
+     }
+    ],
+    "functions": []
+   },
+   "open": "z.jZFLb8IwEIT_CpprfQgPVci3tpdeeqlQLyVCTrwQF8dG9iYFofz3yoTwkHrgZNnenflm94iWQjTeQU4EnKoJEp9UU11QGHFl3CZCQFNryvS1q7wjCKxJcRMoQh5hqSULOesEWhWMKmx6_z4Och_GNUxJplW2IcisywViGYhcX2g0JOIYF4J3XycXX_xQyXdiC8_KQmBrXGpi2jMEjIusXElfKqTq_PpyY8CroXkPOZkJHPrjF3I6mwhUkNNn0UtKZKP6ym2iKSxBcmjolDIF77q8ExewF61fG2bvrnDFcH8Ir1jdSlwR59kd4mx-QXwaPwaZC1BLjm_MKA2bbCTItbKRBErvdF_Ah10K5N2bNeWWNARYhQ3xXcqkqko23t11Ka0X_rTq8N_qMc6QhnaujsSLfoMXh2FHQ8MSx7NKN4Rd4uReVsbqQC5NNKXs_gA",
+   "picture": "remember.png",
+   "after": "After pressing +10 minutes 3 times"
+  },
+  {
+   "id": "decide",
+   "text": "## AddButton clicked\n- Minutes += 10\n- Total.text = \"{Minutes} minutes\"\n### Minutes >= 30\n- Msg.text = \"Goal reached!\"\n### Else\n- Msg.text = \"Keep going\"",
+   "blocks": {
+    "events": [
+     {
+      "conds": [
+       {
+        "trigger": true,
+        "english": [
+         {
+          "text": "AddButton",
+          "value": "target"
+         },
+         {
+          "text": " is clicked"
+         }
+        ]
+       }
+      ],
+      "acts": [
+       [
+        {
+         "text": "Add "
+        },
+        {
+         "text": "10",
+         "value": "value"
+        },
+        {
+         "text": " to variable "
+        },
+        {
+         "text": "Minutes",
+         "value": "var"
+        }
+       ],
+       [
+        {
+         "text": "Set "
+        },
+        {
+         "text": "Total",
+         "value": "target"
+        },
+        {
+         "text": " text to "
+        },
+        {
+         "text": "\"{Minutes} minutes\"",
+         "value": "value"
+        }
+       ]
+      ],
+      "children": [
+       {
+        "conds": [
+         {
+          "trigger": false,
+          "english": [
+           {
+            "text": "Variable "
+           },
+           {
+            "text": "Minutes",
+            "value": "var"
+           },
+           {
+            "text": " "
+           },
+           {
+            "text": "≥",
+            "value": "op"
+           },
+           {
+            "text": " "
+           },
+           {
+            "text": "30",
+            "value": "value"
+           }
+          ]
+         }
+        ],
+        "acts": [
+         [
+          {
+           "text": "Set "
+          },
+          {
+           "text": "Msg",
+           "value": "target"
+          },
+          {
+           "text": " text to "
+          },
+          {
+           "text": "\"Goal reached!\"",
+           "value": "value"
+          }
+         ]
+        ]
+       },
+       {
+        "else": true,
+        "conds": [],
+        "acts": [
+         [
+          {
+           "text": "Set "
+          },
+          {
+           "text": "Msg",
+           "value": "target"
+          },
+          {
+           "text": " text to "
+          },
+          {
+           "text": "\"Keep going\"",
+           "value": "value"
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "functions": []
+   },
+   "open": "z.nZJNbtswEIWv4r5tuZBlIyi4a7togaI7o5vGCChyYrOmSYGk1ASGDtCD9GI9SUsx-jHioEaghSBy5r3vaeaElnzQzoKXDFYcCRxfxYEWiqROFwEMilot0029d5bAcE8iNp4C-AmGWjLg646hFV6LyqTz76dRTdsmUpJphWkIvOi2DEF6IpsLtQJHWGIE-OyOycVVP0jGM7GNi8KA4aBtaor0EMGgbYjCSvomfKreTiczg3g3ND-Al2uGx_z6Cb5alwx78NUNy5IcxeI4ceugK0Pg0TfUp0zBu27bsSll2L0WK7dOUDcvQl3J8l6pD02Mzk5E1fB9FVN1N5eYyJZlcYa2fjeivV1e98e2DNSSjTM3SpMnEwj8XphADNJZlQviY50SOfvRaHkgBYYo_I7iWcykKmTst3XWJZTauH7v_KU9xLJA-mtP1YHiJs9tdBgWZmi4xelJpRvC3qJ3l3ttlCc7S1X-N5V0x1r4NIoLkK7-N4g_v37P7FfFS0kvsOetmsg_OWEWnoTck3rznLrfnwy-GsHz9AbuV1t_IaoXO6ft7pJvfv4C",
+   "picture": "decide.png",
+   "after": "After pressing +10 minutes 3 times"
+  },
+  {
+   "id": "lists",
+   "text": "## AddButton clicked\n- Add Entry.text to Journal\n- Count.text = \"{count(Journal)} entries\"",
+   "blocks": {
+    "events": [
+     {
+      "conds": [
+       {
+        "trigger": true,
+        "english": [
+         {
+          "text": "AddButton",
+          "value": "target"
+         },
+         {
+          "text": " is clicked"
+         }
+        ]
+       }
+      ],
+      "acts": [
+       [
+        {
+         "text": "Add "
+        },
+        {
+         "text": "Entry.text",
+         "value": "value"
+        },
+        {
+         "text": " to the end of list "
+        },
+        {
+         "text": "Journal",
+         "value": "list"
+        }
+       ],
+       [
+        {
+         "text": "Set "
+        },
+        {
+         "text": "Count",
+         "value": "target"
+        },
+        {
+         "text": " text to "
+        },
+        {
+         "text": "\"{count(Journal)} entries\"",
+         "value": "value"
+        }
+       ]
+      ]
+     }
+    ],
+    "functions": []
+   },
+   "open": "z.jZNPa9wwEMW_yvJOLYiS3bgl6JaGlFJ6KqU9JMsiS5Osuoq0SGM3y-LvXmSv_5UWfDIe6c385s3ojJpissFDbgS8eiFIfLWJEwQM1VbnwHEfPEHgiRRXkRLkGY5qcpBFI1CraFXpcvzh3Cf5EqrolUM-dhVBPuCncgcyK97TyoRnCHwjZVZqVYZwwLbZCiQdiXyXxxpIpDUGrM_hJUOE8hdpntW69xxPEDhYn0XWHyuGgPWJldf0Q8V8fTtGJhX8ji7qV8hNIXDqPr8hr4uNwB6yKASYXhkSny78WuUCtU22dATJsaLWh2xN02wbMbDdGvOxYg5-5Cv7_0WA5W6aYoS8uZpD3gyQt8YshLsLlecRrNUvxOJdLx6R1sWc6frDwLRZZZstpYVk98PtC5uzaTGb243FJnR_ObZ-fzXg_Z9KIIUq6ulKN-2uUk2eJ0Upryq5RJBPyiUS0MGb7gKfjjlB8HfO6gPl8bCKz8SzBclZlWYb_EyVO-9G2nrwj6fVPYB3bS_Zw4swEX_vJjoU62fWCx9x1jn05pLzbdPP6REtj95bZyL57HXuu_kD",
+   "picture": "lists.png",
+   "after": "After pressing Add"
+  },
+  {
+   "id": "tables",
+   "text": "## AddButton clicked\n- Add row to Songs: title = SongName.text, length = 3\n\n## SongTable item clicked\n- Remove Songs[SongTable.clickedIndex]",
+   "blocks": {
+    "events": [
+     {
+      "conds": [
+       {
+        "trigger": true,
+        "english": [
+         {
+          "text": "AddButton",
+          "value": "target"
+         },
+         {
+          "text": " is clicked"
+         }
+        ]
+       }
+      ],
+      "acts": [
+       [
+        {
+         "text": "Add a row to table "
+        },
+        {
+         "text": "Songs",
+         "value": "table"
+        },
+        {
+         "text": ": "
+        },
+        {
+         "text": "title = SongName.text, length = 3",
+         "value": "values"
+        }
+       ]
+      ]
+     },
+     {
+      "conds": [
+       {
+        "trigger": true,
+        "english": [
+         {
+          "text": "An item in "
+         },
+         {
+          "text": "SongTable",
+          "value": "target"
+         },
+         {
+          "text": " is clicked"
+         }
+        ]
+       }
+      ],
+      "acts": [
+       [
+        {
+         "text": "Remove row "
+        },
+        {
+         "text": "SongTable.clickedIndex",
+         "value": "index"
+        },
+        {
+         "text": " from table "
+        },
+        {
+         "text": "Songs",
+         "value": "table"
+        }
+       ]
+      ]
+     }
+    ],
+    "functions": []
+   },
+   "open": "z.jZRNb9swDIb_SsCzEDSJB3S6pbush-3QFbsMQaBITKJVpgJJ9lIE_u8D5fhr7YrAB0Oi-fLRK9IXqDFE6wnkUgCpEkHCs9o5jCDAYG0175yOnhAE7FGlKmAEeQGHNTqQRSOgVsG2OfLXpVP54enAIokjnLC36Mzkk2STY9n0espLPCdoRB92SId0HOJUlTsM0GxySVdh1mpFJHzzgSwdQHR5csVaXfhJWRrFPjWbZiMg6oBILZQ1ICEuoPfhqy-Zzu9-o05vzvZd5eiLJc6zdKoSCLAUkyKNP1XgjM2wMypC2-gz6RnkshDw2r7-gFwVSwFHkEUhWjskPPiKNFeqbbTZyhQqzKbzPTRsRw-2NuahSsnTQLbr1jeh7bZjiYHv_m7Kd9_zrY2ZXY9zCyFblxtsIEzX5U2Ah-xdnMAtiind4vNdj_d_LAHRV0GPe1V7V5XcDgAT6Gd7GuGy8I20adumDqyrf1hXA-oXZ_XLTGU3Z8nPApa-xplN8w-93QjAGimNyiJ3MbqIIPfKReST0XX2rsPkKZdDk0c0HDBN2odVlU7W0yQrX9XamGGue-_yROY_Qzdy3ZTMr451swcraFhfH60zAYndY7Nb9OUN6I8Jy3fwh976CP8p2_rOCSwZPI9l5rqt8ZgDb5D5-Qs",
+   "picture": "tables.png",
+   "after": "After pressing Add song"
+  },
+  {
+   "id": "repeat",
+   "text": "## ShowButton clicked\n- Out.text = \"\"\n### For each item in Journal\n- Out.text = \"{Out.text}✓ {item}  \"",
+   "blocks": {
+    "events": [
+     {
+      "conds": [
+       {
+        "trigger": true,
+        "english": [
+         {
+          "text": "ShowButton",
+          "value": "target"
+         },
+         {
+          "text": " is clicked"
+         }
+        ]
+       }
+      ],
+      "acts": [
+       [
+        {
+         "text": "Set "
+        },
+        {
+         "text": "Out",
+         "value": "target"
+        },
+        {
+         "text": " text to "
+        },
+        {
+         "text": "\"\"",
+         "value": "value"
+        }
+       ]
+      ],
+      "children": [
+       {
+        "conds": [
+         {
+          "trigger": false,
+          "english": [
+           {
+            "text": "For each item in list "
+           },
+           {
+            "text": "Journal",
+            "value": "list"
+           }
+          ]
+         }
+        ],
+        "acts": [
+         [
+          {
+           "text": "Set "
+          },
+          {
+           "text": "Out",
+           "value": "target"
+          },
+          {
+           "text": " text to "
+          },
+          {
+           "text": "\"{Out.text}✓ {item}  \"",
+           "value": "value"
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "functions": []
+   },
+   "open": "z.nZLBahsxFEV_Rdy1KKnrhdEypaV0E0hLskiGoJGeM4o1kpHeTGKG-Ypu-3X9kiKPY3sItKVoIaSne995Fw3oKWUXA9RCIuiWoHBNW9IsdLCCXevCIyQs9c6U4raJgSCxJs1dogw1wFNPHmo5SvQ6OV37cn83vBp-jV0K2qOUfUdQd7jVfkNWcEPCxtLgmrQVWtQxbiDx-VAzmlGNlUQ2iShMrs5CIb_HEfhLbAtSrJ_I8KzztyY-X3bMMUBi40JR1q9nFzLrYOhGpyKqTjdnfeqHmccL1GIpsZu2Z6gPy4VEA7VcSTC98KGpaHfi6TS2y672BMWpo31IJbdxrEZ5RL3q-MS4d_pHQn6YpCe01RxtdXFE-yNLJUE9BT7zppIy-UxQa-0zSZgY7PSAd9vCHcNH78yGLCRYp0fiee7FVht2Mcxkmfj7NORRNI1x-CK4xz32YtM4bxOFM6rFX6nWMX3SpoGEd5nP_uD_4wxXHb8rOY6_fv4Qg2NqRyHeQlbjtH4D",
+   "picture": "repeat.png",
+   "after": "After pressing Show my journal"
+  },
+  {
+   "id": "media",
+   "text": "## RedButton clicked\n- Pad.penColour = \"#d33a2c\"\n- Pad.penSize = 8\n\n## ClearButton clicked\n- Clear Pad",
+   "blocks": {
+    "events": [
+     {
+      "conds": [
+       {
+        "trigger": true,
+        "english": [
+         {
+          "text": "RedButton",
+          "value": "target"
+         },
+         {
+          "text": " is clicked"
+         }
+        ]
+       }
+      ],
+      "acts": [
+       [
+        {
+         "text": "Set "
+        },
+        {
+         "text": "Pad",
+         "value": "target"
+        },
+        {
+         "text": " pen colour to "
+        },
+        {
+         "text": "\"#d33a2c\"",
+         "value": "value"
+        }
+       ],
+       [
+        {
+         "text": "Set "
+        },
+        {
+         "text": "Pad",
+         "value": "target"
+        },
+        {
+         "text": " pen size to "
+        },
+        {
+         "text": "8",
+         "value": "value"
+        }
+       ]
+      ]
+     },
+     {
+      "conds": [
+       {
+        "trigger": true,
+        "english": [
+         {
+          "text": "ClearButton",
+          "value": "target"
+         },
+         {
+          "text": " is clicked"
+         }
+        ]
+       }
+      ],
+      "acts": [
+       [
+        {
+         "text": "Clear "
+        },
+        {
+         "text": "Pad",
+         "value": "target"
+        }
+       ]
+      ]
+     }
+    ],
+    "functions": []
+   },
+   "open": "z.pZNBb9swDIX_ivF61SFxvKLQcdmhx6IFdmmDQpbYRIsiBZLstgvy3wfKTWZjyDZs9sGQwEd-j6QP6CkmGzxkLeDVjiBxZ3XuIiVRpdB5k0Rlonq1fl0pbyqtdhQVBAz1VnP8fhM8QeCFVNFBHuCoJwfZHAV6Fa1qHd8_rgSSjkSeDwdYA4k0x7n0bdhxptB-I52HmBOUMhDYWs-SDx4IWJ-y8pq-qviR_3QzqmCe90X9Blk3Au_D5xVy0dQCG8h6NhPI9JYhAYHeJts6gsyxo2KAPR0FdHAhQuKqLg8E9uQhG4FW6e06crs4xXF1FGfyezKfu5yD_8nfns5_hd8-j1OMTCyui4v59afiork5m7gnUzHaRS8TwqUjFf-XcZqEKWfzP2EWzW8hVwLUk8-jUsT7Qi4R5ItyiXgs3gwB-X3PhoJfOqu3xEPPKq4pT-bAWZXONviJKlG-I78MLnRxLBxWr1eu46gnXJnFQtX6CeAeTsQP9jtdlt6UynpjnYm8N49lCIOp-t9Mjbt-wZbmkC_nP2bC9gsPvz8A",
+   "picture": "media.png",
+   "after": "After pressing Red pen and drawing a line"
+  },
+  {
+   "id": "functions",
+   "text": "## SaveButton clicked\n- SaveEntry(text = Entry.text)\n\n# Function SaveEntry(text)\n\n- Add text to Journal\n- Count.text = \"{count(Journal)} entries\"",
+   "blocks": {
+    "events": [
+     {
+      "conds": [
+       {
+        "trigger": true,
+        "english": [
+         {
+          "text": "SaveButton",
+          "value": "target"
+         },
+         {
+          "text": " is clicked"
+         }
+        ]
+       }
+      ],
+      "acts": [
+       [
+        {
+         "text": "Call "
+        },
+        {
+         "text": "SaveEntry",
+         "value": "fn"
+        },
+        {
+         "text": " "
+        },
+        {
+         "text": "with text = Entry.text",
+         "value": "args"
+        }
+       ]
+      ]
+     }
+    ],
+    "functions": [
+     {
+      "name": "SaveEntry",
+      "params": [
+       "text"
+      ],
+      "events": [
+       {
+        "conds": [],
+        "acts": [
+         [
+          {
+           "text": "Add "
+          },
+          {
+           "text": "text",
+           "value": "value"
+          },
+          {
+           "text": " to the end of list "
+          },
+          {
+           "text": "Journal",
+           "value": "list"
+          }
+         ],
+         [
+          {
+           "text": "Set "
+          },
+          {
+           "text": "Count",
+           "value": "target"
+          },
+          {
+           "text": " text to "
+          },
+          {
+           "text": "\"{count(Journal)} entries\"",
+           "value": "value"
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "open": "z.jZRPaxsxEMW_inmnFkSJnW0JuqUhIfTYlvaQGKPVjm3VsmQk7TbG7Hcvs_9dHPDJ7KzmzU9v3_iEikI03kEuBJzaEySeSqeT8S5CoKDKaC4ett4RBNakUhkoQp5gqSILmdUClQpG5ZbrL6de6Jsvg1MW_NqWBPmC38ruqJilLc0Kv4HAd1LFTM1y73dY1kuBqAORa3VMAYk4x4D27PcM4fM_pNPZrEeXwhECO-O4ybhDmSBgXEzKafqlAh9fjpXJBLeirvsNcpEJHNufv5C32UJgC5llAoneEtvT8WvFAyoTTW4JMoWSGh_Ymrpe1mJg-6Eq-lqm5N0ImPfPVxHmqzONEfPu5hzzbsDkhiv5Hnzp0ojWCFwJllZ988g0z86hbr8MUIsZO20oXkn2OJzu2KyJV7PZ1ThsQvefZfPPNwPe-1QC0ZdBT1NdN3GlilyaDCVOK9lIkGtlIwlo74r2QDoeWMC7B2v0jgoIJBU2lM4zwrKq28BJm1bW9qvJi-i6rj75Kmyarezu0pQ_NQ81K-qtsUUgx3a16Othzwf69WTXptoHFdSez7XqF-69ntN7F798Hf6S9wV70HzTC_8W7SxOQ9cSKf1ssznY1qevb3nFSXPpQ6f2se4T9wpcsqH-Bw",
+   "picture": "functions.png",
+   "after": "After pressing Save"
+  },
+  {
+   "id": "screens",
+   "text": "## NextButton clicked\n- Go to Quiz",
+   "blocks": {
+    "events": [
+     {
+      "conds": [
+       {
+        "trigger": true,
+        "english": [
+         {
+          "text": "NextButton",
+          "value": "target"
+         },
+         {
+          "text": " is clicked"
+         }
+        ]
+       }
+      ],
+      "acts": [
+       [
+        {
+         "text": "Go to screen "
+        },
+        {
+         "text": "Quiz",
+         "value": "screen"
+        }
+       ]
+      ]
+     }
+    ],
+    "functions": []
+   },
+   "open": "z.nVLLTsMwEPyVaM4-0FAQ8gUBF05IpYhLVVVOsiEG1wZ7k7ZU-XfkpulDQijiFGW9MzuzO1s05IN2FjIVsGpJkJjmnsgGCBTU6DyWPitnCQIlKa49BcgtDDVkIMetQKO8VpmJ9dlcIOwJ5GwLXUAijHBgf3TLyOSyd8q56-lfyBgHgQ9tI4hpzRDQNrCyOb0qv6fvKycDeNGD15DpWGDTfVaQl-NUoIK8vBYdpcQzqWKTlM4nXFHyVevvWwg0OujMECT7mnaeos22nbfiIPGJ1nxfMzt71Jn1_4OUZoszjqPcm4szueObg9wpK89_CpwLUEOWT-ZQXDmZQJClMoEEcmeLroE3n9GMsw9G5x9UQICVfyM-dxhpVc7a2TPYm3txXUTQnzqeON3155U2hY-V2bzbXBeA9BiASa2_fw_ApKYQx_03Ayf4ITHo25NR4srkamAE7mxYkf__-Q_4Qaev3GoXUtWjhoUg7v4H",
+   "picture": "screens.png",
+   "after": "After pressing Start"
+  }
+ ]
+}
