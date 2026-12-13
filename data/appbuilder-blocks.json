@@ -1,0 +1,2269 @@
+{
+ "appBuilder": "2.1.1",
+ "eventText": "events v2",
+ "groups": [
+  {
+   "id": "Screen",
+   "title": "Screen"
+  },
+  {
+   "id": "System",
+   "title": "System"
+  },
+  {
+   "id": "Keyboard",
+   "title": "Keyboard"
+  },
+  {
+   "id": "Variables",
+   "title": "Variables"
+  },
+  {
+   "id": "Lists",
+   "title": "Lists"
+  },
+  {
+   "id": "Tables",
+   "title": "Tables"
+  },
+  {
+   "id": "Functions",
+   "title": "Functions"
+  },
+  {
+   "id": "any",
+   "title": "Any object"
+  },
+  {
+   "id": "input",
+   "title": "Text input"
+  },
+  {
+   "id": "shape-text-button",
+   "title": "Box, Text or Button"
+  },
+  {
+   "id": "image",
+   "title": "Image"
+  },
+  {
+   "id": "sound",
+   "title": "Sound"
+  },
+  {
+   "id": "sound-video",
+   "title": "Sound or Video"
+  },
+  {
+   "id": "video",
+   "title": "Video"
+  },
+  {
+   "id": "drawing",
+   "title": "Drawing"
+  },
+  {
+   "id": "photo",
+   "title": "Photo"
+  },
+  {
+   "id": "recorder",
+   "title": "Recorder"
+  },
+  {
+   "id": "embed",
+   "title": "Embed"
+  },
+  {
+   "id": "list-table",
+   "title": "List or Table"
+  },
+  {
+   "id": "toggle",
+   "title": "Toggle"
+  },
+  {
+   "id": "slider",
+   "title": "Slider"
+  }
+ ],
+ "blocks": [
+  {
+   "kind": "cond",
+   "type": "onStart",
+   "group": "Screen",
+   "trigger": true,
+   "level": 1,
+   "help": "",
+   "label": "On start of screen",
+   "template": "Screen starts",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "On start of screen"
+      }
+     ],
+     "text": "Screen starts"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onClicked",
+   "group": "any",
+   "trigger": true,
+   "level": 1,
+   "help": "",
+   "label": "{target} is clicked",
+   "template": "{target} clicked",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "SaveButton",
+       "value": "target"
+      },
+      {
+       "text": " is clicked"
+      }
+     ],
+     "text": "SaveButton clicked"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onChanged",
+   "group": "input",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "{target} text changes",
+   "template": "{target}.text changes",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Name",
+       "value": "target"
+      },
+      {
+       "text": " text changes"
+      }
+     ],
+     "text": "Name.text changes"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onPressed",
+   "group": "any",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "{target} is pressed",
+   "template": "{target} pressed",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Pad",
+       "value": "target"
+      },
+      {
+       "text": " is pressed"
+      }
+     ],
+     "text": "Pad pressed"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onReleased",
+   "group": "any",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "{target} is released",
+   "template": "{target} released",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Pad",
+       "value": "target"
+      },
+      {
+       "text": " is released"
+      }
+     ],
+     "text": "Pad released"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onToggled",
+   "group": "toggle",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "{target} is switched",
+   "template": "{target} switched",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "BedJob",
+       "value": "target"
+      },
+      {
+       "text": " is switched"
+      }
+     ],
+     "text": "BedJob switched"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onSlid",
+   "group": "slider",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "{target} is moved",
+   "template": "{target} moved",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Volume",
+       "value": "target"
+      },
+      {
+       "text": " is moved"
+      }
+     ],
+     "text": "Volume moved"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onSubmitted",
+   "group": "input",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "Enter is pressed in {target}",
+   "template": "Enter in {target}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Enter is pressed in "
+      },
+      {
+       "text": "Name",
+       "value": "target"
+      }
+     ],
+     "text": "Enter in Name"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onDrawn",
+   "group": "drawing",
+   "trigger": true,
+   "level": 3,
+   "help": "Runs each time the user finishes a line. Drawing.lines is how many lines there are.",
+   "label": "{target} is drawn on",
+   "template": "{target} drawn on",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Pad",
+       "value": "target"
+      },
+      {
+       "text": " is drawn on"
+      }
+     ],
+     "text": "Pad drawn on"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onPhotoTaken",
+   "group": "photo",
+   "trigger": true,
+   "level": 3,
+   "help": "Runs when the user taps the Photo's own take-photo button. Photo.picture is the photo. (A photo taken by the \"Take a photo with\" action doesn't run this: put what comes next in that same event.)",
+   "label": "A photo is taken with {target}",
+   "template": "{target} photo taken",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "A photo is taken with "
+      },
+      {
+       "text": "Cam",
+       "value": "target"
+      }
+     ],
+     "text": "Cam photo taken"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onRecorded",
+   "group": "recorder",
+   "trigger": true,
+   "level": 3,
+   "help": "Runs when the user stops recording (or it reaches 20 seconds). Recorder.sound is the recording, ready for a Sound or a table; Recorder.length is how long it is, in seconds.",
+   "label": "{target} finishes a recording",
+   "template": "{target} recording finished",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Mic",
+       "value": "target"
+      },
+      {
+       "text": " finishes a recording"
+      }
+     ],
+     "text": "Mic recording finished"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onEmbedSends",
+   "group": "embed",
+   "trigger": true,
+   "level": 4,
+   "help": "Runs when the Embed's page sends this value (list the names it sends in its Properties). Sim.period is the latest value it sent.",
+   "label": "{target} sends {message}",
+   "template": "{target} sends {message}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Sim",
+       "value": "target"
+      },
+      {
+       "text": " sends "
+      },
+      {
+       "text": "period",
+       "value": "message"
+      }
+     ],
+     "text": "Sim sends period"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onKey",
+   "group": "Keyboard",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "Key {key} is pressed",
+   "template": "Key {key} pressed",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Key "
+      },
+      {
+       "text": "Space",
+       "value": "key"
+      },
+      {
+       "text": " is pressed"
+      }
+     ],
+     "text": "Key Space pressed"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onKeyUp",
+   "group": "Keyboard",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "Key {key} is released",
+   "template": "Key {key} released",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Key "
+      },
+      {
+       "text": "Up arrow",
+       "value": "key"
+      },
+      {
+       "text": " is released"
+      }
+     ],
+     "text": "Key ArrowUp released"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "keyHeld",
+   "group": "Keyboard",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "Key {key} is held down",
+   "template": "Key {key} held",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Key "
+      },
+      {
+       "text": "Any key",
+       "value": "key"
+      },
+      {
+       "text": " is held down"
+      }
+     ],
+     "text": "Key Any held"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "compareText",
+   "group": "any",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "{target} text {op} {value}",
+   "template": "{target}.text {op} {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Msg",
+       "value": "target"
+      },
+      {
+       "text": " text "
+      },
+      {
+       "text": "=",
+       "value": "op"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "\"\"",
+       "value": "value"
+      }
+     ],
+     "text": "Msg.text == \"\""
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "isOn",
+   "group": "toggle",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "{target} is {state}",
+   "template": "{target}.on == {state}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "BedJob",
+       "value": "target"
+      },
+      {
+       "text": " is "
+      },
+      {
+       "text": "on",
+       "value": "state"
+      }
+     ],
+     "text": "BedJob.on == true"
+    },
+    {
+     "english": [
+      {
+       "text": "BedJob",
+       "value": "target"
+      },
+      {
+       "text": " is "
+      },
+      {
+       "text": "off",
+       "value": "state"
+      }
+     ],
+     "text": "BedJob.on == false"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "isPlaying",
+   "group": "sound-video",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "{target} is playing",
+   "template": "{target}.playing == true",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Cheer",
+       "value": "target"
+      },
+      {
+       "text": " is playing"
+      }
+     ],
+     "text": "Cheer.playing == true"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onEnded",
+   "group": "sound-video",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "{target} finishes playing",
+   "template": "{target} finished",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Cheer",
+       "value": "target"
+      },
+      {
+       "text": " finishes playing"
+      }
+     ],
+     "text": "Cheer finished"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onEvery",
+   "group": "System",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "Every {seconds} seconds",
+   "template": "Every {seconds} seconds",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Every "
+      },
+      {
+       "text": "2",
+       "value": "seconds"
+      },
+      {
+       "text": " seconds"
+      }
+     ],
+     "text": "Every 2 seconds"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onAfter",
+   "group": "System",
+   "trigger": true,
+   "level": 2,
+   "help": "",
+   "label": "After {seconds} seconds",
+   "template": "After {seconds} seconds",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "After "
+      },
+      {
+       "text": "2",
+       "value": "seconds"
+      },
+      {
+       "text": " seconds"
+      }
+     ],
+     "text": "After 2 seconds"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "triggerOnce",
+   "group": "System",
+   "trigger": false,
+   "level": 2,
+   "help": "Runs the event once when the conditions above become true, then waits until they are false again. Once for the whole event, not once per copy. Keep it last.",
+   "label": "Trigger once while true",
+   "template": "Once while true",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Trigger once while true"
+      }
+     ],
+     "text": "Once while true"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "onItemClicked",
+   "group": "list-table",
+   "trigger": true,
+   "level": 3,
+   "help": "Inside it, Results.clickedItem is the item (or row) that was clicked in Results, and Results.clickedIndex is its position (the first is 0). For a table, View.clickedItem.title is one field of that row.",
+   "label": "An item in {target} is clicked",
+   "template": "{target} item clicked",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "An item in "
+      },
+      {
+       "text": "Results",
+       "value": "target"
+      },
+      {
+       "text": " is clicked"
+      }
+     ],
+     "text": "Results item clicked"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "forEachRow",
+   "group": "Tables",
+   "trigger": false,
+   "level": 4,
+   "help": "Runs the event once for every row. Inside it, row is the row (row.title is one field) and index is its position (the first is 0).",
+   "label": "For each row in table {table}",
+   "template": "For each row in {table}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "For each row in table "
+      },
+      {
+       "text": "Songs",
+       "value": "table"
+      }
+     ],
+     "text": "For each row in Songs"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "forEach",
+   "group": "Lists",
+   "trigger": false,
+   "level": 3,
+   "help": "Runs the event once for every item. Inside it, item is the item and index is its position (the first is 0).",
+   "label": "For each item in list {list}",
+   "template": "For each item in {list}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "For each item in list "
+      },
+      {
+       "text": "Journal",
+       "value": "list"
+      }
+     ],
+     "text": "For each item in Journal"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "repeat",
+   "group": "System",
+   "trigger": false,
+   "level": 3,
+   "help": "Runs the event that many times. Inside it, index counts 0, 1, 2 ... (3 times is 0, 1, 2).",
+   "label": "Repeat {count} times",
+   "template": "Repeat {count} times",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Repeat "
+      },
+      {
+       "text": "3",
+       "value": "count"
+      },
+      {
+       "text": " times"
+      }
+     ],
+     "text": "Repeat 3 times"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "listHas",
+   "group": "Lists",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "List {list} contains {value}",
+   "template": "{list} contains {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "List "
+      },
+      {
+       "text": "Journal",
+       "value": "list"
+      },
+      {
+       "text": " contains "
+      },
+      {
+       "text": "\"x\"",
+       "value": "value"
+      }
+     ],
+     "text": "Journal contains \"x\""
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "everyTick",
+   "group": "System",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Every tick",
+   "template": "Every tick",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Every tick"
+      }
+     ],
+     "text": "Every tick"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "compareVar",
+   "group": "Variables",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Variable {var} {op} {value}",
+   "template": "{var} {op} {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Variable "
+      },
+      {
+       "text": "Minutes",
+       "value": "var"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "≥",
+       "value": "op"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "Goal",
+       "value": "value"
+      }
+     ],
+     "text": "Minutes >= Goal"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "compareValues",
+   "group": "Variables",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Compare {left} {op} {right}",
+   "template": "{left} {op} {right}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Compare "
+      },
+      {
+       "text": "5",
+       "value": "left"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": ">",
+       "value": "op"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "Total",
+       "value": "right"
+      }
+     ],
+     "text": "5 > Total"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "compareInst",
+   "group": "any",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "{target}: {var} {op} {value}",
+   "template": "{target}.{var} {op} {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Chore",
+       "value": "target"
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "done",
+       "value": "var"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "≠",
+       "value": "op"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "1",
+       "value": "value"
+      }
+     ],
+     "text": "Chore.done != 1"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setText",
+   "group": "any",
+   "trigger": false,
+   "level": 1,
+   "help": "",
+   "label": "Set {target} text to {value}",
+   "template": "{target}.text = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Msg",
+       "value": "target"
+      },
+      {
+       "text": " text to "
+      },
+      {
+       "text": "\"Hi {Name.text}\"",
+       "value": "value"
+      }
+     ],
+     "text": "Msg.text = \"Hi {Name.text}\""
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setImage",
+   "group": "image",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Set {target} picture to {image}",
+   "template": "{target}.picture = {image}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Pic",
+       "value": "target"
+      },
+      {
+       "text": " picture to "
+      },
+      {
+       "text": "heart",
+       "value": "image"
+      }
+     ],
+     "text": "Pic.picture = Pictures.heart"
+    },
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Pic",
+       "value": "target"
+      },
+      {
+       "text": " picture to "
+      },
+      {
+       "text": "my dog",
+       "value": "image"
+      }
+     ],
+     "text": "Pic.picture = Pictures[\"my dog\"]"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setImageFrom",
+   "group": "image",
+   "trigger": false,
+   "level": 3,
+   "help": "Worked out when the app runs: a picture someone made (Drawing.picture, Photo.picture), a table field that holds one (View.clickedItem.picture), or a picture by name (Pictures.heart).",
+   "label": "Set {target} picture to the one in {value}",
+   "template": "{target}.picture = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Pic",
+       "value": "target"
+      },
+      {
+       "text": " picture to the one in "
+      },
+      {
+       "text": "Pad.picture",
+       "value": "value"
+      }
+     ],
+     "text": "Pic.picture = Pad.picture"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "clearDrawing",
+   "group": "drawing",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "Clear {target}",
+   "template": "Clear {target}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Clear "
+      },
+      {
+       "text": "Pad",
+       "value": "target"
+      }
+     ],
+     "text": "Clear Pad"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "undoDrawing",
+   "group": "drawing",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "Undo the last line on {target}",
+   "template": "Undo {target}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Undo the last line on "
+      },
+      {
+       "text": "Pad",
+       "value": "target"
+      }
+     ],
+     "text": "Undo Pad"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setColour",
+   "group": "shape-text-button",
+   "trigger": false,
+   "level": 2,
+   "help": "A colour name in quotes, like \"black\" or \"light blue\", or a code like \"#1c2333\". For a Text it is the colour of the words; for a Box or a Button, its fill.",
+   "label": "Set {target} colour to {value}",
+   "template": "{target}.colour = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Card",
+       "value": "target"
+      },
+      {
+       "text": " colour to "
+      },
+      {
+       "text": "\"red\"",
+       "value": "value"
+      }
+     ],
+     "text": "Card.colour = \"red\""
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setBackground",
+   "group": "Screen",
+   "trigger": false,
+   "level": 2,
+   "help": "A colour name in quotes, like \"black\" or \"white\", or a code like \"#1c2333\". It stays until it is set again, on every screen.",
+   "label": "Set screen background to {value}",
+   "template": "Screen.background = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set screen background to "
+      },
+      {
+       "text": "\"white\"",
+       "value": "value"
+      }
+     ],
+     "text": "Screen.background = \"white\""
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setPenColour",
+   "group": "drawing",
+   "trigger": false,
+   "level": 3,
+   "help": "A colour name in quotes, like \"red\" or \"blue\", or a code like \"#2f6fdd\". Lines already drawn keep their colour.",
+   "label": "Set {target} pen colour to {value}",
+   "template": "{target}.penColour = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Pad",
+       "value": "target"
+      },
+      {
+       "text": " pen colour to "
+      },
+      {
+       "text": "\"red\"",
+       "value": "value"
+      }
+     ],
+     "text": "Pad.penColour = \"red\""
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setPenSize",
+   "group": "drawing",
+   "trigger": false,
+   "level": 3,
+   "help": "How thick the next lines are, in pixels: 1 to 40.",
+   "label": "Set {target} pen size to {value}",
+   "template": "{target}.penSize = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Pad",
+       "value": "target"
+      },
+      {
+       "text": " pen size to "
+      },
+      {
+       "text": "6",
+       "value": "value"
+      }
+     ],
+     "text": "Pad.penSize = 6"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setDrawingBackground",
+   "group": "drawing",
+   "trigger": false,
+   "level": 3,
+   "help": "A picture to draw on top of, such as a photo to label. Drawing.picture then includes it. Use \"\" for none.",
+   "label": "Set {target} background to the picture in {value}",
+   "template": "{target}.background = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Pad",
+       "value": "target"
+      },
+      {
+       "text": " background to the picture in "
+      },
+      {
+       "text": "Cam.picture",
+       "value": "value"
+      }
+     ],
+     "text": "Pad.background = Cam.picture"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "takePhoto",
+   "group": "photo",
+   "trigger": false,
+   "level": 3,
+   "help": "Photo.picture is then the photo, ready to show in an Image or keep in a table. The camera must be on first: the user taps the Photo to start it.",
+   "label": "Take a photo with {target}",
+   "template": "Take photo with {target}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Take a photo with "
+      },
+      {
+       "text": "Cam",
+       "value": "target"
+      }
+     ],
+     "text": "Take photo with Cam"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "playSound",
+   "group": "sound-video",
+   "trigger": false,
+   "level": 2,
+   "help": "Plays from the start. A browser only plays sound after the user has clicked or pressed something in the app.",
+   "label": "Play {target}",
+   "template": "Play {target}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Play "
+      },
+      {
+       "text": "Cheer",
+       "value": "target"
+      }
+     ],
+     "text": "Play Cheer"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "stopSound",
+   "group": "sound-video",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Stop {target}",
+   "template": "Stop {target}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Stop "
+      },
+      {
+       "text": "Cheer",
+       "value": "target"
+      }
+     ],
+     "text": "Stop Cheer"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setSound",
+   "group": "sound",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Set {target} sound to {sound}",
+   "template": "{target}.sound = {sound}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Cheer",
+       "value": "target"
+      },
+      {
+       "text": " sound to "
+      },
+      {
+       "text": "win",
+       "value": "sound"
+      }
+     ],
+     "text": "Cheer.sound = Sounds.win"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setSoundNamed",
+   "group": "sound",
+   "trigger": false,
+   "level": 3,
+   "help": "Worked out when the app runs: a recording (Recorder.sound), a table field that holds one or names a sound (View.clickedItem.sound), or a sound by name (Sounds.win, Sounds[Choice]).",
+   "label": "Set {target} sound to the one named {name}",
+   "template": "{target}.sound = {name}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Cheer",
+       "value": "target"
+      },
+      {
+       "text": " sound to the one named "
+      },
+      {
+       "text": "Sounds[Choice]",
+       "value": "name"
+      }
+     ],
+     "text": "Cheer.sound = Sounds[Choice]"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setVideo",
+   "group": "video",
+   "trigger": false,
+   "level": 2,
+   "help": "A link to a video file, such as one on Wikimedia Commons. The name is worked out when the app runs, so a table field can hold each row's link.",
+   "label": "Set {target} video to {link}",
+   "template": "{target}.link = {link}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Clip",
+       "value": "target"
+      },
+      {
+       "text": " video to "
+      },
+      {
+       "text": "\"https://x.org/a.webm\"",
+       "value": "link"
+      }
+     ],
+     "text": "Clip.link = \"https://x.org/a.webm\""
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "sendToEmbed",
+   "group": "embed",
+   "trigger": false,
+   "level": 4,
+   "help": "Sends one value (a number, text, true or false) to the Embed's page (list the names it listens for in its Properties). The page decides what to do with it.",
+   "label": "Send {message} = {value} to {target}",
+   "template": "Send {message} = {value} to {target}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Send "
+      },
+      {
+       "text": "period",
+       "value": "message"
+      },
+      {
+       "text": " = "
+      },
+      {
+       "text": "2",
+       "value": "value"
+      },
+      {
+       "text": " to "
+      },
+      {
+       "text": "Sim",
+       "value": "target"
+      }
+     ],
+     "text": "Send period = 2 to Sim"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "openLink",
+   "group": "System",
+   "trigger": false,
+   "level": 2,
+   "help": "Opens a web page in a new browser tab (the app keeps running). Only http and https links open.",
+   "label": "Open link {link} in a new tab",
+   "template": "Open {link}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Open link "
+      },
+      {
+       "text": "\"https://x.org\"",
+       "value": "link"
+      },
+      {
+       "text": " in a new tab"
+      }
+     ],
+     "text": "Open \"https://x.org\""
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setSize",
+   "group": "any",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Set {target} {prop} to {value}",
+   "template": "{target}.{prop} = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Card",
+       "value": "target"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "width",
+       "value": "prop"
+      },
+      {
+       "text": " to "
+      },
+      {
+       "text": "50",
+       "value": "value"
+      }
+     ],
+     "text": "Card.width = 50"
+    },
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Card",
+       "value": "target"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "y position",
+       "value": "prop"
+      },
+      {
+       "text": " to "
+      },
+      {
+       "text": "Card.y + 10",
+       "value": "value"
+      }
+     ],
+     "text": "Card.y = Card.y + 10"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setOn",
+   "group": "toggle",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Turn {target} {state}",
+   "template": "{target}.on = {state}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Turn "
+      },
+      {
+       "text": "BedJob",
+       "value": "target"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "off",
+       "value": "state"
+      }
+     ],
+     "text": "BedJob.on = false"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setSlider",
+   "group": "slider",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Set {target} value to {value}",
+   "template": "{target}.value = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Volume",
+       "value": "target"
+      },
+      {
+       "text": " value to "
+      },
+      {
+       "text": "50",
+       "value": "value"
+      }
+     ],
+     "text": "Volume.value = 50"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setVisible",
+   "group": "any",
+   "trigger": false,
+   "level": 1,
+   "help": "",
+   "label": "{visible} {target}",
+   "template": "{visible} {target}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Show",
+       "value": "visible"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "Pic",
+       "value": "target"
+      }
+     ],
+     "text": "Show Pic"
+    },
+    {
+     "english": [
+      {
+       "text": "Hide",
+       "value": "visible"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "Pic",
+       "value": "target"
+      }
+     ],
+     "text": "Hide Pic"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setInst",
+   "group": "any",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "Set {target} {var} to {value}",
+   "template": "{target}.{var} = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "Chore",
+       "value": "target"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "done",
+       "value": "var"
+      },
+      {
+       "text": " to "
+      },
+      {
+       "text": "1",
+       "value": "value"
+      }
+     ],
+     "text": "Chore.done = 1"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "addToInst",
+   "group": "any",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "Add {value} to {target} {var}",
+   "template": "{target}.{var} += {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Add "
+      },
+      {
+       "text": "1",
+       "value": "value"
+      },
+      {
+       "text": " to "
+      },
+      {
+       "text": "Chore",
+       "value": "target"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "done",
+       "value": "var"
+      }
+     ],
+     "text": "Chore.done += 1"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setVar",
+   "group": "Variables",
+   "trigger": false,
+   "level": 1,
+   "help": "",
+   "label": "Set variable {var} to {value}",
+   "template": "{var} = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set variable "
+      },
+      {
+       "text": "Dark",
+       "value": "var"
+      },
+      {
+       "text": " to "
+      },
+      {
+       "text": "true",
+       "value": "value"
+      }
+     ],
+     "text": "Dark = true"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "addTo",
+   "group": "Variables",
+   "trigger": false,
+   "level": 1,
+   "help": "",
+   "label": "Add {value} to variable {var}",
+   "template": "{var} += {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Add "
+      },
+      {
+       "text": "10",
+       "value": "value"
+      },
+      {
+       "text": " to variable "
+      },
+      {
+       "text": "Minutes",
+       "value": "var"
+      }
+     ],
+     "text": "Minutes += 10"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "subtractFrom",
+   "group": "Variables",
+   "trigger": false,
+   "level": 1,
+   "help": "",
+   "label": "Subtract {value} from variable {var}",
+   "template": "{var} -= {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Subtract "
+      },
+      {
+       "text": "1",
+       "value": "value"
+      },
+      {
+       "text": " from variable "
+      },
+      {
+       "text": "Minutes",
+       "value": "var"
+      }
+     ],
+     "text": "Minutes -= 1"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "listAdd",
+   "group": "Lists",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "Add {value} to the end of list {list}",
+   "template": "Add {value} to {list}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Add "
+      },
+      {
+       "text": "\"x\"",
+       "value": "value"
+      },
+      {
+       "text": " to the end of list "
+      },
+      {
+       "text": "Journal",
+       "value": "list"
+      }
+     ],
+     "text": "Add \"x\" to Journal"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "listRemoveAt",
+   "group": "Lists",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "Remove item {index} from list {list}",
+   "template": "Remove {list}[{index}]",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Remove item "
+      },
+      {
+       "text": "2",
+       "value": "index"
+      },
+      {
+       "text": " from list "
+      },
+      {
+       "text": "Journal",
+       "value": "list"
+      }
+     ],
+     "text": "Remove Journal[2]"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "listRemoveValue",
+   "group": "Lists",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "Remove {value} from list {list}",
+   "template": "Remove {value} from {list}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Remove "
+      },
+      {
+       "text": "\"x\"",
+       "value": "value"
+      },
+      {
+       "text": " from list "
+      },
+      {
+       "text": "Journal",
+       "value": "list"
+      }
+     ],
+     "text": "Remove \"x\" from Journal"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "listSet",
+   "group": "Lists",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "Set item {index} of list {list} to {value}",
+   "template": "{list}[{index}] = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set item "
+      },
+      {
+       "text": "2",
+       "value": "index"
+      },
+      {
+       "text": " of list "
+      },
+      {
+       "text": "Journal",
+       "value": "list"
+      },
+      {
+       "text": " to "
+      },
+      {
+       "text": "\"x\"",
+       "value": "value"
+      }
+     ],
+     "text": "Journal[2] = \"x\""
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "listClear",
+   "group": "Lists",
+   "trigger": false,
+   "level": 3,
+   "help": "",
+   "label": "Clear list {list}",
+   "template": "Clear {list}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Clear list "
+      },
+      {
+       "text": "Journal",
+       "value": "list"
+      }
+     ],
+     "text": "Clear Journal"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "tableAdd",
+   "group": "Tables",
+   "trigger": false,
+   "level": 4,
+   "help": "",
+   "label": "Add a row to table {table}: {values}",
+   "template": "Add row to {table}: {values}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Add a row to table "
+      },
+      {
+       "text": "Songs",
+       "value": "table"
+      },
+      {
+       "text": ": "
+      },
+      {
+       "text": "title = \"x\", length = 3",
+       "value": "values"
+      }
+     ],
+     "text": "Add row to Songs: title = \"x\", length = 3"
+    },
+    {
+     "english": [
+      {
+       "text": "Add a row to table "
+      },
+      {
+       "text": "Songs",
+       "value": "table"
+      },
+      {
+       "text": ": "
+      }
+     ],
+     "text": "Add row to Songs"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "tableSet",
+   "group": "Tables",
+   "trigger": false,
+   "level": 4,
+   "help": "",
+   "label": "Set {field} of row {index} in table {table} to {value}",
+   "template": "{table}[{index}].{field} = {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set "
+      },
+      {
+       "text": "title",
+       "value": "field"
+      },
+      {
+       "text": " of row "
+      },
+      {
+       "text": "2",
+       "value": "index"
+      },
+      {
+       "text": " in table "
+      },
+      {
+       "text": "Songs",
+       "value": "table"
+      },
+      {
+       "text": " to "
+      },
+      {
+       "text": "\"x\"",
+       "value": "value"
+      }
+     ],
+     "text": "Songs[2].title = \"x\""
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "tableRemove",
+   "group": "Tables",
+   "trigger": false,
+   "level": 4,
+   "help": "",
+   "label": "Remove row {index} from table {table}",
+   "template": "Remove {table}[{index}]",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Remove row "
+      },
+      {
+       "text": "Results.clickedIndex",
+       "value": "index"
+      },
+      {
+       "text": " from table "
+      },
+      {
+       "text": "Songs",
+       "value": "table"
+      }
+     ],
+     "text": "Remove Songs[Results.clickedIndex]"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "tableClear",
+   "group": "Tables",
+   "trigger": false,
+   "level": 4,
+   "help": "",
+   "label": "Clear table {table}",
+   "template": "Clear {table}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Clear table "
+      },
+      {
+       "text": "Songs",
+       "value": "table"
+      }
+     ],
+     "text": "Clear Songs"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "tableSort",
+   "group": "Tables",
+   "trigger": false,
+   "level": 4,
+   "help": "",
+   "label": "Sort table {table} by {field} {dir}",
+   "template": "Sort {table} by {field}{dir}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Sort table "
+      },
+      {
+       "text": "Songs",
+       "value": "table"
+      },
+      {
+       "text": " by "
+      },
+      {
+       "text": "length",
+       "value": "field"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "A to Z, smallest first",
+       "value": "dir"
+      }
+     ],
+     "text": "Sort Songs by length"
+    },
+    {
+     "english": [
+      {
+       "text": "Sort table "
+      },
+      {
+       "text": "Songs",
+       "value": "table"
+      },
+      {
+       "text": " by "
+      },
+      {
+       "text": "length",
+       "value": "field"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "Z to A, biggest first",
+       "value": "dir"
+      }
+     ],
+     "text": "Sort Songs by length, biggest first"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "callFunction",
+   "group": "Functions",
+   "trigger": false,
+   "level": 4,
+   "help": "Runs the function's actions now, then carries on with this event. Each value you give is a parameter: a plain name inside the function.",
+   "label": "Call {fn} {args}",
+   "template": "{fn}({args})",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Call "
+      },
+      {
+       "text": "SaveEntry",
+       "value": "fn"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "with text = Name.text",
+       "value": "args"
+      }
+     ],
+     "text": "SaveEntry(text = Name.text)"
+    },
+    {
+     "english": [
+      {
+       "text": "Call "
+      },
+      {
+       "text": "Refresh",
+       "value": "fn"
+      },
+      {
+       "text": " "
+      }
+     ],
+     "text": "Refresh()"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "setReturn",
+   "group": "Functions",
+   "trigger": false,
+   "level": 4,
+   "help": "Only inside a function. The value the function gives back when it is used in a value box, like Total(price, qty).",
+   "label": "Set return value to {value}",
+   "template": "Return {value}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Set return value to "
+      },
+      {
+       "text": "Total * 2",
+       "value": "value"
+      }
+     ],
+     "text": "Return Total * 2"
+    }
+   ]
+  },
+  {
+   "kind": "act",
+   "type": "goToScreen",
+   "group": "Screen",
+   "trigger": false,
+   "level": 1,
+   "help": "",
+   "label": "Go to screen {screen}",
+   "template": "Go to {screen}",
+   "examples": [
+    {
+     "english": [
+      {
+       "text": "Go to screen "
+      },
+      {
+       "text": "Home",
+       "value": "screen"
+      }
+     ],
+     "text": "Go to Home"
+    }
+   ]
+  }
+ ]
+}
