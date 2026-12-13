@@ -1,5 +1,5 @@
 {
- "appBuilder": "2.1.1",
+ "appBuilder": "2.2.0",
  "eventText": "events v2",
  "groups": [
   {
@@ -2295,7 +2295,7 @@
    "group": "Functions",
    "trigger": false,
    "level": 4,
-   "help": "Only inside a function. The value the function gives back when it is used in a value box, like Total(price, qty).",
+   "help": "Only inside a function. Gives back the value and ends the function there, as return does in code: nothing after it runs. The value is what the function gives back when it is used in a value box, like Total(price, qty).",
    "label": "Set return value to {value}",
    "template": "Return {value}",
    "examples": [
