@@ -521,6 +521,7 @@ for (const path of [...new Set(lessons.map((l) => l.slug.split('/').slice(0, -1)
 
 // the event text guide's page (after ICT_CARDS: navFor reads it)
 mkdirSync(join(OUT, ETG_PATH), { recursive: true });
+for (const f of readdirSync(join('data', 'appbuilder-guide'))) if (f.endsWith('.png')) copyFileSync(join('data', 'appbuilder-guide', f), join(OUT, ETG_PATH, f)); // the section apps' pictures
 writeFileSync(join(OUT, ETG_PATH, 'index.html'), page('Blocks and event text', eventTextGuideHtml(ETG_DATA, ETG_WORDS, { courseHref: '../', courseTitle: dirNode('code/apps').title, firstUse: ETG_FIRST }), '', navFor(ETG_PATH, 'reference', 'code/apps')));
 
 // Playground pages live beside Reference on the paths that have a playground (PLAY is defined above).

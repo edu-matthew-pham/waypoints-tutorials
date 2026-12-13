@@ -107,7 +107,10 @@ export const EVENT_TEXT_GUIDE_CSS = `.wpt-et-rules{display:grid;grid-template-co
 .wpt-et-jump{display:none}
 .wpt-et-top,.wpt-et-sec{scroll-margin-top:calc(var(--nav,56px) + 12px)}.wpt-et-item{scroll-margin-top:calc(var(--nav,56px) + 12px)}
 .wpt-et-sec{margin-top:34px}.wpt-et-sec>h2{margin-bottom:4px}
-.wpt-et-intro{margin:0 0 12px}.wpt-et-intro p{margin:0 0 8px}.wpt-et-intro pre{display:inline-block;min-width:60%;margin:0}
+.wpt-et-intro{margin:0 0 12px}.wpt-et-intro>p{margin:0 0 12px}
+.wpt-et-app{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:18px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.wpt-et-app figure{margin:0}.wpt-et-app img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}.wpt-et-app figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.wpt-et-app pre{margin:0 0 10px}.wpt-et-app .wpt-et-try{display:inline-block}
 .wpt-et-small{font-size:13px;padding:8px 12px}
 .ref-item p.wpt-et-what{margin:0 0 6px;color:var(--ink);font-size:16px}
 .ref-item p.wpt-et-watch{margin:6px 0 0;color:var(--ink);background:color-mix(in srgb,#e0a100 14%,transparent);border-radius:6px;padding:4px 10px}.ref-item .wpt-et-watch b{display:inline;margin:0}
@@ -115,7 +118,7 @@ export const EVENT_TEXT_GUIDE_CSS = `.wpt-et-rules{display:grid;grid-template-co
 .wpt-et-list{list-style:none;padding:0;margin:10px 0 18px;display:flex;flex-direction:column;gap:10px}.wpt-et-list li b{margin-right:4px}.wpt-et-list li{padding-left:12px;border-left:3px solid var(--accent)}
 #wpt-et-list.wpt-et-searching .wpt-et-intro{display:none}
 @media(max-width:900px){.wpt-et-wrap{grid-template-columns:1fr}.wpt-et-nav{display:none}.wpt-et-jump{display:block;position:sticky;top:calc(var(--nav,56px) + 6px);z-index:5;width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:0 0 12px}}
-@media(max-width:700px){.wpt-et-intro,.wpt-et-ex,.wpt-et-pair,.wpt-et-ev{grid-template-columns:1fr}.wpt-et-try{justify-self:start}.wpt-et-head{display:none}.wpt-et-pair{gap:4px;margin:8px 0}}`;
+@media(max-width:700px){.wpt-et-app{grid-template-columns:1fr}.wpt-et-app figure{max-width:280px}.wpt-et-intro,.wpt-et-ex,.wpt-et-pair,.wpt-et-ev{grid-template-columns:1fr}.wpt-et-try{justify-self:start}.wpt-et-head{display:none}.wpt-et-pair{gap:4px;margin:8px 0}}`;
 
 const SCRIPT = `<script>(function(){
 var q=document.getElementById('ref-search'),none=document.getElementById('ref-none'),root=document.getElementById('wpt-et-list');
@@ -125,6 +128,15 @@ var links=[].slice.call(document.querySelectorAll('.wpt-et-nav a'));if('Intersec
 var bs=document.querySelectorAll('.wpt-et-view button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});root.classList.toggle('wpt-et-hide-t',b.dataset.v==='b');root.classList.toggle('wpt-et-hide-b',b.dataset.v==='t')})});
 root.addEventListener('click',function(e){var c=e.target.closest('.wpt-et-hide-b .wpt-et-b,.wpt-et-hide-t .wpt-et-t');if(c){c.style.visibility='visible';c.style.background='none';[].forEach.call(c.children,function(k){k.style.visibility='visible'})}});
 })();</script>`;
+
+// A section's example: a real small app (App Builder's src/core/guide-apps.js), as a picture taken after its button
+// was pressed, beside its event text, with Try it. Pictures sit beside the page (build-site copies them).
+function exampleHtml(a) {
+  if (!a) return '';
+  return `<div class="wpt-et-app"><figure><img src="${esc(a.picture)}" alt="The app ${esc(a.after.toLowerCase())}" loading="lazy"><figcaption>${esc(a.after)}</figcaption></figure>` +
+    `<div><pre class="wpt-et-md wpt-et-small" aria-label="Its events, as event text">${esc(a.text)}</pre>` +
+    `<a class="wpt-et-try" href="${TRY_BASE}#open=${esc(a.open)}" target="_blank" rel="noopener">Try this app ›</a></div></div>`;
+}
 
 /**
  * Every block in exactly one section of the guide's words, or the build stops (a new App Builder block needs a home).
@@ -138,6 +150,7 @@ export function guideProblems(data, guide) {
     ...data.blocks.filter((b) => !seen.has(b.type)).map((b) => `${b.type}: in no section of data/appbuilder-guide.yml`),
     ...[...seen].filter(([t, n]) => n > 1).map(([t]) => `${t}: in more than one section`),
     ...[...seen.keys()].filter((t) => !known.has(t)).map((t) => `${t}: not an App Builder block`),
+    ...(guide.sections || []).filter((x) => !(data.sections || []).some((a) => a.id === x.id)).map((x) => `${x.id}: no section app in App Builder's src/core/guide-apps.js`),
   ];
 }
 
@@ -150,7 +163,7 @@ export function eventTextGuideHtml(data, guide, { courseHref = '../', courseTitl
   const sections = guide.sections.map((sec) => {
     const items = sec.blocks.map((w) => byType.get(w.type) && blockRow(byType.get(w.type), w, firstUse[w.type])).filter(Boolean).join('');
     return `<section class="ref-section wpt-et-sec" id="s-${esc(sec.id)}"><h2 class="ref-group wpt-et-h">${icon(sec.id)}${esc(sec.title)}</h2>` +
-      `<div class="wpt-et-intro"><p>${esc(sec.intro)}</p>${sec.example ? `<pre class="wpt-et-md wpt-et-small" aria-label="Example in event text">${esc(sec.example.trim())}</pre>` : ''}</div>` +
+      `<div class="wpt-et-intro"><p>${esc(sec.intro)}</p>${exampleHtml((data.sections || []).find((a) => a.id === sec.id))}</div>` +
       `<div class="wpt-et-head"><span>Block</span><span>Event text</span><span></span></div>${items}</section>`;
   }).join('');
   const ex = EXAMPLE_BLOCKS.map(([cls, c, a]) => `<div class="wpt-et-ev ${cls}"><div>${c.join('')}</div><div>${a.join('')}</div></div>`).join('');

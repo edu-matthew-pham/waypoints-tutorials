@@ -2,8 +2,8 @@
 # The blocks themselves (their English, event text, level and Try it apps) come from App Builder
 # (data/appbuilder-blocks.json); this file is the guide's own words, written for students and editable by teachers:
 #   start: the "Start here" points
-#   sections: in order, each with a title, a short intro (what this kind of block is for), an example in event text,
-#     and its blocks: each block's type, `what` (one plain sentence: what it does) and, only where students often
+#   sections: in order, each with a title, a short intro (what this kind of block is for) and its blocks (its example
+#     is a real app from App Builder, src/core/guide-apps.js: its event text, a picture and Try it); each block's: each block's type, `what` (one plain sentence: what it does) and, only where students often
 #     slip, `watch` (one sentence).
 # Every block must be in exactly one section (the build stops if one is missing or listed twice).
 # Keep it short: the page is for looking things up; teaching happens in the lessons.
@@ -20,9 +20,6 @@ sections:
   - id: happen
     title: Make something happen
     intro: Triggers start an event the moment something happens, such as a click, a key or typing. Almost every app has at least one.
-    example: |
-      ## SaveButton clicked
-      - Msg.text = "Saved!"
     blocks:
       - type: onStart
         what: Runs once, when the screen first opens. Good for setting things up.
@@ -53,10 +50,6 @@ sections:
   - id: screen
     title: Change what's on screen
     intro: 'These actions change an object while the app runs. The dot reads like "the object''s …": Msg.text is the text of Msg.'
-    example: |
-      ## ModeButton clicked
-      - Title.colour = "white"
-      - Show Moon
     blocks:
       - type: setText
         what: Changes the words an object shows. Put words in quotes, and values in curly brackets.
@@ -82,10 +75,6 @@ sections:
   - id: remember
     title: Remember things
     intro: A variable is a named box that holds one value, like a score or a name. The whole app can read it and change it.
-    example: |
-      ## AddButton clicked
-      - Minutes += 10
-      - Total.text = "{Minutes} minutes"
     blocks:
       - type: setVar
         what: Puts a new value in a variable. Whatever was there before is replaced.
@@ -102,12 +91,6 @@ sections:
   - id: decide
     title: Make decisions
     intro: A check is a question with a yes or no answer. An event with a check runs its actions only while the answer is yes. Put "Else" under it for when the answer is no.
-    example: |
-      ## SaveButton clicked
-      ### Minutes >= Goal
-      - Msg.text = "Goal reached!"
-      ### Else
-      - Msg.text = "Keep going"
     blocks:
       - type: compareVar
         what: Compares a variable with a value, such as "is Minutes at least 30?".
@@ -127,10 +110,6 @@ sections:
   - id: lists
     title: Lists
     intro: A list keeps many values in order, like a journal of entries. Positions start at 0, so the first item is Journal[0].
-    example: |
-      ## AddButton clicked
-      - Add Entry.text to Journal
-      - Count.text = "{count(Journal)} entries"
     blocks:
       - type: listAdd
         what: Adds a value to the end of a list.
@@ -149,11 +128,6 @@ sections:
   - id: tables
     title: Tables
     intro: A table keeps records, one row each, with the same fields in every row, like a song's title and length. Songs[0].title is the title in the first row.
-    example: |
-      ## AddButton clicked
-      - Add row to Songs: title = Title.text, length = 3
-      ## SongTable item clicked
-      - Remove Songs[SongTable.clickedIndex]
     blocks:
       - type: tableAdd
         what: Adds a new row to the end of a table. Fill in the fields you want; the rest stay empty.
@@ -170,11 +144,6 @@ sections:
   - id: repeat
     title: Repeat and timing
     intro: Some conditions make actions run again and again, or later. A loop does its actions once for each item, row or count, all at once.
-    example: |
-      ## ShowButton clicked
-      - Out.text = ""
-      ### For each item in Journal
-      - Out.text = "{Out.text} {item}"
     blocks:
       - type: repeat
         what: Runs the actions a number of times. index counts 0, 1, 2 … as it goes.
@@ -192,9 +161,6 @@ sections:
   - id: media
     title: Pictures, sounds, drawing and camera
     intro: These blocks work with the objects that make or play things. The browser asks first before an app can use the camera or microphone.
-    example: |
-      ## Minutes >= Goal and Once while true
-      - Play Cheer
     blocks:
       - type: playSound
         what: Plays a Sound object from the start.
@@ -232,9 +198,6 @@ sections:
   - id: functions
     title: Functions
     intro: A function is a set of actions with a name, kept in one place. Call it from any event instead of copying the same actions again.
-    example: |
-      ## SaveButton clicked
-      - SaveEntry(text = Entry.text)
     blocks:
       - type: callFunction
         what: Runs a function, giving it any values it needs, such as text = Entry.text.
@@ -244,9 +207,6 @@ sections:
   - id: screens
     title: Screens, links and embeds
     intro: An app can have more than one screen, open web pages, and talk to a page embedded inside it, such as a simulation.
-    example: |
-      ## NextButton clicked
-      - Go to Results
     blocks:
       - type: goToScreen
         what: Switches to another screen of the app.

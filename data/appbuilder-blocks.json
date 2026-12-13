@@ -2339,5 +2339,77 @@
     }
    ]
   }
+ ],
+ "sections": [
+  {
+   "id": "happen",
+   "text": "## SaveButton clicked\n- Msg.text = \"Saved!\"",
+   "open": "z.jZExT8MwEIX_SnizB2gjVHmEhQUWEAutKsc5GlPXjuyLaVXlvyM3NG0WxGTd6b13352PSBSi8Q5yJuDUjiDxrLZURL8jbozbFI1qW3IQqCkZnQVt4x1B4JMUd4Ei5BGWElnIshdIKhhV2dz_WAlEHYhcLo4wNSTiHcZZT36Xk3z1RZoHzZkibiCwNS5bmPYMAeMiK6fpXYXf8HPnKp7Xg3UPOSsFDsPzDTkvZwIN5PxeDIESL56LqBLVxYHygGSiqSxBcujotEleru9XvRjBXlWih47Zuwtfda7_RVitJxkX0MXtBLRcjKDZ8CffSoASOb4aQ_nOZCNBfiobSUB7Vw8CPrR5F-8erdFbqiHAKmyIpwvmWKXZeDexReK34UdG03DzpGyXBctTSH2zxClCN8bWgVy-SGbtfwA",
+   "picture": "happen.png",
+   "after": "After pressing Save"
+  },
+  {
+   "id": "screen",
+   "text": "## DarkButton clicked\n- Screen.background = \"#1d2430\"\n- Title.colour = \"white\"\n- Show Star",
+   "open": "z.jZJBT-MwEIX_SvS4-kDbsEI-UiS4g7gsVeUkQ2zq2siepEVV_vvKTdKkWglxsmzPe_O9sU9oKUTjHeRSwKk9QWKtlaspO2jFmYmZd1ksA5GDQEWtKVPNl_aOIPBBiptAEfIESy1ZyLwTaFUwqrDp_O9GoNenzQmmgkRc4NLu2e-Tky8-qeS-Zrh5NWzT1c64JGI6MgSMi6xcSW8qDPbjyawBb0fxEXKZC3z3ywFylS8FNOTqj-gtJZ68rzJnap38WxNNYQmSQ0PnKCld1206cSF7YRUmMLNXNf2WzGxjLz5CLu7uzmT3t2eytOh-GcDmOB_KxhmPGNpKnP2u8B5V2D00zN5NkMW4_xVlsb3ymIa4GFjHKeb3F9ikyPa-oh-HuBGglhzPmlH6DWTjFLL0ruoL-PsrJfJubU25owoCrEJNfB0z2aqSjXdXskj8oMpdHXzjkrRVtknn77hZVMt8dfsOpLlN5WtvfRPmXcaPNGkP2jD9p3wbIs_CI2p_mHu99E8lUGpjq0AuPUAaSvcP",
+   "picture": "screen.png",
+   "after": "After pressing Dark mode"
+  },
+  {
+   "id": "remember",
+   "text": "## AddButton clicked\n- Minutes += 10\n- Total.text = \"{Minutes} minutes\"",
+   "open": "z.jZFLb8IwEIT_CpprfQgPVci3tpdeeqlQLyVCTrwQF8dG9iYFofz3yoTwkHrgZNnenflm94iWQjTeQU4EnKoJEp9UU11QGHFl3CZCQFNryvS1q7wjCKxJcRMoQh5hqSULOesEWhWMKmx6_z4Och_GNUxJplW2IcisywViGYhcX2g0JOIYF4J3XycXX_xQyXdiC8_KQmBrXGpi2jMEjIusXElfKqTq_PpyY8CroXkPOZkJHPrjF3I6mwhUkNNn0UtKZKP6ym2iKSxBcmjolDIF77q8ExewF61fG2bvrnDFcH8Ir1jdSlwR59kd4mx-QXwaPwaZC1BLjm_MKA2bbCTItbKRBErvdF_Ah10K5N2bNeWWNARYhQ3xXcqkqko23t11Ka0X_rTq8N_qMc6QhnaujsSLfoMXh2FHQ8MSx7NKN4Rd4uReVsbqQC5NNKXs_gA",
+   "picture": "remember.png",
+   "after": "After pressing +10 minutes 3 times"
+  },
+  {
+   "id": "decide",
+   "text": "## AddButton clicked\n- Minutes += 10\n- Total.text = \"{Minutes} minutes\"\n### Minutes >= 30\n- Msg.text = \"Goal reached!\"\n### Else\n- Msg.text = \"Keep going\"",
+   "open": "z.nZJNbtswEIWv4r5tuZBlIyi4a7togaI7o5vGCChyYrOmSYGk1ASGDtCD9GI9SUsx-jHioEaghSBy5r3vaeaElnzQzoKXDFYcCRxfxYEWiqROFwEMilot0029d5bAcE8iNp4C-AmGWjLg646hFV6LyqTz76dRTdsmUpJphWkIvOi2DEF6IpsLtQJHWGIE-OyOycVVP0jGM7GNi8KA4aBtaor0EMGgbYjCSvomfKreTiczg3g3ND-Al2uGx_z6Cb5alwx78NUNy5IcxeI4ceugK0Pg0TfUp0zBu27bsSll2L0WK7dOUDcvQl3J8l6pD02Mzk5E1fB9FVN1N5eYyJZlcYa2fjeivV1e98e2DNSSjTM3SpMnEwj8XphADNJZlQviY50SOfvRaHkgBYYo_I7iWcykKmTst3XWJZTauH7v_KU9xLJA-mtP1YHiJs9tdBgWZmi4xelJpRvC3qJ3l3ttlCc7S1X-N5V0x1r4NIoLkK7-N4g_v37P7FfFS0kvsOetmsg_OWEWnoTck3rznLrfnwy-GsHz9AbuV1t_IaoXO6ft7pJvfv4C",
+   "picture": "decide.png",
+   "after": "After pressing +10 minutes 3 times"
+  },
+  {
+   "id": "lists",
+   "text": "## AddButton clicked\n- Add Entry.text to Journal\n- Count.text = \"{count(Journal)} entries\"",
+   "open": "z.jZNPa9wwEMW_yvJOLYiS3bgl6JaGlFJ6KqU9JMsiS5Osuoq0SGM3y-LvXmSv_5UWfDIe6c385s3ojJpissFDbgS8eiFIfLWJEwQM1VbnwHEfPEHgiRRXkRLkGY5qcpBFI1CraFXpcvzh3Cf5EqrolUM-dhVBPuCncgcyK97TyoRnCHwjZVZqVYZwwLbZCiQdiXyXxxpIpDUGrM_hJUOE8hdpntW69xxPEDhYn0XWHyuGgPWJldf0Q8V8fTtGJhX8ji7qV8hNIXDqPr8hr4uNwB6yKASYXhkSny78WuUCtU22dATJsaLWh2xN02wbMbDdGvOxYg5-5Cv7_0WA5W6aYoS8uZpD3gyQt8YshLsLlecRrNUvxOJdLx6R1sWc6frDwLRZZZstpYVk98PtC5uzaTGb243FJnR_ObZ-fzXg_Z9KIIUq6ulKN-2uUk2eJ0Upryq5RJBPyiUS0MGb7gKfjjlB8HfO6gPl8bCKz8SzBclZlWYb_EyVO-9G2nrwj6fVPYB3bS_Zw4swEX_vJjoU62fWCx9x1jn05pLzbdPP6REtj95bZyL57HXuu_kD",
+   "picture": "lists.png",
+   "after": "After pressing Add"
+  },
+  {
+   "id": "tables",
+   "text": "## AddButton clicked\n- Add row to Songs: title = SongName.text, length = 3\n\n## SongTable item clicked\n- Remove Songs[SongTable.clickedIndex]",
+   "open": "z.jZRNb9swDIb_SsCzEDSJB3S6pbush-3QFbsMQaBITKJVpgJJ9lIE_u8D5fhr7YrAB0Oi-fLRK9IXqDFE6wnkUgCpEkHCs9o5jCDAYG0175yOnhAE7FGlKmAEeQGHNTqQRSOgVsG2OfLXpVP54enAIokjnLC36Mzkk2STY9n0espLPCdoRB92SId0HOJUlTsM0GxySVdh1mpFJHzzgSwdQHR5csVaXfhJWRrFPjWbZiMg6oBILZQ1ICEuoPfhqy-Zzu9-o05vzvZd5eiLJc6zdKoSCLAUkyKNP1XgjM2wMypC2-gz6RnkshDw2r7-gFwVSwFHkEUhWjskPPiKNFeqbbTZyhQqzKbzPTRsRw-2NuahSsnTQLbr1jeh7bZjiYHv_m7Kd9_zrY2ZXY9zCyFblxtsIEzX5U2Ah-xdnMAtiind4vNdj_d_LAHRV0GPe1V7V5XcDgAT6Gd7GuGy8I20adumDqyrf1hXA-oXZ_XLTGU3Z8nPApa-xplN8w-93QjAGimNyiJ3MbqIIPfKReST0XX2rsPkKZdDk0c0HDBN2odVlU7W0yQrX9XamGGue-_yROY_Qzdy3ZTMr451swcraFhfH60zAYndY7Nb9OUN6I8Jy3fwh976CP8p2_rOCSwZPI9l5rqt8ZgDb5D5-Qs",
+   "picture": "tables.png",
+   "after": "After pressing Add song"
+  },
+  {
+   "id": "repeat",
+   "text": "## ShowButton clicked\n- Out.text = \"\"\n### For each item in Journal\n- Out.text = \"{Out.text}✓ {item}  \"",
+   "open": "z.nZLBahsxFEV_Rdy1KKnrhdEypaV0E0hLskiGoJGeM4o1kpHeTGKG-Ypu-3X9kiKPY3sItKVoIaSne995Fw3oKWUXA9RCIuiWoHBNW9IsdLCCXevCIyQs9c6U4raJgSCxJs1dogw1wFNPHmo5SvQ6OV37cn83vBp-jV0K2qOUfUdQd7jVfkNWcEPCxtLgmrQVWtQxbiDx-VAzmlGNlUQ2iShMrs5CIb_HEfhLbAtSrJ_I8KzztyY-X3bMMUBi40JR1q9nFzLrYOhGpyKqTjdnfeqHmccL1GIpsZu2Z6gPy4VEA7VcSTC98KGpaHfi6TS2y672BMWpo31IJbdxrEZ5RL3q-MS4d_pHQn6YpCe01RxtdXFE-yNLJUE9BT7zppIy-UxQa-0zSZgY7PSAd9vCHcNH78yGLCRYp0fiee7FVht2Mcxkmfj7NORRNI1x-CK4xz32YtM4bxOFM6rFX6nWMX3SpoGEd5nP_uD_4wxXHb8rOY6_fv4Qg2NqRyHeQlbjtH4D",
+   "picture": "repeat.png",
+   "after": "After pressing Show my journal"
+  },
+  {
+   "id": "media",
+   "text": "## RedButton clicked\n- Pad.penColour = \"#d33a2c\"\n- Pad.penSize = 8\n\n## ClearButton clicked\n- Clear Pad",
+   "open": "z.pZNBb9swDIX_ivF61SFxvKLQcdmhx6IFdmmDQpbYRIsiBZLstgvy3wfKTWZjyDZs9sGQwEd-j6QP6CkmGzxkLeDVjiBxZ3XuIiVRpdB5k0Rlonq1fl0pbyqtdhQVBAz1VnP8fhM8QeCFVNFBHuCoJwfZHAV6Fa1qHd8_rgSSjkSeDwdYA4k0x7n0bdhxptB-I52HmBOUMhDYWs-SDx4IWJ-y8pq-qviR_3QzqmCe90X9Blk3Au_D5xVy0dQCG8h6NhPI9JYhAYHeJts6gsyxo2KAPR0FdHAhQuKqLg8E9uQhG4FW6e06crs4xXF1FGfyezKfu5yD_8nfns5_hd8-j1OMTCyui4v59afiork5m7gnUzHaRS8TwqUjFf-XcZqEKWfzP2EWzW8hVwLUk8-jUsT7Qi4R5ItyiXgs3gwB-X3PhoJfOqu3xEPPKq4pT-bAWZXONviJKlG-I78MLnRxLBxWr1eu46gnXJnFQtX6CeAeTsQP9jtdlt6UynpjnYm8N49lCIOp-t9Mjbt-wZbmkC_nP2bC9gsPvz8A",
+   "picture": "media.png",
+   "after": "After pressing Red pen and drawing a line"
+  },
+  {
+   "id": "functions",
+   "text": "## SaveButton clicked\n- SaveEntry(text = Entry.text)\n\n# Function SaveEntry(text)\n\n- Add text to Journal\n- Count.text = \"{count(Journal)} entries\"",
+   "open": "z.jZRPaxsxEMW_inmnFkSJnW0JuqUhIfTYlvaQGKPVjm3VsmQk7TbG7Hcvs_9dHPDJ7KzmzU9v3_iEikI03kEuBJzaEySeSqeT8S5CoKDKaC4ett4RBNakUhkoQp5gqSILmdUClQpG5ZbrL6de6Jsvg1MW_NqWBPmC38ruqJilLc0Kv4HAd1LFTM1y73dY1kuBqAORa3VMAYk4x4D27PcM4fM_pNPZrEeXwhECO-O4ybhDmSBgXEzKafqlAh9fjpXJBLeirvsNcpEJHNufv5C32UJgC5llAoneEtvT8WvFAyoTTW4JMoWSGh_Ymrpe1mJg-6Eq-lqm5N0ImPfPVxHmqzONEfPu5hzzbsDkhiv5Hnzp0ojWCFwJllZ988g0z86hbr8MUIsZO20oXkn2OJzu2KyJV7PZ1ThsQvefZfPPNwPe-1QC0ZdBT1NdN3GlilyaDCVOK9lIkGtlIwlo74r2QDoeWMC7B2v0jgoIJBU2lM4zwrKq28BJm1bW9qvJi-i6rj75Kmyarezu0pQ_NQ81K-qtsUUgx3a16Othzwf69WTXptoHFdSez7XqF-69ntN7F798Hf6S9wV70HzTC_8W7SxOQ9cSKf1ssznY1qevb3nFSXPpQ6f2se4T9wpcsqH-Bw",
+   "picture": "functions.png",
+   "after": "After pressing Save"
+  },
+  {
+   "id": "screens",
+   "text": "## NextButton clicked\n- Go to Quiz",
+   "open": "z.nVLLTsMwEPyVaM4-0FAQ8gUBF05IpYhLVVVOsiEG1wZ7k7ZU-XfkpulDQijiFGW9MzuzO1s05IN2FjIVsGpJkJjmnsgGCBTU6DyWPitnCQIlKa49BcgtDDVkIMetQKO8VpmJ9dlcIOwJ5GwLXUAijHBgf3TLyOSyd8q56-lfyBgHgQ9tI4hpzRDQNrCyOb0qv6fvKycDeNGD15DpWGDTfVaQl-NUoIK8vBYdpcQzqWKTlM4nXFHyVevvWwg0OujMECT7mnaeos22nbfiIPGJ1nxfMzt71Jn1_4OUZoszjqPcm4szueObg9wpK89_CpwLUEOWT-ZQXDmZQJClMoEEcmeLroE3n9GMsw9G5x9UQICVfyM-dxhpVc7a2TPYm3txXUTQnzqeON3155U2hY-V2bzbXBeA9BiASa2_fw_ApKYQx_03Ayf4ITHo25NR4srkamAE7mxYkf__-Q_4Qaev3GoXUtWjhoUg7v4H",
+   "picture": "screens.png",
+   "after": "After pressing Start"
+  }
  ]
 }

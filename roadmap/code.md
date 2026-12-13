@@ -514,9 +514,9 @@ and the uploaded-picture example (a link can't carry them). The apps are App Bui
 checked there by `tests/block-try.test.js` (names, formulas, link length) and `tests/browser/block-try.test.mjs`
 (each runs and answers Try it without a problem). **Organised for beginners** (14 Dec, Matthew: "lacking context
 for beginners"): a side menu (Jump to… on phones), Start here (three points: events, conditions, actions; the same app
-both ways), Reading event text, then 11 sections by what you want to do (Make something happen, Change what's on
+both ways), Reading event text, then 10 sections by what you want to do (Make something happen, Change what's on
 screen, Remember things, Make decisions, Lists, Tables, Repeat and timing, Pictures sounds drawing and camera,
-Functions, Screens links and embeds), each with a short intro and an event text example; each block has one plain
+Functions, Screens links and embeds), each with a short intro and a real small app from App Builder (`src/core/guide-apps.js`): a picture of it after its button is pressed (drawn by App Builder's `tools/guide-pictures.mjs` into `data/appbuilder-guide/`), its event text printed from the app, and Try this app; each block has one plain
 sentence of what it does, a Watch out where students slip, its kind (Trigger, Check, Loop, Action) and level, App
 Builder's own help in a More fold, and in teacher view the lesson that first uses it (from the lessons' app.json files)
 or "Not in a lesson yet" (34 of 71 on 14 Dec). Small one-colour line icons (`ICON_PATHS`) mark each section in the side menu and on its heading (14 Dec; not emoji, which clash with ⚡ and →). The words are `data/appbuilder-guide.yml` (editable; the build stops if a
