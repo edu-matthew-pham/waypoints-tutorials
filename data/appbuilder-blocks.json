@@ -2338,6 +2338,64 @@
      "open": "z.nZNBi9swEIX_iniXXkRxvN4UdO2h6bUJhbKEotiza3W1UpDG3jUh_70oSpy4dEuao8czmu896e3QU4jGO6hSwukXgsIqDMKwEl-8YC8W_oUg0VBv6vR323qXCo-kuQsUoXaw1JOFqvYSvQ5Gb2yqP6wlYh2IXPrYwTRQiAXGRUvWgSHhN7-o5tx0YjBs05Zn49IU01tqNC6ydjV91-F4_qlyscH_5OPwG1RZSQxQZSHxCnVXlRItVFXJfKTCRGRvotlYguLQ0UFLkrffr_dyJFsYx7eCtXn2zPWpnHDdz0eub50ThoV2jdgGilHkW_l4JeWy9a-3UsY8e6a8vyvew7wSZxWGrxeubTpm7_7jQsMwAZoXfwCVI1C26Z9YawnqyfHFCj2DBNlIUI_aRpKovWtyAw_bJMG7z9bUz9RAgnV4Ih51pRN1zca7ycSTX_nl4f3jFIQUgNmhv26NbUKqPKyzVTkes3M8jo_yL-lYULg5HG2evczG1Mx5MZr5w3cfAgnvBLd0CImIJ0HX-Zu0_QY"
     }
    ]
+  },
+  {
+   "kind": "cond",
+   "type": "else",
+   "group": "System",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Else",
+   "template": "Else",
+   "examples": [
+    {
+     "else": true,
+     "english": [],
+     "text": "Else",
+     "open": "z.nZPBjtMwEIZfxcwVC6Vpu0i-rhCL0F6g4sJWyHVmG7PuOLKd7FZVHoAH4cV4EnCcJu3SFaXKJRrPzP_9Hs8OGnReWwKRcyC5QRCwcFumg2DvjEfgUGCjVYxXpaUYuEcZaocexA4MNmhAzFoOjXRarkyMf93te91qqgN6iMemRhBZu-TglUOklKgLEOAnMMjf2E1UsavvqMJRs4UOJh49aIpFAZ8CcNDkgySFX6SL2csxciBgv4W--AlEPuOwBZFnHB5BTGc5hxLEbMZTSwG980Z7vTIIIrgaO4PRc9suWz4w3WgKlyKVqXYkepsfEc2vBqJPNTEdmKSCVQ69Z68nGZNrqamLdX9pYszV5FlNQRvW3z5zKFWJnk2zN2fauvXrS11tutLR1GT-7J6zwdWZMJ9L-3gpjU-1I858mr10yWfiLNz2w8HMV3UIlv7jIbrtEdBV9gwoH4DikDfjBr3ItuSADVI40JFxozC-Y3EvjUcOylKREsK2ij4sXRutHrAADkG6NYbBXOwoVdCWjipkUSxst8vu1G7DJIN4T322x7BIsxq695Pc59_tewi26__aO-jUValN4ZBGR-rfjpTdVNLFAZyAtNWfYf368fNAf5q95PQEe1qJEf29labfrOLV39Tdi0ng0wE8TW7PfbH0R8SKra2m9Snd9P0G"
+    }
+   ]
+  },
+  {
+   "kind": "cond",
+   "type": "elseIf",
+   "group": "System",
+   "trigger": false,
+   "level": 2,
+   "help": "",
+   "label": "Else, then a condition",
+   "template": "Else if {condition}",
+   "examples": [
+    {
+     "else": true,
+     "english": [
+      {
+       "text": "Variable "
+      },
+      {
+       "text": "Minutes",
+       "value": "var"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "≥",
+       "value": "op"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "20",
+       "value": "value"
+      }
+     ],
+     "text": "Else if Minutes >= 20",
+     "open": "z.pZTPjtMwEMZfZZgrFkrTdpEswQUhFqHlABUXtkJuMm3MOnZkO-lGVR6AB-HFeBLWSZu0Swulq1wse_78Pn-ebLAi66TRyGOGWuSEHGe2Buk5vFWOQC7hRurSk4PXryCOkGFKlUxCYJEZTchwScKXlhzyDSqqSCGfNAwrYaVYqLD_dbMrvi2G4ViVhDxq5gxdYol0FyhT5OhG2PNcmzx0MYvvlPiDYjPpVTi6kzokebr3yFBq54VO6IuwIXo-7Ow1MN_8NvkeeTxhWCOPI4Zr5ONJzDBDPpmwriTHU1dRSScXipB7W1KrOFxC08wb1kNeS-0vZcy63AHxZXyAOL3qET-VGqQHoVMoLDkHz0cRiJWQut1rVxyMVjUYTWCW4DMCn1kiyMk5sSIHLjNrBySSDLzM6cWZEm_c6lKFeZs6CBxNH5kQ9QrPhPmcmfWlNK7LHXCm4-jUhZ-JM7P1-z3_F6X3Rv_HK7X1AdBV9Ago7oGC4fkwXifZ5gypIu33-ogwbqQcIV8K5YhhYnTaBfi6CDqMfqNkckcpMvTCrsj34kJFkXhp9EGGSNOZaQfdHht8HEUY7mkb7cjPOq_66lsnd_G3uxocNttVc4tt9ySTKrWkB0XJvxUlJi-EDQYcgTTFg1m_fvzc6z-OTik9wt6NxID-zggFNkwWpc_-pG5fTAce9-Cdc0_mjp_C_ZGEVXX4V1j6K_b4BPbFnT8QFbAyUq-O9e2-3w"
+    }
+   ]
   }
  ],
  "sections": [

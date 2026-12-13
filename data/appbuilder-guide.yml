@@ -103,6 +103,12 @@ sections:
         what: Checks a value that belongs to one object, like whether Chore.done is 1.
       - type: isOn
         what: Checks whether a toggle is switched on.
+      - type: else
+        what: 'Runs only when the event just above it didn''t. Add it with an event''s Else button.'
+        watch: 'It must sit straight under that event, at the same level, and it can''t start with a trigger.'
+      - type: elseIf
+        what: 'An Else with its own check: tried only when the events above it in the chain didn''t run. Good for three or more outcomes, like Goal reached, Nearly there, Keep going.'
+        watch: 'They''re tried top to bottom and only the first that fits runs, so put the hardest check first.'
       - type: triggerOnce
         what: Add it to an event with a check so the actions happen once when the check becomes true, not over and over.
         watch: A check alone runs many times a second. Use this for a cheer or a message that should happen once.
