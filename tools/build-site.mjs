@@ -39,7 +39,6 @@ import { prerequisites, theoryLinks } from './concepts.mjs';
 import { CONCEPTS, CORE_IDEAS, sameIdea } from './concepts-core.mjs';
 import { ideasTable, ideasPageHtml } from './ideas-page.mjs';
 import { threadsTable, threadsPageHtml } from './threads-page.mjs';
-import { eventTextGuideHtml, eventTextGuideSearchWords, guideProblems } from './event-text-guide.mjs';
 import { howtoBlocks, contextSwitch, HOWTO_CSS, HOWTO_JS, loadHowtos, courseHowtos } from './howto.mjs';
 import { IDEAS, PATHWAY_IDEAS } from './ideas-map.mjs';
 import { PRACTICE_JS } from './practice-core.mjs';
@@ -484,21 +483,12 @@ for (const r of REFS) {
     `<header class="top"><a class="crumb" href="../">← ${esc(dirs.get(parent)?.title || titleCase(parent.split('/').pop()))}</a><h1>${esc(r.title || data.title)}</h1><p class="lede">${esc(r.summary || data.summary)}</p></header>${body}`, '', navFor(r.path, 'reference', parent)));
 }
 
-// Blocks and event text (13 Dec 2026, tools/event-text-guide.mjs): every App Builder block in words and as event text,
-// from data/appbuilder-blocks.json (written by App Builder's tools/export-blocks.mjs). Linked from both App Builder
-// courses' Reference pages and found by search.
+// Blocks and event text (App Builder's guide): built and published with App Builder itself (waypoints-tools
+// app-builder/guide/, 14 Dec 2026), so it stands alone beside App Builder, like robotsim. Drafted here first
+// (13–14 Dec 2026, roadmap/code.md › App Builder event text guide); its old address forwards there. Linked from both App
+// Builder courses' Reference pages and found by search.
 const ETG_PATH = 'code/apps/event-text', ETG_COURSES = ['code/apps', 'code/data-apps'];
-const ETG_DATA = JSON.parse(readFileSync(join('data', 'appbuilder-blocks.json'), 'utf8'));
-const ETG_WORDS = YAMLparse(readFileSync(join('data', 'appbuilder-guide.yml'), 'utf8'));
-{ const bad = guideProblems(ETG_DATA, ETG_WORDS); if (bad.length) throw new Error('data/appbuilder-guide.yml:\n  ' + bad.join('\n  ')); }
-// Teacher view: the first lesson (in course, then lesson order) whose apps use each block (its app.json, starters and
-// solutions alike), linked as "First used in".
-const ETG_FIRST = {};
-for (const course of ETG_COURSES) for (const l of lessons.filter((x) => x.slug.startsWith(course + '/'))) {
-  const f = join('content', l.slug, 'app.json');
-  if (!existsSync(f)) continue;
-  for (const [, t] of readFileSync(f, 'utf8').matchAll(/"type":\s*"(\w+)"/g)) ETG_FIRST[t] ??= { title: `${dirNode(course).title} › ${l.title}`, href: `../../../${l.slug}/` };
-}
+const ETG_URL = 'https://tools.learningwaypoints.com/app-builder/guide/';
 
 // ICT cards (26 Oct 2026): content/ict/<course>/cards.yml makes <course>/reference/ (tools/ict-cards.mjs). Code courses may have cards too (24 Nov 2026: Construct apps).
 // Learning skills (27 Oct 2026) uses the same cards for its strategy cards, with its own `groups`, `lede` and `more`.
@@ -513,16 +503,15 @@ for (const path of [...new Set(lessons.map((l) => l.slug.split('/').slice(0, -1)
   const lede = file.lede || 'One screen for each skill, to look up when you need it. Each card says what to do in any app, then where to find it in the common ones, and links to the lesson that teaches it.';
   mkdirSync(join(OUT, path, 'reference'), { recursive: true });
   // App Builder courses point to the event text guide (13 Dec 2026)
-  const etLink = ETG_COURSES.includes(path) ? `<p class="wpt-et-link"><b>Blocks and event text:</b> <a href="../../../${ETG_PATH}/">every block in words and as event text</a>.</p>` : '';
+  const etLink = ETG_COURSES.includes(path) ? `<p class="wpt-et-link"><b>Blocks and event text:</b> <a href="${ETG_URL}" target="_blank" rel="noopener">every block in words and as event text ↗</a>.</p>` : '';
   writeFileSync(join(OUT, path, 'reference', 'index.html'), page(`${node.title}: cards`,
     `<header class="top"><a class="crumb" href="../">← ${esc(node.title)}</a><h1>${esc(node.title)}: cards</h1><p class="lede">${esc(lede)}</p>${etLink}</header>` +
     ictCardsBody({ cards, units: file.groups || node.meta?.units || [], lessonTitle, ...(file.search ? { placeholder: file.search } : {}), ...(file.more != null ? { more: file.more } : {}) }), '', navFor(`${path}/reference`, 'reference', path)));
 }
 
-// the event text guide's page (after ICT_CARDS: navFor reads it)
+// the event text guide's old address forwards to App Builder's own guide (keeping a #block)
 mkdirSync(join(OUT, ETG_PATH), { recursive: true });
-for (const f of readdirSync(join('data', 'appbuilder-guide'))) if (f.endsWith('.png')) copyFileSync(join('data', 'appbuilder-guide', f), join(OUT, ETG_PATH, f)); // the section apps' pictures
-writeFileSync(join(OUT, ETG_PATH, 'index.html'), page('Blocks and event text', eventTextGuideHtml(ETG_DATA, ETG_WORDS, { courseHref: '../', courseTitle: dirNode('code/apps').title, firstUse: ETG_FIRST }), '', navFor(ETG_PATH, 'reference', 'code/apps')));
+writeFileSync(join(OUT, ETG_PATH, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Blocks and event text</title><meta name="robots" content="noindex"><link rel="canonical" href="${ETG_URL}"><meta http-equiv="refresh" content="0; url=${ETG_URL}"><script>location.replace(${JSON.stringify(ETG_URL)} + location.hash)</script></head><body><p>Blocks and event text is now beside App Builder: <a href="${ETG_URL}">${ETG_URL}</a></p></body></html>\n`);
 
 // Playground pages live beside Reference on the paths that have a playground (PLAY is defined above).
 // One segment per check, in lesson order: its progress key, the step anchor and a label (for the course page).
@@ -593,7 +582,7 @@ const SEARCH = makeSearch({ lessons: lessons.filter((l) => shown(l.slug)), dirNo
 // ICT cards are found by search too, beside their lessons.
 for (const [path, cards] of ICT_CARDS) for (const c of cards) SEARCH.entries.push({ t: c.title, u: `${path}/reference/#${c.id}`, s: dirNode(path.split('/')[0]).title, sp: path.split('/')[0], c: dirNode(path).title, y: '', ty: 'card', d: c.idea.length > 150 ? c.idea.slice(0, 147).replace(/\s+\S*$/, '') + '…' : c.idea, k: normSearch(ictCardText(c)) });
 // How-tos (3 Nov 2026): one entry each, plus the /howto/ index as a teacher page; found by title, summary and the words of their courses.
-SEARCH.entries.push({ t: 'Blocks and event text', u: `${ETG_PATH}/`, s: dirNode('code').title, sp: 'code', c: dirNode('code/apps').title, y: '', ty: 'page', d: 'Every App Builder block, by what you want to do: what it does, as a block and as event text, with a Try it app.', k: normSearch(`blocks and event text app builder reference text view ${eventTextGuideSearchWords(ETG_DATA, ETG_WORDS)}`) });
+SEARCH.entries.push({ t: 'Blocks and event text', u: `${ETG_PATH}/`, s: dirNode('code').title, sp: 'code', c: dirNode('code/apps').title, y: '', ty: 'page', d: 'Every App Builder block, by what you want to do: what it does, as a block and as event text, with a Try it app.', k: normSearch('blocks and event text app builder guide reference text view conditions actions triggers events sub-events else variables lists tables repeat functions return screens pictures sounds') });
 SEARCH.entries.push({ t: 'Project how-tos', u: 'howto/', s: 'Teachers', sp: 'teachers', c: '', y: '', ty: 'page', d: 'Recipes for students\' own projects, by course: live data, extra pages, several pictures and more.', k: normSearch('project how-tos how to recipes faq teacher teachers') });
 for (const h of HOWTOS) { const cs = h.courses.filter((c) => dirs.has(c)); SEARCH.entries.push({ t: h.title || h.name, u: `howto/${h.name}/`, s: cs.length ? dirNode(cs[0].split('/')[0]).title : 'Tutorials', sp: cs.length ? cs[0].split('/')[0] : '', c: cs.map((c) => dirNode(c).title).join(', '), y: '', ty: 'howto', d: h.summary || '', k: normSearch(`${h.title} ${h.summary || ''} ${h.keywords || ''} how to project ${cs.map((c) => dirNode(c).title).join(' ')} ${(h.contexts || []).map((x) => x.label).join(' ')}`) }); }
 // Short refresher pages (10 Nov 2026): one entry each, plus the /refresh/ index as a teacher page.
