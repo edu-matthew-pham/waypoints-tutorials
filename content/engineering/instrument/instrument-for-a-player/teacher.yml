@@ -9,7 +9,7 @@ struggle: "Students start from 'a keyboard, but cooler'. Push back to the player
 before: |
   Players: a younger sibling, a grandparent, a friend who can't read music, a classmate with one free hand, a drummer, a child at a local primary school (with permission). A classmate in another group works if no one else is available. Name the player in the plan.
 
-  Parts students may want beyond the course: big arcade buttons (COM and NO, lesson 2), more knobs (only GP28 is a spare analog pin; more needs an ADC chip such as an MCP3008), a light or distance sensor, a pressure or flex sensor through a resistor, conductive tape or foil pads. Plan the kit before Create.
+  Parts students may want beyond the course: big arcade buttons (COM and NO, lesson 2), a keyboard sustain pedal (a 6.35 mm mono socket wired to a free pin such as GP10 and GND — a plain switch sending control 64 for sustain or channel-10 kick, reading its resting value at boot to handle both normally-open and normally-closed pedals; great for hands-free or one-handed briefs), more knobs (only GP28 is a spare analog pin; use a linear B-taper pot such as B10K; more needs an ADC chip such as an MCP3008), a light or distance sensor, a pressure or flex sensor through a resistor, conductive tape or foil pads. Plan the kit before Create.
 
   The board's recording keeps MIDI in the browser until it is downloaded; the .mid file is the evidence of the performance. If a player can't come to class, students record at home with the browser on their laptop, or the player tests in a lunchtime session.
 

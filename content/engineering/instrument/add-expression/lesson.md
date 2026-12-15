@@ -145,6 +145,8 @@ tasks:
 
 ![Wiring: the keypad as before, plus the joystick: GND to pin 38, VCC to pin 36 (3V3, not 5V), VRy to pin 32 (GP27), VRx to pin 31 (GP26) and SW to pin 21 (GP16).](wiring-joystick.svg)
 
+Many joystick boards print `+5V` on the power pin: still wire it to **3V3(OUT)** (pin 36, the fifth pin down from the top right), never to `VBUS` or `VSYS`, because the Pico's analog pins are 3.3 V only.
+
 The whole program: the scale program from lesson 5, with the stick added.
 
 ```python

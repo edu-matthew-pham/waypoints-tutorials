@@ -11,7 +11,7 @@ before: |
 
   Wireless was considered and left for later: CircuitPython can't use the Pico W's Bluetooth (only an external AirLift board), and Wi-Fi depends on the school network letting devices talk to each other.
 
-  The board plays every channel with the same plain sound. A music app (GarageBand, BandLab, MuseScore) gives each channel its own instrument, and plays drums on channel 10. Download the recording's MIDI and open it there for the mix.
+  The board plays every channel with the same plain sound. A music app (GarageBand, BandLab, MuseScore) gives each channel its own instrument, and plays drums on channel 10. Download the recording's MIDI and open it there for the mix. For a live class jam without changing `out_channel` on every Pico, Jam Pad (tools.learningwaypoints.com/jam-pad/) tells Picos apart by USB port and gives each one its own card, General MIDI instrument or drum kit, and a looper.
 running:
   - "Predict: act it out with two students holding the same note."
   - "Jam: agree a tempo first (a clap count-in); the board records whatever happens."
@@ -22,6 +22,9 @@ stuck:
   - see: "One Pico isn't heard through the hub."
     ask: "Does the board list it after Connect?"
     fix: "Replug it; try another hub port or a powered hub."
+  - see: "A drum instrument plays low piano notes instead of drums."
+    ask: "Where is channel=9 written — inside NoteOn(...) or in midi.send(..., channel=9)?"
+    fix: "Pass channel=9 to midi.send(NoteOn(note, 100), channel=9) or set out_channel=9 when creating MIDI; adafruit_midi's send() overwrites a channel set on NoteOn alone."
 stretch: "Make a drum-pad instrument on channel 10: notes 36 (kick), 38 (snare) and 42 (hi-hat) play drums in most music apps."
 support: "A band card: instrument, player, channel, out_channel."
 leads: |

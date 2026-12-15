@@ -7,7 +7,7 @@ goals:
   - I can explain why a dead zone and sending only on change are needed.
 struggle: "Three ranges in one lesson (65535, 16383, 127) blur together. Keep a three-row table on the board, and let the meters on the board show each range as students move the stick."
 before: |
-  Kit: the keypad and lever from lessons 4–5, plus the joystick's other wires: VCC to 3V3 (pin 36, not VBUS or 5V: the analog pins must not see more than 3.3 V), GND to GND, VRx to GP26 (pin 31), VRy to GP27 (pin 32). Joystick modules label X and Y differently; if left and right bend vibrato, swap the two wires or the pins in the code.
+  Kit: the keypad and lever from lessons 4–5, plus the joystick's other wires: VCC (often printed +5V on cheap modules) to 3V3(OUT) (pin 36, fifth pin down from the top right — not VBUS or VSYS: the analog pins must not see more than 3.3 V), GND to GND, VRx to GP26 (pin 31), VRy to GP27 (pin 32). Joystick modules label X and Y differently; if left and right bend vibrato, swap the two wires or the pins in the code. If a student adds a rotary or slide potentiometer on GP28 instead, use a linear taper (B, such as B10K) rather than a logarithmic/audio taper (A), so the ADC reading spreads evenly across the turn.
 
   The program measures the middle when it starts, so students must not touch the stick while saving. The dead zone of 2500 suits the module we tried; a looser stick may need 4000.
 

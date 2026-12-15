@@ -27,6 +27,9 @@ stuck:
   - see: "One row or column does nothing."
     ask: "Which wire goes to that row's pin?"
     fix: "Reseat that jumper; check it is on the right GP pin by its printed label."
+  - see: "Pressing one key fires all four notes in its column."
+    ask: "Did one of the row wires land on a GND pin?"
+    fix: "Skip the GND pins sitting between GPIOs (pin 8 sits between GP5 and GP6; pin 18 sits between GP13 and GP14)."
 stretch: "Light the Pico's onboard LED while any key is held (count the keys held: add 1 on press, take 1 on release)."
 support: "A printed 4×4 table with key numbers, row and column labels, to keep beside the keypad."
 leads: |
