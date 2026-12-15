@@ -206,6 +206,7 @@ Shared refreshers (`data/refreshers/`) for "notes are numbers" and "waveform and
 - `add-expression/lesson.md` & `teacher.yml`: added explicit warning that cheap joystick modules print `+5V` on the power pin (still wire to `3V3(OUT)` pin 36, fifth down from top-right, never `VBUS`/`VSYS`), plus a linear (`B10K`) vs log (`A`) pot note for `GP28`.
 - `jam-together/teacher.yml`: added `stuck:` entry for `adafruit_midi`'s `midi.send(..., channel=9)` overwriting a channel set on `NoteOn(...)` alone, plus a note linking Jam Pad (`tools.learningwaypoints.com/jam-pad/`) for USB-port-separated class jams.
 - `instrument-for-a-player/teacher.yml`: added keyboard sustain pedal (`GP10` + `GND`, 6.35 mm mono socket, auto-polarity at boot, `CC 64` or ch-10 kick) to the optional parts list for hands-free/accessibility briefs.
+- `playground-picosim/`: synced from `waypoints-tools` `26efe27` (Pico simulator 0.1.5, adds `GP10` Pedal button to both `buttons` and `keypad` layouts). Ready for whole-site publish (`quick-publish.yml` or `publish.yml`).
 
 **Simulators (three layers, real hardware is the main route)**: (1) the board's pretend Pico, in v1; (2) Wokwi to run the code with virtual wiring (the existing `arduino/pico` lesson already points there); its MIDI probably won't reach the board, so print notes there; (3) our own Pico simulator (student Python in the browser with a pretend `usb_midi`), only if the pilot shows (1) and (2) aren't enough. Tinkercad has no Pico, as far as we know.
 
