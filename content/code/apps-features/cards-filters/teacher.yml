@@ -1,0 +1,32 @@
+summary: "Pick-and-choose feature module: binding a Cards (Repeater) view to a Table with a colourField, using sum() for a quick total, and applying non-destructive Filter view actions. Uses guide: open with no videos."
+time: 20
+timing: "Try 3 min · Goal 1 5 min · Goal 2 7 min · Check & Make 5 min"
+goals:
+  - I can display a Table as visual Cards with title, body and colour fields.
+  - I can filter what a Cards view shows without changing the stored table.
+  - I can total a numeric table column with sum().
+struggle: "Students who learnt manual For-each filtering in Data apps sometimes wonder why Filter view exists — explain that Data apps taught the algorithm underneath, and Filter view is the fast built-in tool for real projects."
+before: |
+  Self-contained feature module (Level 4, no videos). Assumes students know what a Table is (from Data apps › One table instead).
+
+  Core Digital Technologies skill (T23): separating stored data models from filtered UI views.
+solutions:
+  step-5: "app.json#sol-make"
+running:
+  - "Show the live Snacks table in the sidebar while filtering to prove all 4 rows remain untouched."
+  - "Point out that setting a filter's value to \"\" clears that filter."
+stuck:
+  - see: "Filter complains there is no variable called kind."
+    ask: "Is kind a variable, or the name of a column in the table?"
+    fix: "Put field names in quotes: \"kind\"."
+  - see: "Cards appear blank."
+    ask: "Which fields did you set in Title field and Body field?"
+    fix: "Match the exact column names: name, kind, colour."
+stretch: "Add a Show all button that clears both the kind and cost filters (Filter SnackCards where \"\" = \"\"), or show the clicked snack's price when a card is clicked using SnackCards.clickedItem.cost."
+support: "Point students to 💡 Hint and the Blocks guide for Filter view syntax."
+leads: "Pairs with Live charts (Charts also respect Filter view) or Dialogs and toast."
+exit:
+  q: "Why does clearing a Filter view bring the hidden cards back immediately?"
+  a: "Because Filter view only hides non-matching rows in the display; the underlying Table still holds every row."
+explain: |
+  **Cards** stamps one card per row of a Table. **Filter view** narrows what a Cards, Table, List or Chart displays without altering the stored table, and **sum(Table, "field")** totals a numeric column in one expression.

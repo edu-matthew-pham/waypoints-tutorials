@@ -1,4 +1,4 @@
-// Built from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js at 89b01fa (App Builder 2.3.0). Do not edit: see playground-appbuilder/README.md.
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js @ c398993 (App Builder 2.5.0, tag app-builder-v2.5.0)
 // src/core/embed-bridge.js
 var MAX_TEXT = 1e3;
 var NAME = /^[A-Za-z][A-Za-z0-9_]{0,31}$/;
@@ -26,7 +26,13 @@ var READABLE_PROPS = {
   video: { ...PLACE, link: "link" },
   drawing: { ...PLACE, penColour: "color", penSize: "pen", background: "background" },
   list: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex" },
-  table: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex" }
+  table: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex" },
+  dropdown: { ...PLACE, value: "value", options: "options", shows: "source" },
+  tabs: { ...PLACE, value: "value", index: "index", tabs: "tabs" },
+  container: { ...PLACE, colour: "color" },
+  repeater: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex", shows: "source" },
+  grid: { ...PLACE, clickedItem: "clickedItem", clickedRow: "clickedRow", clickedCol: "clickedCol", shows: "source", colour: "color" },
+  chart: { ...PLACE, shows: "source" }
 };
 var COMPONENTS = {
   button: { id: "button", label: "Button", category: "Basics", hint: "Something to tap or click.", base: "Button", props: { text: "Button", w: 150, h: 46 }, extra: { color: "" } },
@@ -41,12 +47,18 @@ var COMPONENTS = {
   photo: { id: "photo", label: "Photo", category: "Media", hint: "The camera: take a photo of something (camera on for this app only).", base: "Photo", props: { text: "", w: 300, h: 225 }, extra: { shutter: true }, exposes: ["picture", "ready"] },
   recorder: { id: "recorder", label: "Recorder", category: "Media", hint: "Record a short sound with the microphone (mic on for this app only).", base: "Recorder", props: { text: "", w: 300, h: 104 }, exposes: ["sound", "length", "recording"] },
   // a web page (a simulation someone made, as one .html file) or a website, sandboxed; page: a name in project.pages or a link
-  embed: { id: "embed", label: "Embed", category: "Media", hint: "A simulation or web page: paste its HTML, upload it, or link a site like PhET.", base: "Embed", props: { text: "", w: 480, h: 320 }, extra: { page: "", sends: "", listens: "" } },
+  embed: { id: "embed", label: "Embed", category: "Media", hint: "A simulation or web page: paste its HTML, upload it, or link a site like PhET.", base: "Embed", props: { text: "", w: 480, h: 320 }, extra: { page: "", sends: "", listens: "", showBox: true } },
   list: { id: "list", label: "List", category: "Data", hint: "Shows the items of a list, one per row.", base: "List", props: { text: "", w: 342, h: 220 }, extra: { source: "" } },
-  table: { id: "table", label: "Table", category: "Data", hint: "Shows a table: a row for each record, a column for each field.", base: "Table", props: { text: "", w: 460, h: 240 }, extra: { source: "", columns: "" } },
+  table: { id: "table", label: "Table", category: "Data", hint: "Shows a table: a row for each record, a column for each field.", base: "Table", props: { text: "", w: 460, h: 240 }, extra: { source: "", columns: "", colourField: "" } },
+  repeater: { id: "repeater", label: "Cards", category: "Data", hint: "Shows each row of a table as a card in a scrollable grid or stack.", base: "Cards", props: { text: "", w: 460, h: 300 }, extra: { source: "", titleField: "", bodyField: "", pictureField: "", colourField: "", layout: "grid", cols: 2 } },
+  grid: { id: "grid", label: "Grid", category: "Data", hint: "Shows a 2D list as a clickable grid of cells (sequencers, keypads, board games).", base: "Grid", props: { text: "", w: 360, h: 240 }, extra: { source: "", gridStyle: "text", color: "" } },
+  chart: { id: "chart", label: "Chart", category: "Data", hint: "A live bar, line or pie chart from a table (Charts extension).", base: "Chart", props: { text: "", w: 460, h: 260 }, extra: { source: "", chartType: "bar", xField: "", yField: "" } },
   toggle: { id: "toggle", label: "Toggle", category: "Choices", hint: "An on/off switch with a label.", base: "Toggle", props: { text: "Switch", w: 180, h: 32 }, extra: { on: false, look: "switch" }, exposes: ["on"] },
   // look: 'switch' or 'tick' (a tick box), the same on/off
-  slider: { id: "slider", label: "Slider", category: "Choices", hint: "Drag to pick a number.", base: "Slider", props: { text: "", w: 240, h: 32 }, extra: { min: 0, max: 100, value: 50 }, exposes: ["value", "min", "max"] }
+  slider: { id: "slider", label: "Slider", category: "Choices", hint: "Drag to pick a number.", base: "Slider", props: { text: "", w: 240, h: 32 }, extra: { min: 0, max: 100, value: 50 }, exposes: ["value", "min", "max"] },
+  dropdown: { id: "dropdown", label: "Dropdown", category: "Choices", hint: "Pick one option from a list.", base: "Dropdown", props: { text: "", w: 220, h: 42 }, extra: { options: "Option 1, Option 2, Option 3", value: "Option 1", source: "", field: "" }, exposes: ["value"] },
+  container: { id: "container", label: "Container", category: "Layout", hint: "Arranges objects in a column, row, or scrollable box.", base: "Container", props: { text: "", w: 360, h: 180 }, extra: { layout: "column", gap: 10, padding: 12, align: "stretch", justify: "start", wrap: false, scroll: false, color: "", border: true } },
+  tabs: { id: "tabs", label: "Tabs", category: "Layout", hint: "Switch between views without resetting the screen.", base: "Tabs", props: { text: "", w: 380, h: 44 }, extra: { tabs: "Overview, Details, Settings", value: "Overview", index: 0, layout: "free", gap: 10, padding: 12, align: "stretch", scroll: false }, exposes: ["value", "index"] }
 };
 
 // src/core/expr.js
@@ -126,11 +138,35 @@ FUNCS.item = { n: 2, f: (l, i) => {
 } };
 FUNCS.contains = { n: 2, f: (t, part) => fmt(t).includes(fmt(part)) };
 FUNCS.join = { n: 2, f: (l, sep) => needList(l, "join").map(fmt).join(fmt(sep)) };
+FUNCS.split = { n: 2, f: (t, sep) => {
+  const s = fmt(t);
+  return s === "" ? [] : s.split(fmt(sep)).map((x) => x.trim());
+} };
+FUNCS.indexOf = { n: 2, f: (l, v) => needList(l, "indexOf").findIndex((x) => x === v || !isRecord(x) && !isRecord(v) && compare(x, "=", v)) };
+FUNCS.find = { n: 3, f: (rows, field, val) => {
+  needList(rows, "find");
+  const key = fmt(field);
+  const hit = rows.find((r) => isRecord(r) && key in r && compare(r[key], "=", val));
+  if (!hit) throw new ExprError(`No row has ${key} = "${fmt(val)}"`);
+  return hit;
+} };
+FUNCS.filter = { n: 3, f: (rows, field, val) => {
+  needList(rows, "filter");
+  const key = fmt(field).trim();
+  const targets = Array.isArray(val) ? val : val === "" || val == null ? [] : [val];
+  if (!key || !targets.length) return [...rows];
+  const any = key.toLowerCase() === "any";
+  return rows.filter((r) => {
+    if (!isRecord(r)) return targets.some((t) => compare(r, "=", t));
+    if (any) return Object.values(r).some((v) => targets.some((t) => compare(v, "=", t)));
+    return key in r && targets.some((t) => compare(r[key], "=", t));
+  });
+} };
 FUNCS.uppercase = FUNCS.upper;
 FUNCS.lowercase = FUNCS.lower;
 var LOOP_WORDS = ["item", "row", "index"];
 var LOOP_NAMES = [...LOOP_WORDS, "LoopIndex", "LoopItem", "ClickedIndex", "ClickedItem"];
-var FUNCTION_NAMES = () => [...Object.keys(FUNCS), "random", "if"];
+var FUNCTION_NAMES = () => [...Object.keys(FUNCS), "random", "sum", "today", "time", "minutesBetween", "daysAgo", "weekday", "if"];
 
 // src/core/colour.js
 var NAMES = "black white red green blue yellow orange purple pink brown grey gray silver gold navy teal aqua cyan lime olive maroon magenta fuchsia violet indigo coral salmon tomato crimson khaki beige ivory lavender plum orchid tan chocolate turquoise skyblue lightblue darkblue lightgreen darkgreen lightgrey lightgray darkgrey darkgray dimgray dimgrey slategray slategrey whitesmoke gainsboro midnightblue royalblue steelblue dodgerblue deepskyblue seagreen forestgreen limegreen darkorange orangered hotpink deeppink lightpink lightyellow lemonchiffon mintcream honeydew aliceblue azure snow linen wheat peru sienna firebrick darkred darkviolet rebeccapurple transparent";
@@ -147,6 +183,7 @@ function colourValue(v) {
 var KEYS = [
   ["any", "Any key"],
   ["Enter", "Enter"],
+  ["Backspace", "Backspace"],
   ["Space", "Space"],
   ["Escape", "Escape"],
   ["ArrowUp", "Up arrow"],
@@ -214,6 +251,22 @@ var CONDITIONS = {
     object: "target",
     params: [obj({ kinds: ["slider"] })]
   },
+  onChosen: {
+    category: "Object",
+    label: "{target} choice changes",
+    text: "{target} changed",
+    trigger: "changed",
+    object: "target",
+    params: [obj({ kinds: ["dropdown"] })]
+  },
+  onTabChanged: {
+    category: "Object",
+    label: "{target} tab changes",
+    text: "{target} tab changed",
+    trigger: "changed",
+    object: "target",
+    params: [obj({ kinds: ["tabs"] })]
+  },
   onSubmitted: {
     category: "Object",
     label: "Enter is pressed in {target}",
@@ -258,6 +311,30 @@ var CONDITIONS = {
     message: "message",
     params: [obj({ kinds: ["embed"] }), { name: "message", type: "message", list: "sends" }],
     help: "Runs when the Embed's page sends this value (list the names it sends in its Properties). Sim.period is the latest value it sent."
+  },
+  onMidiNote: {
+    category: "MIDI",
+    label: "MIDI note is pressed",
+    text: "MIDI note pressed",
+    trigger: "midiNoteOn",
+    params: [],
+    help: "Runs when a key or pad on a connected MIDI instrument or Pico is pressed. Read MIDI.note, MIDI.velocity and MIDI.channel."
+  },
+  onMidiNoteOff: {
+    category: "MIDI",
+    label: "MIDI note is released",
+    text: "MIDI note released",
+    trigger: "midiNoteOff",
+    params: [],
+    help: "Runs when a key or pad on a connected MIDI instrument or Pico is let go. Read MIDI.note and MIDI.channel."
+  },
+  onMidiCC: {
+    category: "MIDI",
+    label: "MIDI control changes",
+    text: "MIDI control changed",
+    trigger: "midiCC",
+    params: [],
+    help: "Runs when a knob, slider, pedal or joystick sends a MIDI control change. Read MIDI.cc and MIDI.value."
   },
   onKey: {
     category: "Keyboard",
@@ -358,8 +435,8 @@ var CONDITIONS = {
     text: "{target} item clicked",
     trigger: "itemClicked",
     object: "target",
-    params: [obj({ kinds: ["list", "table"] })],
-    help: "Inside it, Results.clickedItem is the item (or row) that was clicked in Results, and Results.clickedIndex is its position (the first is 0). For a table, View.clickedItem.title is one field of that row."
+    params: [obj({ kinds: ["list", "table", "repeater", "grid"] })],
+    help: "Inside it, Results.clickedItem is the item (or row/cell) that was clicked, and Results.clickedIndex is its position (for Grid: clickedRow and clickedCol). For a table or Cards, View.clickedItem.title is one field of that row."
   },
   forEachRow: {
     category: "Tables",
@@ -424,6 +501,31 @@ var CONDITIONS = {
       ctx.picked.set(p.target, keep);
       return keep.length > 0;
     }
+  },
+  onModelReady: {
+    category: "System",
+    label: "Model finishes predicting",
+    text: "Model predicts",
+    trigger: "modelResult",
+    params: [],
+    help: "Runs when the Pattern Trainer model finishes classifying a picture. Read Model.label, Model.confidence and Model.scores."
+  },
+  onConfirmed: {
+    category: "System",
+    label: "Dialog {tag} is confirmed",
+    text: "Confirmed {tag}",
+    trigger: "confirmed",
+    tag: "tag",
+    params: [expr("tag", '"ok"')],
+    help: "Runs when the user clicks OK on a Confirm or Prompt dialog with this tag. For Prompt, Dialog.value holds what they typed."
+  },
+  onBackupRestored: {
+    category: "Export",
+    label: "Backup is restored",
+    text: "Backup restored",
+    trigger: "backupRestored",
+    params: [],
+    help: "Runs right after the user restores a JSON backup file so the app can refresh counts and views."
   }
 };
 var ACTIONS = {
@@ -468,7 +570,7 @@ var ACTIONS = {
     category: "Object",
     label: "Set {target} colour to {value}",
     text: "{target}.colour = {value}",
-    params: [obj({ kinds: ["shape", "text", "button"] }), expr("value", '"black"')],
+    params: [obj({ kinds: ["shape", "text", "button", "container"] }), expr("value", '"black"')],
     help: 'A colour name in quotes, like "black" or "light blue", or a code like "#1c2333". For a Text it is the colour of the words; for a Box or a Button, its fill.',
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setProp(inst, "color", colourValue(fmt(rt.evalExpr(p.value, c)))))
   },
@@ -535,6 +637,38 @@ var ACTIONS = {
     params: [obj({ kinds: ["sound", "video"] })],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.media(inst, "stop"))
   },
+  playNote: {
+    category: "Synth",
+    label: "Play note {note} for {seconds} s",
+    text: "Play note {note} for {seconds}",
+    params: [expr("note", "60"), expr("seconds", "0.4")],
+    help: "Plays a musical note by MIDI note number (60 is middle C). Use 0 seconds to hold the note until Stop note.",
+    run: (rt, ctx, p) => rt.synth("playNote", { note: num(rt.evalExpr(p.note, ctx)), dur: num(rt.evalExpr(p.seconds, ctx)) })
+  },
+  stopNote: {
+    category: "Synth",
+    label: "Stop note {note}",
+    text: "Stop note {note}",
+    params: [expr("note", "60")],
+    help: "Stops a held synth note (use 0 to stop every held note).",
+    run: (rt, ctx, p) => rt.synth("stopNote", { note: num(rt.evalExpr(p.note, ctx)) })
+  },
+  playDrum: {
+    category: "Synth",
+    label: "Play drum {drum}",
+    text: "Play drum {drum}",
+    params: [expr("drum", '"kick"')],
+    help: 'Hits an electronic drum: "kick", "snare", "hat" or "clap".',
+    run: (rt, ctx, p) => rt.synth("playDrum", { drum: fmt(rt.evalExpr(p.drum, ctx)) })
+  },
+  setSynthWave: {
+    category: "Synth",
+    label: "Set synth wave to {wave}",
+    text: "Synth.wave = {wave}",
+    params: [expr("wave", '"triangle"')],
+    help: 'Changes the synth sound: "sine", "triangle", "square" or "sawtooth".',
+    run: (rt, ctx, p) => rt.synth("setWave", { wave: fmt(rt.evalExpr(p.wave, ctx)) })
+  },
   setSound: {
     category: "Object",
     label: "Set {target} sound to {sound}",
@@ -596,6 +730,14 @@ var ACTIONS = {
       rt.openLink(link);
     }
   },
+  classifyPicture: {
+    category: "System",
+    label: "Classify picture {picture} with model",
+    text: "Classify {picture}",
+    params: [expr("picture", "Cam.picture")],
+    help: 'Runs the loaded Pattern Trainer model on a picture (Cam.picture, Pad.picture, or Pictures.cat). Fires "Model predicts" when done.',
+    run: (rt, ctx, p) => rt.classifyPicture(rt.pictureValue(rt.evalExpr(p.picture, ctx)))
+  },
   setSize: {
     category: "Object",
     label: "Set {target} {prop} to {value}",
@@ -620,12 +762,61 @@ var ACTIONS = {
     params: [obj({ kinds: ["slider"] }), expr()],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setProp(inst, "value", clampTo(inst, num(rt.evalExpr(p.value, c)))))
   },
+  setChoice: {
+    category: "Object",
+    label: "Set {target} choice to {value}",
+    text: "{target}.value = {value}",
+    params: [obj({ kinds: ["dropdown"] }), expr("value", '"Option 1"')],
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setProp(inst, "value", fmt(rt.evalExpr(p.value, c))))
+  },
+  setTab: {
+    category: "Object",
+    label: "Switch {target} to tab {value}",
+    text: "{target}.value = {value}",
+    params: [obj({ kinds: ["tabs"] }), expr("value", '"Overview"')],
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => {
+      const v = fmt(rt.evalExpr(p.value, c));
+      const names = String(inst.props.tabs || "").split(",").map((s) => s.trim()).filter(Boolean);
+      const idx = names.indexOf(v);
+      rt.setProp(inst, "value", v);
+      if (idx >= 0) rt.setProp(inst, "index", idx);
+    })
+  },
   setVisible: {
     category: "Object",
     label: "{visible} {target}",
     text: "{visible} {target}",
     params: [{ name: "visible", type: "showhide" }, obj()],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.setProp(inst, "visible", p.visible !== "hide"))
+  },
+  createCopy: {
+    category: "Object",
+    label: "Create copy of {target} at {x}, {y}",
+    text: "Create {target} at {x}, {y}",
+    params: [obj(), expr("x", "0"), expr("y", "0")],
+    help: "Makes a new copy (instance) of this object at (x, y) and picks it, so the next actions set its text, colour or variables.",
+    run: (rt, ctx, p) => rt.createCopy(ctx, p.target, num(rt.evalExpr(p.x, ctx)), num(rt.evalExpr(p.y, ctx)))
+  },
+  destroy: {
+    category: "Object",
+    label: "Destroy {target}",
+    text: "Destroy {target}",
+    params: [obj()],
+    help: "Removes the picked copy (or copies) from the screen while the app runs.",
+    run: (rt, ctx, p) => rt.destroy(ctx, p.target)
+  },
+  filterView: {
+    category: "Object",
+    label: "Filter {target} where {field} {op} {value}",
+    text: "Filter {target}: {field} {op} {value}",
+    params: [
+      obj({ kinds: ["table", "repeater", "list", "chart"] }),
+      expr("field", '"any"'),
+      { name: "op", type: "filterOp" },
+      expr("value", '""')
+    ],
+    help: 'Shows only matching rows without changing the table. Filters stack across fields (AND); pass a list of values to match any (OR), or "" to clear.',
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setFilter(inst, rt.evalExpr(p.field, c), p.op, rt.evalExpr(p.value, c)))
   },
   setInst: {
     category: "Object",
@@ -709,6 +900,24 @@ var ACTIONS = {
       });
     }
   },
+  listSet2D: {
+    category: "Lists",
+    label: "Set cell {row}, {col} of list {list} to {value}",
+    text: "{list}[{row}][{col}] = {value}",
+    params: [expr("row", "0"), expr("col", "0"), { name: "list", type: "list" }, expr("value", "1")],
+    help: "Sets one cell in a 2D list (list of lists), like Grid[0][2] = 1.",
+    run: (rt, ctx, p) => {
+      const r = num(rt.evalExpr(p.row, ctx));
+      const c = num(rt.evalExpr(p.col, ctx));
+      const v = rt.evalExpr(p.value, ctx);
+      rt.listChange(p.list, (l) => {
+        rt.checkIndex(l, r, p.list);
+        if (!Array.isArray(l[r])) throw new ExprError(`${p.list}[${r}] is not a list (make ${p.list} a 2D list first)`);
+        rt.checkIndex(l[r], c, `${p.list}[${r}]`);
+        l[r][c] = v;
+      });
+    }
+  },
   listClear: {
     category: "Lists",
     label: "Clear list {list}",
@@ -717,6 +926,20 @@ var ACTIONS = {
     run: (rt, ctx, p) => rt.listChange(p.list, (l) => {
       l.length = 0;
     })
+  },
+  listSetAll: {
+    category: "Lists",
+    label: "Set list {list} to {value}",
+    text: "{list} = {value}",
+    params: [{ name: "list", type: "list" }, expr("value", '["a", "b"]')],
+    help: 'Replaces every item in the list at once, e.g. [0, 0, 4, 4] or split("a, b, c", ",").',
+    run: (rt, ctx, p) => {
+      const v = rt.evalExpr(p.value, ctx);
+      if (!Array.isArray(v)) throw new ExprError('Set list needs a list, like [1, 2, 3] or split("a,b", ",")');
+      rt.listChange(p.list, (l) => {
+        l.splice(0, l.length, ...v);
+      });
+    }
   },
   tableAdd: {
     category: "Tables",
@@ -727,7 +950,7 @@ var ACTIONS = {
       const row = {};
       for (const f of rt.fieldsOf(p.table)) {
         const src = p.values?.[f.name];
-        row[f.name] = rt.toField(p.table, f.name, src == null || String(src).trim() === "" ? f.type === "number" ? 0 : "" : rt.evalExpr(src, ctx));
+        row[f.name] = rt.toField(p.table, f.name, src == null || String(src).trim() === "" ? f.type === "number" ? 0 : f.type === "list" ? [] : "" : rt.evalExpr(src, ctx));
       }
       rt.tableChange(p.table, (t) => t.push(row));
     }
@@ -743,6 +966,21 @@ var ACTIONS = {
       rt.tableChange(p.table, (t) => {
         rt.checkRow(t, i, p.table);
         t[i] = { ...t[i], [p.field]: v };
+      });
+    }
+  },
+  tableAddTo: {
+    category: "Tables",
+    label: "Add {value} to {field} of row {index} in table {table}",
+    text: "{table}[{index}].{field} += {value}",
+    params: [expr(), { name: "field", type: "field" }, expr("index", "0"), { name: "table", type: "table" }],
+    run: (rt, ctx, p) => {
+      const i = num(rt.evalExpr(p.index, ctx));
+      const delta = num(rt.evalExpr(p.value, ctx));
+      rt.tableChange(p.table, (t) => {
+        rt.checkRow(t, i, p.table);
+        const cur = num(t[i][p.field]);
+        t[i] = { ...t[i], [p.field]: rt.toField(p.table, p.field, cur + delta) };
       });
     }
   },
@@ -806,6 +1044,70 @@ var ACTIONS = {
     text: "Go to {screen}",
     params: [{ name: "screen", type: "screen" }],
     run: (rt, ctx, p) => rt.goTo(p.screen)
+  },
+  showToast: {
+    category: "System",
+    label: "Show toast {message}",
+    text: "Toast {message}",
+    params: [expr("message", '"Saved"')],
+    help: "Shows a brief status banner at the bottom of the app for a few seconds.",
+    run: (rt, ctx, p) => rt.toast(fmt(rt.evalExpr(p.message, ctx)))
+  },
+  askConfirm: {
+    category: "System",
+    label: "Ask confirm {message} as {tag}",
+    text: "Confirm {tag}: {message}",
+    params: [expr("tag", '"ok"'), expr("message", '"Are you sure?"')],
+    help: 'Shows an OK / Cancel dialog. If the user clicks OK, "Dialog ... is confirmed" runs.',
+    run: (rt, ctx, p) => rt.askConfirm(fmt(rt.evalExpr(p.tag, ctx)), fmt(rt.evalExpr(p.message, ctx)))
+  },
+  askInput: {
+    category: "System",
+    label: "Ask input {message} as {tag}",
+    text: "Prompt {tag}: {message}",
+    params: [expr("tag", '"note"'), expr("message", '"Enter details:"')],
+    help: 'Shows a dialog with a text box. If the user clicks OK, "Dialog ... is confirmed" runs and Dialog.value holds what they typed.',
+    run: (rt, ctx, p) => rt.askInput(fmt(rt.evalExpr(p.tag, ctx)), fmt(rt.evalExpr(p.message, ctx)))
+  },
+  exportCsv: {
+    category: "Export",
+    label: "Download table {table} as CSV",
+    text: "Export CSV {table}",
+    params: [{ name: "table", type: "table" }],
+    help: "Downloads the table as a .csv spreadsheet file.",
+    run: (rt, ctx, p) => rt.exportCsv(p.table)
+  },
+  exportXlsx: {
+    category: "Export",
+    label: "Download tables {tables} as Excel",
+    text: "Export Excel {tables}",
+    params: [expr("tables", '"Table1"')],
+    help: "One table name or a comma-separated list of table names (each becomes a sheet in the .xlsx workbook).",
+    run: (rt, ctx, p) => rt.exportXlsx(fmt(rt.evalExpr(p.tables, ctx)))
+  },
+  exportBackup: {
+    category: "Export",
+    label: "Download backup (.json)",
+    text: "Export backup",
+    params: [],
+    help: "Downloads a JSON backup of all remembered tables and variables.",
+    run: (rt) => rt.exportBackup()
+  },
+  importBackup: {
+    category: "Export",
+    label: "Restore backup (.json)",
+    text: "Import backup",
+    params: [],
+    help: 'Opens a file picker to restore a JSON backup (replaces remembered tables and variables after confirmation, then runs "Backup is restored").',
+    run: (rt) => rt.importBackup()
+  },
+  printTable: {
+    category: "Export",
+    label: "Print table {table}",
+    text: "Print {table}",
+    params: [{ name: "table", type: "table" }],
+    help: "Opens a clean printable view of the table.",
+    run: (rt, ctx, p) => rt.printTable(p.table)
   }
 };
 var clampTo = (inst, n) => Math.max(inst.props.min, Math.min(inst.props.max, n));
@@ -832,17 +1134,28 @@ var PARAM_HELP = {
   "listSet.value": "The new value for that item.",
   "tableSet.index": "Which row: 0 is the first, index inside For each row, View.clickedIndex when a row of View is clicked.",
   "tableSet.value": 'The new value for that field: a number, "text in quotes", or something like Name.text.',
+  "tableAddTo.index": "Which row: 0 is the first, index inside For each row, View.clickedIndex when a row of View is clicked.",
+  "tableAddTo.value": "How much to add to that number field. " + NUM_OR_CALC,
   "tableRemove.index": "Which row: 0 is the first, count(table) - 1 is the last, View.clickedIndex is the row clicked in View.",
   "repeat.count": "How many times: a number or a variable.",
   "setSize.value": "A number of pixels, or a calculation like (water / goal) * 300.",
   "setText.value": 'The text to show. Put words in "quotes", with a value in curly brackets, e.g. "Total: {minutes} min"',
   "setSlider.value": "A number between the slider's smallest and largest. " + NUM_OR_CALC,
+  "setChoice.value": `One of the dropdown's options, in "quotes", or a variable.`,
+  "setTab.value": 'The name of the tab to switch to, in "quotes", or a variable.',
   "setInst.value": 'The new value: a number, "text in quotes", or a calculation like done + 1.',
   "addToInst.value": "How much to add. " + NUM_OR_CALC,
   "setVar.value": 'The new value: a number, "text in quotes", or a calculation like score + 1.',
   "addTo.value": "How much to add. " + NUM_OR_CALC,
   "subtractFrom.value": "How much to take away. " + NUM_OR_CALC,
-  "setReturn.value": 'What the function gives back: a number, "text in quotes", or a calculation like price * qty.'
+  "setReturn.value": 'What the function gives back: a number, "text in quotes", or a calculation like price * qty.',
+  "onConfirmed.tag": 'The tag name used in Ask confirm / Ask input, e.g. "clear".',
+  "showToast.message": "The short message to flash at the bottom of the app.",
+  "askConfirm.tag": 'A short name for this dialog, e.g. "clear" (matched by Dialog ... is confirmed).',
+  "askConfirm.message": "The question shown in the dialog.",
+  "askInput.tag": 'A short name for this dialog, e.g. "other" (matched by Dialog ... is confirmed).',
+  "askInput.message": "The prompt shown above the text box.",
+  "exportXlsx.tables": 'One table name or comma-separated names, e.g. "Loans, Faults".'
 };
 for (const table of [CONDITIONS, ACTIONS]) {
   for (const [id, e] of Object.entries(table)) {
@@ -872,6 +1185,59 @@ var BUILTIN_IMAGES = {
   music: svgUrl('<path d="M24 10l30-6v38a8 8 0 1 1-6-7.7V14l-18 3.6V48a8 8 0 1 1-6-7.7z"/>', "#7c3aed"),
   smile: svgUrl('<circle cx="32" cy="32" r="28"/><circle cx="23" cy="26" r="4" fill="#4a3500"/><circle cx="41" cy="26" r="4" fill="#4a3500"/><path d="M20 38a14 14 0 0 0 24 0" fill="none" stroke="#4a3500" stroke-width="4" stroke-linecap="round"/>', "#f5c400")
 };
+
+// src/core/extensions.js
+var EXTENSIONS = {
+  charts: {
+    id: "charts",
+    name: "Charts",
+    summary: "Turn any Table into a live bar, line or pie chart.",
+    kinds: ["chart"],
+    cond: [],
+    act: [],
+    globals: []
+  },
+  synth: {
+    id: "synth",
+    name: "Synth & Drums",
+    summary: "Play musical notes (by MIDI number) and electronic drums using Web Audio.",
+    kinds: [],
+    cond: [],
+    act: ["playNote", "stopNote", "playDrum", "setSynthWave"],
+    globals: []
+  },
+  midi: {
+    id: "midi",
+    name: "Web MIDI",
+    summary: "Connect a USB MIDI keyboard or Raspberry Pi Pico instrument (Chrome or Edge).",
+    kinds: [],
+    cond: ["onMidiNote", "onMidiNoteOff", "onMidiCC"],
+    act: [],
+    globals: ["MIDI"]
+  },
+  model: {
+    id: "model",
+    name: "Pattern Trainer (AI Model)",
+    summary: "Load a trained image or pose model (.json) from Pattern Trainer and classify photos or drawings.",
+    kinds: [],
+    cond: ["onModelReady"],
+    act: ["classifyPicture"],
+    globals: ["Model"]
+  },
+  export: {
+    id: "export",
+    name: "Export & Backup",
+    summary: "Download tables as CSV or Excel (.xlsx), print tables, and save or restore JSON backups.",
+    kinds: [],
+    cond: ["onBackupRestored"],
+    act: ["exportCsv", "exportXlsx", "exportBackup", "importBackup", "printTable"],
+    globals: []
+  }
+};
+var EXTENSION_LIST = Object.values(EXTENSIONS);
+var EXTENSION_KINDS = new Set(EXTENSION_LIST.flatMap((e) => e.kinds));
+var EXTENSION_CONDS = new Set(EXTENSION_LIST.flatMap((e) => e.cond));
+var EXTENSION_ACTS = new Set(EXTENSION_LIST.flatMap((e) => e.act));
 
 // src/core/functions.js
 var functionsOf = (project) => project?.functions || [];
@@ -915,6 +1281,9 @@ function paramWords(prm, v, screens) {
 function sheetText(project) {
   const out = [];
   const val = (v) => JSON.stringify(v);
+  if (project.theme && project.theme !== "light") out.push(`theme ${project.theme}`);
+  for (const ext of project.extensions || []) out.push(`extension ${ext}`);
+  for (const g of project.groups || []) out.push(`group ${g.name} = [${(g.members || []).join(", ")}]`);
   for (const v of project.variables || []) {
     const line = v.table ? `table ${v.name} = [${(v.table.fields || []).map((f) => f.type === "link" ? `${f.name} (links to ${f.to})` : f.name).join(", ")}] ${v.value.length} row${v.value.length === 1 ? "" : "s"}` : Array.isArray(v.value) ? `list ${v.name} = ${val(v.value)}` : `variable ${v.name} = ${val(v.value)}`;
     out.push(line + (v.remember ? " (remembered)" : ""));
@@ -922,7 +1291,8 @@ function sheetText(project) {
   const walk = (events, path) => {
     for (const ev of events || []) {
       const conds = (ev.conds || []).map((c) => "when " + itemText("cond", c, project.screens));
-      const here = [...ev.else ? ["else"] : [], ...conds].join(" and ") || "always";
+      const condPart = conds.join(ev.or ? " or " : " and ");
+      const here = [...ev.else ? ["else"] : [], ...condPart ? [condPart] : []].join(" and ") || "always";
       const full = [...path, here];
       const acts = (ev.actions || []).map((a) => itemText("act", a, project.screens)).join("; ");
       out.push(`event: ${full.join(" > ")} | do: ${acts}`);
@@ -941,7 +1311,9 @@ function sheetText(project) {
     out.push(`screen ${s.name}`);
     for (const o of s.objects || []) {
       const i = o.instances[0] || {};
-      out.push(`object ${o.name} (${COMPONENTS[o.kind]?.label.toLowerCase() ?? o.kind}) text ${val(i.text ?? "")}${(o.kind === "list" || o.kind === "table") && i.source ? ` shows ${i.source}` : ""}${o.kind === "sound" ? ` sound ${i.sound ?? ""}${i.player === false ? " (no player)" : ""}` : ""}${o.kind === "toggle" && i.look === "tick" ? " (tick box)" : ""}${o.kind === "video" && i.link ? ` link ${val(i.link)}` : ""}${o.kind === "embed" && i.page ? ` page ${val(i.page)}` : ""}${o.kind === "embed" && messageNames(i.sends).length ? ` sends ${messageNames(i.sends).join(", ")}` : ""}${o.kind === "embed" && messageNames(i.listens).length ? ` listens ${messageNames(i.listens).join(", ")}` : ""}${o.instances.length > 1 ? ` copies ${o.instances.length}` : ""}`);
+      const parentObj = i.parent ? (s.objects || []).find((x) => x.instances.some((inst) => inst.id === i.parent)) : null;
+      const inNote = parentObj ? ` in ${parentObj.name}${i.tab ? ` tab ${val(i.tab)}` : ""}` : "";
+      out.push(`object ${o.name} (${COMPONENTS[o.kind]?.label.toLowerCase() ?? o.kind}) text ${val(i.text ?? "")}${(o.kind === "list" || o.kind === "table" || o.kind === "dropdown" || o.kind === "repeater" || o.kind === "grid" || o.kind === "chart") && i.source ? ` shows ${i.source}` : ""}${o.kind === "container" && i.layout ? ` layout ${i.layout}` : ""}${o.kind === "tabs" && i.tabs ? ` tabs ${val(i.tabs)}` : ""}${o.kind === "chart" && i.chartType ? ` chart ${i.chartType}` : ""}${o.kind === "sound" ? ` sound ${i.sound ?? ""}${i.player === false ? " (no player)" : ""}` : ""}${o.kind === "toggle" && i.look === "tick" ? " (tick box)" : ""}${o.kind === "video" && i.link ? ` link ${val(i.link)}` : ""}${o.kind === "embed" && i.page ? ` page ${val(i.page)}` : ""}${o.kind === "embed" && i.showBox === false ? " (no box)" : ""}${o.kind === "embed" && messageNames(i.sends).length ? ` sends ${messageNames(i.sends).join(", ")}` : ""}${o.kind === "embed" && messageNames(i.listens).length ? ` listens ${messageNames(i.listens).join(", ")}` : ""}${inNote}${o.instances.length > 1 ? ` copies ${o.instances.length}` : ""}`);
       for (const iv of o.instanceVars || []) out.push(`object variable ${o.name}.${iv.name} = ${val(iv.value)}`);
     }
     walk(s.events, []);

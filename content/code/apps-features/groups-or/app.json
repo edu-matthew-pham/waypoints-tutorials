@@ -1,0 +1,802 @@
+// region: done
+{
+  "version": 2,
+  "name": "Quick Poll",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Votes",
+      "value": 0
+    },
+    {
+      "name": "LastPick",
+      "value": ""
+    }
+  ],
+  "screens": [
+    {
+      "id": "stlw0dw",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i6f3dgv",
+              "text": "Vote for Friday's game",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 340,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "PizzaBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ifupij7",
+              "text": "Dodgeball",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 64,
+              "w": 110,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "TriviaBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "igq91yn",
+              "text": "Trivia",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 140,
+              "y": 64,
+              "w": 110,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "RelayBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iu2dybl",
+              "text": "Relay",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 260,
+              "y": 64,
+              "w": 110,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "StatusText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iylidv4",
+              "text": "Votes: 0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 130,
+              "w": 340,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "ResetBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iiasoia",
+              "text": "Reset",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 190,
+              "w": 120,
+              "h": 42
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "e1jbjyo",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "VoteBtns"
+            }
+          ],
+          "actions": [
+            {
+              "type": "addTo",
+              "value": "1",
+              "var": "Votes"
+            },
+            {
+              "type": "setVar",
+              "var": "LastPick",
+              "value": "VoteBtns.text"
+            },
+            {
+              "type": "setText",
+              "target": "StatusText",
+              "value": "\"Votes: {Votes} (last: {LastPick})\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e07mo25",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "ResetBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setVar",
+              "var": "Votes",
+              "value": "0"
+            },
+            {
+              "type": "setVar",
+              "var": "LastPick",
+              "value": "\"\""
+            },
+            {
+              "type": "setText",
+              "target": "StatusText",
+              "value": "\"Votes: 0\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "ewfwqya",
+          "else": false,
+          "conds": [
+            {
+              "type": "compareVar",
+              "var": "Votes",
+              "op": "≥",
+              "value": "5"
+            },
+            {
+              "type": "compareVar",
+              "var": "LastPick",
+              "op": "=",
+              "value": "\"Trivia\""
+            }
+          ],
+          "actions": [
+            {
+              "type": "setText",
+              "target": "StatusText",
+              "value": "\"Popular choice! Votes: {Votes}\""
+            }
+          ],
+          "children": [],
+          "or": true
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "groups": [
+    {
+      "name": "VoteBtns",
+      "members": [
+        "PizzaBtn",
+        "TriviaBtn",
+        "RelayBtn"
+      ]
+    }
+  ]
+}
+// endregion
+
+// region: start
+{
+  "version": 2,
+  "name": "Quick Poll",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Votes",
+      "value": 0
+    },
+    {
+      "name": "LastPick",
+      "value": ""
+    }
+  ],
+  "screens": [
+    {
+      "id": "s26cqsr",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "irxfq1e",
+              "text": "Vote for Friday's game",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 340,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "PizzaBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i3hen2n",
+              "text": "Dodgeball",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 64,
+              "w": 110,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "TriviaBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i1a8qk9",
+              "text": "Trivia",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 140,
+              "y": 64,
+              "w": 110,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "RelayBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ivwqlj8",
+              "text": "Relay",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 260,
+              "y": 64,
+              "w": 110,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "StatusText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ion47z7",
+              "text": "Votes: 0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 130,
+              "w": 340,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "ResetBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iq6push",
+              "text": "Reset",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 190,
+              "w": 120,
+              "h": 42
+            }
+          ]
+        }
+      ],
+      "events": []
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion
+
+// region: sol-step-2
+{
+  "version": 2,
+  "name": "Quick Poll",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Votes",
+      "value": 0
+    },
+    {
+      "name": "LastPick",
+      "value": ""
+    }
+  ],
+  "screens": [
+    {
+      "id": "sz2k73t",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iaeoui3",
+              "text": "Vote for Friday's game",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 340,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "PizzaBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iwybh58",
+              "text": "Dodgeball",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 64,
+              "w": 110,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "TriviaBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ijqt1xd",
+              "text": "Trivia",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 140,
+              "y": 64,
+              "w": 110,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "RelayBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ieqg57q",
+              "text": "Relay",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 260,
+              "y": 64,
+              "w": 110,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "StatusText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ivgj9ay",
+              "text": "Votes: 0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 130,
+              "w": 340,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "ResetBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "isfq2pd",
+              "text": "Reset",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 190,
+              "w": 120,
+              "h": 42
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "emsmqvu",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "VoteBtns"
+            }
+          ],
+          "actions": [
+            {
+              "type": "addTo",
+              "value": "1",
+              "var": "Votes"
+            },
+            {
+              "type": "setVar",
+              "var": "LastPick",
+              "value": "VoteBtns.text"
+            },
+            {
+              "type": "setText",
+              "target": "StatusText",
+              "value": "\"Votes: {Votes} (last: {LastPick})\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "groups": [
+    {
+      "name": "VoteBtns",
+      "members": [
+        "PizzaBtn",
+        "TriviaBtn",
+        "RelayBtn"
+      ]
+    }
+  ]
+}
+// endregion
+
+// region: sol-step-3
+{
+  "version": 2,
+  "name": "Quick Poll",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Votes",
+      "value": 0
+    },
+    {
+      "name": "LastPick",
+      "value": ""
+    }
+  ],
+  "screens": [
+    {
+      "id": "stlw0dw",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i6f3dgv",
+              "text": "Vote for Friday's game",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 340,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "PizzaBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ifupij7",
+              "text": "Dodgeball",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 64,
+              "w": 110,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "TriviaBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "igq91yn",
+              "text": "Trivia",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 140,
+              "y": 64,
+              "w": 110,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "RelayBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iu2dybl",
+              "text": "Relay",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 260,
+              "y": 64,
+              "w": 110,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "StatusText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iylidv4",
+              "text": "Votes: 0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 130,
+              "w": 340,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "ResetBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iiasoia",
+              "text": "Reset",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 190,
+              "w": 120,
+              "h": 42
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "e1jbjyo",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "VoteBtns"
+            }
+          ],
+          "actions": [
+            {
+              "type": "addTo",
+              "value": "1",
+              "var": "Votes"
+            },
+            {
+              "type": "setVar",
+              "var": "LastPick",
+              "value": "VoteBtns.text"
+            },
+            {
+              "type": "setText",
+              "target": "StatusText",
+              "value": "\"Votes: {Votes} (last: {LastPick})\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e07mo25",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "ResetBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setVar",
+              "var": "Votes",
+              "value": "0"
+            },
+            {
+              "type": "setVar",
+              "var": "LastPick",
+              "value": "\"\""
+            },
+            {
+              "type": "setText",
+              "target": "StatusText",
+              "value": "\"Votes: 0\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "ewfwqya",
+          "else": false,
+          "conds": [
+            {
+              "type": "compareVar",
+              "var": "Votes",
+              "op": "≥",
+              "value": "5"
+            },
+            {
+              "type": "compareVar",
+              "var": "LastPick",
+              "op": "=",
+              "value": "\"Trivia\""
+            }
+          ],
+          "actions": [
+            {
+              "type": "setText",
+              "target": "StatusText",
+              "value": "\"Popular choice! Votes: {Votes}\""
+            }
+          ],
+          "children": [],
+          "or": true
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "groups": [
+    {
+      "name": "VoteBtns",
+      "members": [
+        "PizzaBtn",
+        "TriviaBtn",
+        "RelayBtn"
+      ]
+    }
+  ]
+}
+// endregion

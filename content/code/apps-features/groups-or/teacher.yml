@@ -1,0 +1,28 @@
+summary: "Pick-and-choose feature module: replacing duplicated button events with an Object Group (Family) and combining alternative conditions with a whole-event OR block. Uses guide: open with no videos."
+time: 15
+timing: "Try 2 min · Goal 1 5 min · Goal 2 4 min · Check & Make 4 min"
+goals:
+  - I can group several objects into an Object Group so one event handles all of them.
+  - I can switch an event to an OR block when any one of its conditions should trigger the actions.
+struggle: "Students sometimes try to put a trigger (like 'is clicked') inside an OR block — note that OR blocks are for checks (conditions), not triggers or loops."
+before: |
+  Self-contained feature module (Level 4, no videos). Natural follow-on once students have seen Functions and All screens in App Builder apps › Tidy up.
+
+  Core Digital Technologies skill (T23): reducing duplication through abstraction (object families) and boolean logic (AND vs OR).
+running:
+  - "Highlight the Make step: adding a fourth button to VoteBtns requires zero new events."
+stuck:
+  - see: "Event still requires both Votes >= 5 and Trivia."
+    ask: "Does the event heading say 'or' between the two conditions?"
+    fix: "Open the event's ⋯ menu and toggle OR block (or change 'and' to 'or' in Text view)."
+  - see: "LastPick stays empty when a button is clicked."
+    ask: "Which object's .text are you reading?"
+    fix: "Use VoteBtns.text so App Builder reads the specific button that was clicked."
+stretch: "Use find(Table, \"field\", value) alongside an Object Group to look up details for whichever button was clicked."
+support: "Point students to 💡 Hint and the Blocks guide."
+leads: "Pairs well with Spawning copies and grids or any quiz/toolkit app with repeated buttons."
+exit:
+  q: "If you have 10 category buttons that all do the same job, why use an Object Group instead of 10 click events?"
+  a: "You only write and fix the logic in one place, and adding an 11th button needs no new events."
+explain: |
+  An **Object Group** groups different objects under one name so one event handles all of them (and picks whichever one was interacted with). An **OR block** runs whenever at least one of its conditions is true.

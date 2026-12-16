@@ -1,0 +1,1042 @@
+// region: done
+{
+  "version": 2,
+  "name": "Snack Finder",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Total",
+      "value": 0
+    },
+    {
+      "name": "Snacks",
+      "table": {
+        "fields": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "kind",
+            "type": "text"
+          },
+          {
+            "name": "cost",
+            "type": "number"
+          },
+          {
+            "name": "colour",
+            "type": "text"
+          }
+        ]
+      },
+      "value": [
+        {
+          "name": "Apple",
+          "kind": "Fruit",
+          "cost": 2,
+          "colour": "#2e8b57"
+        },
+        {
+          "name": "Pretzels",
+          "kind": "Savoury",
+          "cost": 3,
+          "colour": "#d9822b"
+        },
+        {
+          "name": "Banana",
+          "kind": "Fruit",
+          "cost": 1,
+          "colour": "#2e8b57"
+        },
+        {
+          "name": "Popcorn",
+          "kind": "Savoury",
+          "cost": 4,
+          "colour": "#d9822b"
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "s7vam4l",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "idhhl7y",
+              "text": "Snack finder",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 300,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "KindPicker",
+          "kind": "dropdown",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "inqv34n",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "options": "All, Fruit, Savoury",
+              "value": "Option 1",
+              "source": "",
+              "field": "",
+              "x": 20,
+              "y": 56,
+              "w": 180,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "SummaryText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i4ubf65",
+              "text": "Total menu cost: $0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 215,
+              "y": 62,
+              "w": 240,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "SnackCards",
+          "kind": "repeater",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iz3p42m",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "source": "Snacks",
+              "titleField": "name",
+              "bodyField": "kind",
+              "pictureField": "",
+              "colourField": "colour",
+              "layout": "grid",
+              "cols": 2,
+              "x": 20,
+              "y": 112,
+              "w": 440,
+              "h": 280
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "el4lj1q",
+          "else": false,
+          "conds": [
+            {
+              "type": "onStart"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setVar",
+              "var": "Total",
+              "value": "sum(Snacks, \"cost\")"
+            },
+            {
+              "type": "setText",
+              "target": "SummaryText",
+              "value": "\"Total menu cost: ${Total}\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "eux0ya7",
+          "else": false,
+          "conds": [
+            {
+              "type": "onChosen",
+              "target": "KindPicker"
+            }
+          ],
+          "actions": [],
+          "children": [
+            {
+              "id": "evwj5z9",
+              "else": false,
+              "conds": [
+                {
+                  "type": "compareValues",
+                  "left": "KindPicker.value",
+                  "op": "=",
+                  "right": "\"All\""
+                }
+              ],
+              "actions": [
+                {
+                  "type": "filterView",
+                  "target": "SnackCards",
+                  "field": "\"kind\"",
+                  "op": "=",
+                  "value": "\"\""
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "ebja947",
+              "else": true,
+              "conds": [],
+              "actions": [
+                {
+                  "type": "filterView",
+                  "target": "SnackCards",
+                  "field": "\"kind\"",
+                  "op": "=",
+                  "value": "KindPicker.value"
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion
+
+// region: start
+{
+  "version": 2,
+  "name": "Snack Finder",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Total",
+      "value": 0
+    },
+    {
+      "name": "Snacks",
+      "table": {
+        "fields": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "kind",
+            "type": "text"
+          },
+          {
+            "name": "cost",
+            "type": "number"
+          },
+          {
+            "name": "colour",
+            "type": "text"
+          }
+        ]
+      },
+      "value": [
+        {
+          "name": "Apple",
+          "kind": "Fruit",
+          "cost": 2,
+          "colour": "#2e8b57"
+        },
+        {
+          "name": "Pretzels",
+          "kind": "Savoury",
+          "cost": 3,
+          "colour": "#d9822b"
+        },
+        {
+          "name": "Banana",
+          "kind": "Fruit",
+          "cost": 1,
+          "colour": "#2e8b57"
+        },
+        {
+          "name": "Popcorn",
+          "kind": "Savoury",
+          "cost": 4,
+          "colour": "#d9822b"
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "spayd91",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "irvhgfz",
+              "text": "Snack finder",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 300,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "KindPicker",
+          "kind": "dropdown",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i5fu04c",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "options": "All, Fruit, Savoury",
+              "value": "Option 1",
+              "source": "",
+              "field": "",
+              "x": 20,
+              "y": 56,
+              "w": 180,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "SummaryText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i9cr25z",
+              "text": "Total menu cost: $0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 215,
+              "y": 62,
+              "w": 240,
+              "h": 34
+            }
+          ]
+        }
+      ],
+      "events": []
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion
+
+// region: sol-step-2
+{
+  "version": 2,
+  "name": "Snack Finder",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Total",
+      "value": 0
+    },
+    {
+      "name": "Snacks",
+      "table": {
+        "fields": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "kind",
+            "type": "text"
+          },
+          {
+            "name": "cost",
+            "type": "number"
+          },
+          {
+            "name": "colour",
+            "type": "text"
+          }
+        ]
+      },
+      "value": [
+        {
+          "name": "Apple",
+          "kind": "Fruit",
+          "cost": 2,
+          "colour": "#2e8b57"
+        },
+        {
+          "name": "Pretzels",
+          "kind": "Savoury",
+          "cost": 3,
+          "colour": "#d9822b"
+        },
+        {
+          "name": "Banana",
+          "kind": "Fruit",
+          "cost": 1,
+          "colour": "#2e8b57"
+        },
+        {
+          "name": "Popcorn",
+          "kind": "Savoury",
+          "cost": 4,
+          "colour": "#d9822b"
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "ssazmf6",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i7ahyg1",
+              "text": "Snack finder",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 300,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "KindPicker",
+          "kind": "dropdown",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "imdukm1",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "options": "All, Fruit, Savoury",
+              "value": "Option 1",
+              "source": "",
+              "field": "",
+              "x": 20,
+              "y": 56,
+              "w": 180,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "SummaryText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "io3taih",
+              "text": "Total menu cost: $0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 215,
+              "y": 62,
+              "w": 240,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "SnackCards",
+          "kind": "repeater",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iqxqhll",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "source": "Snacks",
+              "titleField": "name",
+              "bodyField": "kind",
+              "pictureField": "",
+              "colourField": "colour",
+              "layout": "grid",
+              "cols": 2,
+              "x": 20,
+              "y": 112,
+              "w": 440,
+              "h": 280
+            }
+          ]
+        }
+      ],
+      "events": []
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion
+
+// region: sol-step-3
+{
+  "version": 2,
+  "name": "Snack Finder",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Total",
+      "value": 0
+    },
+    {
+      "name": "Snacks",
+      "table": {
+        "fields": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "kind",
+            "type": "text"
+          },
+          {
+            "name": "cost",
+            "type": "number"
+          },
+          {
+            "name": "colour",
+            "type": "text"
+          }
+        ]
+      },
+      "value": [
+        {
+          "name": "Apple",
+          "kind": "Fruit",
+          "cost": 2,
+          "colour": "#2e8b57"
+        },
+        {
+          "name": "Pretzels",
+          "kind": "Savoury",
+          "cost": 3,
+          "colour": "#d9822b"
+        },
+        {
+          "name": "Banana",
+          "kind": "Fruit",
+          "cost": 1,
+          "colour": "#2e8b57"
+        },
+        {
+          "name": "Popcorn",
+          "kind": "Savoury",
+          "cost": 4,
+          "colour": "#d9822b"
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "s7vam4l",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "idhhl7y",
+              "text": "Snack finder",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 300,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "KindPicker",
+          "kind": "dropdown",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "inqv34n",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "options": "All, Fruit, Savoury",
+              "value": "Option 1",
+              "source": "",
+              "field": "",
+              "x": 20,
+              "y": 56,
+              "w": 180,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "SummaryText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i4ubf65",
+              "text": "Total menu cost: $0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 215,
+              "y": 62,
+              "w": 240,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "SnackCards",
+          "kind": "repeater",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iz3p42m",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "source": "Snacks",
+              "titleField": "name",
+              "bodyField": "kind",
+              "pictureField": "",
+              "colourField": "colour",
+              "layout": "grid",
+              "cols": 2,
+              "x": 20,
+              "y": 112,
+              "w": 440,
+              "h": 280
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "el4lj1q",
+          "else": false,
+          "conds": [
+            {
+              "type": "onStart"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setVar",
+              "var": "Total",
+              "value": "sum(Snacks, \"cost\")"
+            },
+            {
+              "type": "setText",
+              "target": "SummaryText",
+              "value": "\"Total menu cost: ${Total}\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "eux0ya7",
+          "else": false,
+          "conds": [
+            {
+              "type": "onChosen",
+              "target": "KindPicker"
+            }
+          ],
+          "actions": [],
+          "children": [
+            {
+              "id": "evwj5z9",
+              "else": false,
+              "conds": [
+                {
+                  "type": "compareValues",
+                  "left": "KindPicker.value",
+                  "op": "=",
+                  "right": "\"All\""
+                }
+              ],
+              "actions": [
+                {
+                  "type": "filterView",
+                  "target": "SnackCards",
+                  "field": "\"kind\"",
+                  "op": "=",
+                  "value": "\"\""
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "ebja947",
+              "else": true,
+              "conds": [],
+              "actions": [
+                {
+                  "type": "filterView",
+                  "target": "SnackCards",
+                  "field": "\"kind\"",
+                  "op": "=",
+                  "value": "KindPicker.value"
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion
+
+// region: sol-make
+{
+  "version": 2,
+  "name": "Snack Finder",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Total",
+      "value": 0
+    },
+    {
+      "name": "Snacks",
+      "table": {
+        "fields": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "kind",
+            "type": "text"
+          },
+          {
+            "name": "cost",
+            "type": "number"
+          },
+          {
+            "name": "colour",
+            "type": "text"
+          }
+        ]
+      },
+      "value": [
+        {
+          "name": "Apple",
+          "kind": "Fruit",
+          "cost": 2,
+          "colour": "#2e8b57"
+        },
+        {
+          "name": "Pretzels",
+          "kind": "Savoury",
+          "cost": 3,
+          "colour": "#d9822b"
+        },
+        {
+          "name": "Banana",
+          "kind": "Fruit",
+          "cost": 1,
+          "colour": "#2e8b57"
+        },
+        {
+          "name": "Popcorn",
+          "kind": "Savoury",
+          "cost": 4,
+          "colour": "#d9822b"
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "sx361fo",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ipi2se0",
+              "text": "Snack finder",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 300,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "KindPicker",
+          "kind": "dropdown",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i8bm4u1",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "options": "All, Fruit, Savoury",
+              "value": "Option 1",
+              "source": "",
+              "field": "",
+              "x": 20,
+              "y": 56,
+              "w": 180,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "CheapBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i2003cj",
+              "text": "Under $3",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 215,
+              "y": 56,
+              "w": 120,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "SummaryText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i9tctsr",
+              "text": "Total menu cost: $0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 404,
+              "w": 300,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "SnackCards",
+          "kind": "repeater",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ihfyfjm",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "source": "Snacks",
+              "titleField": "name",
+              "bodyField": "kind",
+              "pictureField": "",
+              "colourField": "colour",
+              "layout": "grid",
+              "cols": 2,
+              "x": 20,
+              "y": 112,
+              "w": 440,
+              "h": 280
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "eoe3euo",
+          "else": false,
+          "conds": [
+            {
+              "type": "onStart"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setVar",
+              "var": "Total",
+              "value": "sum(Snacks, \"cost\")"
+            },
+            {
+              "type": "setText",
+              "target": "SummaryText",
+              "value": "\"Total menu cost: ${Total}\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e3pb07r",
+          "else": false,
+          "conds": [
+            {
+              "type": "onChosen",
+              "target": "KindPicker"
+            }
+          ],
+          "actions": [],
+          "children": [
+            {
+              "id": "e8l0ute",
+              "else": false,
+              "conds": [
+                {
+                  "type": "compareValues",
+                  "left": "KindPicker.value",
+                  "op": "=",
+                  "right": "\"All\""
+                }
+              ],
+              "actions": [
+                {
+                  "type": "filterView",
+                  "target": "SnackCards",
+                  "field": "\"kind\"",
+                  "op": "=",
+                  "value": "\"\""
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "e7ujfeq",
+              "else": true,
+              "conds": [],
+              "actions": [
+                {
+                  "type": "filterView",
+                  "target": "SnackCards",
+                  "field": "\"kind\"",
+                  "op": "=",
+                  "value": "KindPicker.value"
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "eyt0srx",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "CheapBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "filterView",
+              "target": "SnackCards",
+              "field": "\"cost\"",
+              "op": "≤",
+              "value": "2"
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion

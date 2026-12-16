@@ -1,0 +1,716 @@
+// region: done
+{
+  "version": 2,
+  "name": "Tile Studio",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Popped",
+      "value": 0
+    },
+    {
+      "name": "Board",
+      "value": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "sq2uo4c",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iau6q3h",
+              "text": "Tile studio",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 12,
+              "w": 300,
+              "h": 32
+            }
+          ]
+        },
+        {
+          "name": "SpawnBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "igjigz9",
+              "text": "Spawn star",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 52,
+              "w": 140,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "ScoreText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ihl46hx",
+              "text": "Popped: 0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 175,
+              "y": 58,
+              "w": 160,
+              "h": 32
+            }
+          ]
+        },
+        {
+          "name": "Star",
+          "kind": "image",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iyn7a2i",
+              "text": "star",
+              "visible": true,
+              "vars": {},
+              "image": "star",
+              "x": 20,
+              "y": 108,
+              "w": 48,
+              "h": 48
+            }
+          ]
+        },
+        {
+          "name": "PadGrid",
+          "kind": "grid",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ipcgv8b",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "source": "Board",
+              "gridStyle": "toggle",
+              "color": "",
+              "x": 20,
+              "y": 196,
+              "w": 320,
+              "h": 180
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "edno5x1",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "SpawnBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "createCopy",
+              "target": "Star",
+              "x": "random(80, 300)",
+              "y": "random(100, 170)"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e2xhpco",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "Star"
+            }
+          ],
+          "actions": [
+            {
+              "type": "destroy",
+              "target": "Star"
+            },
+            {
+              "type": "addTo",
+              "value": "1",
+              "var": "Popped"
+            },
+            {
+              "type": "setText",
+              "target": "ScoreText",
+              "value": "\"Popped: {Popped}\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "eed7nft",
+          "else": false,
+          "conds": [
+            {
+              "type": "onItemClicked",
+              "target": "PadGrid"
+            }
+          ],
+          "actions": [
+            {
+              "type": "listSet2D",
+              "row": "PadGrid.clickedRow",
+              "col": "PadGrid.clickedCol",
+              "list": "Board",
+              "value": "1 - Board[PadGrid.clickedRow][PadGrid.clickedCol]"
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion
+
+// region: start
+{
+  "version": 2,
+  "name": "Tile Studio",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Popped",
+      "value": 0
+    },
+    {
+      "name": "Board",
+      "value": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "s1oacb4",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i0lgxd6",
+              "text": "Tile studio",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 12,
+              "w": 300,
+              "h": 32
+            }
+          ]
+        },
+        {
+          "name": "SpawnBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i82t8qb",
+              "text": "Spawn star",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 52,
+              "w": 140,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "ScoreText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "igfxzbh",
+              "text": "Popped: 0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 175,
+              "y": 58,
+              "w": 160,
+              "h": 32
+            }
+          ]
+        },
+        {
+          "name": "Star",
+          "kind": "image",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i8cmpc0",
+              "text": "star",
+              "visible": true,
+              "vars": {},
+              "image": "star",
+              "x": 20,
+              "y": 108,
+              "w": 48,
+              "h": 48
+            }
+          ]
+        }
+      ],
+      "events": []
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion
+
+// region: sol-step-2
+{
+  "version": 2,
+  "name": "Tile Studio",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Popped",
+      "value": 0
+    },
+    {
+      "name": "Board",
+      "value": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "swlf2y8",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ibzj0a8",
+              "text": "Tile studio",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 12,
+              "w": 300,
+              "h": 32
+            }
+          ]
+        },
+        {
+          "name": "SpawnBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iv4mwyb",
+              "text": "Spawn star",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 52,
+              "w": 140,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "ScoreText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iatxb4a",
+              "text": "Popped: 0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 175,
+              "y": 58,
+              "w": 160,
+              "h": 32
+            }
+          ]
+        },
+        {
+          "name": "Star",
+          "kind": "image",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iik85kx",
+              "text": "star",
+              "visible": true,
+              "vars": {},
+              "image": "star",
+              "x": 20,
+              "y": 108,
+              "w": 48,
+              "h": 48
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "e6f64hh",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "SpawnBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "createCopy",
+              "target": "Star",
+              "x": "random(80, 300)",
+              "y": "random(100, 170)"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "eaofc3t",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "Star"
+            }
+          ],
+          "actions": [
+            {
+              "type": "destroy",
+              "target": "Star"
+            },
+            {
+              "type": "addTo",
+              "value": "1",
+              "var": "Popped"
+            },
+            {
+              "type": "setText",
+              "target": "ScoreText",
+              "value": "\"Popped: {Popped}\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion
+
+// region: sol-step-3
+{
+  "version": 2,
+  "name": "Tile Studio",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Popped",
+      "value": 0
+    },
+    {
+      "name": "Board",
+      "value": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "sq2uo4c",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iau6q3h",
+              "text": "Tile studio",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 12,
+              "w": 300,
+              "h": 32
+            }
+          ]
+        },
+        {
+          "name": "SpawnBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "igjigz9",
+              "text": "Spawn star",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 52,
+              "w": 140,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "ScoreText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ihl46hx",
+              "text": "Popped: 0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 175,
+              "y": 58,
+              "w": 160,
+              "h": 32
+            }
+          ]
+        },
+        {
+          "name": "Star",
+          "kind": "image",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iyn7a2i",
+              "text": "star",
+              "visible": true,
+              "vars": {},
+              "image": "star",
+              "x": 20,
+              "y": 108,
+              "w": 48,
+              "h": 48
+            }
+          ]
+        },
+        {
+          "name": "PadGrid",
+          "kind": "grid",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ipcgv8b",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "source": "Board",
+              "gridStyle": "toggle",
+              "color": "",
+              "x": 20,
+              "y": 196,
+              "w": 320,
+              "h": 180
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "edno5x1",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "SpawnBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "createCopy",
+              "target": "Star",
+              "x": "random(80, 300)",
+              "y": "random(100, 170)"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e2xhpco",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "Star"
+            }
+          ],
+          "actions": [
+            {
+              "type": "destroy",
+              "target": "Star"
+            },
+            {
+              "type": "addTo",
+              "value": "1",
+              "var": "Popped"
+            },
+            {
+              "type": "setText",
+              "target": "ScoreText",
+              "value": "\"Popped: {Popped}\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "eed7nft",
+          "else": false,
+          "conds": [
+            {
+              "type": "onItemClicked",
+              "target": "PadGrid"
+            }
+          ],
+          "actions": [
+            {
+              "type": "listSet2D",
+              "row": "PadGrid.clickedRow",
+              "col": "PadGrid.clickedCol",
+              "list": "Board",
+              "value": "1 - Board[PadGrid.clickedRow][PadGrid.clickedCol]"
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion

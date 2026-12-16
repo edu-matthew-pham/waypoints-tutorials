@@ -1,0 +1,572 @@
+// region: done
+{
+  "version": 2,
+  "name": "Club Sign-Up",
+  "device": "web",
+  "features": {
+    "level": 2
+  },
+  "variables": [],
+  "screens": [
+    {
+      "id": "s3lorsi",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iodei7g",
+              "text": "Club sign-up",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 16,
+              "w": 320,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "name": "ClubPicker",
+          "kind": "dropdown",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iatl8o2",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "options": "Chess, Robotics, Choir",
+              "value": "Option 1",
+              "source": "",
+              "field": "",
+              "x": 20,
+              "y": 72,
+              "w": 260,
+              "h": 42
+            }
+          ]
+        },
+        {
+          "name": "StatusText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i6uec4p",
+              "text": "Pick a club to see when it meets.",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 140,
+              "w": 340,
+              "h": 60
+            }
+          ]
+        },
+        {
+          "name": "ResetBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ijcfnzo",
+              "text": "Reset",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 220,
+              "w": 120,
+              "h": 42
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "er8e75x",
+          "else": false,
+          "conds": [
+            {
+              "type": "onChosen",
+              "target": "ClubPicker"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setText",
+              "target": "StatusText",
+              "value": "\"Selected: {ClubPicker.value}\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "theme": "dark"
+}
+// endregion
+
+// region: start
+{
+  "version": 2,
+  "name": "Club Sign-Up",
+  "device": "web",
+  "features": {
+    "level": 2
+  },
+  "variables": [],
+  "screens": [
+    {
+      "id": "sr2ao5a",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i8wlydu",
+              "text": "Club sign-up",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 16,
+              "w": 320,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "name": "StatusText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iom8h3j",
+              "text": "Pick a club to see when it meets.",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 140,
+              "w": 340,
+              "h": 60
+            }
+          ]
+        },
+        {
+          "name": "ResetBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ixgy609",
+              "text": "Reset",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 220,
+              "w": 120,
+              "h": 42
+            }
+          ]
+        }
+      ],
+      "events": []
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion
+
+// region: sol-step-2
+{
+  "version": 2,
+  "name": "Club Sign-Up",
+  "device": "web",
+  "features": {
+    "level": 2
+  },
+  "variables": [],
+  "screens": [
+    {
+      "id": "sq8hsl9",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i0nfuq5",
+              "text": "Club sign-up",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 16,
+              "w": 320,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "name": "ClubPicker",
+          "kind": "dropdown",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ifxvoth",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "options": "Chess, Robotics, Choir",
+              "value": "Option 1",
+              "source": "",
+              "field": "",
+              "x": 20,
+              "y": 72,
+              "w": 260,
+              "h": 42
+            }
+          ]
+        },
+        {
+          "name": "StatusText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iuj50z8",
+              "text": "Pick a club to see when it meets.",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 140,
+              "w": 340,
+              "h": 60
+            }
+          ]
+        },
+        {
+          "name": "ResetBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iv43yl6",
+              "text": "Reset",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 220,
+              "w": 120,
+              "h": 42
+            }
+          ]
+        }
+      ],
+      "events": []
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "theme": "dark"
+}
+// endregion
+
+// region: sol-step-3
+{
+  "version": 2,
+  "name": "Club Sign-Up",
+  "device": "web",
+  "features": {
+    "level": 2
+  },
+  "variables": [],
+  "screens": [
+    {
+      "id": "s3lorsi",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iodei7g",
+              "text": "Club sign-up",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 16,
+              "w": 320,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "name": "ClubPicker",
+          "kind": "dropdown",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iatl8o2",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "options": "Chess, Robotics, Choir",
+              "value": "Option 1",
+              "source": "",
+              "field": "",
+              "x": 20,
+              "y": 72,
+              "w": 260,
+              "h": 42
+            }
+          ]
+        },
+        {
+          "name": "StatusText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i6uec4p",
+              "text": "Pick a club to see when it meets.",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 140,
+              "w": 340,
+              "h": 60
+            }
+          ]
+        },
+        {
+          "name": "ResetBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ijcfnzo",
+              "text": "Reset",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 220,
+              "w": 120,
+              "h": 42
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "er8e75x",
+          "else": false,
+          "conds": [
+            {
+              "type": "onChosen",
+              "target": "ClubPicker"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setText",
+              "target": "StatusText",
+              "value": "\"Selected: {ClubPicker.value}\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "theme": "dark"
+}
+// endregion
+
+// region: sol-make
+{
+  "version": 2,
+  "name": "Club Sign-Up",
+  "device": "web",
+  "features": {
+    "level": 2
+  },
+  "variables": [],
+  "screens": [
+    {
+      "id": "s3jlfdf",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iz6sbiw",
+              "text": "Club sign-up",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 16,
+              "w": 320,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "name": "ClubPicker",
+          "kind": "dropdown",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ilkt26d",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "options": "Chess, Robotics, Choir",
+              "value": "Option 1",
+              "source": "",
+              "field": "",
+              "x": 20,
+              "y": 72,
+              "w": 260,
+              "h": 42
+            }
+          ]
+        },
+        {
+          "name": "StatusText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i6yqxlu",
+              "text": "Pick a club to see when it meets.",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 140,
+              "w": 340,
+              "h": 60
+            }
+          ]
+        },
+        {
+          "name": "ResetBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i48fsvp",
+              "text": "Reset",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 220,
+              "w": 120,
+              "h": 42
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "ept04o4",
+          "else": false,
+          "conds": [
+            {
+              "type": "onChosen",
+              "target": "ClubPicker"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setText",
+              "target": "StatusText",
+              "value": "\"Selected: {ClubPicker.value}\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "efisqd8",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "ResetBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setChoice",
+              "target": "ClubPicker",
+              "value": "\"Chess\""
+            },
+            {
+              "type": "setText",
+              "target": "StatusText",
+              "value": "\"Selected: Chess\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "theme": "dark"
+}
+// endregion

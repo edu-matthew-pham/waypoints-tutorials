@@ -1,0 +1,28 @@
+summary: "Pick-and-choose feature module: using Prompt (Ask input), Confirm (Ask confirm), Dialog confirmed triggers with tags, and Toast notifications. Uses guide: open with no videos."
+time: 15
+timing: "Try 2 min · Goal 1 5 min · Goal 2 4 min · Check & Make 4 min"
+goals:
+  - I can open Prompt and Confirm dialogs and handle their result in a matching Dialog confirmed event.
+  - I can use Toast messages to give brief, non-blocking feedback.
+struggle: "Students sometimes put Clear list right after Ask confirm in the same button-click event. Ask what happens before the user even clicks Cancel."
+before: |
+  Self-contained feature module (Level 3, no videos). Useful for any app with Reset, Delete, or quick-add actions.
+
+  Core Digital Technologies skill (T23): handling asynchronous user confirmation and defensive UI design.
+running:
+  - "Have students test clicking Cancel on Clear all to prove the destructive action only lives inside the confirmed event."
+stuck:
+  - see: "Notes disappear even when clicking Cancel."
+    ask: "Which event is Clear list inside?"
+    fix: "Move Clear list out of ClearBtn is clicked and into Dialog \"clear\" is confirmed."
+  - see: "Clicking OK does nothing."
+    ask: "Do the tag in Ask confirm and the tag in Dialog ... is confirmed match letter for letter?"
+    fix: "Match both tags exactly (including quotes), e.g. \"clear\"."
+stretch: "Use a Prompt dialog to let the user rename the app's title or add a tag to a note."
+support: "Point students to 💡 Hint and the Blocks guide for Dialog.value and tag syntax."
+leads: "Pairs well with Cards and live filters or any Data apps project."
+exit:
+  q: "Why shouldn't Clear list go straight after Ask confirm in the ClearBtn clicked event?"
+  a: "Actions in the click event run immediately without waiting for the user, so the list would clear even if they clicked Cancel."
+explain: |
+  **Ask confirm** and **Ask input** open an on-screen dialog with a tag. When the user clicks OK, **Dialog "`<tag>`" is confirmed** runs (with `Dialog.value` holding any typed text). **Show toast** flashes a brief message at the bottom of the screen.

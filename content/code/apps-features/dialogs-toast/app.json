@@ -1,0 +1,628 @@
+// region: done
+{
+  "version": 2,
+  "name": "Quick Notes",
+  "device": "web",
+  "features": {
+    "level": 3
+  },
+  "variables": [
+    {
+      "name": "Notes",
+      "value": [
+        "Bring charger",
+        "Pack headphones"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "sqwvqlz",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i19dkbp",
+              "text": "Quick notes",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 300,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "AddBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ijjh2c3",
+              "text": "Add note",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 60,
+              "w": 140,
+              "h": 42
+            }
+          ]
+        },
+        {
+          "name": "ClearBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ihv6ud7",
+              "text": "Clear all",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 175,
+              "y": 60,
+              "w": 140,
+              "h": 42
+            }
+          ]
+        },
+        {
+          "name": "NotesList",
+          "kind": "list",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i6v2738",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "source": "Notes",
+              "x": 20,
+              "y": 116,
+              "w": 320,
+              "h": 220
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "eg7dbry",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "AddBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "askInput",
+              "tag": "\"add\"",
+              "message": "\"New note:\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "enslrb1",
+          "else": false,
+          "conds": [
+            {
+              "type": "onConfirmed",
+              "tag": "\"add\""
+            }
+          ],
+          "actions": [
+            {
+              "type": "listAdd",
+              "value": "Dialog.value",
+              "list": "Notes"
+            },
+            {
+              "type": "showToast",
+              "message": "\"Note added\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e9cwekq",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "ClearBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "askConfirm",
+              "tag": "\"clear\"",
+              "message": "\"Delete every note?\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e3hcv10",
+          "else": false,
+          "conds": [
+            {
+              "type": "onConfirmed",
+              "tag": "\"clear\""
+            }
+          ],
+          "actions": [
+            {
+              "type": "listClear",
+              "list": "Notes"
+            },
+            {
+              "type": "showToast",
+              "message": "\"All notes cleared\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion
+
+// region: start
+{
+  "version": 2,
+  "name": "Quick Notes",
+  "device": "web",
+  "features": {
+    "level": 3
+  },
+  "variables": [
+    {
+      "name": "Notes",
+      "value": [
+        "Bring charger",
+        "Pack headphones"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "sd6mdho",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "itvwrdx",
+              "text": "Quick notes",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 300,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "AddBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iwbbaxm",
+              "text": "Add note",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 60,
+              "w": 140,
+              "h": 42
+            }
+          ]
+        },
+        {
+          "name": "ClearBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "itchdo0",
+              "text": "Clear all",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 175,
+              "y": 60,
+              "w": 140,
+              "h": 42
+            }
+          ]
+        },
+        {
+          "name": "NotesList",
+          "kind": "list",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i52by4s",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "source": "Notes",
+              "x": 20,
+              "y": 116,
+              "w": 320,
+              "h": 220
+            }
+          ]
+        }
+      ],
+      "events": []
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion
+
+// region: sol-step-2
+{
+  "version": 2,
+  "name": "Quick Notes",
+  "device": "web",
+  "features": {
+    "level": 3
+  },
+  "variables": [
+    {
+      "name": "Notes",
+      "value": [
+        "Bring charger",
+        "Pack headphones"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "sb6n5au",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ia3thft",
+              "text": "Quick notes",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 300,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "AddBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i84k09x",
+              "text": "Add note",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 60,
+              "w": 140,
+              "h": 42
+            }
+          ]
+        },
+        {
+          "name": "ClearBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i5tmb9x",
+              "text": "Clear all",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 175,
+              "y": 60,
+              "w": 140,
+              "h": 42
+            }
+          ]
+        },
+        {
+          "name": "NotesList",
+          "kind": "list",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ib7bgm6",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "source": "Notes",
+              "x": 20,
+              "y": 116,
+              "w": 320,
+              "h": 220
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "e68p73w",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "AddBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "askInput",
+              "tag": "\"add\"",
+              "message": "\"New note:\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "eamr8bf",
+          "else": false,
+          "conds": [
+            {
+              "type": "onConfirmed",
+              "tag": "\"add\""
+            }
+          ],
+          "actions": [
+            {
+              "type": "listAdd",
+              "value": "Dialog.value",
+              "list": "Notes"
+            },
+            {
+              "type": "showToast",
+              "message": "\"Note added\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion
+
+// region: sol-step-3
+{
+  "version": 2,
+  "name": "Quick Notes",
+  "device": "web",
+  "features": {
+    "level": 3
+  },
+  "variables": [
+    {
+      "name": "Notes",
+      "value": [
+        "Bring charger",
+        "Pack headphones"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "sqwvqlz",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i19dkbp",
+              "text": "Quick notes",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 300,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "AddBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ijjh2c3",
+              "text": "Add note",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 60,
+              "w": 140,
+              "h": 42
+            }
+          ]
+        },
+        {
+          "name": "ClearBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ihv6ud7",
+              "text": "Clear all",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 175,
+              "y": 60,
+              "w": 140,
+              "h": 42
+            }
+          ]
+        },
+        {
+          "name": "NotesList",
+          "kind": "list",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i6v2738",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "source": "Notes",
+              "x": 20,
+              "y": 116,
+              "w": 320,
+              "h": 220
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "eg7dbry",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "AddBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "askInput",
+              "tag": "\"add\"",
+              "message": "\"New note:\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "enslrb1",
+          "else": false,
+          "conds": [
+            {
+              "type": "onConfirmed",
+              "tag": "\"add\""
+            }
+          ],
+          "actions": [
+            {
+              "type": "listAdd",
+              "value": "Dialog.value",
+              "list": "Notes"
+            },
+            {
+              "type": "showToast",
+              "message": "\"Note added\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e9cwekq",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "ClearBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "askConfirm",
+              "tag": "\"clear\"",
+              "message": "\"Delete every note?\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e3hcv10",
+          "else": false,
+          "conds": [
+            {
+              "type": "onConfirmed",
+              "tag": "\"clear\""
+            }
+          ],
+          "actions": [
+            {
+              "type": "listClear",
+              "list": "Notes"
+            },
+            {
+              "type": "showToast",
+              "message": "\"All notes cleared\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion

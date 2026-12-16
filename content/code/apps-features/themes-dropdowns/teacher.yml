@@ -1,0 +1,30 @@
+summary: "Pick-and-choose feature module: applying a Project Theme and using a Dropdown with its choice-changes trigger and Set choice action. Uses guide: open with no videos."
+time: 15
+timing: "Try 2 min · Goal 1 4 min · Goal 2 4 min · Check & Make 5 min"
+goals:
+  - I can style an app consistently with a Project Theme.
+  - I can use a Dropdown to collect clean choices and respond when the choice changes.
+struggle: "Students sometimes look for Theme on the screen background instead of App settings, or expect Set choice to trigger 'choice changes' automatically."
+before: |
+  Self-contained feature module (Level 2, no videos). Works straight after the first two lessons of App Builder apps.
+
+  Core Digital Technologies skill (T23): designing valid, error-preventing user input controls.
+solutions:
+  step-5: "app.json#sol-make"
+running:
+  - "Compare this Dark theme switch with the manual dark-mode events in the chores checklist — Project Themes style every control at once."
+stuck:
+  - see: "StatusText shows the literal words ClubPicker.value."
+    ask: "What brackets tell App Builder to plug in a value inside quotes?"
+    fix: "Wrap it in curly brackets: \"Selected: {ClubPicker.value}\"."
+  - see: "Reset changes the dropdown but StatusText stays on the old club."
+    ask: "Does changing a dropdown from an event fire 'choice changes'?"
+    fix: "No — set StatusText in the ResetBtn event too."
+stretch: "Bind ClubPicker to a List variable of clubs at Level 3 so a new club added to the list appears in the Dropdown automatically."
+support: "Point students to 💡 Hint for exact action names and the Blocks guide link."
+leads: "Pairs well with Cards and live filters (using a Dropdown to filter a Table)."
+exit:
+  q: "Why does setting a Dropdown's choice from an event not update StatusText automatically?"
+  a: "Set choice changes the control's value without firing the user 'choice changes' trigger, so the Reset event updates StatusText itself."
+explain: |
+  **Themes** apply a colour palette across every screen and control. A **Dropdown** limits input to valid options, reads as `Name.value`, and fires **choice changes** when the user picks a new option.

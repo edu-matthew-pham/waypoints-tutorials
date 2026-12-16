@@ -1,0 +1,31 @@
+summary: "Pick-and-choose feature module: arranging buttons with a Row Container and keeping multiple views on one screen with state-preserving Tabs. Uses guide: open with no videos."
+time: 20
+timing: "Try 3 min · Goal 1 6 min · Goal 2 6 min · Check & Make 5 min"
+goals:
+  - I can group objects inside a Row or Column Container so layout adjusts automatically.
+  - I can organise views inside a Tabs object without losing user input when switching tabs.
+struggle: "Students expect dragging a button over a Container to nest it. Point out that Properties › Inside (or + Add object inside) is deliberate so dragged objects never get lost inside clipped boxes."
+before: |
+  This is a self-contained feature module (no videos). Students pick it when their own app has cluttered toolbars or too many separate screens.
+
+  Core Digital Technologies skill (T23): designing modular user interfaces by separating layout structure from event behaviour.
+solutions:
+  step-5: "app.json#sol-make"
+running:
+  - "Point out the sidebar tree once objects are nested inside ActionBar and StudyTabs."
+  - "Have students test typing in NoteInput, switching to Progress, and switching back to prove Tabs preserve state."
+stuck:
+  - see: "Button sits on top of ActionBar but doesn't line up."
+    ask: "In Properties, what does Inside say for that button?"
+    fix: "Set Inside to ActionBar (dragging stays in the current parent)."
+  - see: "NoteInput shows on both tabs."
+    ask: "Is NoteInput inside StudyTabs, and which Tab is picked?"
+    fix: "Set Inside to StudyTabs and Tab to Notes."
+stretch: "Add a Column Container inside the Progress tab holding TotalText and a progress bar Box."
+support: "Remind students that 💡 Hint has the exact property names and a direct link to the Blocks guide."
+leads: "Pick any other feature module your app needs, such as Themes and dropdowns or Dialogs and toast."
+exit:
+  q: "When is a Tabs object better than adding a second screen?"
+  a: "When you want users to switch views without resetting what they have typed or chosen on the first view."
+explain: |
+  A **Container** arranges its children in a Row or Column automatically. A **Tabs** object holds separate panels on one screen and keeps each panel's state when the user switches tabs.

@@ -1,0 +1,29 @@
+summary: "Pick-and-choose feature module: runtime Create copy / Destroy (visual OOP) and binding a clickable Grid object to a 2D list with clickedRow / clickedCol. Uses guide: open with no videos."
+time: 20
+timing: "Try 3 min · Goal 1 6 min · Goal 2 6 min · Check & Make 5 min"
+goals:
+  - I can spawn new copies of an object while an app runs and destroy only the picked copy.
+  - I can display a 2D list as a clickable Grid and update a cell using clickedRow and clickedCol.
+struggle: "Students may confuse row/col order (row is vertical, col is horizontal, both counting from 0) or wonder why 1 - Board[r][c] toggles 0 and 1."
+before: |
+  Self-contained feature module (Level 4, no videos). Connects picking (from Creature stats) and 0-based indexing (from Data apps) to games, seating plans, and beat sequencers.
+
+  Core Digital Technologies skill (T23): representing 2D state with nested lists and managing dynamic object instances.
+running:
+  - "Watch the Board 2D list in the sidebar while clicking cells on PadGrid so students see the 0s and 1s flip live."
+  - "Contrast 'Star is clicked → Destroy Star' (one copy) with 'ClearBtn is clicked → Destroy Star' (all copies)."
+stuck:
+  - see: "Clicking a Grid cell throws an error or changes the wrong cell."
+    ask: "Which index comes first: clickedRow or clickedCol?"
+    fix: "Row first, then column: Board[PadGrid.clickedRow][PadGrid.clickedCol]."
+  - see: "Spawned stars appear off the screen."
+    ask: "What x and y range fits inside your screen?"
+    fix: "Keep x inside 40–300 and y inside 100–170 (above PadGrid)."
+stretch: "Add a Clear board button that sets Board back to all zeros, or count how many cells are turned on."
+support: "Point students to 💡 Hint and the Blocks guide for Create copy and Set cell syntax."
+leads: "Leads straight into Synth, drums and MIDI (a beat sequencer is a Grid + Synth) or 2D board games."
+exit:
+  q: "What is the difference between running Destroy Star inside 'Star is clicked' vs inside 'ResetBtn is clicked'?"
+  a: "'Star is clicked' picks only the clicked star, so only that one is destroyed; 'ResetBtn is clicked' picks no specific star, so every star on screen is destroyed."
+explain: |
+  **Create copy** spawns a new instance at `(x, y)` while the app runs; **Destroy** removes the picked copy (or all copies if none was narrowed). A **Grid** displays a 2D list and reports `clickedRow` and `clickedCol` (from 0) when tapped.
