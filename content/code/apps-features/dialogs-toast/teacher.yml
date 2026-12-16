@@ -1,14 +1,14 @@
-summary: "Pick-and-choose feature module: using Prompt (Ask input), Confirm (Ask confirm), Dialog confirmed triggers with tags, and Toast notifications. Uses guide: open with no videos."
+summary: "A short, self-contained build (no videos) on using Prompt (Ask input), Confirm (Ask confirm), matching dialog tags, and brief Toast messages."
 time: 15
 timing: "Try 2 min · Goal 1 5 min · Goal 2 4 min · Check & Make 4 min"
 goals:
-  - I can open Prompt and Confirm dialogs and handle their result in a matching Dialog confirmed event.
-  - I can use Toast messages to give brief, non-blocking feedback.
+  - I can open Prompt and Confirm dialogs and run actions when the user clicks OK.
+  - I can flash brief Toast messages without interrupting what the user is doing.
 struggle: "Students sometimes put Clear list right after Ask confirm in the same button-click event. Ask what happens before the user even clicks Cancel."
 before: |
-  Self-contained feature module (Level 3, no videos). Useful for any app with Reset, Delete, or quick-add actions.
+  Useful for any app with Reset, Delete, or quick-add actions (Level 3, no videos).
 
-  Core Digital Technologies skill (T23): handling asynchronous user confirmation and defensive UI design.
+  Core Digital Technologies skill (T23): waiting for user confirmation before carrying out actions that erase data.
 running:
   - "Have students test clicking Cancel on Clear all to prove the destructive action only lives inside the confirmed event."
 stuck:

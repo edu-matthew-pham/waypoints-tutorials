@@ -7,7 +7,7 @@ language: maths
 shape: build
 hook: "Typing into a text box invites typos. A Dropdown gives clean choices, and a Theme gives the whole app a consistent look in seconds."
 ---
-**Pick-and-choose feature module (no videos).** Work in **Blocks** or **Text** view — each goal ticks when your app has it. Assumes [App Builder apps](../../apps/).
+**No videos this time.** Build in **Blocks** or **Text** view — each goal ticks as soon as your app has it. Assumes [App Builder apps](../../apps/).
 
 ## Try the finished feature
 
@@ -98,4 +98,4 @@ hint:
 
 Make **Reset** set `ClubPicker` back to `"Chess"` and update `StatusText` to match.
 
-*Tip for your own data apps:* At Level 3–4, a Dropdown's **Shows** property can also read options straight from a **List** or a **Table** column so you never have to maintain the list in two places.
+*Tip for your own data apps:* At Level 3–4, a Dropdown's **Shows** setting can read its choices straight from a **List** or a **Table** column, so you don't have to keep the same list updated in two places.

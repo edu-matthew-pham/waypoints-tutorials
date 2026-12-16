@@ -1,4 +1,4 @@
-summary: "Pick-and-choose feature module: binding a Cards (Repeater) view to a Table with a colourField, using sum() for a quick total, and applying non-destructive Filter view actions. Uses guide: open with no videos."
+summary: "A short, self-contained build (no videos) showing how to display a Table as visual Cards with colour tags, total a column with sum(), and filter what is shown without deleting rows."
 time: 20
 timing: "Try 3 min · Goal 1 5 min · Goal 2 7 min · Check & Make 5 min"
 goals:
@@ -7,9 +7,9 @@ goals:
   - I can total a numeric table column with sum().
 struggle: "Students who learnt manual For-each filtering in Data apps sometimes wonder why Filter view exists — explain that Data apps taught the algorithm underneath, and Filter view is the fast built-in tool for real projects."
 before: |
-  Self-contained feature module (Level 4, no videos). Assumes students know what a Table is (from Data apps › One table instead).
+  Assumes students know what a Table is (from Data apps › One table instead).
 
-  Core Digital Technologies skill (T23): separating stored data models from filtered UI views.
+  Core Digital Technologies skill (T23): keeping stored data separate from what is shown on screen.
 solutions:
   step-5: "app.json#sol-make"
 running:

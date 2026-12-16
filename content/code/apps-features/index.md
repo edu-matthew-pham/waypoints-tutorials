@@ -1,6 +1,6 @@
 ---
 title: App features
-summary: "A library of features to add to any App Builder app. Pick what your app needs, in any order; nothing here is required unless your teacher says so. Every module is a short, open build (10–20 minutes) with goals, checks and hints — no videos — so you can build in Blocks or Editable Event Text, then carry the pattern into your own project."
+summary: "A library of features you can add to any App Builder app. Pick whichever one your project needs, in any order — nothing here is required unless your teacher says so. Each one is a short open build (10–20 minutes) with goals, checks and hints, and no videos, so you can work in Blocks or Text view and then use the same idea in your own app."
 tagline: "Pick the features your app needs: layouts, cards, filters, dialogs, extensions and custom code."
 years: "8-10"
 order: 3
@@ -16,7 +16,7 @@ units:
     summary: "Confirm actions with Dialogs and Toasts, and cut repeated events with Object Groups and OR blocks."
   - id: interactive
     title: Interactive and games
-    summary: "Spawn and destroy copies while the app runs, and bind clickable Grids to 2D lists."
+    summary: "Create and remove copies while the app runs, and turn a 2D list into a clickable Grid."
   - id: extensions
     title: Extensions
     summary: "Optional Level 4 packs turned on per project: Charts, Synth and MIDI, Pattern Trainer AI, and Export."

@@ -7,7 +7,7 @@ language: maths
 shape: build
 hook: "Dragging buttons pixel by pixel breaks as soon as you add one more. Containers line them up for you, and Tabs keep several views on one screen without losing state."
 ---
-**Pick-and-choose feature module (no videos).** Work in **Blocks** or **Text** view — each goal ticks when your app has it. Assumes [App Builder apps](../../apps/).
+**No videos this time.** Build in **Blocks** or **Text** view — each goal ticks as soon as your app has it. Assumes [App Builder apps](../../apps/).
 
 ## Try the finished feature
 
@@ -35,8 +35,8 @@ check:
   rules: { contains: ["object ActionBar (container)", "layout row", "object Add5Btn (button) text \"+5 min\" in ActionBar", "object Add15Btn (button) text \"+15 min\" in ActionBar", "object ResetBtn (button) text \"Reset\" in ActionBar"] }
 hint:
   - "Add a Container object from the Layout category, name it ActionBar, and set its Layout to Row."
-  - "App Builder uses explicit nesting: select each button on the Design tab and set Properties › Inside to ActionBar (dragging alone stays on the screen)."
-  - "In Design: add Container → rename to ActionBar → Layout: Row. Then select Add5Btn, Add15Btn and ResetBtn one by one and set Inside to ActionBar (and tick Fill if you want them to share the width evenly)."
+  - "Dragging a button over a Container won't put it inside. Select each button on the Design tab and choose ActionBar under Properties › Inside."
+  - "In Design: add a Container, rename it ActionBar, and set Layout to Row. Then select Add5Btn, Add15Btn, and ResetBtn one by one and set Inside to ActionBar (tick Fill if you want them to share the width evenly)."
 ```
 
 The three buttons (`Add5Btn`, `Add15Btn`, `ResetBtn`) are currently placed by hand.
@@ -64,7 +64,7 @@ hint:
 
 Right now `NoteInput` and `TotalText` both sit on the open screen.
 
-1. Add a **Tabs** object (from **Layout**), rename it `StudyTabs`, and set its **Tabs** property to `Notes, Progress`. Make it tall enough (e.g. height `220`) to hold its panels.
+1. Add a **Tabs** object (from **Layout**), rename it `StudyTabs`, and type `Notes, Progress` into **Tabs**. Make it tall enough (around height `220`) to hold what goes inside it.
 2. Put `NoteInput` **Inside** `StudyTabs` on tab **Notes**.
 3. Put `TotalText` **Inside** `StudyTabs` on tab **Progress**.
 

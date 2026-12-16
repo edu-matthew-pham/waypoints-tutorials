@@ -1,4 +1,4 @@
-summary: "Pick-and-choose feature module: applying a Project Theme and using a Dropdown with its choice-changes trigger and Set choice action. Uses guide: open with no videos."
+summary: "A short, self-contained build (no videos) on giving an app a consistent look with a Project Theme and collecting clean choices with a Dropdown."
 time: 15
 timing: "Try 2 min · Goal 1 4 min · Goal 2 4 min · Check & Make 5 min"
 goals:
@@ -6,9 +6,9 @@ goals:
   - I can use a Dropdown to collect clean choices and respond when the choice changes.
 struggle: "Students sometimes look for Theme on the screen background instead of App settings, or expect Set choice to trigger 'choice changes' automatically."
 before: |
-  Self-contained feature module (Level 2, no videos). Works straight after the first two lessons of App Builder apps.
+  Works straight after the first two lessons of App Builder apps (Level 2, no videos).
 
-  Core Digital Technologies skill (T23): designing valid, error-preventing user input controls.
+  Core Digital Technologies skill (T23): designing user inputs that prevent errors before they happen.
 solutions:
   step-5: "app.json#sol-make"
 running:

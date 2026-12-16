@@ -1,4 +1,4 @@
-summary: "Pick-and-choose feature module: arranging buttons with a Row Container and keeping multiple views on one screen with state-preserving Tabs. Uses guide: open with no videos."
+summary: "A short, self-contained build (no videos) for students who need automatic layout or tabs in their own app: lining up buttons in a Row Container, and keeping two views on one screen with Tabs so switching doesn't wipe what the user typed."
 time: 20
 timing: "Try 3 min · Goal 1 6 min · Goal 2 6 min · Check & Make 5 min"
 goals:
@@ -6,9 +6,9 @@ goals:
   - I can organise views inside a Tabs object without losing user input when switching tabs.
 struggle: "Students expect dragging a button over a Container to nest it. Point out that Properties › Inside (or + Add object inside) is deliberate so dragged objects never get lost inside clipped boxes."
 before: |
-  This is a self-contained feature module (no videos). Students pick it when their own app has cluttered toolbars or too many separate screens.
+  Students can dip into this whenever their own app has cluttered toolbars or too many separate screens.
 
-  Core Digital Technologies skill (T23): designing modular user interfaces by separating layout structure from event behaviour.
+  Core Digital Technologies skill (T23): designing clear, reusable screen layouts separated from event logic.
 solutions:
   step-5: "app.json#sol-make"
 running:

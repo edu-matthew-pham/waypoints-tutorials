@@ -2,12 +2,12 @@
 order: 6
 unit: interactive
 title: "Spawning copies and grids"
-summary: "Create and destroy object copies while an app runs, and bind a clickable Grid to a 2D list for boards, seating plans and beat pads."
+summary: "Create and remove object copies while an app runs, and turn a 2D list into a clickable Grid for boards, seating plans, and beat pads."
 language: maths
 shape: build
 hook: "You don't have to place every target or board square by hand. Spawn copies on the fly for arcade games, or bind a Grid to a 2D list to build a board in one object."
 ---
-**Pick-and-choose feature module (no videos).** Work in **Blocks** or **Text** view — each goal ticks when your app has it. Assumes lists from [App Builder apps](../../apps/).
+**No videos this time.** Build in **Blocks** or **Text** view — each goal ticks as soon as your app has it. Assumes lists from [App Builder apps](../../apps/).
 
 ## Try the finished feature
 

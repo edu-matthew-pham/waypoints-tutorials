@@ -7,7 +7,7 @@ language: maths
 shape: build
 hook: "Copy-pasting the same event onto three buttons means fixing every bug three times. Object Groups let one event handle the whole set, and OR blocks combine alternative checks cleanly."
 ---
-**Pick-and-choose feature module (no videos).** Work in **Blocks** or **Text** view — each goal ticks when your app has it. Assumes [App Builder apps](../../apps/).
+**No videos this time.** Build in **Blocks** or **Text** view — each goal ticks as soon as your app has it. Assumes [App Builder apps](../../apps/).
 
 ## Try the finished feature
 

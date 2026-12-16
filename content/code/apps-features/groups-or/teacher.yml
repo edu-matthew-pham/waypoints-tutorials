@@ -1,4 +1,4 @@
-summary: "Pick-and-choose feature module: replacing duplicated button events with an Object Group (Family) and combining alternative conditions with a whole-event OR block. Uses guide: open with no videos."
+summary: "A short, self-contained build (no videos) on replacing repeated button events with an Object Group and combining alternative checks in one OR block."
 time: 15
 timing: "Try 2 min · Goal 1 5 min · Goal 2 4 min · Check & Make 4 min"
 goals:
@@ -6,9 +6,9 @@ goals:
   - I can switch an event to an OR block when any one of its conditions should trigger the actions.
 struggle: "Students sometimes try to put a trigger (like 'is clicked') inside an OR block — note that OR blocks are for checks (conditions), not triggers or loops."
 before: |
-  Self-contained feature module (Level 4, no videos). Natural follow-on once students have seen Functions and All screens in App Builder apps › Tidy up.
+  A natural follow-on once students have seen Functions and All screens in App Builder apps › Tidy up (Level 4, no videos).
 
-  Core Digital Technologies skill (T23): reducing duplication through abstraction (object families) and boolean logic (AND vs OR).
+  Core Digital Technologies skill (T23): cutting repetition with object groups and combining conditions with AND vs OR.
 running:
   - "Highlight the Make step: adding a fourth button to VoteBtns requires zero new events."
 stuck:

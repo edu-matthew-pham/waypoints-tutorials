@@ -2,12 +2,12 @@
 order: 4
 unit: logic
 title: "Dialogs and toast"
-summary: "Ask for a quick input with a Prompt dialog, guard destructive buttons with a Confirm dialog, and flash brief status messages with Toast."
+summary: "Ask for quick input with a Prompt box, double-check before deleting with a Confirm box, and flash brief messages with a Toast."
 language: maths
 shape: build
 hook: "One accidental click on Clear all shouldn't wipe a student's work. Confirm dialogs ask first, Prompt dialogs grab quick input without extra text boxes, and Toasts confirm what happened."
 ---
-**Pick-and-choose feature module (no videos).** Work in **Blocks** or **Text** view — each goal ticks when your app has it. Assumes [App Builder apps](../../apps/).
+**No videos this time.** Build in **Blocks** or **Text** view — each goal ticks as soon as your app has it. Assumes [App Builder apps](../../apps/).
 
 ## Try the finished feature
 

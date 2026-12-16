@@ -7,7 +7,7 @@ language: maths
 shape: build
 hook: "Tables are great for storing data, but users prefer browsing Cards — and filtering the view lets them search without losing a single row."
 ---
-**Pick-and-choose feature module (no videos).** Work in **Blocks** or **Text** view — each goal ticks when your app has it. Assumes tables from [Data apps](../../data-apps/).
+**No videos this time.** Build in **Blocks** or **Text** view — each goal ticks as soon as your app has it. Assumes tables from [Data apps](../../data-apps/).
 
 ## Try the finished feature
 
@@ -99,7 +99,7 @@ check:
 hint:
   - "Add a Button on the Design tab (for example `CheapBtn`, text \"Under $3\")."
   - "When it is clicked, use `Filter SnackCards where \"cost\" ≤ 2`."
-  - "Because filters are stored per field and operator, clicking Under $3 while Fruit is selected shows only Fruit snacks costing $2 or less."
+  - "Because each filter is kept separately, clicking Under $3 while Fruit is picked shows only Fruit snacks costing $2 or less."
 ```
 
 Add a button (such as **Under $3**) that filters `SnackCards` to snacks with `"cost"` `≤` `2`. Try picking **Fruit** and then clicking your button to see both filters combine!

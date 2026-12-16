@@ -1,4 +1,4 @@
-summary: "Pick-and-choose feature module: runtime Create copy / Destroy (visual OOP) and binding a clickable Grid object to a 2D list with clickedRow / clickedCol. Uses guide: open with no videos."
+summary: "A short, self-contained build (no videos) on creating and removing copies while an app runs, and turning a 2D list into a clickable Grid."
 time: 20
 timing: "Try 3 min · Goal 1 6 min · Goal 2 6 min · Check & Make 5 min"
 goals:
@@ -6,9 +6,9 @@ goals:
   - I can display a 2D list as a clickable Grid and update a cell using clickedRow and clickedCol.
 struggle: "Students may confuse row/col order (row is vertical, col is horizontal, both counting from 0) or wonder why 1 - Board[r][c] toggles 0 and 1."
 before: |
-  Self-contained feature module (Level 4, no videos). Connects picking (from Creature stats) and 0-based indexing (from Data apps) to games, seating plans, and beat sequencers.
+  Connects picking (from Creature stats) and counting from 0 (from Data apps) to games, seating plans, and beat pads (Level 4, no videos).
 
-  Core Digital Technologies skill (T23): representing 2D state with nested lists and managing dynamic object instances.
+  Core Digital Technologies skill (T23): storing a 2D board in a list of lists and managing object copies while an app runs.
 running:
   - "Watch the Board 2D list in the sidebar while clicking cells on PadGrid so students see the 0s and 1s flip live."
   - "Contrast 'Star is clicked → Destroy Star' (one copy) with 'ClearBtn is clicked → Destroy Star' (all copies)."
