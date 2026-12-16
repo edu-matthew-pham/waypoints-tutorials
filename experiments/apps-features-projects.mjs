@@ -465,6 +465,452 @@ const cgSol3 = parse(`# App Tile Studio
 `, 'copies-grids#sol-step-3');
 
 // Sanity-run each done project headlessly in Runtime
+// ============================================================================
+// WAVE 2 — Extensions + Text & Custom Code
+// ============================================================================
+
+// 7. charts (Level 4, extension: charts)
+const chStart = parse(`# App Rainfall Tracker
+- level: 4
+- table Rainfall: day (text), mm (number)
+  | day | mm |
+  | Mon | 4 |
+  | Tue | 12 |
+  | Wed | 7 |
+  | Thu | 15 |
+
+# Screen Home
+- Title: text "Rainfall tracker"; x: 20; y: 14; width: 320; height: 34
+- DayInput: text input "Fri"; x: 20; y: 58; width: 120; height: 40
+- MmInput: text input "9"; x: 150; y: 58; width: 100; height: 40
+- AddBtn: button "Add day"; x: 260; y: 58; width: 120; height: 40
+`, 'charts#start');
+
+const chSol2 = parse(`# App Rainfall Tracker
+- level: 4
+- extension charts
+- table Rainfall: day (text), mm (number)
+  | day | mm |
+  | Mon | 4 |
+  | Tue | 12 |
+  | Wed | 7 |
+  | Thu | 15 |
+
+# Screen Home
+- Title: text "Rainfall tracker"; x: 20; y: 14; width: 320; height: 34
+- DayInput: text input "Fri"; x: 20; y: 58; width: 120; height: 40
+- MmInput: text input "9"; x: 150; y: 58; width: 100; height: 40
+- AddBtn: button "Add day"; x: 260; y: 58; width: 120; height: 40
+- RainChart: chart; shows: Rainfall; type: bar; xField: "day"; yField: "mm"; x: 20; y: 114; width: 420; height: 260
+`, 'charts#sol-step-2');
+
+const chSol3 = parse(`# App Rainfall Tracker
+- level: 4
+- extension charts
+- table Rainfall: day (text), mm (number)
+  | day | mm |
+  | Mon | 4 |
+  | Tue | 12 |
+  | Wed | 7 |
+  | Thu | 15 |
+
+# Screen Home
+- Title: text "Rainfall tracker"; x: 20; y: 14; width: 320; height: 34
+- DayInput: text input "Fri"; x: 20; y: 58; width: 120; height: 40
+- MmInput: text input "9"; x: 150; y: 58; width: 100; height: 40
+- AddBtn: button "Add day"; x: 260; y: 58; width: 120; height: 40
+- RainChart: chart; shows: Rainfall; type: bar; xField: "day"; yField: "mm"; x: 20; y: 114; width: 420; height: 260
+
+## AddBtn clicked
+- Add row to Rainfall: day = DayInput.text, mm = num(MmInput.text)
+`, 'charts#sol-step-3');
+
+const chMake = parse(`# App Rainfall Tracker
+- level: 4
+- extension charts
+- table Rainfall: day (text), mm (number)
+  | day | mm |
+  | Mon | 4 |
+  | Tue | 12 |
+  | Wed | 7 |
+  | Thu | 15 |
+
+# Screen Home
+- Title: text "Rainfall tracker"; x: 20; y: 14; width: 320; height: 34
+- DayInput: text input "Fri"; x: 20; y: 58; width: 120; height: 40
+- MmInput: text input "9"; x: 150; y: 58; width: 100; height: 40
+- AddBtn: button "Add day"; x: 260; y: 58; width: 120; height: 40
+- RainChart: chart; shows: Rainfall; type: line; xField: "day"; yField: "mm"; x: 20; y: 114; width: 420; height: 260
+
+## AddBtn clicked
+- Add row to Rainfall: day = DayInput.text, mm = num(MmInput.text)
+`, 'charts#sol-make');
+
+// 8. synth-midi (Level 4, extensions: synth, midi)
+const smStart = parse(`# App Mini Beat Box
+- level: 4
+
+# Screen Home
+- Title: text "Mini beat box"; x: 20; y: 14; width: 320; height: 34
+- WavePicker: dropdown; options: "triangle, sine, square, sawtooth"; x: 20; y: 58; width: 200; height: 40
+- NoteCBtn: button "Play C (60)"; x: 20; y: 114; width: 140; height: 44
+- NoteGBtn: button "Play G (67)"; x: 175; y: 114; width: 140; height: 44
+- KickBtn: button "Kick"; x: 20; y: 174; width: 140; height: 44
+- SnareBtn: button "Snare"; x: 175; y: 174; width: 140; height: 44
+- MidiText: text "MIDI note: none yet"; x: 20; y: 236; width: 320; height: 34
+`, 'synth-midi#start');
+
+const smSol2 = parse(`# App Mini Beat Box
+- level: 4
+- extension synth
+
+# Screen Home
+- Title: text "Mini beat box"; x: 20; y: 14; width: 320; height: 34
+- WavePicker: dropdown; options: "triangle, sine, square, sawtooth"; x: 20; y: 58; width: 200; height: 40
+- NoteCBtn: button "Play C (60)"; x: 20; y: 114; width: 140; height: 44
+- NoteGBtn: button "Play G (67)"; x: 175; y: 114; width: 140; height: 44
+- KickBtn: button "Kick"; x: 20; y: 174; width: 140; height: 44
+- SnareBtn: button "Snare"; x: 175; y: 174; width: 140; height: 44
+- MidiText: text "MIDI note: none yet"; x: 20; y: 236; width: 320; height: 34
+
+## NoteCBtn clicked
+- Play note 60 for 0.4
+
+## NoteGBtn clicked
+- Play note 67 for 0.4
+
+## KickBtn clicked
+- Play drum "kick"
+
+## SnareBtn clicked
+- Play drum "snare"
+
+## WavePicker changed
+- Synth.wave = WavePicker.value
+`, 'synth-midi#sol-step-2');
+
+const smSol3 = parse(`# App Mini Beat Box
+- level: 4
+- extension synth
+- extension midi
+
+# Screen Home
+- Title: text "Mini beat box"; x: 20; y: 14; width: 320; height: 34
+- WavePicker: dropdown; options: "triangle, sine, square, sawtooth"; x: 20; y: 58; width: 200; height: 40
+- NoteCBtn: button "Play C (60)"; x: 20; y: 114; width: 140; height: 44
+- NoteGBtn: button "Play G (67)"; x: 175; y: 114; width: 140; height: 44
+- KickBtn: button "Kick"; x: 20; y: 174; width: 140; height: 44
+- SnareBtn: button "Snare"; x: 175; y: 174; width: 140; height: 44
+- MidiText: text "MIDI note: none yet"; x: 20; y: 236; width: 320; height: 34
+
+## NoteCBtn clicked
+- Play note 60 for 0.4
+
+## NoteGBtn clicked
+- Play note 67 for 0.4
+
+## KickBtn clicked
+- Play drum "kick"
+
+## SnareBtn clicked
+- Play drum "snare"
+
+## WavePicker changed
+- Synth.wave = WavePicker.value
+
+## MIDI note pressed
+- Play note MIDI.note for 0.4
+- MidiText.text = "MIDI note: {MIDI.note}"
+`, 'synth-midi#sol-step-3');
+
+// 9. ai-model (Level 4, extension: model)
+const aiStart = parse(`# App Sketch Guesser
+- level: 4
+
+# Screen Home
+- Title: text "Sketch guesser"; x: 20; y: 14; width: 320; height: 34
+- Pad: drawing; x: 20; y: 56; width: 280; height: 240
+- GuessBtn: button "Guess"; x: 20; y: 310; width: 130; height: 42
+- ClearBtn: button "Clear"; x: 165; y: 310; width: 130; height: 42
+- ResultText: text "Draw something, then click Guess."; x: 20; y: 366; width: 340; height: 40
+`, 'ai-model#start');
+
+const aiSol2 = parse(`# App Sketch Guesser
+- level: 4
+- extension model
+
+# Screen Home
+- Title: text "Sketch guesser"; x: 20; y: 14; width: 320; height: 34
+- Pad: drawing; x: 20; y: 56; width: 280; height: 240
+- GuessBtn: button "Guess"; x: 20; y: 310; width: 130; height: 42
+- ClearBtn: button "Clear"; x: 165; y: 310; width: 130; height: 42
+- ResultText: text "Draw something, then click Guess."; x: 20; y: 366; width: 340; height: 40
+
+## GuessBtn clicked
+- Classify Pad.picture
+
+## ClearBtn clicked
+- Clear Pad
+- ResultText.text = "Draw something, then click Guess."
+`, 'ai-model#sol-step-2');
+
+const aiSol3 = parse(`# App Sketch Guesser
+- level: 4
+- extension model
+
+# Screen Home
+- Title: text "Sketch guesser"; x: 20; y: 14; width: 320; height: 34
+- Pad: drawing; x: 20; y: 56; width: 280; height: 240
+- GuessBtn: button "Guess"; x: 20; y: 310; width: 130; height: 42
+- ClearBtn: button "Clear"; x: 165; y: 310; width: 130; height: 42
+- ResultText: text "Draw something, then click Guess."; x: 20; y: 366; width: 340; height: 40
+
+## GuessBtn clicked
+- Classify Pad.picture
+
+## ClearBtn clicked
+- Clear Pad
+- ResultText.text = "Draw something, then click Guess."
+
+## Model predicts
+- ResultText.text = "{Model.label} ({round(Model.confidence)}%)"
+`, 'ai-model#sol-step-3');
+
+// 10. export-backup (Level 4, extension: export)
+const exStart = parse(`# App Lab Log
+- level: 4
+- remembered table Readings: sample (text), temp (number)
+  | sample | temp |
+  | Beaker A | 22 |
+  | Beaker B | 35 |
+
+# Screen Home
+- Title: text "Lab log"; x: 20; y: 14; width: 320; height: 34
+- CsvBtn: button "CSV"; x: 20; y: 56; width: 95; height: 40
+- ExcelBtn: button "Excel"; x: 125; y: 56; width: 95; height: 40
+- PrintBtn: button "Print"; x: 230; y: 56; width: 95; height: 40
+- BackupBtn: button "Backup"; x: 20; y: 106; width: 145; height: 40
+- RestoreBtn: button "Restore"; x: 180; y: 106; width: 145; height: 40
+- LogTable: table; shows: Readings; x: 20; y: 160; width: 380; height: 200
+`, 'export-backup#start');
+
+const exSol2 = parse(`# App Lab Log
+- level: 4
+- extension export
+- remembered table Readings: sample (text), temp (number)
+  | sample | temp |
+  | Beaker A | 22 |
+  | Beaker B | 35 |
+
+# Screen Home
+- Title: text "Lab log"; x: 20; y: 14; width: 320; height: 34
+- CsvBtn: button "CSV"; x: 20; y: 56; width: 95; height: 40
+- ExcelBtn: button "Excel"; x: 125; y: 56; width: 95; height: 40
+- PrintBtn: button "Print"; x: 230; y: 56; width: 95; height: 40
+- BackupBtn: button "Backup"; x: 20; y: 106; width: 145; height: 40
+- RestoreBtn: button "Restore"; x: 180; y: 106; width: 145; height: 40
+- LogTable: table; shows: Readings; x: 20; y: 160; width: 380; height: 200
+
+## CsvBtn clicked
+- Export CSV Readings
+
+## ExcelBtn clicked
+- Export Excel "Readings"
+
+## PrintBtn clicked
+- Print Readings
+`, 'export-backup#sol-step-2');
+
+const exSol3 = parse(`# App Lab Log
+- level: 4
+- extension export
+- remembered table Readings: sample (text), temp (number)
+  | sample | temp |
+  | Beaker A | 22 |
+  | Beaker B | 35 |
+
+# Screen Home
+- Title: text "Lab log"; x: 20; y: 14; width: 320; height: 34
+- CsvBtn: button "CSV"; x: 20; y: 56; width: 95; height: 40
+- ExcelBtn: button "Excel"; x: 125; y: 56; width: 95; height: 40
+- PrintBtn: button "Print"; x: 230; y: 56; width: 95; height: 40
+- BackupBtn: button "Backup"; x: 20; y: 106; width: 145; height: 40
+- RestoreBtn: button "Restore"; x: 180; y: 106; width: 145; height: 40
+- LogTable: table; shows: Readings; x: 20; y: 160; width: 380; height: 200
+
+## CsvBtn clicked
+- Export CSV Readings
+
+## ExcelBtn clicked
+- Export Excel "Readings"
+
+## PrintBtn clicked
+- Print Readings
+
+## BackupBtn clicked
+- Export backup
+
+## RestoreBtn clicked
+- Import backup
+
+## Backup restored
+- Toast "Backup restored"
+`, 'export-backup#sol-step-3');
+
+// 11. event-text (Level 4, Editable Event Text)
+const etStart = parse(`# App Score Counter
+- level: 4
+- variable Score = 0
+
+# Screen Home
+- Title: text "Score counter"; x: 20; y: 14; width: 320; height: 34
+- PlusBtn: button "+1"; x: 20; y: 60; width: 100; height: 44
+- BonusBtn: button "+5"; x: 135; y: 60; width: 100; height: 44
+- ResetBtn: button "Reset"; x: 250; y: 60; width: 100; height: 44
+- ScoreText: text "Score: 0"; x: 20; y: 124; width: 320; height: 40
+- BadgeText: text "Keep playing"; x: 20; y: 174; width: 320; height: 36
+
+## PlusBtn clicked
+- Score += 1
+- ScoreText.text = "Score: Score"
+`, 'event-text#start');
+
+const etSol2 = parse(`# App Score Counter
+- level: 4
+- variable Score = 0
+
+# Screen Home
+- Title: text "Score counter"; x: 20; y: 14; width: 320; height: 34
+- PlusBtn: button "+1"; x: 20; y: 60; width: 100; height: 44
+- BonusBtn: button "+5"; x: 135; y: 60; width: 100; height: 44
+- ResetBtn: button "Reset"; x: 250; y: 60; width: 100; height: 44
+- ScoreText: text "Score: 0"; x: 20; y: 124; width: 320; height: 40
+- BadgeText: text "Keep playing"; x: 20; y: 174; width: 320; height: 36
+
+## PlusBtn clicked
+- Score += 1
+- ScoreText.text = "Score: {Score}"
+
+## BonusBtn clicked
+- Score += 5
+- ScoreText.text = "Score: {Score}"
+`, 'event-text#sol-step-2');
+
+const etSol3 = parse(`# App Score Counter
+- level: 4
+- variable Score = 0
+
+# Screen Home
+- Title: text "Score counter"; x: 20; y: 14; width: 320; height: 34
+- PlusBtn: button "+1"; x: 20; y: 60; width: 100; height: 44
+- BonusBtn: button "+5"; x: 135; y: 60; width: 100; height: 44
+- ResetBtn: button "Reset"; x: 250; y: 60; width: 100; height: 44
+- ScoreText: text "Score: 0"; x: 20; y: 124; width: 320; height: 40
+- BadgeText: text "Keep playing"; x: 20; y: 174; width: 320; height: 36
+
+## PlusBtn clicked
+- Score += 1
+- ScoreText.text = "Score: {Score}"
+
+## BonusBtn clicked
+- Score += 5
+- ScoreText.text = "Score: {Score}"
+
+## ResetBtn clicked
+- Score = 0
+- ScoreText.text = "Score: 0"
+- BadgeText.text = "Keep playing"
+
+## Score >= 10
+- BadgeText.text = "Double digits!"
+`, 'event-text#sol-step-3');
+
+// 12. custom-embed (Level 4, visual SVG gauge + headless word counter Embed)
+const utf8DataUrl = (html) => 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
+const GAUGE_HTML = `<!doctype html><html><body style="margin:0;display:grid;place-items:center;height:100vh;font-family:system-ui;background:#f8fafc">
+<div style="text-align:center"><svg width="180" height="105" viewBox="0 0 180 105">
+<path d="M20 90 A70 70 0 0 1 160 90" fill="none" stroke="#dbe3ef" stroke-width="14" stroke-linecap="round"/>
+<path id="arc" d="M20 90 A70 70 0 0 1 160 90" fill="none" stroke="#2f6fdd" stroke-width="14" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="110"/>
+</svg><div id="val" style="font-size:24px;font-weight:700;margin-top:-12px">50%</div></div>
+<script>
+window.addEventListener('message', (e) => {
+  if (e.data?.name === 'value') {
+    const v = Math.max(0, Math.min(100, Number(e.data.value) || 0));
+    document.getElementById('arc').setAttribute('stroke-dashoffset', String(220 - 220 * (v / 100)));
+    document.getElementById('val').textContent = Math.round(v) + '%';
+  }
+});
+</script></body></html>`;
+
+const COUNTER_HTML = `<!doctype html><html><body><script>
+window.addEventListener('message', (e) => {
+  if (e.data?.name === 'text') {
+    const words = String(e.data.value || '').trim().split(/\\s+/).filter(Boolean).length;
+    window.parent.postMessage({ name: 'words', value: words }, '*');
+  }
+});
+</script></body></html>`;
+
+const withEmbedPages = (proj) => {
+  proj.pages = [
+    { name: 'gauge', data: utf8DataUrl(GAUGE_HTML) },
+    { name: 'counter', data: utf8DataUrl(COUNTER_HTML) },
+  ];
+  return proj;
+};
+
+const ceStart = withEmbedPages(parse(`# App Gauge and Word Counter
+- level: 4
+
+# Screen Home
+- Title: text "Custom embeds"; x: 20; y: 12; width: 320; height: 32
+- Gauge: embed; x: 20; y: 50; width: 220; height: 140; page: "gauge"; listens: "value"
+- LevelSlider: slider; x: 20; y: 202; width: 220; height: 32; min: 0; max: 100; value: 50
+- NoteInput: text input "Type a few words"; x: 20; y: 256; width: 220; height: 40
+- CountBtn: button "Count words"; x: 252; y: 256; width: 130; height: 40
+- WordText: text "Words: 0"; x: 20; y: 310; width: 320; height: 34
+- WordHelper: embed; x: 260; y: 50; width: 120; height: 60; page: "counter"; sends: "words"; listens: "text"; show box: no
+`, 'custom-embed#start'));
+
+const ceSol2 = withEmbedPages(parse(`# App Gauge and Word Counter
+- level: 4
+
+# Screen Home
+- Title: text "Custom embeds"; x: 20; y: 12; width: 320; height: 32
+- Gauge: embed; x: 20; y: 50; width: 220; height: 140; page: "gauge"; listens: "value"
+- LevelSlider: slider; x: 20; y: 202; width: 220; height: 32; min: 0; max: 100; value: 50
+- NoteInput: text input "Type a few words"; x: 20; y: 256; width: 220; height: 40
+- CountBtn: button "Count words"; x: 252; y: 256; width: 130; height: 40
+- WordText: text "Words: 0"; x: 20; y: 310; width: 320; height: 34
+- WordHelper: embed; x: 260; y: 50; width: 120; height: 60; page: "counter"; sends: "words"; listens: "text"; show box: no
+
+## LevelSlider slid
+- Send value = LevelSlider.value to Gauge
+`, 'custom-embed#sol-step-2'));
+
+const ceSol3 = withEmbedPages(parse(`# App Gauge and Word Counter
+- level: 4
+
+# Screen Home
+- Title: text "Custom embeds"; x: 20; y: 12; width: 320; height: 32
+- Gauge: embed; x: 20; y: 50; width: 220; height: 140; page: "gauge"; listens: "value"
+- LevelSlider: slider; x: 20; y: 202; width: 220; height: 32; min: 0; max: 100; value: 50
+- NoteInput: text input "Type a few words"; x: 20; y: 256; width: 220; height: 40
+- CountBtn: button "Count words"; x: 252; y: 256; width: 130; height: 40
+- WordText: text "Words: 0"; x: 20; y: 310; width: 320; height: 34
+- WordHelper: embed; x: 260; y: 50; width: 120; height: 60; page: "counter"; sends: "words"; listens: "text"; show box: no
+
+## LevelSlider slid
+- Send value = LevelSlider.value to Gauge
+
+## CountBtn clicked
+- Send text = NoteInput.text to WordHelper
+
+## WordHelper sends words
+- WordText.text = "Words: {WordHelper.words}"
+`, 'custom-embed#sol-step-3'));
+
+// Sanity-run each done project headlessly in Runtime
 for (const [name, proj] of [
   ['containers-tabs', ctSol3],
   ['themes-dropdowns', tdSol3],
@@ -472,6 +918,12 @@ for (const [name, proj] of [
   ['dialogs-toast', dtSol3],
   ['groups-or', goSol3],
   ['copies-grids', cgSol3],
+  ['charts', chSol3],
+  ['synth-midi', smSol3],
+  ['ai-model', aiSol3],
+  ['export-backup', exSol3],
+  ['event-text', etSol3],
+  ['custom-embed', ceSol3],
 ]) {
   const rt = new Runtime(proj);
   rt.start();
@@ -485,3 +937,9 @@ writeAppJson('cards-filters', { done: cfSol3, start: cfStart, 'sol-step-2': cfSo
 writeAppJson('dialogs-toast', { done: dtSol3, start: dtStart, 'sol-step-2': dtSol2, 'sol-step-3': dtSol3 });
 writeAppJson('groups-or', { done: goSol3, start: goStart, 'sol-step-2': goSol2, 'sol-step-3': goSol3 });
 writeAppJson('copies-grids', { done: cgSol3, start: cgStart, 'sol-step-2': cgSol2, 'sol-step-3': cgSol3 });
+writeAppJson('charts', { done: chSol3, start: chStart, 'sol-step-2': chSol2, 'sol-step-3': chSol3, 'sol-make': chMake });
+writeAppJson('synth-midi', { done: smSol3, start: smStart, 'sol-step-2': smSol2, 'sol-step-3': smSol3 });
+writeAppJson('ai-model', { done: aiSol3, start: aiStart, 'sol-step-2': aiSol2, 'sol-step-3': aiSol3 });
+writeAppJson('export-backup', { done: exSol3, start: exStart, 'sol-step-2': exSol2, 'sol-step-3': exSol3 });
+writeAppJson('event-text', { done: etSol3, start: etStart, 'sol-step-2': etSol2, 'sol-step-3': etSol3 });
+writeAppJson('custom-embed', { done: ceSol3, start: ceStart, 'sol-step-2': ceSol2, 'sol-step-3': ceSol3 });
