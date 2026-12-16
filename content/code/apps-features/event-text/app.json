@@ -1,0 +1,820 @@
+// region: done
+{
+  "version": 2,
+  "name": "Score Counter",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Score",
+      "value": 0
+    }
+  ],
+  "screens": [
+    {
+      "id": "smeois1",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ivwflie",
+              "text": "Score counter",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "PlusBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ifkz3lw",
+              "text": "+1",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 60,
+              "w": 100,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "BonusBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ir25qm6",
+              "text": "+5",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 135,
+              "y": 60,
+              "w": 100,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "ResetBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ilubi0z",
+              "text": "Reset",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 250,
+              "y": 60,
+              "w": 100,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "ScoreText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i9tr4bc",
+              "text": "Score: 0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 124,
+              "w": 320,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "BadgeText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ixtl4tf",
+              "text": "Keep playing",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 174,
+              "w": 320,
+              "h": 36
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "edtju1w",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "PlusBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "addTo",
+              "value": "1",
+              "var": "Score"
+            },
+            {
+              "type": "setText",
+              "target": "ScoreText",
+              "value": "\"Score: {Score}\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "ekps9c3",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "BonusBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "addTo",
+              "value": "5",
+              "var": "Score"
+            },
+            {
+              "type": "setText",
+              "target": "ScoreText",
+              "value": "\"Score: {Score}\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "enqerdv",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "ResetBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setVar",
+              "var": "Score",
+              "value": "0"
+            },
+            {
+              "type": "setText",
+              "target": "ScoreText",
+              "value": "\"Score: 0\""
+            },
+            {
+              "type": "setText",
+              "target": "BadgeText",
+              "value": "\"Keep playing\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "eio1qwg",
+          "else": false,
+          "conds": [
+            {
+              "type": "compareVar",
+              "var": "Score",
+              "op": "≥",
+              "value": "10"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setText",
+              "target": "BadgeText",
+              "value": "\"Double digits!\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion
+
+// region: start
+{
+  "version": 2,
+  "name": "Score Counter",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Score",
+      "value": 0
+    }
+  ],
+  "screens": [
+    {
+      "id": "szb3h8r",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ifr2pm1",
+              "text": "Score counter",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "PlusBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ig4yum2",
+              "text": "+1",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 60,
+              "w": 100,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "BonusBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iuss1i4",
+              "text": "+5",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 135,
+              "y": 60,
+              "w": 100,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "ResetBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i7x5t54",
+              "text": "Reset",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 250,
+              "y": 60,
+              "w": 100,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "ScoreText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ibwqgfr",
+              "text": "Score: 0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 124,
+              "w": 320,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "BadgeText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "idrqzv0",
+              "text": "Keep playing",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 174,
+              "w": 320,
+              "h": 36
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "e0xqn5q",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "PlusBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "addTo",
+              "value": "1",
+              "var": "Score"
+            },
+            {
+              "type": "setText",
+              "target": "ScoreText",
+              "value": "\"Score: Score\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion
+
+// region: sol-step-2
+{
+  "version": 2,
+  "name": "Score Counter",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Score",
+      "value": 0
+    }
+  ],
+  "screens": [
+    {
+      "id": "s4g1g89",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iffpysz",
+              "text": "Score counter",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "PlusBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ihu6xpy",
+              "text": "+1",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 60,
+              "w": 100,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "BonusBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i8ok3pm",
+              "text": "+5",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 135,
+              "y": 60,
+              "w": 100,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "ResetBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "if3njpe",
+              "text": "Reset",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 250,
+              "y": 60,
+              "w": 100,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "ScoreText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ikx88yu",
+              "text": "Score: 0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 124,
+              "w": 320,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "BadgeText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iqu6c4y",
+              "text": "Keep playing",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 174,
+              "w": 320,
+              "h": 36
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "eu1nwwd",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "PlusBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "addTo",
+              "value": "1",
+              "var": "Score"
+            },
+            {
+              "type": "setText",
+              "target": "ScoreText",
+              "value": "\"Score: {Score}\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "ef7o3qz",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "BonusBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "addTo",
+              "value": "5",
+              "var": "Score"
+            },
+            {
+              "type": "setText",
+              "target": "ScoreText",
+              "value": "\"Score: {Score}\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion
+
+// region: sol-step-3
+{
+  "version": 2,
+  "name": "Score Counter",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Score",
+      "value": 0
+    }
+  ],
+  "screens": [
+    {
+      "id": "smeois1",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ivwflie",
+              "text": "Score counter",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "PlusBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ifkz3lw",
+              "text": "+1",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 60,
+              "w": 100,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "BonusBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ir25qm6",
+              "text": "+5",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 135,
+              "y": 60,
+              "w": 100,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "ResetBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ilubi0z",
+              "text": "Reset",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 250,
+              "y": 60,
+              "w": 100,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "ScoreText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i9tr4bc",
+              "text": "Score: 0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 124,
+              "w": 320,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "BadgeText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ixtl4tf",
+              "text": "Keep playing",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 174,
+              "w": 320,
+              "h": 36
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "edtju1w",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "PlusBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "addTo",
+              "value": "1",
+              "var": "Score"
+            },
+            {
+              "type": "setText",
+              "target": "ScoreText",
+              "value": "\"Score: {Score}\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "ekps9c3",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "BonusBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "addTo",
+              "value": "5",
+              "var": "Score"
+            },
+            {
+              "type": "setText",
+              "target": "ScoreText",
+              "value": "\"Score: {Score}\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "enqerdv",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "ResetBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setVar",
+              "var": "Score",
+              "value": "0"
+            },
+            {
+              "type": "setText",
+              "target": "ScoreText",
+              "value": "\"Score: 0\""
+            },
+            {
+              "type": "setText",
+              "target": "BadgeText",
+              "value": "\"Keep playing\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "eio1qwg",
+          "else": false,
+          "conds": [
+            {
+              "type": "compareVar",
+              "var": "Score",
+              "op": "≥",
+              "value": "10"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setText",
+              "target": "BadgeText",
+              "value": "\"Double digits!\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion

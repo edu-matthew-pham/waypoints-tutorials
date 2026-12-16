@@ -1,0 +1,17 @@
+summary: "Connect a chart to a table and watch it update when you add a reading."
+time: 20
+goals:
+  - "I can show table data as a chart."
+  - "I can add a reading and check that the chart updates."
+before: "Students need table rows and fields. The readings are made up. The core skill is tracing data from input to storage to output."
+struggle: "Students sometimes try to update the chart in the button event. Ask them to point to the one place that stores the readings."
+support: "Open the Rainfall table and match Thursday’s row to its bar before adding a new row."
+stretch: "Compare a bar and line chart after adding a new row. Discuss when joining the points helps."
+running:
+  - "Start by comparing two bars against their two rows."
+  - "The automatic check can see the chart type and source. Check the X and Y fields by running the app."
+exit:
+  q: "What needs to change for another bar to appear?"
+  a: "The app needs to add another row to Rainfall."
+solutions:
+  step-5: "app.json#sol-make"

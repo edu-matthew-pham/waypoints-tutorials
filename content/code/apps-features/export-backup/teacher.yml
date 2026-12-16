@@ -1,0 +1,15 @@
+summary: "Share table readings and make a backup the app can restore."
+time: 20
+goals:
+  - "I can export table data for another tool."
+  - "I can restore a backup and test the status message."
+before: "Students need table rows and button events. Use the made-up data and a backup created in this practice app."
+struggle: "A click on Restore only opens the file picker. Ask students to cancel the picker and check whether it should change the status label."
+support: "Start with CSV and open it as plain text to match the header and two rows to the table."
+stretch: "Compare the spreadsheet output with the backup and explain who would need each."
+running:
+  - "Print preview is enough."
+  - "The Readings table has Remember between visits turned on."
+exit:
+  q: "Why does the confirmation belong in Backup is restored?"
+  a: "That event fires after a restore succeeds, so cancelling the picker gives no success message."

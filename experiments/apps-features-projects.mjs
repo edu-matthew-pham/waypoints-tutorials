@@ -1,4 +1,5 @@
-// Generates app.json for every Wave 1 module in content/code/apps-features/ from clean Event Text,
+// Generates the Wave 2 app.json files in content/code/apps-features/ from Event Text.
+// Pass --wave-1 to regenerate the existing Wave 1 fixtures as well.
 // parsed through App Builder's own readEventText() and verified headlessly with Runtime + sheetText().
 //   node experiments/apps-features-projects.mjs
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -501,7 +502,7 @@ const chSol2 = parse(`# App Rainfall Tracker
 - DayInput: text input "Fri"; x: 20; y: 58; width: 120; height: 40
 - MmInput: text input "9"; x: 150; y: 58; width: 100; height: 40
 - AddBtn: button "Add day"; x: 260; y: 58; width: 120; height: 40
-- RainChart: chart; shows: Rainfall; type: bar; xField: "day"; yField: "mm"; x: 20; y: 114; width: 420; height: 260
+- RainChart: chart; shows: Rainfall; chartType: bar; xField: "day"; yField: "mm"; x: 20; y: 114; width: 420; height: 260
 `, 'charts#sol-step-2');
 
 const chSol3 = parse(`# App Rainfall Tracker
@@ -519,10 +520,10 @@ const chSol3 = parse(`# App Rainfall Tracker
 - DayInput: text input "Fri"; x: 20; y: 58; width: 120; height: 40
 - MmInput: text input "9"; x: 150; y: 58; width: 100; height: 40
 - AddBtn: button "Add day"; x: 260; y: 58; width: 120; height: 40
-- RainChart: chart; shows: Rainfall; type: bar; xField: "day"; yField: "mm"; x: 20; y: 114; width: 420; height: 260
+- RainChart: chart; shows: Rainfall; chartType: bar; xField: "day"; yField: "mm"; x: 20; y: 114; width: 420; height: 260
 
 ## AddBtn clicked
-- Add row to Rainfall: day = DayInput.text, mm = num(MmInput.text)
+- Add row to Rainfall: day = DayInput.text, mm = float(MmInput.text)
 `, 'charts#sol-step-3');
 
 const chMake = parse(`# App Rainfall Tracker
@@ -540,10 +541,10 @@ const chMake = parse(`# App Rainfall Tracker
 - DayInput: text input "Fri"; x: 20; y: 58; width: 120; height: 40
 - MmInput: text input "9"; x: 150; y: 58; width: 100; height: 40
 - AddBtn: button "Add day"; x: 260; y: 58; width: 120; height: 40
-- RainChart: chart; shows: Rainfall; type: line; xField: "day"; yField: "mm"; x: 20; y: 114; width: 420; height: 260
+- RainChart: chart; shows: Rainfall; chartType: line; xField: "day"; yField: "mm"; x: 20; y: 114; width: 420; height: 260
 
 ## AddBtn clicked
-- Add row to Rainfall: day = DayInput.text, mm = num(MmInput.text)
+- Add row to Rainfall: day = DayInput.text, mm = float(MmInput.text)
 `, 'charts#sol-make');
 
 // 8. synth-midi (Level 4, extensions: synth, midi)
@@ -679,7 +680,7 @@ const aiSol3 = parse(`# App Sketch Guesser
 // 10. export-backup (Level 4, extension: export)
 const exStart = parse(`# App Lab Log
 - level: 4
-- remembered table Readings: sample (text), temp (number)
+- table Readings: sample (text), temp (number) (remembered)
   | sample | temp |
   | Beaker A | 22 |
   | Beaker B | 35 |
@@ -691,13 +692,14 @@ const exStart = parse(`# App Lab Log
 - PrintBtn: button "Print"; x: 230; y: 56; width: 95; height: 40
 - BackupBtn: button "Backup"; x: 20; y: 106; width: 145; height: 40
 - RestoreBtn: button "Restore"; x: 180; y: 106; width: 145; height: 40
-- LogTable: table; shows: Readings; x: 20; y: 160; width: 380; height: 200
+- LogTable: table; shows: Readings; x: 20; y: 160; width: 380; height: 160
+- StatusText: text "Ready to export"; x: 20; y: 324; width: 380; height: 40
 `, 'export-backup#start');
 
 const exSol2 = parse(`# App Lab Log
 - level: 4
 - extension export
-- remembered table Readings: sample (text), temp (number)
+- table Readings: sample (text), temp (number) (remembered)
   | sample | temp |
   | Beaker A | 22 |
   | Beaker B | 35 |
@@ -709,7 +711,8 @@ const exSol2 = parse(`# App Lab Log
 - PrintBtn: button "Print"; x: 230; y: 56; width: 95; height: 40
 - BackupBtn: button "Backup"; x: 20; y: 106; width: 145; height: 40
 - RestoreBtn: button "Restore"; x: 180; y: 106; width: 145; height: 40
-- LogTable: table; shows: Readings; x: 20; y: 160; width: 380; height: 200
+- LogTable: table; shows: Readings; x: 20; y: 160; width: 380; height: 160
+- StatusText: text "Ready to export"; x: 20; y: 324; width: 380; height: 40
 
 ## CsvBtn clicked
 - Export CSV Readings
@@ -724,7 +727,7 @@ const exSol2 = parse(`# App Lab Log
 const exSol3 = parse(`# App Lab Log
 - level: 4
 - extension export
-- remembered table Readings: sample (text), temp (number)
+- table Readings: sample (text), temp (number) (remembered)
   | sample | temp |
   | Beaker A | 22 |
   | Beaker B | 35 |
@@ -736,7 +739,8 @@ const exSol3 = parse(`# App Lab Log
 - PrintBtn: button "Print"; x: 230; y: 56; width: 95; height: 40
 - BackupBtn: button "Backup"; x: 20; y: 106; width: 145; height: 40
 - RestoreBtn: button "Restore"; x: 180; y: 106; width: 145; height: 40
-- LogTable: table; shows: Readings; x: 20; y: 160; width: 380; height: 200
+- LogTable: table; shows: Readings; x: 20; y: 160; width: 380; height: 160
+- StatusText: text "Ready to export"; x: 20; y: 324; width: 380; height: 40
 
 ## CsvBtn clicked
 - Export CSV Readings
@@ -754,7 +758,7 @@ const exSol3 = parse(`# App Lab Log
 - Import backup
 
 ## Backup restored
-- Toast "Backup restored"
+- StatusText.text = "Lab readings restored"
 `, 'export-backup#sol-step-3');
 
 // 11. event-text (Level 4, Editable Event Text)
@@ -844,7 +848,7 @@ window.addEventListener('message', (e) => {
 
 const COUNTER_HTML = `<!doctype html><html><body><script>
 window.addEventListener('message', (e) => {
-  if (e.data?.name === 'text') {
+  if (e.data?.name === 'phrase') {
     const words = String(e.data.value || '').trim().split(/\\s+/).filter(Boolean).length;
     window.parent.postMessage({ name: 'words', value: words }, '*');
   }
@@ -866,10 +870,10 @@ const ceStart = withEmbedPages(parse(`# App Gauge and Word Counter
 - Title: text "Custom embeds"; x: 20; y: 12; width: 320; height: 32
 - Gauge: embed; x: 20; y: 50; width: 220; height: 140; page: "gauge"; listens: "value"
 - LevelSlider: slider; x: 20; y: 202; width: 220; height: 32; min: 0; max: 100; value: 50
-- NoteInput: text input "Type a few words"; x: 20; y: 256; width: 220; height: 40
+- NoteInput: text input "rain on Friday"; x: 20; y: 256; width: 220; height: 40
 - CountBtn: button "Count words"; x: 252; y: 256; width: 130; height: 40
 - WordText: text "Words: 0"; x: 20; y: 310; width: 320; height: 34
-- WordHelper: embed; x: 260; y: 50; width: 120; height: 60; page: "counter"; sends: "words"; listens: "text"; show box: no
+- WordHelper: embed; x: 260; y: 50; width: 120; height: 60; page: "counter"; sends: "words"; listens: "phrase"; show box: no
 `, 'custom-embed#start'));
 
 const ceSol2 = withEmbedPages(parse(`# App Gauge and Word Counter
@@ -879,12 +883,12 @@ const ceSol2 = withEmbedPages(parse(`# App Gauge and Word Counter
 - Title: text "Custom embeds"; x: 20; y: 12; width: 320; height: 32
 - Gauge: embed; x: 20; y: 50; width: 220; height: 140; page: "gauge"; listens: "value"
 - LevelSlider: slider; x: 20; y: 202; width: 220; height: 32; min: 0; max: 100; value: 50
-- NoteInput: text input "Type a few words"; x: 20; y: 256; width: 220; height: 40
+- NoteInput: text input "rain on Friday"; x: 20; y: 256; width: 220; height: 40
 - CountBtn: button "Count words"; x: 252; y: 256; width: 130; height: 40
 - WordText: text "Words: 0"; x: 20; y: 310; width: 320; height: 34
-- WordHelper: embed; x: 260; y: 50; width: 120; height: 60; page: "counter"; sends: "words"; listens: "text"; show box: no
+- WordHelper: embed; x: 260; y: 50; width: 120; height: 60; page: "counter"; sends: "words"; listens: "phrase"; show box: no
 
-## LevelSlider slid
+## LevelSlider moved
 - Send value = LevelSlider.value to Gauge
 `, 'custom-embed#sol-step-2'));
 
@@ -895,16 +899,16 @@ const ceSol3 = withEmbedPages(parse(`# App Gauge and Word Counter
 - Title: text "Custom embeds"; x: 20; y: 12; width: 320; height: 32
 - Gauge: embed; x: 20; y: 50; width: 220; height: 140; page: "gauge"; listens: "value"
 - LevelSlider: slider; x: 20; y: 202; width: 220; height: 32; min: 0; max: 100; value: 50
-- NoteInput: text input "Type a few words"; x: 20; y: 256; width: 220; height: 40
+- NoteInput: text input "rain on Friday"; x: 20; y: 256; width: 220; height: 40
 - CountBtn: button "Count words"; x: 252; y: 256; width: 130; height: 40
 - WordText: text "Words: 0"; x: 20; y: 310; width: 320; height: 34
-- WordHelper: embed; x: 260; y: 50; width: 120; height: 60; page: "counter"; sends: "words"; listens: "text"; show box: no
+- WordHelper: embed; x: 260; y: 50; width: 120; height: 60; page: "counter"; sends: "words"; listens: "phrase"; show box: no
 
-## LevelSlider slid
+## LevelSlider moved
 - Send value = LevelSlider.value to Gauge
 
 ## CountBtn clicked
-- Send text = NoteInput.text to WordHelper
+- Send phrase = NoteInput.text to WordHelper
 
 ## WordHelper sends words
 - WordText.text = "Words: {WordHelper.words}"
@@ -931,12 +935,14 @@ for (const [name, proj] of [
   console.log(`\n--- ${name} sheetText ---\n${sheetText(proj)}`);
 }
 
-writeAppJson('containers-tabs', { done: ctSol3, start: ctStart, 'sol-step-2': ctSol2, 'sol-step-3': ctSol3, 'sol-make': ctMake });
-writeAppJson('themes-dropdowns', { done: tdSol3, start: tdStart, 'sol-step-2': tdSol2, 'sol-step-3': tdSol3, 'sol-make': tdMake });
-writeAppJson('cards-filters', { done: cfSol3, start: cfStart, 'sol-step-2': cfSol2, 'sol-step-3': cfSol3, 'sol-make': cfMake });
-writeAppJson('dialogs-toast', { done: dtSol3, start: dtStart, 'sol-step-2': dtSol2, 'sol-step-3': dtSol3 });
-writeAppJson('groups-or', { done: goSol3, start: goStart, 'sol-step-2': goSol2, 'sol-step-3': goSol3 });
-writeAppJson('copies-grids', { done: cgSol3, start: cgStart, 'sol-step-2': cgSol2, 'sol-step-3': cgSol3 });
+if (process.argv.includes('--wave-1')) {
+  writeAppJson('containers-tabs', { done: ctSol3, start: ctStart, 'sol-step-2': ctSol2, 'sol-step-3': ctSol3, 'sol-make': ctMake });
+  writeAppJson('themes-dropdowns', { done: tdSol3, start: tdStart, 'sol-step-2': tdSol2, 'sol-step-3': tdSol3, 'sol-make': tdMake });
+  writeAppJson('cards-filters', { done: cfSol3, start: cfStart, 'sol-step-2': cfSol2, 'sol-step-3': cfSol3, 'sol-make': cfMake });
+  writeAppJson('dialogs-toast', { done: dtSol3, start: dtStart, 'sol-step-2': dtSol2, 'sol-step-3': dtSol3 });
+  writeAppJson('groups-or', { done: goSol3, start: goStart, 'sol-step-2': goSol2, 'sol-step-3': goSol3 });
+  writeAppJson('copies-grids', { done: cgSol3, start: cgStart, 'sol-step-2': cgSol2, 'sol-step-3': cgSol3 });
+}
 writeAppJson('charts', { done: chSol3, start: chStart, 'sol-step-2': chSol2, 'sol-step-3': chSol3, 'sol-make': chMake });
 writeAppJson('synth-midi', { done: smSol3, start: smStart, 'sol-step-2': smSol2, 'sol-step-3': smSol3 });
 writeAppJson('ai-model', { done: aiSol3, start: aiStart, 'sol-step-2': aiSol2, 'sol-step-3': aiSol3 });

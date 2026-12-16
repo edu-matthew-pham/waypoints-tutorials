@@ -1,0 +1,638 @@
+// region: done
+{
+  "version": 2,
+  "name": "Sketch Guesser",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [],
+  "screens": [
+    {
+      "id": "s1q2xao",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i4j9uzv",
+              "text": "Sketch guesser",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "Pad",
+          "kind": "drawing",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "igx9xgm",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "color": "#222222",
+              "pen": 4,
+              "background": "",
+              "x": 20,
+              "y": 56,
+              "w": 280,
+              "h": 240
+            }
+          ]
+        },
+        {
+          "name": "GuessBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "izhx1hw",
+              "text": "Guess",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 310,
+              "w": 130,
+              "h": 42
+            }
+          ]
+        },
+        {
+          "name": "ClearBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ibq7h4c",
+              "text": "Clear",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 165,
+              "y": 310,
+              "w": 130,
+              "h": 42
+            }
+          ]
+        },
+        {
+          "name": "ResultText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ivvklwe",
+              "text": "Draw something, then click Guess.",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 366,
+              "w": 340,
+              "h": 40
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "ew7ucub",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "GuessBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "classifyPicture",
+              "picture": "Pad.picture"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "exkbo0u",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "ClearBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "clearDrawing",
+              "target": "Pad"
+            },
+            {
+              "type": "setText",
+              "target": "ResultText",
+              "value": "\"Draw something, then click Guess.\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e7q46z8",
+          "else": false,
+          "conds": [
+            {
+              "type": "onModelReady"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setText",
+              "target": "ResultText",
+              "value": "\"{Model.label} ({round(Model.confidence)}%)\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "extensions": [
+    "model"
+  ]
+}
+// endregion
+
+// region: start
+{
+  "version": 2,
+  "name": "Sketch Guesser",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [],
+  "screens": [
+    {
+      "id": "sez05e2",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "igrsy11",
+              "text": "Sketch guesser",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "Pad",
+          "kind": "drawing",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "itgiicc",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "color": "#222222",
+              "pen": 4,
+              "background": "",
+              "x": 20,
+              "y": 56,
+              "w": 280,
+              "h": 240
+            }
+          ]
+        },
+        {
+          "name": "GuessBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i6cyidt",
+              "text": "Guess",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 310,
+              "w": 130,
+              "h": 42
+            }
+          ]
+        },
+        {
+          "name": "ClearBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ioil35x",
+              "text": "Clear",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 165,
+              "y": 310,
+              "w": 130,
+              "h": 42
+            }
+          ]
+        },
+        {
+          "name": "ResultText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ii98j3q",
+              "text": "Draw something, then click Guess.",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 366,
+              "w": 340,
+              "h": 40
+            }
+          ]
+        }
+      ],
+      "events": []
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion
+
+// region: sol-step-2
+{
+  "version": 2,
+  "name": "Sketch Guesser",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [],
+  "screens": [
+    {
+      "id": "sekkuuk",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ijn064u",
+              "text": "Sketch guesser",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "Pad",
+          "kind": "drawing",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iulfwnf",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "color": "#222222",
+              "pen": 4,
+              "background": "",
+              "x": 20,
+              "y": 56,
+              "w": 280,
+              "h": 240
+            }
+          ]
+        },
+        {
+          "name": "GuessBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i6xbd3x",
+              "text": "Guess",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 310,
+              "w": 130,
+              "h": 42
+            }
+          ]
+        },
+        {
+          "name": "ClearBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i3daq3q",
+              "text": "Clear",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 165,
+              "y": 310,
+              "w": 130,
+              "h": 42
+            }
+          ]
+        },
+        {
+          "name": "ResultText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iddp5t3",
+              "text": "Draw something, then click Guess.",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 366,
+              "w": 340,
+              "h": 40
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "eaunk19",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "GuessBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "classifyPicture",
+              "picture": "Pad.picture"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "ei00wy8",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "ClearBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "clearDrawing",
+              "target": "Pad"
+            },
+            {
+              "type": "setText",
+              "target": "ResultText",
+              "value": "\"Draw something, then click Guess.\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "extensions": [
+    "model"
+  ]
+}
+// endregion
+
+// region: sol-step-3
+{
+  "version": 2,
+  "name": "Sketch Guesser",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [],
+  "screens": [
+    {
+      "id": "s1q2xao",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i4j9uzv",
+              "text": "Sketch guesser",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "Pad",
+          "kind": "drawing",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "igx9xgm",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "color": "#222222",
+              "pen": 4,
+              "background": "",
+              "x": 20,
+              "y": 56,
+              "w": 280,
+              "h": 240
+            }
+          ]
+        },
+        {
+          "name": "GuessBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "izhx1hw",
+              "text": "Guess",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 310,
+              "w": 130,
+              "h": 42
+            }
+          ]
+        },
+        {
+          "name": "ClearBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ibq7h4c",
+              "text": "Clear",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 165,
+              "y": 310,
+              "w": 130,
+              "h": 42
+            }
+          ]
+        },
+        {
+          "name": "ResultText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ivvklwe",
+              "text": "Draw something, then click Guess.",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 366,
+              "w": 340,
+              "h": 40
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "ew7ucub",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "GuessBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "classifyPicture",
+              "picture": "Pad.picture"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "exkbo0u",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "ClearBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "clearDrawing",
+              "target": "Pad"
+            },
+            {
+              "type": "setText",
+              "target": "ResultText",
+              "value": "\"Draw something, then click Guess.\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e7q46z8",
+          "else": false,
+          "conds": [
+            {
+              "type": "onModelReady"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setText",
+              "target": "ResultText",
+              "value": "\"{Model.label} ({round(Model.confidence)}%)\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "extensions": [
+    "model"
+  ]
+}
+// endregion

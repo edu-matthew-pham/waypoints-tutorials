@@ -1,0 +1,15 @@
+summary: "Edit a score counter as Event Text, then check the same events in Blocks and Run."
+time: 20
+goals:
+  - "I can change an event in Text and check it in Blocks."
+  - "I can test a comparison at its boundary."
+before: "Students need variables, click events and setting text. Level 4 enables editable Event Text."
+struggle: "Students sometimes expect the text they typed to run while a line is invalid. Ask them to find the editor status before changing the program again."
+support: "Start by changing just the message on the +1 button and checking it in Run."
+stretch: "Add another milestone and check what happens when both conditions are true."
+running:
+  - "Ask students to reach the threshold by two paths, for example 5 + 5 and 5 + 1 + 1 + 1 + 1 + 1."
+  - "The code check reads the event sheet. Ask students to show their Text edit and its matching Blocks event."
+exit:
+  q: "How do you tell whether the threshold is inclusive?"
+  a: "Run the app at exactly 10 and see whether the badge appears."

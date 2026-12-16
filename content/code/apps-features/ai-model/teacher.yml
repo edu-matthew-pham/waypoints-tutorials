@@ -1,0 +1,15 @@
+summary: "Send a sketch to a Pattern Trainer model and display its prediction."
+time: 20
+goals:
+  - "I can send a drawing to a classifier and show its reply."
+  - "I can test a guess and explain what its confidence score tells me."
+before: "Students need click events and object properties. The lesson links to the practice model. Prediction may need network access for the image runtime. Use sketches of shapes."
+struggle: "Some students put the display in the Guess click event and get a blank or stale label. Ask which event signals the result arrived."
+support: "Trace the button click and the result as two distinct moments before editing."
+stretch: "Change one part of a drawing at a time and compare scores. Keep a clear drawing as your reference."
+running:
+  - "Use the same model in the finished example and the build. The example opens in Run. Switch to Design to load the model if the sidebar controls are out of view."
+  - "The event check verifies the wiring. Ask students to run the app and show a prediction."
+exit:
+  q: "Can the model confidently label a star as a triangle?"
+  a: "Yes. It chooses among its learned classes, and a high confidence score can accompany a wrong guess."

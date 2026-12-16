@@ -1,0 +1,942 @@
+// region: done
+{
+  "version": 2,
+  "name": "Mini Beat Box",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [],
+  "screens": [
+    {
+      "id": "spq9mh2",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "imsrvi5",
+              "text": "Mini beat box",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "WavePicker",
+          "kind": "dropdown",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "im9kteb",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "options": "triangle, sine, square, sawtooth",
+              "value": "Option 1",
+              "source": "",
+              "field": "",
+              "x": 20,
+              "y": 58,
+              "w": 200,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "NoteCBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iom273g",
+              "text": "Play C (60)",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 114,
+              "w": 140,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "NoteGBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iqtvkyn",
+              "text": "Play G (67)",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 175,
+              "y": 114,
+              "w": 140,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "KickBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "icc97fo",
+              "text": "Kick",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 174,
+              "w": 140,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "SnareBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "imt6f75",
+              "text": "Snare",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 175,
+              "y": 174,
+              "w": 140,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "MidiText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i792hke",
+              "text": "MIDI note: none yet",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 236,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evstpba",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "NoteCBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "playNote",
+              "note": "60",
+              "seconds": "0.4"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e1l14xo",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "NoteGBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "playNote",
+              "note": "67",
+              "seconds": "0.4"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "ew9yloj",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "KickBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "playDrum",
+              "drum": "\"kick\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "eq2rqp2",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "SnareBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "playDrum",
+              "drum": "\"snare\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "et6srp4",
+          "else": false,
+          "conds": [
+            {
+              "type": "onChosen",
+              "target": "WavePicker"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setSynthWave",
+              "wave": "WavePicker.value"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e7hl8px",
+          "else": false,
+          "conds": [
+            {
+              "type": "onMidiNote"
+            }
+          ],
+          "actions": [
+            {
+              "type": "playNote",
+              "note": "MIDI.note",
+              "seconds": "0.4"
+            },
+            {
+              "type": "setText",
+              "target": "MidiText",
+              "value": "\"MIDI note: {MIDI.note}\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "extensions": [
+    "synth",
+    "midi"
+  ]
+}
+// endregion
+
+// region: start
+{
+  "version": 2,
+  "name": "Mini Beat Box",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [],
+  "screens": [
+    {
+      "id": "saxe0hj",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ilppcqp",
+              "text": "Mini beat box",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "WavePicker",
+          "kind": "dropdown",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "imew443",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "options": "triangle, sine, square, sawtooth",
+              "value": "Option 1",
+              "source": "",
+              "field": "",
+              "x": 20,
+              "y": 58,
+              "w": 200,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "NoteCBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iglefum",
+              "text": "Play C (60)",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 114,
+              "w": 140,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "NoteGBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "if40jln",
+              "text": "Play G (67)",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 175,
+              "y": 114,
+              "w": 140,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "KickBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i83hnwq",
+              "text": "Kick",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 174,
+              "w": 140,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "SnareBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iysa4tp",
+              "text": "Snare",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 175,
+              "y": 174,
+              "w": 140,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "MidiText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i65nmkv",
+              "text": "MIDI note: none yet",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 236,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        }
+      ],
+      "events": []
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion
+
+// region: sol-step-2
+{
+  "version": 2,
+  "name": "Mini Beat Box",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [],
+  "screens": [
+    {
+      "id": "siwbh41",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ic197p2",
+              "text": "Mini beat box",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "WavePicker",
+          "kind": "dropdown",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ik5fk22",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "options": "triangle, sine, square, sawtooth",
+              "value": "Option 1",
+              "source": "",
+              "field": "",
+              "x": 20,
+              "y": 58,
+              "w": 200,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "NoteCBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i25cbf4",
+              "text": "Play C (60)",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 114,
+              "w": 140,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "NoteGBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ibfy8iv",
+              "text": "Play G (67)",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 175,
+              "y": 114,
+              "w": 140,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "KickBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ilz00dn",
+              "text": "Kick",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 174,
+              "w": 140,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "SnareBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i4z74iv",
+              "text": "Snare",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 175,
+              "y": 174,
+              "w": 140,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "MidiText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "imdl5rx",
+              "text": "MIDI note: none yet",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 236,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "e1lguqu",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "NoteCBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "playNote",
+              "note": "60",
+              "seconds": "0.4"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e5gkhgx",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "NoteGBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "playNote",
+              "note": "67",
+              "seconds": "0.4"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "evvvn1r",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "KickBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "playDrum",
+              "drum": "\"kick\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "ez0nbde",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "SnareBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "playDrum",
+              "drum": "\"snare\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "etmord4",
+          "else": false,
+          "conds": [
+            {
+              "type": "onChosen",
+              "target": "WavePicker"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setSynthWave",
+              "wave": "WavePicker.value"
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "extensions": [
+    "synth"
+  ]
+}
+// endregion
+
+// region: sol-step-3
+{
+  "version": 2,
+  "name": "Mini Beat Box",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [],
+  "screens": [
+    {
+      "id": "spq9mh2",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "imsrvi5",
+              "text": "Mini beat box",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "WavePicker",
+          "kind": "dropdown",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "im9kteb",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "options": "triangle, sine, square, sawtooth",
+              "value": "Option 1",
+              "source": "",
+              "field": "",
+              "x": 20,
+              "y": 58,
+              "w": 200,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "NoteCBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iom273g",
+              "text": "Play C (60)",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 114,
+              "w": 140,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "NoteGBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iqtvkyn",
+              "text": "Play G (67)",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 175,
+              "y": 114,
+              "w": 140,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "KickBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "icc97fo",
+              "text": "Kick",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 174,
+              "w": 140,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "SnareBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "imt6f75",
+              "text": "Snare",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 175,
+              "y": 174,
+              "w": 140,
+              "h": 44
+            }
+          ]
+        },
+        {
+          "name": "MidiText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i792hke",
+              "text": "MIDI note: none yet",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 236,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evstpba",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "NoteCBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "playNote",
+              "note": "60",
+              "seconds": "0.4"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e1l14xo",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "NoteGBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "playNote",
+              "note": "67",
+              "seconds": "0.4"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "ew9yloj",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "KickBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "playDrum",
+              "drum": "\"kick\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "eq2rqp2",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "SnareBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "playDrum",
+              "drum": "\"snare\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "et6srp4",
+          "else": false,
+          "conds": [
+            {
+              "type": "onChosen",
+              "target": "WavePicker"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setSynthWave",
+              "wave": "WavePicker.value"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e7hl8px",
+          "else": false,
+          "conds": [
+            {
+              "type": "onMidiNote"
+            }
+          ],
+          "actions": [
+            {
+              "type": "playNote",
+              "note": "MIDI.note",
+              "seconds": "0.4"
+            },
+            {
+              "type": "setText",
+              "target": "MidiText",
+              "value": "\"MIDI note: {MIDI.note}\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "extensions": [
+    "synth",
+    "midi"
+  ]
+}
+// endregion

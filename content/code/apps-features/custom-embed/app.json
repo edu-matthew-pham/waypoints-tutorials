@@ -1,0 +1,815 @@
+// region: done
+{
+  "version": 2,
+  "name": "Gauge and Word Counter",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [],
+  "screens": [
+    {
+      "id": "sbc71du",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i6254vg",
+              "text": "Custom embeds",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 12,
+              "w": 320,
+              "h": 32
+            }
+          ]
+        },
+        {
+          "name": "Gauge",
+          "kind": "embed",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i9emg0q",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "page": "gauge",
+              "sends": "",
+              "listens": "value",
+              "showBox": true,
+              "x": 20,
+              "y": 50,
+              "w": 220,
+              "h": 140
+            }
+          ]
+        },
+        {
+          "name": "LevelSlider",
+          "kind": "slider",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iv4y8gt",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "min": 0,
+              "max": 100,
+              "value": 50,
+              "x": 20,
+              "y": 202,
+              "w": 220,
+              "h": 32
+            }
+          ]
+        },
+        {
+          "name": "NoteInput",
+          "kind": "input",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i1vr95n",
+              "text": "rain on Friday",
+              "visible": true,
+              "vars": {},
+              "x": 20,
+              "y": 256,
+              "w": 220,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "CountBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "in5tg3u",
+              "text": "Count words",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 252,
+              "y": 256,
+              "w": 130,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "WordText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ii5869t",
+              "text": "Words: 0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 310,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "WordHelper",
+          "kind": "embed",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i24i0uu",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "page": "counter",
+              "sends": "words",
+              "listens": "phrase",
+              "showBox": false,
+              "x": 260,
+              "y": 50,
+              "w": 120,
+              "h": 60
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "enxdeiq",
+          "else": false,
+          "conds": [
+            {
+              "type": "onSlid",
+              "target": "LevelSlider"
+            }
+          ],
+          "actions": [
+            {
+              "type": "sendToEmbed",
+              "target": "Gauge",
+              "message": "value",
+              "value": "LevelSlider.value"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "eku9o4k",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "CountBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "sendToEmbed",
+              "target": "WordHelper",
+              "message": "phrase",
+              "value": "NoteInput.text"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "eu3qlb9",
+          "else": false,
+          "conds": [
+            {
+              "type": "onEmbedSends",
+              "target": "WordHelper",
+              "message": "words"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setText",
+              "target": "WordText",
+              "value": "\"Words: {WordHelper.words}\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "pages": [
+    {
+      "name": "gauge",
+      "data": "data:text/html;charset=utf-8,%3C!doctype%20html%3E%3Chtml%3E%3Cbody%20style%3D%22margin%3A0%3Bdisplay%3Agrid%3Bplace-items%3Acenter%3Bheight%3A100vh%3Bfont-family%3Asystem-ui%3Bbackground%3A%23f8fafc%22%3E%0A%3Cdiv%20style%3D%22text-align%3Acenter%22%3E%3Csvg%20width%3D%22180%22%20height%3D%22105%22%20viewBox%3D%220%200%20180%20105%22%3E%0A%3Cpath%20d%3D%22M20%2090%20A70%2070%200%200%201%20160%2090%22%20fill%3D%22none%22%20stroke%3D%22%23dbe3ef%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20id%3D%22arc%22%20d%3D%22M20%2090%20A70%2070%200%200%201%20160%2090%22%20fill%3D%22none%22%20stroke%3D%22%232f6fdd%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%22220%22%20stroke-dashoffset%3D%22110%22%2F%3E%0A%3C%2Fsvg%3E%3Cdiv%20id%3D%22val%22%20style%3D%22font-size%3A24px%3Bfont-weight%3A700%3Bmargin-top%3A-12px%22%3E50%25%3C%2Fdiv%3E%3C%2Fdiv%3E%0A%3Cscript%3E%0Awindow.addEventListener('message'%2C%20(e)%20%3D%3E%20%7B%0A%20%20if%20(e.data%3F.name%20%3D%3D%3D%20'value')%20%7B%0A%20%20%20%20const%20v%20%3D%20Math.max(0%2C%20Math.min(100%2C%20Number(e.data.value)%20%7C%7C%200))%3B%0A%20%20%20%20document.getElementById('arc').setAttribute('stroke-dashoffset'%2C%20String(220%20-%20220%20*%20(v%20%2F%20100)))%3B%0A%20%20%20%20document.getElementById('val').textContent%20%3D%20Math.round(v)%20%2B%20'%25'%3B%0A%20%20%7D%0A%7D)%3B%0A%3C%2Fscript%3E%3C%2Fbody%3E%3C%2Fhtml%3E"
+    },
+    {
+      "name": "counter",
+      "data": "data:text/html;charset=utf-8,%3C!doctype%20html%3E%3Chtml%3E%3Cbody%3E%3Cscript%3E%0Awindow.addEventListener('message'%2C%20(e)%20%3D%3E%20%7B%0A%20%20if%20(e.data%3F.name%20%3D%3D%3D%20'phrase')%20%7B%0A%20%20%20%20const%20words%20%3D%20String(e.data.value%20%7C%7C%20'').trim().split(%2F%5Cs%2B%2F).filter(Boolean).length%3B%0A%20%20%20%20window.parent.postMessage(%7B%20name%3A%20'words'%2C%20value%3A%20words%20%7D%2C%20'*')%3B%0A%20%20%7D%0A%7D)%3B%0A%3C%2Fscript%3E%3C%2Fbody%3E%3C%2Fhtml%3E"
+    }
+  ]
+}
+// endregion
+
+// region: start
+{
+  "version": 2,
+  "name": "Gauge and Word Counter",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [],
+  "screens": [
+    {
+      "id": "smee0gm",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ia4uns2",
+              "text": "Custom embeds",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 12,
+              "w": 320,
+              "h": 32
+            }
+          ]
+        },
+        {
+          "name": "Gauge",
+          "kind": "embed",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ig10fd4",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "page": "gauge",
+              "sends": "",
+              "listens": "value",
+              "showBox": true,
+              "x": 20,
+              "y": 50,
+              "w": 220,
+              "h": 140
+            }
+          ]
+        },
+        {
+          "name": "LevelSlider",
+          "kind": "slider",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iij1vsl",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "min": 0,
+              "max": 100,
+              "value": 50,
+              "x": 20,
+              "y": 202,
+              "w": 220,
+              "h": 32
+            }
+          ]
+        },
+        {
+          "name": "NoteInput",
+          "kind": "input",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ijslbpr",
+              "text": "rain on Friday",
+              "visible": true,
+              "vars": {},
+              "x": 20,
+              "y": 256,
+              "w": 220,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "CountBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ibnk5yf",
+              "text": "Count words",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 252,
+              "y": 256,
+              "w": 130,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "WordText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iu9i762",
+              "text": "Words: 0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 310,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "WordHelper",
+          "kind": "embed",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ilwysa0",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "page": "counter",
+              "sends": "words",
+              "listens": "phrase",
+              "showBox": false,
+              "x": 260,
+              "y": 50,
+              "w": 120,
+              "h": 60
+            }
+          ]
+        }
+      ],
+      "events": []
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "pages": [
+    {
+      "name": "gauge",
+      "data": "data:text/html;charset=utf-8,%3C!doctype%20html%3E%3Chtml%3E%3Cbody%20style%3D%22margin%3A0%3Bdisplay%3Agrid%3Bplace-items%3Acenter%3Bheight%3A100vh%3Bfont-family%3Asystem-ui%3Bbackground%3A%23f8fafc%22%3E%0A%3Cdiv%20style%3D%22text-align%3Acenter%22%3E%3Csvg%20width%3D%22180%22%20height%3D%22105%22%20viewBox%3D%220%200%20180%20105%22%3E%0A%3Cpath%20d%3D%22M20%2090%20A70%2070%200%200%201%20160%2090%22%20fill%3D%22none%22%20stroke%3D%22%23dbe3ef%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20id%3D%22arc%22%20d%3D%22M20%2090%20A70%2070%200%200%201%20160%2090%22%20fill%3D%22none%22%20stroke%3D%22%232f6fdd%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%22220%22%20stroke-dashoffset%3D%22110%22%2F%3E%0A%3C%2Fsvg%3E%3Cdiv%20id%3D%22val%22%20style%3D%22font-size%3A24px%3Bfont-weight%3A700%3Bmargin-top%3A-12px%22%3E50%25%3C%2Fdiv%3E%3C%2Fdiv%3E%0A%3Cscript%3E%0Awindow.addEventListener('message'%2C%20(e)%20%3D%3E%20%7B%0A%20%20if%20(e.data%3F.name%20%3D%3D%3D%20'value')%20%7B%0A%20%20%20%20const%20v%20%3D%20Math.max(0%2C%20Math.min(100%2C%20Number(e.data.value)%20%7C%7C%200))%3B%0A%20%20%20%20document.getElementById('arc').setAttribute('stroke-dashoffset'%2C%20String(220%20-%20220%20*%20(v%20%2F%20100)))%3B%0A%20%20%20%20document.getElementById('val').textContent%20%3D%20Math.round(v)%20%2B%20'%25'%3B%0A%20%20%7D%0A%7D)%3B%0A%3C%2Fscript%3E%3C%2Fbody%3E%3C%2Fhtml%3E"
+    },
+    {
+      "name": "counter",
+      "data": "data:text/html;charset=utf-8,%3C!doctype%20html%3E%3Chtml%3E%3Cbody%3E%3Cscript%3E%0Awindow.addEventListener('message'%2C%20(e)%20%3D%3E%20%7B%0A%20%20if%20(e.data%3F.name%20%3D%3D%3D%20'phrase')%20%7B%0A%20%20%20%20const%20words%20%3D%20String(e.data.value%20%7C%7C%20'').trim().split(%2F%5Cs%2B%2F).filter(Boolean).length%3B%0A%20%20%20%20window.parent.postMessage(%7B%20name%3A%20'words'%2C%20value%3A%20words%20%7D%2C%20'*')%3B%0A%20%20%7D%0A%7D)%3B%0A%3C%2Fscript%3E%3C%2Fbody%3E%3C%2Fhtml%3E"
+    }
+  ]
+}
+// endregion
+
+// region: sol-step-2
+{
+  "version": 2,
+  "name": "Gauge and Word Counter",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [],
+  "screens": [
+    {
+      "id": "svuai3q",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iuw3bxu",
+              "text": "Custom embeds",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 12,
+              "w": 320,
+              "h": 32
+            }
+          ]
+        },
+        {
+          "name": "Gauge",
+          "kind": "embed",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i4wweym",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "page": "gauge",
+              "sends": "",
+              "listens": "value",
+              "showBox": true,
+              "x": 20,
+              "y": 50,
+              "w": 220,
+              "h": 140
+            }
+          ]
+        },
+        {
+          "name": "LevelSlider",
+          "kind": "slider",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i1opapx",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "min": 0,
+              "max": 100,
+              "value": 50,
+              "x": 20,
+              "y": 202,
+              "w": 220,
+              "h": 32
+            }
+          ]
+        },
+        {
+          "name": "NoteInput",
+          "kind": "input",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "icw5fya",
+              "text": "rain on Friday",
+              "visible": true,
+              "vars": {},
+              "x": 20,
+              "y": 256,
+              "w": 220,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "CountBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iwdhzl4",
+              "text": "Count words",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 252,
+              "y": 256,
+              "w": 130,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "WordText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ijtg2ax",
+              "text": "Words: 0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 310,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "WordHelper",
+          "kind": "embed",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iothi7d",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "page": "counter",
+              "sends": "words",
+              "listens": "phrase",
+              "showBox": false,
+              "x": 260,
+              "y": 50,
+              "w": 120,
+              "h": 60
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "efyg6cl",
+          "else": false,
+          "conds": [
+            {
+              "type": "onSlid",
+              "target": "LevelSlider"
+            }
+          ],
+          "actions": [
+            {
+              "type": "sendToEmbed",
+              "target": "Gauge",
+              "message": "value",
+              "value": "LevelSlider.value"
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "pages": [
+    {
+      "name": "gauge",
+      "data": "data:text/html;charset=utf-8,%3C!doctype%20html%3E%3Chtml%3E%3Cbody%20style%3D%22margin%3A0%3Bdisplay%3Agrid%3Bplace-items%3Acenter%3Bheight%3A100vh%3Bfont-family%3Asystem-ui%3Bbackground%3A%23f8fafc%22%3E%0A%3Cdiv%20style%3D%22text-align%3Acenter%22%3E%3Csvg%20width%3D%22180%22%20height%3D%22105%22%20viewBox%3D%220%200%20180%20105%22%3E%0A%3Cpath%20d%3D%22M20%2090%20A70%2070%200%200%201%20160%2090%22%20fill%3D%22none%22%20stroke%3D%22%23dbe3ef%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20id%3D%22arc%22%20d%3D%22M20%2090%20A70%2070%200%200%201%20160%2090%22%20fill%3D%22none%22%20stroke%3D%22%232f6fdd%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%22220%22%20stroke-dashoffset%3D%22110%22%2F%3E%0A%3C%2Fsvg%3E%3Cdiv%20id%3D%22val%22%20style%3D%22font-size%3A24px%3Bfont-weight%3A700%3Bmargin-top%3A-12px%22%3E50%25%3C%2Fdiv%3E%3C%2Fdiv%3E%0A%3Cscript%3E%0Awindow.addEventListener('message'%2C%20(e)%20%3D%3E%20%7B%0A%20%20if%20(e.data%3F.name%20%3D%3D%3D%20'value')%20%7B%0A%20%20%20%20const%20v%20%3D%20Math.max(0%2C%20Math.min(100%2C%20Number(e.data.value)%20%7C%7C%200))%3B%0A%20%20%20%20document.getElementById('arc').setAttribute('stroke-dashoffset'%2C%20String(220%20-%20220%20*%20(v%20%2F%20100)))%3B%0A%20%20%20%20document.getElementById('val').textContent%20%3D%20Math.round(v)%20%2B%20'%25'%3B%0A%20%20%7D%0A%7D)%3B%0A%3C%2Fscript%3E%3C%2Fbody%3E%3C%2Fhtml%3E"
+    },
+    {
+      "name": "counter",
+      "data": "data:text/html;charset=utf-8,%3C!doctype%20html%3E%3Chtml%3E%3Cbody%3E%3Cscript%3E%0Awindow.addEventListener('message'%2C%20(e)%20%3D%3E%20%7B%0A%20%20if%20(e.data%3F.name%20%3D%3D%3D%20'phrase')%20%7B%0A%20%20%20%20const%20words%20%3D%20String(e.data.value%20%7C%7C%20'').trim().split(%2F%5Cs%2B%2F).filter(Boolean).length%3B%0A%20%20%20%20window.parent.postMessage(%7B%20name%3A%20'words'%2C%20value%3A%20words%20%7D%2C%20'*')%3B%0A%20%20%7D%0A%7D)%3B%0A%3C%2Fscript%3E%3C%2Fbody%3E%3C%2Fhtml%3E"
+    }
+  ]
+}
+// endregion
+
+// region: sol-step-3
+{
+  "version": 2,
+  "name": "Gauge and Word Counter",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [],
+  "screens": [
+    {
+      "id": "sbc71du",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i6254vg",
+              "text": "Custom embeds",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 12,
+              "w": 320,
+              "h": 32
+            }
+          ]
+        },
+        {
+          "name": "Gauge",
+          "kind": "embed",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i9emg0q",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "page": "gauge",
+              "sends": "",
+              "listens": "value",
+              "showBox": true,
+              "x": 20,
+              "y": 50,
+              "w": 220,
+              "h": 140
+            }
+          ]
+        },
+        {
+          "name": "LevelSlider",
+          "kind": "slider",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iv4y8gt",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "min": 0,
+              "max": 100,
+              "value": 50,
+              "x": 20,
+              "y": 202,
+              "w": 220,
+              "h": 32
+            }
+          ]
+        },
+        {
+          "name": "NoteInput",
+          "kind": "input",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i1vr95n",
+              "text": "rain on Friday",
+              "visible": true,
+              "vars": {},
+              "x": 20,
+              "y": 256,
+              "w": 220,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "CountBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "in5tg3u",
+              "text": "Count words",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 252,
+              "y": 256,
+              "w": 130,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "WordText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ii5869t",
+              "text": "Words: 0",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 310,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "WordHelper",
+          "kind": "embed",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i24i0uu",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "page": "counter",
+              "sends": "words",
+              "listens": "phrase",
+              "showBox": false,
+              "x": 260,
+              "y": 50,
+              "w": 120,
+              "h": 60
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "enxdeiq",
+          "else": false,
+          "conds": [
+            {
+              "type": "onSlid",
+              "target": "LevelSlider"
+            }
+          ],
+          "actions": [
+            {
+              "type": "sendToEmbed",
+              "target": "Gauge",
+              "message": "value",
+              "value": "LevelSlider.value"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "eku9o4k",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "CountBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "sendToEmbed",
+              "target": "WordHelper",
+              "message": "phrase",
+              "value": "NoteInput.text"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "eu3qlb9",
+          "else": false,
+          "conds": [
+            {
+              "type": "onEmbedSends",
+              "target": "WordHelper",
+              "message": "words"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setText",
+              "target": "WordText",
+              "value": "\"Words: {WordHelper.words}\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "pages": [
+    {
+      "name": "gauge",
+      "data": "data:text/html;charset=utf-8,%3C!doctype%20html%3E%3Chtml%3E%3Cbody%20style%3D%22margin%3A0%3Bdisplay%3Agrid%3Bplace-items%3Acenter%3Bheight%3A100vh%3Bfont-family%3Asystem-ui%3Bbackground%3A%23f8fafc%22%3E%0A%3Cdiv%20style%3D%22text-align%3Acenter%22%3E%3Csvg%20width%3D%22180%22%20height%3D%22105%22%20viewBox%3D%220%200%20180%20105%22%3E%0A%3Cpath%20d%3D%22M20%2090%20A70%2070%200%200%201%20160%2090%22%20fill%3D%22none%22%20stroke%3D%22%23dbe3ef%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20id%3D%22arc%22%20d%3D%22M20%2090%20A70%2070%200%200%201%20160%2090%22%20fill%3D%22none%22%20stroke%3D%22%232f6fdd%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%22220%22%20stroke-dashoffset%3D%22110%22%2F%3E%0A%3C%2Fsvg%3E%3Cdiv%20id%3D%22val%22%20style%3D%22font-size%3A24px%3Bfont-weight%3A700%3Bmargin-top%3A-12px%22%3E50%25%3C%2Fdiv%3E%3C%2Fdiv%3E%0A%3Cscript%3E%0Awindow.addEventListener('message'%2C%20(e)%20%3D%3E%20%7B%0A%20%20if%20(e.data%3F.name%20%3D%3D%3D%20'value')%20%7B%0A%20%20%20%20const%20v%20%3D%20Math.max(0%2C%20Math.min(100%2C%20Number(e.data.value)%20%7C%7C%200))%3B%0A%20%20%20%20document.getElementById('arc').setAttribute('stroke-dashoffset'%2C%20String(220%20-%20220%20*%20(v%20%2F%20100)))%3B%0A%20%20%20%20document.getElementById('val').textContent%20%3D%20Math.round(v)%20%2B%20'%25'%3B%0A%20%20%7D%0A%7D)%3B%0A%3C%2Fscript%3E%3C%2Fbody%3E%3C%2Fhtml%3E"
+    },
+    {
+      "name": "counter",
+      "data": "data:text/html;charset=utf-8,%3C!doctype%20html%3E%3Chtml%3E%3Cbody%3E%3Cscript%3E%0Awindow.addEventListener('message'%2C%20(e)%20%3D%3E%20%7B%0A%20%20if%20(e.data%3F.name%20%3D%3D%3D%20'phrase')%20%7B%0A%20%20%20%20const%20words%20%3D%20String(e.data.value%20%7C%7C%20'').trim().split(%2F%5Cs%2B%2F).filter(Boolean).length%3B%0A%20%20%20%20window.parent.postMessage(%7B%20name%3A%20'words'%2C%20value%3A%20words%20%7D%2C%20'*')%3B%0A%20%20%7D%0A%7D)%3B%0A%3C%2Fscript%3E%3C%2Fbody%3E%3C%2Fhtml%3E"
+    }
+  ]
+}
+// endregion

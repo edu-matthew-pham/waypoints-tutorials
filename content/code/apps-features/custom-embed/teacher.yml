@@ -1,0 +1,15 @@
+summary: "Use messages to connect App Builder events to small HTML and JavaScript widgets."
+time: 20
+goals:
+  - "I can send a named value to an Embed and use its reply."
+  - "I can edit one line of JavaScript and test the change."
+before: "Students need App Builder events and basic JavaScript. Both HTML pages are included locally in the project."
+struggle: "Students may switch Sends and Listens for. Follow each message from its sender to its receiver before editing the JavaScript."
+support: "Keep the gauge example visible and trace LevelSlider → value → Gauge on paper."
+stretch: "Count characters after trimming leading and trailing spaces, and test a phrase that distinguishes the two versions."
+running:
+  - "The automatic checks cover the App Builder event wiring. Check the JavaScript edit by running the examples."
+  - "Try a one-word input and an empty string as well as a phrase with repeated spaces."
+exit:
+  q: "Where does the app get the number displayed by WordText?"
+  a: "The Embed sends a value named words back. The app reads it as WordHelper.words."

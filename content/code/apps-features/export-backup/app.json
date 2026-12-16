@@ -1,0 +1,1062 @@
+// region: done
+{
+  "version": 2,
+  "name": "Lab Log",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Readings",
+      "table": {
+        "fields": [
+          {
+            "name": "sample",
+            "type": "text"
+          },
+          {
+            "name": "temp",
+            "type": "number"
+          }
+        ]
+      },
+      "value": [
+        {
+          "sample": "Beaker A",
+          "temp": 22
+        },
+        {
+          "sample": "Beaker B",
+          "temp": 35
+        }
+      ],
+      "remember": true
+    }
+  ],
+  "screens": [
+    {
+      "id": "suv8sqm",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "igw8qef",
+              "text": "Lab log",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "CsvBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "igzsd1e",
+              "text": "CSV",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 56,
+              "w": 95,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "ExcelBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i2315ac",
+              "text": "Excel",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 125,
+              "y": 56,
+              "w": 95,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "PrintBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i7d1hvc",
+              "text": "Print",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 230,
+              "y": 56,
+              "w": 95,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "BackupBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i1z3nz0",
+              "text": "Backup",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 106,
+              "w": 145,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "RestoreBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iatr8t7",
+              "text": "Restore",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 180,
+              "y": 106,
+              "w": 145,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "LogTable",
+          "kind": "table",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ilhee2j",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "source": "Readings",
+              "columns": "",
+              "colourField": "",
+              "x": 20,
+              "y": 160,
+              "w": 380,
+              "h": 160
+            }
+          ]
+        },
+        {
+          "name": "StatusText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ii7mpf5",
+              "text": "Ready to export",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 324,
+              "w": 380,
+              "h": 40
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "ec2qxxz",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "CsvBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "exportCsv",
+              "table": "Readings"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e9va7n4",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "ExcelBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "exportXlsx",
+              "tables": "\"Readings\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "eb1s8q4",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "PrintBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "printTable",
+              "table": "Readings"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "ec6tmih",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "BackupBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "exportBackup"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "esnxfrj",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "RestoreBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "importBackup"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e1bf085",
+          "else": false,
+          "conds": [
+            {
+              "type": "onBackupRestored"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setText",
+              "target": "StatusText",
+              "value": "\"Lab readings restored\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "extensions": [
+    "export"
+  ]
+}
+// endregion
+
+// region: start
+{
+  "version": 2,
+  "name": "Lab Log",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Readings",
+      "table": {
+        "fields": [
+          {
+            "name": "sample",
+            "type": "text"
+          },
+          {
+            "name": "temp",
+            "type": "number"
+          }
+        ]
+      },
+      "value": [
+        {
+          "sample": "Beaker A",
+          "temp": 22
+        },
+        {
+          "sample": "Beaker B",
+          "temp": 35
+        }
+      ],
+      "remember": true
+    }
+  ],
+  "screens": [
+    {
+      "id": "slb1l2l",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ibfi33b",
+              "text": "Lab log",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "CsvBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iqhx89s",
+              "text": "CSV",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 56,
+              "w": 95,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "ExcelBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ipo9v3x",
+              "text": "Excel",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 125,
+              "y": 56,
+              "w": 95,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "PrintBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "izksu6b",
+              "text": "Print",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 230,
+              "y": 56,
+              "w": 95,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "BackupBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ihcs0hs",
+              "text": "Backup",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 106,
+              "w": 145,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "RestoreBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i82modd",
+              "text": "Restore",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 180,
+              "y": 106,
+              "w": 145,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "LogTable",
+          "kind": "table",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ibnjr2u",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "source": "Readings",
+              "columns": "",
+              "colourField": "",
+              "x": 20,
+              "y": 160,
+              "w": 380,
+              "h": 160
+            }
+          ]
+        },
+        {
+          "name": "StatusText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iw9jmdh",
+              "text": "Ready to export",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 324,
+              "w": 380,
+              "h": 40
+            }
+          ]
+        }
+      ],
+      "events": []
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion
+
+// region: sol-step-2
+{
+  "version": 2,
+  "name": "Lab Log",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Readings",
+      "table": {
+        "fields": [
+          {
+            "name": "sample",
+            "type": "text"
+          },
+          {
+            "name": "temp",
+            "type": "number"
+          }
+        ]
+      },
+      "value": [
+        {
+          "sample": "Beaker A",
+          "temp": 22
+        },
+        {
+          "sample": "Beaker B",
+          "temp": 35
+        }
+      ],
+      "remember": true
+    }
+  ],
+  "screens": [
+    {
+      "id": "snwboof",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i1fitqc",
+              "text": "Lab log",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "CsvBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ioe5f11",
+              "text": "CSV",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 56,
+              "w": 95,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "ExcelBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iqs0n5g",
+              "text": "Excel",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 125,
+              "y": 56,
+              "w": 95,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "PrintBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i4c6ei0",
+              "text": "Print",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 230,
+              "y": 56,
+              "w": 95,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "BackupBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ifiy4e3",
+              "text": "Backup",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 106,
+              "w": 145,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "RestoreBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i3alt90",
+              "text": "Restore",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 180,
+              "y": 106,
+              "w": 145,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "LogTable",
+          "kind": "table",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i4o0hnq",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "source": "Readings",
+              "columns": "",
+              "colourField": "",
+              "x": 20,
+              "y": 160,
+              "w": 380,
+              "h": 160
+            }
+          ]
+        },
+        {
+          "name": "StatusText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i26t51j",
+              "text": "Ready to export",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 324,
+              "w": 380,
+              "h": 40
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "egtiyzh",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "CsvBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "exportCsv",
+              "table": "Readings"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "ewssgwp",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "ExcelBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "exportXlsx",
+              "tables": "\"Readings\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e6uxha3",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "PrintBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "printTable",
+              "table": "Readings"
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "extensions": [
+    "export"
+  ]
+}
+// endregion
+
+// region: sol-step-3
+{
+  "version": 2,
+  "name": "Lab Log",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Readings",
+      "table": {
+        "fields": [
+          {
+            "name": "sample",
+            "type": "text"
+          },
+          {
+            "name": "temp",
+            "type": "number"
+          }
+        ]
+      },
+      "value": [
+        {
+          "sample": "Beaker A",
+          "temp": 22
+        },
+        {
+          "sample": "Beaker B",
+          "temp": 35
+        }
+      ],
+      "remember": true
+    }
+  ],
+  "screens": [
+    {
+      "id": "suv8sqm",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "igw8qef",
+              "text": "Lab log",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "CsvBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "igzsd1e",
+              "text": "CSV",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 56,
+              "w": 95,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "ExcelBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i2315ac",
+              "text": "Excel",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 125,
+              "y": 56,
+              "w": 95,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "PrintBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i7d1hvc",
+              "text": "Print",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 230,
+              "y": 56,
+              "w": 95,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "BackupBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i1z3nz0",
+              "text": "Backup",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 106,
+              "w": 145,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "RestoreBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iatr8t7",
+              "text": "Restore",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 180,
+              "y": 106,
+              "w": 145,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "LogTable",
+          "kind": "table",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ilhee2j",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "source": "Readings",
+              "columns": "",
+              "colourField": "",
+              "x": 20,
+              "y": 160,
+              "w": 380,
+              "h": 160
+            }
+          ]
+        },
+        {
+          "name": "StatusText",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ii7mpf5",
+              "text": "Ready to export",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 324,
+              "w": 380,
+              "h": 40
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "ec2qxxz",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "CsvBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "exportCsv",
+              "table": "Readings"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e9va7n4",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "ExcelBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "exportXlsx",
+              "tables": "\"Readings\""
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "eb1s8q4",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "PrintBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "printTable",
+              "table": "Readings"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "ec6tmih",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "BackupBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "exportBackup"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "esnxfrj",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "RestoreBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "importBackup"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "e1bf085",
+          "else": false,
+          "conds": [
+            {
+              "type": "onBackupRestored"
+            }
+          ],
+          "actions": [
+            {
+              "type": "setText",
+              "target": "StatusText",
+              "value": "\"Lab readings restored\""
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "extensions": [
+    "export"
+  ]
+}
+// endregion

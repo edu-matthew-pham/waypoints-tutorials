@@ -1,0 +1,816 @@
+// region: done
+{
+  "version": 2,
+  "name": "Rainfall Tracker",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Rainfall",
+      "table": {
+        "fields": [
+          {
+            "name": "day",
+            "type": "text"
+          },
+          {
+            "name": "mm",
+            "type": "number"
+          }
+        ]
+      },
+      "value": [
+        {
+          "day": "Mon",
+          "mm": 4
+        },
+        {
+          "day": "Tue",
+          "mm": 12
+        },
+        {
+          "day": "Wed",
+          "mm": 7
+        },
+        {
+          "day": "Thu",
+          "mm": 15
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "si6do1k",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iwps044",
+              "text": "Rainfall tracker",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "DayInput",
+          "kind": "input",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i5geccc",
+              "text": "Fri",
+              "visible": true,
+              "vars": {},
+              "x": 20,
+              "y": 58,
+              "w": 120,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "MmInput",
+          "kind": "input",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i5wbcq7",
+              "text": "9",
+              "visible": true,
+              "vars": {},
+              "x": 150,
+              "y": 58,
+              "w": 100,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "AddBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iai5een",
+              "text": "Add day",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 260,
+              "y": 58,
+              "w": 120,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "RainChart",
+          "kind": "chart",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ifixblv",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "source": "Rainfall",
+              "chartType": "bar",
+              "xField": "day",
+              "yField": "mm",
+              "x": 20,
+              "y": 114,
+              "w": 420,
+              "h": 260
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "e4ylqh5",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "AddBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "tableAdd",
+              "table": "Rainfall",
+              "values": {
+                "day": "DayInput.text",
+                "mm": "float(MmInput.text)"
+              }
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "extensions": [
+    "charts"
+  ]
+}
+// endregion
+
+// region: start
+{
+  "version": 2,
+  "name": "Rainfall Tracker",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Rainfall",
+      "table": {
+        "fields": [
+          {
+            "name": "day",
+            "type": "text"
+          },
+          {
+            "name": "mm",
+            "type": "number"
+          }
+        ]
+      },
+      "value": [
+        {
+          "day": "Mon",
+          "mm": 4
+        },
+        {
+          "day": "Tue",
+          "mm": 12
+        },
+        {
+          "day": "Wed",
+          "mm": 7
+        },
+        {
+          "day": "Thu",
+          "mm": 15
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "s7pf6xv",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "icjgtcy",
+              "text": "Rainfall tracker",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "DayInput",
+          "kind": "input",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i5vuk4b",
+              "text": "Fri",
+              "visible": true,
+              "vars": {},
+              "x": 20,
+              "y": 58,
+              "w": 120,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "MmInput",
+          "kind": "input",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i6a5bu7",
+              "text": "9",
+              "visible": true,
+              "vars": {},
+              "x": 150,
+              "y": 58,
+              "w": 100,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "AddBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "igslu9c",
+              "text": "Add day",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 260,
+              "y": 58,
+              "w": 120,
+              "h": 40
+            }
+          ]
+        }
+      ],
+      "events": []
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": []
+}
+// endregion
+
+// region: sol-step-2
+{
+  "version": 2,
+  "name": "Rainfall Tracker",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Rainfall",
+      "table": {
+        "fields": [
+          {
+            "name": "day",
+            "type": "text"
+          },
+          {
+            "name": "mm",
+            "type": "number"
+          }
+        ]
+      },
+      "value": [
+        {
+          "day": "Mon",
+          "mm": 4
+        },
+        {
+          "day": "Tue",
+          "mm": 12
+        },
+        {
+          "day": "Wed",
+          "mm": 7
+        },
+        {
+          "day": "Thu",
+          "mm": 15
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "swmkeu6",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i4up1pf",
+              "text": "Rainfall tracker",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "DayInput",
+          "kind": "input",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "izsxkb5",
+              "text": "Fri",
+              "visible": true,
+              "vars": {},
+              "x": 20,
+              "y": 58,
+              "w": 120,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "MmInput",
+          "kind": "input",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iytfney",
+              "text": "9",
+              "visible": true,
+              "vars": {},
+              "x": 150,
+              "y": 58,
+              "w": 100,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "AddBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ivurn8w",
+              "text": "Add day",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 260,
+              "y": 58,
+              "w": 120,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "RainChart",
+          "kind": "chart",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iyeohsg",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "source": "Rainfall",
+              "chartType": "bar",
+              "xField": "day",
+              "yField": "mm",
+              "x": 20,
+              "y": 114,
+              "w": 420,
+              "h": 260
+            }
+          ]
+        }
+      ],
+      "events": []
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "extensions": [
+    "charts"
+  ]
+}
+// endregion
+
+// region: sol-step-3
+{
+  "version": 2,
+  "name": "Rainfall Tracker",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Rainfall",
+      "table": {
+        "fields": [
+          {
+            "name": "day",
+            "type": "text"
+          },
+          {
+            "name": "mm",
+            "type": "number"
+          }
+        ]
+      },
+      "value": [
+        {
+          "day": "Mon",
+          "mm": 4
+        },
+        {
+          "day": "Tue",
+          "mm": 12
+        },
+        {
+          "day": "Wed",
+          "mm": 7
+        },
+        {
+          "day": "Thu",
+          "mm": 15
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "si6do1k",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iwps044",
+              "text": "Rainfall tracker",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "DayInput",
+          "kind": "input",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i5geccc",
+              "text": "Fri",
+              "visible": true,
+              "vars": {},
+              "x": 20,
+              "y": 58,
+              "w": 120,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "MmInput",
+          "kind": "input",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i5wbcq7",
+              "text": "9",
+              "visible": true,
+              "vars": {},
+              "x": 150,
+              "y": 58,
+              "w": 100,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "AddBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "iai5een",
+              "text": "Add day",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 260,
+              "y": 58,
+              "w": 120,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "RainChart",
+          "kind": "chart",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ifixblv",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "source": "Rainfall",
+              "chartType": "bar",
+              "xField": "day",
+              "yField": "mm",
+              "x": 20,
+              "y": 114,
+              "w": 420,
+              "h": 260
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "e4ylqh5",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "AddBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "tableAdd",
+              "table": "Rainfall",
+              "values": {
+                "day": "DayInput.text",
+                "mm": "float(MmInput.text)"
+              }
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "extensions": [
+    "charts"
+  ]
+}
+// endregion
+
+// region: sol-make
+{
+  "version": 2,
+  "name": "Rainfall Tracker",
+  "device": "web",
+  "features": {
+    "level": 4
+  },
+  "variables": [
+    {
+      "name": "Rainfall",
+      "table": {
+        "fields": [
+          {
+            "name": "day",
+            "type": "text"
+          },
+          {
+            "name": "mm",
+            "type": "number"
+          }
+        ]
+      },
+      "value": [
+        {
+          "day": "Mon",
+          "mm": 4
+        },
+        {
+          "day": "Tue",
+          "mm": 12
+        },
+        {
+          "day": "Wed",
+          "mm": 7
+        },
+        {
+          "day": "Thu",
+          "mm": 15
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "sd2y0em",
+      "name": "Home",
+      "objects": [
+        {
+          "name": "Title",
+          "kind": "text",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "irrk8u2",
+              "text": "Rainfall tracker",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 20,
+              "y": 14,
+              "w": 320,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "name": "DayInput",
+          "kind": "input",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "im5a7td",
+              "text": "Fri",
+              "visible": true,
+              "vars": {},
+              "x": 20,
+              "y": 58,
+              "w": 120,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "MmInput",
+          "kind": "input",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "id9l43u",
+              "text": "9",
+              "visible": true,
+              "vars": {},
+              "x": 150,
+              "y": 58,
+              "w": 100,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "AddBtn",
+          "kind": "button",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "i9u4eja",
+              "text": "Add day",
+              "visible": true,
+              "vars": {},
+              "color": "",
+              "x": 260,
+              "y": 58,
+              "w": 120,
+              "h": 40
+            }
+          ]
+        },
+        {
+          "name": "RainChart",
+          "kind": "chart",
+          "instanceVars": [],
+          "instances": [
+            {
+              "id": "ibnejb8",
+              "text": "",
+              "visible": true,
+              "vars": {},
+              "source": "Rainfall",
+              "chartType": "line",
+              "xField": "day",
+              "yField": "mm",
+              "x": 20,
+              "y": 114,
+              "w": 420,
+              "h": 260
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "eby5umt",
+          "else": false,
+          "conds": [
+            {
+              "type": "onClicked",
+              "target": "AddBtn"
+            }
+          ],
+          "actions": [
+            {
+              "type": "tableAdd",
+              "table": "Rainfall",
+              "values": {
+                "day": "DayInput.text",
+                "mm": "float(MmInput.text)"
+              }
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "allScreens": {
+    "events": []
+  },
+  "functions": [],
+  "assets": [],
+  "sounds": [],
+  "extensions": [
+    "charts"
+  ]
+}
+// endregion

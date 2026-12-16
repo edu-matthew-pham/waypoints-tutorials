@@ -5,7 +5,7 @@ The event-sheet app builder from [edu-matthew-pham/waypoints-tools](https://gith
 the lesson page and App Builder can then talk (project reports for code checks), its saved work sits in this site's storage,
 and clips can be recorded with no network.
 
-- `index.html`: App Builder built into one file (`npm install && npm run build` in app-builder: esbuild bundles `src/` into `index.html`).
+- `index.html`: App Builder built into one file (`npm install && npm run build` in app-builder: esbuild bundles `src/` into `index.html`). In this copy, the model engine uses `https://tools.learningwaypoints.com/trainer` as its base URL. Keep this change on re-vendor so the classifier can load the Trainer’s image runtime from the Tools site.
 - `sheet-text.mjs`: `src/core/sheet-text.js` bundled for Node (`npx esbuild src/core/sheet-text.js --bundle --format=esm`),
   used by `tools/check-appbuilder.mjs` to turn a solution project into the same plain text the page checks read.
 - `sounds/`: the Sound object's built-in sounds (App Builder's own, CC0) and `extra.json`, copied from `app-builder/sounds/`.

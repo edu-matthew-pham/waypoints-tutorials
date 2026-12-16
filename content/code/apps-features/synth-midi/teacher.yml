@@ -1,0 +1,15 @@
+summary: "Play notes and drum sounds from buttons, then use the same synth with MIDI input."
+time: 20
+goals:
+  - "I can play sounds from events."
+  - "I can use data from a MIDI event."
+before: "Students need click events and reading a Dropdown. Use low volume. Physical MIDI is optional and requires a supported browser and device."
+struggle: "Students may enter MIDI.note inside quotation marks for Play note. The action expects a number, so use the expression directly."
+support: "Get the C button working before wiring the other buttons. Trace a MIDI input of 67 with the class if no instrument is available."
+stretch: "Make one control change both the waveform and a caption that describes the sound."
+running:
+  - "Compare C across two waves before comparing C and G."
+  - "Use the automatic MIDI code check when hardware is unavailable."
+exit:
+  q: "Why does the MIDI event use MIDI.note instead of 60?"
+  a: "MIDI.note holds the number of whichever key was pressed."
