@@ -1,11 +1,13 @@
 # Shared Reading Analysis pilot
 
 The HTML is a **byte-identical**, independently bundled asset from
-`edu-matthew-pham/waypoints-tools`, commit `c492af329f4ca84b82bb4507c717c996f0c4e0f2`,
-`app-builder/templates/reading-analysis.html` (HAX Reading Analysis 26.12.0).
-It contains the same component adapter, fonts, icons and licence notices as App Builder.
-Do not edit the generated HTML here. Update the canonical App Builder
-source/build, then copy the generated asset and record its new commit.
+[waypoints-components](https://github.com/edu-matthew-pham/waypoints-components),
+version 0.1.0 (HAX Reading Analysis 26.12.0). The root
+`shared-components.json` pins its source commit and SHA-256, as well as the
+linear graph. The shared component source and build are maintained there.
+Do not edit the generated HTML here. To upgrade, build the selected version
+in that repository, copy the assets locally and update the pin, then run the
+Tutorials validation, build and browser smoke tests.
 
 Tutorials' `widgets/reading.js` supplies the passage/question/answer in
 the JSON configuration marker and receives only primitive answer results

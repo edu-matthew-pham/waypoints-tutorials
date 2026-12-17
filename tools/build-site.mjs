@@ -1,3 +1,4 @@
+import './check-shared-components.mjs';
 // `npm run build`: content/**/lesson.md -> static site in dist/ (URL path = path under content/).
 //   dist/index.html                      all subjects
 //   dist/<subject>/index.html            collections in a subject        (e.g. /code/)
