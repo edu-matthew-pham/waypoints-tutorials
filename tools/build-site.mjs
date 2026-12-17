@@ -14,6 +14,7 @@ import { Marked } from 'marked';
 import { parse as YAMLparse } from 'yaml';
 import { lessonSource } from './lesson-source.mjs';
 import { subjectIcon } from './subject-icons.mjs';
+import { shareMetadata, PREVIEW_PATH } from './share-metadata.mjs';
 import { lessonPageHtml, tryEmbed, esc, titleCase, page, codeBlock, siteNav, NAV_CSS, NAV_JS, makecodeBlock } from './lesson-view.mjs';
 import { readFileSync } from 'node:fs';
 import { diagramSpec } from './diagram-core.mjs';
@@ -65,6 +66,8 @@ const strategyGuide = (coursePath) => {
   return `<p><b>Strategies for getting unstuck:</b> ${['code-say-what-it-does', 'code-test-small', 'code-read-the-error', 'code-trace-it'].map(card).filter(Boolean).join(', ')}. A student who is stuck can try one before asking for a hint. The optional course <a href="${root}">How you learn best</a> introduces them, and a few lesson decks have a short teach, show or nudge slide for one. <span class="muted">(Each lesson page links to the cards from its first hint.)</span></p>`;
 };
 const OUT = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : 'dist';
+// Only the public navigation/content pages get sharing tags; Create previews and playgrounds are unchanged.
+const sharedPage = (path, summary, title, ...args) => shareMetadata(page(title, ...args), { path, title, summary });
 
 // Never build a site whose clips speak with the flite test voice (render.mjs records each voiced clip's engine in
 // clips/<id>.json; that covers its other voices' clips/<id>.<voice>.m4a files too, and an audio file with no record
@@ -244,7 +247,8 @@ function buildLesson(lesson, parentTitle, course) {
     for (const [, name] of src.matchAll(/^# region: ([\w-]+)\s*$/gm)) writeFileSync(join(dir, 'pico', name + '.py'), snippetFrom(() => src, 'pico.py#' + name).replace(/\n*$/, '\n'));
   }
   writeFileSync(join(dir, 'source.json'), JSON.stringify(lessonSource(lesson))); // Make your own version (opens in Create)
-  const pageHtml = (h) => (/^code\/(construct|apps\/)/.test(lesson.slug) ? highlightConstructPage(h) : h);   // Construct expressions coloured (tools/construct-highlight.mjs)
+  const pageHtml = (h) => shareMetadata(/^code\/(construct|apps\/)/.test(lesson.slug) ? highlightConstructPage(h) : h,
+    { path: lesson.slug, title: lesson.title, summary: lesson.summary });   // Construct expressions coloured (tools/construct-highlight.mjs)
   writeFileSync(join(dir, 'index.html'), pageHtml(lessonPageHtml(lesson, {
     Marked, highlightCode,
     snippet: (ref) => getSnippet(lesson.dir, ref),
@@ -295,6 +299,7 @@ for (const l of lessons) { const e = validateLesson(l); e.forEach((m) => console
 if (bad) process.exit(1);
 
 mkdirSync(OUT, { recursive: true });
+copyFileSync(join('media', PREVIEW_PATH), join(OUT, PREVIEW_PATH));
 buildPlayground(OUT);
 buildPyPlayground(OUT);
 buildMicrostudioPlayground(OUT);
@@ -1019,7 +1024,7 @@ for (const node of dirs.values()) {
         `<details class="wpt-tline"><summary><b>For teachers</b> <span>${esc(line)}</span></summary><div class="cstrip">${tsum}<ul class="cfacts">${facts.map(([k, v]) => `<li><b>${k}</b> ${esc(v)}</li>`).join('')}</ul><div class="wpt-teach">${guide}<button type="button" class="copylink" hidden>Copy link for students</button><span class="copymsg" role="status"></span></div>${catchCard}${stds}</div></details>`;
     })();
     const COPY_JS = `<script>(function(){var t=document.querySelector('.wpt-tline');function o(){if(t)t.open=!!(window.wptView&&window.wptView())}o();document.addEventListener('wpt-view',o)})();(function(){var b=document.querySelector('.copylink');if(!b)return;b.hidden=false;var m=document.querySelector('.copymsg');b.addEventListener('click',function(){var u=location.origin+location.pathname;function ok(){m.textContent='Link copied';setTimeout(function(){m.textContent=''},2000)}function fb(){var t=document.createElement('textarea');t.value=u;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){m.textContent=u}document.body.removeChild(t)}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,fb);else fb()})})();</script>`;
-    writeFileSync(join(outDir, 'index.html'), page(node.title,
+    writeFileSync(join(outDir, 'index.html'), sharedPage(node.path, node.summary, node.title,
       `<header class="top">${crumb}<div class="ctop"><h1>${esc(node.title)}</h1>${tools ? `<nav class="chips" aria-label="Tools">${tools}</nav>` : ''}</div>${taglineOf(node.path) || node.summary ? `<p class="lede">${esc(taglineOf(node.path) || node.summary)}</p>` : ''}${challenge}</header>` +
       (hasChecks ? `<a class="continue" id="continue" href="${esc(courseLessons[0].slug.split('/').pop())}/"><span class="ck">Start</span><b>${esc(`${courseLessons[0].order != null ? `${courseLessons[0].order}. ` : ''}${courseLessons[0].title}`)}</b><span class="cstep"></span></a>` : '') + strip +
       `<div class="course" id="course" data-kind="${play?.kind || ''}">${rows}</div>` + courseHowtos(HOWTOS, node.path, up, esc) +
@@ -1032,7 +1037,7 @@ for (const node of dirs.values()) {
     // A course of Open projects only (playground: external): a small course page, the projects, and the teacher guide.
     writeProjects(node, PROJECTS.get(node.path));
     const pset = PROJECTS.get(node.path);
-    writeFileSync(join(outDir, 'index.html'), page(node.title,
+    writeFileSync(join(outDir, 'index.html'), sharedPage(node.path, node.summary, node.title,
       `<header class="top">${crumb}<div class="ctop"><h1>${esc(node.title)}</h1><nav class="chips" aria-label="Tools"><a class="chip" href="projects/" data-projects="${esc(node.path)}">Projects</a></nav></div>${node.summary ? `<p class="lede">${esc(node.summary)}</p>` : ''}</header>` +
       `<ul class="lessons">${pset.projects.map((p) => `<li><a href="projects/${esc(p.id)}/"><b>${esc(p.title)}</b><span>${esc(firstSentence(String(p.goal || '').replace(/[*_`#]/g, '').split('\n')[0]))}</span></a></li>`).join('')}</ul>` +
       `<p class="cfoot">Badges are saved in this browser only. Nothing is sent anywhere.</p><p class="ptools">For teachers: <a href="${up}teach/${node.path}/">Teacher guide</a> (adapting the projects, marking points, the example solutions)</p>`,
@@ -1151,7 +1156,7 @@ for (const node of dirs.values()) {
     // A subject's `purposes:` (English): "What are you teaching?" cards under the search box (tools/purposes-view.mjs).
     const purposesBlock = Array.isArray(node.meta?.purposes) ? purposesHtml({ purposes: node.meta.purposes, start: node.meta.start,
       href: (p) => `${up}${p}/`, titleOf: (p) => { if (!dirs.has(p)) throw new Error(`${node.path}/index.md: purposes names no course "${p}"`); return dirs.get(p).title; } }) : '';
-    writeFileSync(join(outDir, 'index.html'), page(node.title,
+    writeFileSync(join(outDir, 'index.html'), sharedPage(node.path, node.summary, node.title,
       (heads ? `<style>${TRAIL_CSS}${TRAILHEADS_CSS}</style>` : '') +
       // Student view (20 Nov 2026, roadmap/student-nav.md): one plain line; the summary, written for teachers, in teacher view.
       `<header class="top">${crumb}<h1>${esc(node.title)}</h1>${node.summary ? (heads ? `<p class="lede wpt-s-only">${esc(node.meta?.students || 'Find your lesson below, or pick a trail and follow it.')}</p><p class="lede wpt-t-only">${esc(node.summary)}</p>` : `<p class="lede">${esc(node.summary)}</p>`) : ''}</header>${subjSearch}${heads ? '' : purposesBlock + mapLink}` +
@@ -1173,7 +1178,7 @@ for (const node of dirs.values()) {
       const trail = useTrail && trailHtml(layoutTrail(pw, pathways, dirs, lessonCount, { stops: trailOpts.stops === 'units' ? 'expand' : 'courses' }), pup, esc, { projects: (path) => PROJECTS.get(path)?.projects.length || 0, back: { href: '../../', label: `All ${node.title} pathways` } });
       const view = `<script>(function(){var d=document.documentElement;d.classList.add('js-on');if(!d.classList.contains('wpt-tv'))d.classList.add('trail-on')})()</script>` +
         `<div class="ptoggle" role="group" aria-label="View"><button type="button" data-wpt-view="student">Student view</button><button type="button" data-wpt-view="teacher">Teacher view</button></div>`;
-      writeFileSync(join(OUT, pp, 'index.html'), page(`${pw.title}: ${node.title}`,
+      writeFileSync(join(OUT, pp, 'index.html'), sharedPage(pp, pw.summary, `${pw.title}: ${node.title}`,
         (useTrail ? `<style>${TRAIL_CSS}</style>` : '') + `<style>.pswitch{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 10px}.pswitch a{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--card)}.pswitch a:hover{border-color:var(--accent)}.pswitch a[aria-current]{background:var(--ink);color:var(--card);border-color:var(--ink)}.pswitch .pall{border-style:dashed}</style>` +
         `<header class="top"><nav class="pswitch" aria-label="Pathways in ${esc(node.title)}"><a class="pall" href="../../">← All ${esc(node.title)} pathways</a>${pathways.map((x) => `<a href="../${esc(x.id)}/"${x === pw ? ' aria-current="page"' : ''}>${esc(x.title)}</a>`).join('')}</nav><h1>${esc(pw.title)}</h1>${pw.summary ? `<p class="lede">${esc(pw.summary)}</p>` : ''}</header>` +
         (useTrail ? view + `<div class="pview-map">${trail}</div>` : '') + `<div class="pview-list">` +
@@ -1222,7 +1227,7 @@ for (const node of dirs.values()) {
       searchBoxHtml({ root: up, label: 'Find a lesson for your class', hint: SEARCH_HINTS[''] }) +
       `<p class="home-own">Learning on your own? Pick a subject below and follow its trail map. There is nothing to install and no account to make, and your progress stays in this browser. <a href="about/">About these tutorials</a></p><h2 class="home-subjects" id="subjects">Choose a subject</h2>`
     : node.path === 'teachers' ? searchBoxHtml({ root: up, label: 'Find a guide or a lesson', hint: SEARCH_HINTS.teachers }) : '';
-  writeFileSync(join(outDir, 'index.html'), page(isRoot ? 'Waypoints tutorials' : node.title,
+  writeFileSync(join(outDir, 'index.html'), sharedPage(node.path, node.summary, isRoot ? 'Waypoints tutorials' : node.title,
     `<style>.home-own{max-width:680px;color:var(--muted);margin:0 0 6px}.home-own a{color:var(--accent)}</style><header class="top">${crumb}<h1>${esc(isRoot ? 'Waypoints tutorials' : node.title)}</h1>${node.summary ? `<p class="lede">${esc(node.summary)}</p>` : ''}</header>${homeAbout}${isRoot ? homeGroups : node.path === 'teachers' ? teacherGroups : `<ul class="lessons">${items}</ul>`}`, `<script src="${up}progress.js" data-root="${up}" defer></script>`, navFor(node.path, 'home')));
 }
 
@@ -1235,7 +1240,7 @@ for (const f of readdirSync(CONTENT_ROOT).filter((n) => n.endsWith('.md') && n !
   const title = meta.title || titleCase(name);
   const body = new Marked().parse(fm ? raw.slice(fm[0].length) : raw).replace('<!--wpt-search-css-->', `<style>${SEARCH_CSS}</style>`);
   mkdirSync(join(OUT, name), { recursive: true });
-  writeFileSync(join(OUT, name, 'index.html'), page(title,
+  writeFileSync(join(OUT, name, 'index.html'), sharedPage(name, meta.summary, title,
     `<style>.approach table{display:block;max-width:100%;overflow-x:auto}</style><header class="top"><a class="crumb" href="../">← Tutorials</a><h1>${esc(title)}</h1>${meta.summary ? `<p class="lede">${esc(meta.summary)}</p>` : ''}</header><div class="pabout approach">${body}</div>`,
     '', navFor(name, 'home')));
 }
@@ -1302,7 +1307,7 @@ const mmd = new Marked().use(markedMath);
 const mathsGuide = { md: (t) => mmd.parse(String(t || '')), esc: (t) => textWithMath(t, esc) };
 const snippetById = new Map(Object.values(snippetFiles).flatMap((d) => d.groups.flatMap((g) => g.items.map((i) => [snippetId(i.label), i]))));
 const teachCourses = [...new Set([...lessons.filter((l) => l.teacher).map((l) => l.slug.split('/').slice(0, -1).join('/')), ...[...PROJECTS.keys()].filter((c) => !lessons.some((l) => l.slug.startsWith(`${c}/`)))])];
-const teachPage = (title, body, pagePath, coursePath) => page(title, `<style>${TEACH_CSS}</style>${body}`, `<script>${TEACH_JS}</script>`, navFor(pagePath, 'home', coursePath));
+const teachPage = (title, body, pagePath, coursePath) => sharedPage(pagePath, dirs.get(coursePath)?.summary, title, `<style>${TEACH_CSS}</style>${body}`, `<script>${TEACH_JS}</script>`, navFor(pagePath, 'home', coursePath));
 // Ideas across pathways (tools/ideas-page.mjs): one teacher page per subject with pathways, each core idea against
 // each pathway, linked to the lesson that introduces it. Linked from the teacher guide index and the subject's course guides.
 const ideasPages = SUBJECTS.filter((sub) => sub.pathways.length > 1 && !sub.teachers).map((sub) => {

@@ -1584,3 +1584,12 @@ Plan: Project doc `claude/howto-poc.md`. A how-to is a recipe for a student part
 ## Publish fix: voice install (24 Nov 2026)
 
 Every full publish from 20 Nov failed its recording jobs: `kokoro-js` pulls `onnxruntime-node`, whose install script downloads 1.21.0 GPU (CUDA) binaries that now 404. `publish.yml` and `publish-lessons.yml` install it with `ONNXRUNTIME_NODE_INSTALL_CUDA=skip` (and the npm config form); the voice only needs the CPU build. Clips pending since 20 Nov were recorded by run 45291595820 (24 Nov), which succeeded.
+
+## Built (17 Dec 2026, Matthew): rich link previews for Tutorials
+
+Matthew asked for the same Open Graph metadata as App Builder so links shared in Canva and elsewhere can have a title,
+description and image. The static build adds Open Graph and Twitter metadata to home, subject, course, pathway,
+lesson, plain and teacher-guide pages, reusing each page's own title and authored summary where available. A shared
+1200×630 screenshot of the Tutorials home page is copied with the build. No user data, scripts, changes to framing,
+lesson content, clip rendering or workflow changes. The metadata is for link previews, not a claim of live Canva
+embedding; support for interactive embeds would be a separate provider question. Whole-site quick publish needed.
