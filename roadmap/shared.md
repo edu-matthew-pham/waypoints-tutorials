@@ -1593,3 +1593,9 @@ lesson, plain and teacher-guide pages, reusing each page's own title and authore
 1200×630 screenshot of the Tutorials home page is copied with the build. No user data, scripts, changes to framing,
 lesson content, clip rendering or workflow changes. The metadata is for link previews, not a claim of live Canva
 embedding; support for interactive embeds would be a separate provider question. Whole-site quick publish needed.
+
+## Built pilot (17 Dec 2026, Matthew's go): shared Web Components
+
+- App Builder holds the canonical JSXGraph-based `src/shared/linear-graph.js`; the byte-identical pinned copy here lives in `playground-board/shared/linear-graph.js`. No framework or live cross-site script dependency. JSXGraph is supplied by the host.
+- The opt-in demonstration at `/_playground-board/shared-graph.html` tests two independent instances, properties, a user event and reset. No existing lesson, board widget, check or clip script is changed. The normal lesson-board adapter is a later step, after reviewing the pilot; do not migrate rich graph boards just to use this component.
+- Keep source in App Builder while proving reuse. A separate components repository and versioned release process are candidates once there are several genuine shared components. A normal site publish is needed to expose the demonstration.
