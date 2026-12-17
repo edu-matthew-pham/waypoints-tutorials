@@ -100,3 +100,7 @@ Build handoff: Project doc `claude/handoff-english-build.md` (one chat at a time
 
 ## Ways in: purpose cards (built 27 Oct 2026)
 The English page now opens with six purpose cards and a start-set line (`purposes:` and `start:` in `content/english/index.md`, `tools/purposes-view.mjs`, `npm run check-purposes`). Add a course under a purpose by editing that list; a `title:` entry shows as coming later until it has a `path:`. Next: wave 2.
+
+## Shared Reading Analysis pilot (18 Dec 2026)
+
+Matthew approved a real Tutorials use of the component proven in App Builder. In the existing Judging and backing it up lesson (AC9E7LA02 n2), add only a wider practice step: select the sentence in a fictional passage that best supports the judgement that Maya is helpful. The distractors notice a problem without acting, or give an irrelevant detail. The existing evidence checks and own-writing task stay unchanged. The board checks a planted answer, not student writing; feedback asks what Maya actually does. Not a new waypoint. Teacher note updated for the optional activity. See shared.md for packaging, privacy and publishing.

@@ -150,3 +150,16 @@ check:
   criteria: ["I gave a word of each kind.", "I chose one and said why.", "I did not need the word to be positive."]
   explain: "Any of the three can be backed up if you point to something that happened or something you could show."
 ```
+
+## Wider: choose evidence from a passage
+
+Read this made-up story. A reviewer says Maya is helpful. Select the sentence that gives the clearest example of her helping, then check your answer.
+
+```step
+stage: practise
+tier: wider
+insight: "Selecting a sentence from a short story practises finding evidence that directly supports a judgement."
+try: { playground: board, starter: "text.yml#reading-evidence", height: 570 }
+hint: ["Look for what Maya actually does.", "Noticing a problem is different from doing something to help."]
+check: { type: board, text: "Select the sentence that best backs up the judgement.", when: "reading_correct = 1", explain: "Maya carries the heavy box for the younger student. That action directly supports the judgement that she is helpful." }
+```

@@ -14,6 +14,8 @@ before: |
 
   The Try board has one label per phrase. 'Terrified' labels a feeling because the sentence says how the reader felt.
 
+  The optional Wider reading activity asks students to select one sentence in a fictional passage. It checks a planted answer only. Ask students why noticing the problem is weaker evidence than taking action.
+
   The Make step has no board: students write the review in their own document, and a partner or you check that the quoted detail backs the judgement. 'The Last Lantern', Maya and Tom are made up for the lesson.
 running:
   - "Predict: ask what a reader could check."

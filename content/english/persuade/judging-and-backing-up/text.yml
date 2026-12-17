@@ -49,3 +49,12 @@ s character: The captain was honest.
 para:
 s quality: The song is catchy.
 # endregion
+
+# region: reading-evidence
+widget: reading
+question: Which sentence best supports the judgement that Maya is helpful?
+sentence: Maya noticed a younger student struggling to carry a heavy box.
+sentence: She carried the box to the classroom for him.
+sentence: The classroom door was green.
+answer: 2
+# endregion

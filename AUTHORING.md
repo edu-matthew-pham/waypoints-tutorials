@@ -1772,6 +1772,13 @@ Vary, Practise, Make).
     quarter of the script" (`n_cards = n_sections and n_over = 0 and key_pct <= 25`). `npm run check-cue` tests the core,
     checks that each model set of cards follows those limits and that a check using them says so;
     `node experiments/cue-smoke.mjs` tests the page and the print sheets in a headless browser (build the boards first).
+  - `widget: reading` (pilot, 18 Dec 2026): choose one sentence that supplies evidence for a question or judgement.
+    Use `question: ...`, 2–6 repeated `sentence: ...` lines (distinct single sentences, up to 300 characters each)
+    and `answer: 2` (the one-based number of the best sentence). Use `when: "reading_correct = 1"`; the board reports
+    `reading_correct` (0 or 1) and `n_attempts` only after an answer is checked. The starting values are both zero. Use
+    teacher-authored or permitted text, fictional cases labelled as such, and a single defensible answer. The HAX
+    component is loaded locally only for this widget, in a sandbox; it does not mark free writing or send learner
+    text. Keep existing cohesion activities where they serve a different purpose.
   - `widget: sentence` (English › Building sentences, 27 Oct 2026): a sentence on paper that the student builds,
     punctuates or writes. `mode: build`: `tile id: text` (written as it sits mid-sentence, lower case; a trailing `^`
     adds a comma when the tile is first; the first tile is capitalised), `decoy id: text` (a piece that does not belong),
