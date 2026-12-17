@@ -77,3 +77,9 @@ point A: 1, 4
 point B: 2, 7
 step: 1
 # endregion
+
+# region: below-zero
+widget: lineargraph
+slope: -1
+intercept: -2
+# endregion

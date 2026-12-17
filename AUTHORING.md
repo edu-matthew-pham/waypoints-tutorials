@@ -1772,6 +1772,10 @@ Vary, Practise, Make).
     quarter of the script" (`n_cards = n_sections and n_over = 0 and key_pct <= 25`). `npm run check-cue` tests the core,
     checks that each model set of cards follows those limits and that a check using them says so;
     `node experiments/cue-smoke.mjs` tests the page and the print sheets in a headless browser (build the boards first).
+  - `widget: lineargraph` (shared component pilot): a straight line with a single slope slider. Set `slope: -1` and
+    `intercept: -2` (both from −5 to 5); checks read `m` and `c`. Use this only for changing gradient with a fixed
+    intercept; the richer graph widget remains for tables, points, steps and other graph activities. The local component
+    is pinned in `shared-components.json` and loaded only for this widget.
   - `widget: reading` (pilot, 18 Dec 2026): choose one sentence that supplies evidence for a question or judgement.
     Use `question: ...`, 2–6 repeated `sentence: ...` lines (distinct single sentences, up to 300 characters each)
     and `answer: 2` (the one-based number of the best sentence). Use `when: "reading_correct = 1"`; the board reports

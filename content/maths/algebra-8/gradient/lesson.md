@@ -265,6 +265,19 @@ check:
 
 Do this one in your book, not on the screen. The hill is made up for the task, and a real sign gives the steepest part of the road. Divide, change it to a percentage, and compare.
 
+## Wider: starting below zero
+
+```step
+stage: make
+tier: wider
+insight: "Changing m when c is negative tests whether students can separate the gradient from the starting value in a less familiar situation."
+try: { playground: board, starter: "graph.yml#below-zero", height: 440 }
+hint: ["A line that rises as you move right has a positive gradient.", "Move the Slope slider to a value greater than zero. Notice the crossing at −2 stays fixed."]
+check: { type: board, text: "Make the line rise from left to right while it still crosses the y-axis at −2.", when: "m > 0 and c = -2", explain: "The positive m makes the line rise to the right. The y-intercept c is still −2." }
+```
+
+This line crosses the $y$-axis at −2 instead of 1. Can you make it rise from left to right without moving that crossing? Change the Slope slider (or use the arrow keys once the slider has focus) and watch the equation.
+
 **Also used in**
 
 - **Roads and ramps.** A sign of 8% says the same thing as a line with $m = 0.08$.

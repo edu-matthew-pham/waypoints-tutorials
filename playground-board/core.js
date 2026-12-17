@@ -120,6 +120,7 @@ var WPB = (function () {
       if (w.parse) w.parse(B.spec);
     } catch (e) { return B.fail(e.message); }
     B.el('error').hidden = true;
+    if (current && current.stop) current.stop();
     B.moved = false; current = w;
     var show = typeof w.sections === 'function' ? w.sections(B.spec) : w.sections;
     SECTIONS.forEach(function (id) { var e = B.el(id); if (e) e.hidden = show.indexOf(id) < 0; });

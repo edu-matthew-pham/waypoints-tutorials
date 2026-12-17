@@ -1627,3 +1627,7 @@ Success gate before splitting into a separate shared-components repository: at l
 ### Shared components repository established (Matthew's go)
 
 Matthew created `edu-matthew-pham/waypoints-components` and approved proceeding with it now. Version 0.1.0 is the canonical source/build for the two existing pilots. Tutorials maintains only its own board adapter and local pinned assets; `shared-components.json` names the exact shared commit and SHA-256 of both assets. The normal build checks the hashes without fetching from the network. Initial assets are byte-identical to the previous pilots; no lesson or check changes, no workflow changes. Next: compatible real Maths lesson for the graph, then the native number-line component; do not move rich boards wholesale. No publish needed for this source/provenance-only change.
+
+### Shared linear graph in a lesson
+
+The `lineargraph` adapter uses the pinned shared component, not a second implementation. It exposes m and c to the standard board check protocol and clears its own DOM when another widget loads; an optional stop hook in the board core allows it to release its graph. First use in Year 8 Maths (see maths.md), optional wider task. No changes to existing graph activities or clip instructions. Whole-site publish needed.
