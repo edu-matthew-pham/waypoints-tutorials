@@ -639,3 +639,9 @@ Year 9 batch 5 built (25 Oct 2026): geometric algorithms (AC9M9SP03 n1–n3), th
 Add one optional wider step to Year 8 algebra, **What m does to a line**: change slope while a negative intercept stays fixed. The existing graph boards, checks, explain clip and minimum path are unchanged. The new `lineargraph` board adapter loads the pinned component on demand and reports m and c. No wholesale graph migration; the shared component is deliberately narrower. Needs a whole-site publish to expose the new widget and lesson.
 
 Browser test: `node experiments/lineargraph-smoke.mjs` passed on 1280 and 390px, including the hidden-by-default wider step, wrong and correct slope, fixed y-intercept, keyboard operation and switching back to the original graph board. Classroom use remains untested.
+
+### Shared number-line pilot (Matthew's go)
+
+Use the versioned native number-line component for one optional Year 7 **Comparing integers** activity: a fictional building's basement floors, choosing a level strictly between two negative numbers. Existing minimum path, clips and richer numberline board remain unchanged. The adapter exposes p and named point coordinates through the standard check protocol. Whole-site publish needed.
+
+Browser test: `node experiments/sharednumberline-smoke.mjs` passed at 1280 and 390px, including the wider step hidden by default, wrong/correct integer checks, keyboard movement and restoration of the original widget. Shared graph and reading regressions pass too. Classroom use not tested.

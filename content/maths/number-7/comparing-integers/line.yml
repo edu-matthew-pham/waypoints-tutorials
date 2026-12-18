@@ -60,3 +60,12 @@ point P: 2, drag
 point Q: 5, drag
 compare: P, Q
 # endregion
+
+# region: basement
+widget: sharednumberline
+range: -6, 4
+snap: 1
+value: 1
+point A: -4
+point B: -1
+# endregion

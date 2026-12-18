@@ -1631,3 +1631,7 @@ Matthew created `edu-matthew-pham/waypoints-components` and approved proceeding 
 ### Shared linear graph in a lesson
 
 The `lineargraph` adapter uses the pinned shared component, not a second implementation. It exposes m and c to the standard board check protocol and clears its own DOM when another widget loads; an optional stop hook in the board core allows it to release its graph. First use in Year 8 Maths (see maths.md), optional wider task. No changes to existing graph activities or clip instructions. Whole-site publish needed.
+
+### Shared number line integration
+
+Upgrade the vendored pin to version 0.3.0; the graph and reading hashes are unchanged. The native number-line source is loaded only for `sharednumberline`. Its small App Builder distribution uses the sandboxed Embed bridge; each host keeps its own adapter. No migration of richer numberline activities. See maths.md for the real lesson.

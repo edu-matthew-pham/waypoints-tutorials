@@ -267,6 +267,19 @@ check:
 
 Do this one in your book, not on the screen. The temperatures are made up for the task, but the question is real: weather reports list frosty lows, and you have to say which night was coldest. Mark the nights on a line, then order them. The page marks the two reasons you pick.
 
+## Wider: basement levels
+
+```step
+stage: make
+tier: wider
+insight: "Moving between two negative floor numbers applies integer order in another setting."
+try: { playground: board, starter: "line.yml#basement", height: 340 }
+hint: ["The lower floor has the smaller number.", "Find a whole number greater than −4 but less than −1."]
+check: { type: board, text: "Move P to a floor strictly between −4 and −1.", when: "p > -4 and p < -1", explain: "Both −3 and −2 are greater than −4 and less than −1." }
+```
+
+Imagine a building where the ground floor is 0 and the basement levels have negative numbers. A is on floor −4 and B is on floor −1. Move P with the slider to a basement floor between A and B. You can also use the arrow keys once the slider has focus.
+
 **Also used in**
 
 - **Weather.** Overnight lows, and heights above or below sea level, are compared on a line with zero in the middle.

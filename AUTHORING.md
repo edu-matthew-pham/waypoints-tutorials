@@ -1772,6 +1772,10 @@ Vary, Practise, Make).
     quarter of the script" (`n_cards = n_sections and n_over = 0 and key_pct <= 25`). `npm run check-cue` tests the core,
     checks that each model set of cards follows those limits and that a check using them says so;
     `node experiments/cue-smoke.mjs` tests the page and the print sheets in a headless browser (build the boards first).
+  - `widget: sharednumberline` (shared component pilot): one movable point P with optional fixed labelled points.
+    Use `range: -6, 4`, `snap: 1`, `value: 1`, and `point A: -4` (up to eight distinct fixed capital-letter names other than P).
+    Checks see `p`, `x(P)` and `x(A)`; the slider supports keyboard and touch. Use the existing `numberline` for more complex
+    tasks with multiple movable points, jumps, comparisons, fractions or timelines. The component is pinned in `shared-components.json`.
   - `widget: lineargraph` (shared component pilot): a straight line with a single slope slider. Set `slope: -1` and
     `intercept: -2` (both from −5 to 5); checks read `m` and `c`. Use this only for changing gradient with a fixed
     intercept; the richer graph widget remains for tables, points, steps and other graph activities. The local component
