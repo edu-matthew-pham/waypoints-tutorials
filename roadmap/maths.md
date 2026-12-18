@@ -651,3 +651,7 @@ Browser test: `node experiments/sharednumberline-smoke.mjs` passed at 1280 and 3
 Add optional wider practice to Year 7 Many trials: change a fair die's target from six to even numbers, compare observed and theoretical probability across 10 and 1000 trials. Check exact event selection and a minimum trial count without requiring random results to match a fixed tolerance. The original chance graph, mystery bag, and minimum path stay unchanged. Whole-site publish needed.
 
 Validation and whole-site build passed (1,076 lessons; MakeCode rendering skipped); browser checks at 1280 and 390px verified incorrect event rejection, reset on event change, exact event and minimum trials, existing board restored and existing step IDs preserved. Narrow interaction used keyboard; classroom trials remain open.
+
+## Shared text identification pilot (19 Dec 2026)
+
+Optional wider step in AC9M8A01 n1, Expanding brackets: select the first incorrect line of a three-line expansion, with a hint and correct explanation of distribution. No new waypoint or required check. Existing tiles, working checks and practice remain. Whole-site quick publish required.

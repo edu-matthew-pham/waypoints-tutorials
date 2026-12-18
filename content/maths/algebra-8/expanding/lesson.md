@@ -284,6 +284,25 @@ check:
 
 Do this one in your book. The prices are made up, but any group booking works this way. Expand, put in 18 both ways, then type the total and choose the reason for the expansion.
 
+
+## Wider: spot the incorrect expansion
+
+Look at these three lines. The first line is the expression to expand. Which line first changes its value?
+
+```step
+stage: practise
+tier: wider
+insight: "Spot the incorrect expansion in a new example, without changing the main lesson checks."
+try: { playground: board, starter: "identify.yml#activity", height: 330 }
+check: { type: board, text: "Select the first incorrect line and check your answer.", when: "identify_correct = 1", explain: "The 3 must multiply both terms in the brackets, so the second line should be 3x + 6 + 4, which simplifies to 3x + 10." }
+```
+
+```code identify.yml#activity
+widget: identify
+mode: text
+activity: identify-expansion
+```
+
 **Also used in**
 
 - **Group bookings.** $3(t + 5) = 3t + 15$: the total of the tickets plus the total of the fees.

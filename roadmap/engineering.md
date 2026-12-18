@@ -21,6 +21,8 @@ Principles: borrow first and build only where a lesson needs a check (benchmark 
 - Ports 8501–8504.
 - Not checked against Tinkercad itself (needs a person and an account): the reflect steps' instructions and the overcurrent warning.
 
+- Identification pilot (19 Dec 2026): optional wider switch-symbol activity in A complete loop. A and D are open; original diagram and local HAX 0.9.1 bundle, not a replacement for the circuit simulator. Classroom/accessibility trial pending; whole-site quick publish required.
+
 ## Done (12 Oct 2026): Arduino
 
 - Course `engineering/arduino` (Physical computing, after Circuits), units A new board and Writing C++: 1. Same circuit, new board (pins by number; the dim pull-up glow), 2. Reading the C++ (setup once, loop for ever, delay timing; Make a lighthouse), 3. Values and decisions (int, analogRead, if; the missing `;` and `=` in an if; Make a band with &&), 4. Talking to the computer (Serial print/println, the `"words" + n` trap, map to a percentage), 5. Outputs that vary (PWM as on-off, ÷ 4, non-PWM pins, the 8-bit wrap; Make turns the mapping round). Misconceptions `code-any-pin`, `setup-repeats`, `cpp-assign-in-if`, `cpp-plus-joins-text`, `pwm-lower-voltage`, `analog-range-mismatch`.

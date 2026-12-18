@@ -169,3 +169,21 @@ try: { playground: board, starter: "board.yml#make", height: 540 }
 hint: ["There are three faults. Check each part of the loop in turn.", "Is every wire clipped? Is the LED the right way round? Is the pin on?", "Clip GND, turn the LED round and switch pin 0 on."]
 check: { type: board, text: "This LED won't light. Find and fix every fault.", when: "l = 1", explain: "A wire off, the LED backwards and the pin off: three different reasons for the same dark LED. Check the loop first, then the parts, then the code." }
 ```
+
+## Wider: find the open switches
+
+A switch opens a circuit when there is a gap between its contacts. Look at the four switch symbols and find the two that would break a loop.
+
+```step
+stage: practise
+tier: wider
+insight: "Find the open switches in a new example, without changing the main lesson checks."
+try: { playground: board, starter: "identify.yml#activity", height: 660 }
+check: { type: board, text: "Find both open switches.", when: "identify_correct = 1", explain: "A and D have a gap between the contacts. An open switch breaks the circuit, even if the rest of the loop is connected." }
+```
+
+```code identify.yml#activity
+widget: identify
+mode: image
+activity: open-switches
+```

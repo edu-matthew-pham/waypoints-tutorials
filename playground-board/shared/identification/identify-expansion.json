@@ -1,0 +1,26 @@
+{
+  "question": "Select the first incorrect line in this expansion.",
+  "parts": [
+    {
+      "text": "3(x + 2) + 4",
+      "selectable": true
+    },
+    {
+      "text": "\n"
+    },
+    {
+      "text": "3x + 2 + 4",
+      "selectable": true,
+      "correct": true
+    },
+    {
+      "text": "\n"
+    },
+    {
+      "text": "3x + 6",
+      "selectable": true
+    }
+  ],
+  "hint": "Look at the first step: the 3 must multiply both terms inside the brackets.",
+  "explain": "Correct. The second line should be 3x + 6 + 4, which simplifies to 3x + 10."
+}

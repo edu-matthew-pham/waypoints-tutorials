@@ -1798,6 +1798,11 @@ Vary, Practise, Make).
     a title and description. Checks read `compare_position` (0–100), `seen_before` and `seen_after` (0/1, within 5% of either end).
     Viewing both images is an interaction check, not evidence of learning; follow it with an interpretation question or discussion.
     The comparison HTML is local, sandboxed and loaded only when used.
+  - `widget: identify` (shared component pilot): `mode: image` or `mode: text`, plus a local `activity:` name.
+    Place JSON in `playground-board/shared/identification/` (and a matching original/licensed SVG for image mode).
+    Image mode finds regions; text mode checks the exact set of author-marked words, tokens or lines. Use descriptive image alternatives.
+    Checks read `identify_correct` (0/1) and `n_attempts` after a finished attempt. No selection text, positions or xAPI records cross the sandbox.
+    The two local bundles load on demand; existing bug, reading and image-label checks remain separate.
   - `widget: timeline` (shared component pilot): 2–12 repeated `event: date | heading | detail` lines in chronological order.
     Dates are text labels, not a measured axis; use `numberline` with `years: on` for proportional historical time.
     Checks read `event_index` (zero-based), `event_count` and `visited_count` (distinct records opened, first included).

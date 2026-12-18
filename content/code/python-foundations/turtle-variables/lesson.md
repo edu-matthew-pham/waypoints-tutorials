@@ -186,3 +186,21 @@ try: { starter: "variables.py#plan", height: 420 }
 ```
 
 Plans and maps store a **scale**: how many pixels are one metre. This program draws a 6 m by 4 m room. Change the room to 8 m by 5 m, then change `scale` and notice the whole plan resizes. Then add a second room beside it.
+
+## Wider: find every use of a variable
+
+This short turtle program uses a name for a distance. Which parts are the variable name, rather than a number or command?
+
+```step
+stage: investigate
+tier: wider
+insight: "Find every use of a variable in a new example, without changing the main lesson checks."
+try: { playground: board, starter: "identify.yml#activity", height: 360 }
+check: { type: board, text: "Select every occurrence of the variable name, including where it is assigned.", when: "identify_correct = 1", explain: "size names the value 100; both forward commands use that value. right is a command, and 90 is a number." }
+```
+
+```code identify.yml#activity
+widget: identify
+mode: text
+activity: identify-variables
+```

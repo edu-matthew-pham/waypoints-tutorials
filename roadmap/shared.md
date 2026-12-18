@@ -1666,3 +1666,9 @@ Pin 0.7.0 from waypoints-components e57bbba. The optional `imagecompare` board f
 ### Shared chronological explorer integration (19 Dec 2026)
 
 Pin 0.8.0 (4a46062) from waypoints-components. New optional `timeline` board uses local native web component and reports zero-based selection, event count and distinct records viewed. The existing numberline with historical date scale remains unchanged; see history.md. No new shared runtime dependency or workflow. Whole-site quick publish required.
+
+### Shared identification integration (19 Dec 2026)
+
+Pin 0.9.1 (d1211c8). A single optional `identify` board adapter loads the local HAX hotspots or native text identification distribution, maps completed attempts to the same numeric board variables and removes the sandbox on switching. Optional width pilots: Engineering complete loop (image), Maths expanding brackets (worked lines), Code Name a value (tokens). Existing checks and core untouched; whole-site quick publish required. General-purpose component curation beyond HAX is the next exploration, not a wholesale replacement of existing boards.
+
+Tests: full validate and build, actual lessons at 1280 and 390 px, wrong/retry/correct, sandbox and switch to numberline. The lesson test caught missing HAX question/reveal icons; the canonical 0.9.1 patch bundles them, without weakening CSP. Classroom and comprehensive accessibility tests outstanding.
