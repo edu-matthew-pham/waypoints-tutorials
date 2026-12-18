@@ -635,6 +635,19 @@ Two follow-on courses, neither built. App Builder apps itself stays as is (it en
 - **Data apps (advanced, Years 8–9):** a playlist store as the anchor (title, artist, length per song). Lessons: parallel lists (work until you sort or delete one: the bug motivates the next step), a table (rows and columns; links to ICT Working with data), a list of records (named fields: the shape of JSON and Python dictionaries), saving between visits, search, filter and sort with For each, then a data app of their own. This is where the algorithmic load joins the systems load (design note above). Optional advanced lesson (25 Nov 2026): two linked tables (Playlists and Songs joined by a shared field), relational thinking without nesting, a step towards the SQL course. Full plan: Project doc data-apps-and-tables-plan. Needs App Builder's tables, saving and sort/filter (waypoints-tools app-builder/ROADMAP.md › Data). Matthew may have a CGGS playlist tutorial (not yet found); if so, ideas only, fresh words.
 - **App Builder → web bridge (short):** share it (export a standalone page), see the code (each event's JavaScript beside it), change the code in the Web playground and add something App Builder can't do; hands on to the DOM course. The apps route from events to code, free; Construct's Events to JavaScript (paid seats) stays the games route after Construct games.
 
+## Proposed (19 Dec 2026, Matthew): Web Components
+
+A future Web pathway extension after the DOM course (HTML/CSS and basic JavaScript/events assumed; no framework prerequisite). Teach portable building blocks using real apps, not only educational exercises. Proposed progression, not yet a waypoint/lesson plan:
+
+1. Use an existing component in a plain page; distinguish reusable APIs, libraries, web components and complete platforms.
+2. Configure an existing component using attributes/properties and documented methods; change content, appearance or behaviour through its public API.
+3. Listen for custom events and compose components with ordinary DOM/JavaScript or with one another to make an app. Relate this to App Builder events and extensions; explain when an iframe adapter is distinct from directly using a custom element.
+4. Build a small native custom element; separate reusable state and behaviour from app-specific content, and introduce registration, lifecycle, Shadow DOM and accessible controls as needed.
+5. Compare native and Lit implementations where reactive state becomes useful; explain when it is better to configure, compose, extend or fork a community component.
+6. Possible open project: a student-built reusable component, standalone demo and an application that uses it, with documented properties/events, keyboard/touch checks and a licence/provenance note.
+
+Start with Waypoints examples and compare appropriate independent educational HAX and general-purpose community components. Use local pinned dependencies and do not require HAX, App Builder or a framework. This can provide a pathway from visual App Builder programming to browser-native development and eventually extension authoring. Scope, curriculum mapping, playground support and waypoint sequence need review before a build; retain the current pathways and lessons.
+
 ## Built (14 Dec 2026, Matthew agreed, on main, not published): the fast web route and the short view
 
 For Matthew's 2027 Year 10 (Route B, web in Semester 1; Project doc `claude/y10-web-route-decisions.md`), written for any school.
