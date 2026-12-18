@@ -164,6 +164,19 @@ check: { type: reflect, text: "In the spreadsheet app my school uses (Excel, Goo
 
 Excel, Google Sheets and other spreadsheet apps all use the same cell names and start formulas with =. If your formula shows as words instead of a number, check that you typed the = at the start.
 
+## Explore: a materials order
+
+```step
+stage: modify
+tier: wider
+insight: "A formula using cell references can keep a materials total up to date in a different context."
+try: { playground: board, starter: "sheet.yml#shared-order", height: 380 }
+hint: ["The card cost in D2 uses B2 times C2. Look at its formula, then use the quantities and prices in row 3.", "After you change the quantity in B3, check that the cost in D3 and the total in D4 both change."]
+check: { type: board, text: "Write a formula for the glue cost in D3, then change the glue quantity in B3 to 6. The total should update to $22.", when: "f_D3 = 1 and c_B3 = 6 and c_D3 = 12 and c_D4 = 22 and n_errors = 0", explain: "The formula =B3*C3 multiplies 6 by 2 to get 12. The total combines the card cost of 10 and the glue cost of 12." }
+```
+
+Imagine a class is ordering craft materials at made-up prices. Select D2 to see how the card cost is worked out. Write a similar formula in D3 for the glue. Select a cell, change its contents in the bar and press Enter or Apply. Try changing the glue quantity from 3 to 6 and watch both its cost and the total update.
+
 ```context
 data:
   a1: 3

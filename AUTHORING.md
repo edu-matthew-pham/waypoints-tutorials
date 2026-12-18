@@ -1644,6 +1644,10 @@ Vary, Practise, Make).
     6); each molecule is drawn, with an atom tally per element. `start: 1, 2, 1, 2`. Values: `b` 1 while balanced,
     `l` 1 while balanced with the smallest whole numbers (check with `when: "l = 1"`), `c` changes, `m` largest
     coefficient.
+  - `widget: sharedsheet` (small shared grid pilot): set `cols: 4`, `rows: 4`, `cell A1: Item`, etc. List individual
+    editable cells with `edit: B2, D3` (or `none`; default all). Select a cell and edit its raw contents in the bar,
+    then Enter or Apply. Checks see numeric `c_B2`, formula flag `f_B2`, `n_formulas` and `n_errors`; counts are
+    not saved on reload. Use the existing sheet widget for range editing, copy/fill, sorting, filtering, and charts.
   - `widget: sheet` (ICT skills › Working with data): a small spreadsheet, for what every spreadsheet app shares.
     `cell A1: Plant` gives a cell's contents (text, a number, or a formula that starts with `=`; columns A to L, rows
     1 to 30). Formulas use cell names (`=C2-B2`), ranges (`B2:B5`), `+ - * / ^ &`, brackets, the comparisons

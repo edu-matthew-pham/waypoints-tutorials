@@ -65,3 +65,28 @@ cell B4: {{c1}}
 cell C4: {{c4}}
 cell D4: =C4-B4
 # endregion
+
+# region: shared-order
+widget: sharedsheet
+cols: 4
+rows: 4
+cell A1: Item
+cell B1: Qty
+cell C1: Unit $
+cell D1: Cost $
+cell A2: Card
+cell B2: 4
+cell C2: 2.5
+cell D2: =B2*C2
+cell A3: Glue
+cell B3: 3
+cell C3: 2
+cell A4: Total
+cell D4: =SUM(D2:D3)
+edit: B3, D3
+# endregion
+
+# region: shared-order-solution
+cell B3: 6
+cell D3: =B3*C3
+# endregion

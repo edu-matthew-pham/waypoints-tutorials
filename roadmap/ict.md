@@ -83,3 +83,9 @@ General ICT skills for students and for teachers of any subject, as its own subj
 - `claude/ict-investigating-information-plan.md`: Investigating and judging information, Years 5 to 8, eight workshops and a challenge on scripted sources only (no real sites judged), mostly existing check types; check `source.js` before designing a new widget.
 - `claude/ict-safe-and-well-plan.md`: Staying safe and well, Years 5 to 8, seven workshops and a class agreement on made-up scenarios; needs a wellbeing review and a disclosure note; links to Cyber safety and privacy instead of repeating it.
 - `claude/ict-documents-presentations-plan.md`: the plan Documents and slides was built from.
+
+### Shared spreadsheet grid pilot (Matthew's go)
+
+Use the existing model's tested formula engine in the shared components repository, not a separate spreadsheet library. Optional wider task at the end of A formula keeps up: a fictional materials order, write glue cost from its two cell references and change quantity, with the resulting total updated. Preserve existing steps and the full sheet widget (including copy/fill, tables, sorts, filters and charts). Whole-site publish needed.
+
+Validation and whole-site build passed (1,076 lessons, MakeCode regeneration skipped). The context checker passes all 8 checks using original and swapped data; the existing sheet's 41 formula cases plus copy/sort/filter/chart checks pass. Headless lesson checks at 1280 and 390px (keyboard at narrow width) reject a literal answer, show a circular reference error, recover after editing the formula, verify recalculation and restore the original sheet on switching. Classroom testing remains outstanding.
