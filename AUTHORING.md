@@ -1798,6 +1798,10 @@ Vary, Practise, Make).
     a title and description. Checks read `compare_position` (0–100), `seen_before` and `seen_after` (0/1, within 5% of either end).
     Viewing both images is an interaction check, not evidence of learning; follow it with an interpretation question or discussion.
     The comparison HTML is local, sandboxed and loaded only when used.
+  - `widget: timeline` (shared component pilot): 2–12 repeated `event: date | heading | detail` lines in chronological order.
+    Dates are text labels, not a measured axis; use `numberline` with `years: on` for proportional historical time.
+    Checks read `event_index` (zero-based), `event_count` and `visited_count` (distinct records opened, first included).
+    Opening records is an interaction check; follow it with interpretation. Local source is loaded only on demand.
   - `widget: reading` (pilot, 18 Dec 2026): choose one sentence that supplies evidence for a question or judgement.
     Use `question: ...`, 2–6 repeated `sentence: ...` lines (distinct single sentences, up to 300 characters each)
     and `answer: 2` (the one-based number of the best sentence). Use `when: "reading_correct = 1"`; the board reports

@@ -12,3 +12,11 @@ point B: -560, drag
 point C: -360, drag
 point D: -280, drag
 # endregion
+
+# region: town-records
+widget: timeline
+event: 300 BCE | Well built | A record describes the first public well.
+event: 120 BCE | Market opened | Traders begin selling goods in the town square.
+event: 80 CE | Bridge opened | A bridge connects the town to its neighbours.
+event: 210 CE | Market repaired | A later record describes repairs to the market hall.
+# endregion

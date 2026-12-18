@@ -220,4 +220,39 @@ check:
   explain: "Counting by reign years starts again with each ruler, because the ruler was what mattered most to the officials keeping the records. Our own system is a choice too: BC and AD count from a date linked to Christianity, and BCE and CE keep those numbers with neutral names."
 ```
 
+## Wider: order and time gaps
+
+Explore four invented records from a fictional town. The events are in date order, but the gaps between the buttons do not show how many years passed.
+
+```step
+stage: make
+tier: wider
+insight: "Distinguish an ordered list of events from a timeline with a year scale."
+try: { playground: board, starter: "timeline.yml#town-records", height: 560 }
+tasks:
+  - check:
+      type: board
+      text: Open each of the four records.
+      when: "visited_count = event_count"
+  - check:
+      type: question
+      q: Which pair of neighbouring events has the longest gap?
+      options:
+        - "The well being built and the market opening"
+        - "The market opening and the bridge opening"
+        - "The bridge opening and the market repairs"
+        - "All three gaps are the same length"
+      answer: 1
+      feedback:
+        - "300 BCE to 120 BCE is 180 years. Compare that with the gap across BCE and CE."
+        - null
+        - "80 CE to 210 CE is 130 years. Compare it with the earlier gaps."
+        - "The buttons show event order, not the length of time between events."
+      explain: "120 BCE to 80 CE is 199 years, longer than the other gaps of 180 and 130 years. Remember that there is no year 0."
+```
+
+### Open the records
+
+### Compare the gaps
+
 Typical and wider steps are extras on the same idea. You do not need them to finish the lesson.

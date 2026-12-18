@@ -790,3 +790,9 @@ Best done as one filter where the lesson list is built (`build-site.mjs`, and th
 2. **Sources:** three extracts from the two checked entries; the Qin law slips can come later if teachers want a third.
 3. **Chinese original:** on the card, folded under the translation.
 4. **Opening vote:** kept as a plain predict on the lesson's question, locked and compared in step 6. Matthew: predict is not bad in History; what he disliked was predict-first being the default without asking what historical inquiry needs. Here it earns its place (it makes the change in thinking visible), so it stays named as a predict, not reframed to look like something else.
+
+## Shared chronological explorer pilot (19 Dec 2026)
+
+Approved continuation of the reusable component pilots. Added an optional wider task to `time-7/dates-and-timelines`: four explicitly fictional town records, then compare elapsed time between neighbouring events (180, 199, 130 years). This distinguishes chronological order from proportional spacing; the existing BCE/CE numberline practice and all required checks remain unchanged. Native component pinned at 0.8.0. No new waypoint, real-world claim or source. Editorial pass on the added activity. Requires whole-site quick publish for the board assets.
+
+Tested: full validate and build, two lesson boards and their checks, browser smoke at 1280 and 390 px (minimum width hides it, all records visited, wrong and right answer, then switching back to numberline; no external requests or page errors). No classroom test or recording; this lesson has no clips.

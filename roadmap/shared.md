@@ -1654,3 +1654,7 @@ Version 0.6.0 adds a bounded, host-neutral formula calculation engine extracted 
 ### Shared HAX image comparison integration
 
 Pin 0.7.0 from waypoints-components e57bbba. The optional `imagecompare` board fetches local comparison HTML, config and two SVGs only when opened, accepts numeric position only from its own opaque sandbox, tracks viewing both ends, and removes the iframe when switching widgets. No changes to existing catchment or other board code. See geography.md for the optional wider activity. Requires whole-site quick publish.
+
+### Shared chronological explorer integration (19 Dec 2026)
+
+Pin 0.8.0 (4a46062) from waypoints-components. New optional `timeline` board uses local native web component and reports zero-based selection, event count and distinct records viewed. The existing numberline with historical date scale remains unchanged; see history.md. No new shared runtime dependency or workflow. Whole-site quick publish required.
