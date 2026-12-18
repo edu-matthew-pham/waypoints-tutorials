@@ -1639,3 +1639,9 @@ Upgrade the vendored pin to version 0.3.0; the graph and reading hashes are unch
 ### Shared HAX image labelling integration
 
 Pin 0.4.0; the previous shared assets are byte-identical. The `imagelabel` board loads the optional local HTML and activity JSON/SVG only when used. It accepts only its own opaque sandbox's messages, maps primitive correctness/attempt count to the normal board check and cleans up when switching boards. The original diagram/config come from the shared repo, with future curriculum-specific activities kept on the Tutorials side. See engineering.md.
+
+### Shared probability trials integration
+
+The native one-stage fair-event simulator is loaded on demand by `probabilitytrials`; its component code is identical to the versioned source. Host adapter reports a small numeric scope and removes its element when switching. Counts reset when the event changes or the board reloads; existing chance/events boards still cover richer tasks. See maths.md.
+
+**Next candidate: spreadsheet.** The 865-line `sheet` widget already separates pure calculation, reference shifting, sorting/filtering, and chart helpers from the UI; `npm run check-sheet` passes 41 formula cases plus helper checks. Start with a host-neutral small calculation model and an editable cell-grid pilot (input, formula, computed result, error, edit event), port existing formula cases to the shared repo, then compare against a simple ICT lesson and an App Builder what-if template. Do not migrate the richer sheet board's chart/sort/filter/absolute-reference activities until parity is proved. Scope the pilot to a few cells and explicit named result values; do not add a full spreadsheet dependency or treat formulas as JavaScript.

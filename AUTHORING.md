@@ -1780,6 +1780,11 @@ Vary, Practise, Make).
     `intercept: -2` (both from −5 to 5); checks read `m` and `c`. Use this only for changing gradient with a fixed
     intercept; the richer graph widget remains for tables, points, steps and other graph activities. The local component
     is pinned in `shared-components.json` and loaded only for this widget.
+  - `widget: probabilitytrials` (shared component pilot): one-stage fair trials. Supply comma-separated distinct
+    `outcomes: 1,2,3,4,5,6` and `target: 2,4,6` (or `none`), optional integer `seed:` and `locked: on` for a fixed event.
+    Checks see `t` (trials), `n` (successes), `p` (theoretical probability), `event_mask` (selected outcome bit mask, 1,2,4,…), and `f` (relative frequency, −1 before any trials).
+    Selecting a different event or resetting clears counts; trials are not saved. Use existing chance/events boards for
+    unequal outcomes, compound events, mystery bags and time-series graphs.
   - `widget: imagelabel` (shared HAX pilot): `activity: lever-labelling` names a local JSON and SVG pair in
     `playground-board/shared/image-labelling/`. The JSON supplies question, alt text, title and named labels/zones with
     percentage coordinates (omit zone for a distractor). Checks read `label_correct` (0/1) and `n_attempts`; no learner

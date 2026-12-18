@@ -253,3 +253,15 @@ Do this one in your book. The review counts are made up, but a shop page really 
 
 
 Sources: every count in this lesson is made up for the task (the flips, the drawing pin and the spinners). Nothing here comes from a real experiment.
+
+## Explore: even numbers on a die
+
+```step
+stage: modify
+tier: wider
+insight: "Selecting a different event changes the theoretical probability; a large experiment estimates the new probability."
+try: { playground: board, starter: "chance.yml#shared-dice", height: 800 }
+check: { type: board, text: "Select just 2, 4 and 6, then run at least 1000 trials.", when: "event_mask = 42 and t >= 1000", explain: "Three of the six equally likely outcomes are even, so the probability is 1/2." }
+```
+
+At first, event A means rolling a six. Predict the probability of an even number instead. Select just the even numbers and run 10 trials. Then run 1000 more. Compare the relative frequency with your prediction. Changing the event starts a new experiment.

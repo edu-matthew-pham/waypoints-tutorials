@@ -31,3 +31,9 @@ outcomes: red 3, yellow 7
 watch: red
 hide: on
 # endregion
+
+# region: shared-dice
+widget: probabilitytrials
+outcomes: 1,2,3,4,5,6
+target: 6
+# endregion

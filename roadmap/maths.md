@@ -645,3 +645,9 @@ Browser test: `node experiments/lineargraph-smoke.mjs` passed on 1280 and 390px,
 Use the versioned native number-line component for one optional Year 7 **Comparing integers** activity: a fictional building's basement floors, choosing a level strictly between two negative numbers. Existing minimum path, clips and richer numberline board remain unchanged. The adapter exposes p and named point coordinates through the standard check protocol. Whole-site publish needed.
 
 Browser test: `node experiments/sharednumberline-smoke.mjs` passed at 1280 and 390px, including the wider step hidden by default, wrong/correct integer checks, keyboard movement and restoration of the original widget. Shared graph and reading regressions pass too. Classroom use not tested.
+
+### Shared probability trials pilot (Matthew's go)
+
+Add optional wider practice to Year 7 Many trials: change a fair die's target from six to even numbers, compare observed and theoretical probability across 10 and 1000 trials. Check exact event selection and a minimum trial count without requiring random results to match a fixed tolerance. The original chance graph, mystery bag, and minimum path stay unchanged. Whole-site publish needed.
+
+Validation and whole-site build passed (1,076 lessons; MakeCode rendering skipped); browser checks at 1280 and 390px verified incorrect event rejection, reset on event change, exact event and minimum trials, existing board restored and existing step IDs preserved. Narrow interaction used keyboard; classroom trials remain open.
