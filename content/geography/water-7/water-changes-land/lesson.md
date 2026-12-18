@@ -293,4 +293,36 @@ Send one storm over each cover and compare the soil lost. The board is a simple 
 
 Imagine roots and ground cover protect the first slope. Loose soil on the second is exposed to runoff. Explain a possible difference and another condition you would need to check.
 
+## Wider: compare before and after
+
+```step
+stage: make
+insight: Use visible changes to explain erosion and deposition in the same place.
+tier: wider
+try: { playground: board, starter: "boards.yml#compare-storm", height: 680 }
+tasks:
+  - check:
+      type: board
+      text: Move the slider to each end to see the whole slope and lake before and after the storm.
+      when: "seen_before = 1 and seen_after = 1"
+  - check:
+      type: question
+      q: What visible change suggests material was both removed and deposited?
+      options:
+        - A new gully on the slope and a sediment fan near the lake
+        - A smoother slope and an empty lake with no sediment
+        - A larger lake with no change to the slope above it
+        - A new gully on the slope but no change at the lake
+      answer: 0
+      explain: The cut shows material was removed; the fan shows that sediment settled elsewhere.
+```
+
+### Look at both diagrams
+
+Drag the dividing line to either end. Look for a cut in the bare slope and a change where the river enters the lake. These are drawings of made-up Kerrin, not measurements of a real storm.
+
+### Explain what changed
+
+Use the evidence in the diagrams to distinguish erosion from deposition.
+
 Typical and wider steps are extras on the same idea. You do not need them to finish the lesson.

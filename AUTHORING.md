@@ -1793,6 +1793,11 @@ Vary, Practise, Make).
     `playground-board/shared/image-labelling/`. The JSON supplies question, alt text, title and named labels/zones with
     percentage coordinates (omit zone for a distractor). Checks read `label_correct` (0/1) and `n_attempts`; no learner
     selection text or xAPI record crosses the sandbox. Use original or licensed diagrams and non-answer-revealing zone names.
+  - `widget: imagecompare` (shared HAX pilot): `activity: storm` loads local `storm-comparison.json`, `storm-before.svg` and
+    `storm-after.svg` in `playground-board/shared/image-comparison/`. Supply aligned original or licensed diagrams, alternative text,
+    a title and description. Checks read `compare_position` (0–100), `seen_before` and `seen_after` (0/1, within 5% of either end).
+    Viewing both images is an interaction check, not evidence of learning; follow it with an interpretation question or discussion.
+    The comparison HTML is local, sandboxed and loaded only when used.
   - `widget: reading` (pilot, 18 Dec 2026): choose one sentence that supplies evidence for a question or judgement.
     Use `question: ...`, 2–6 repeated `sentence: ...` lines (distinct single sentences, up to 300 characters each)
     and `answer: 2` (the one-based number of the best sentence). Use `when: "reading_correct = 1"`; the board reports

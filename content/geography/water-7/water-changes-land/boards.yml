@@ -16,3 +16,8 @@ slope: bare
 controls: slope
 storm: on
 # endregion
+
+# region: compare-storm
+widget: imagecompare
+activity: storm
+# endregion

@@ -368,3 +368,8 @@ Reason, in Matthew's words: like History's choice of China as its one worked con
 3. **Vietnam is the course's one Asian context** (Mekong Delta in lesson 3, Ha Long Bay in lesson 4), as China is History's.
 4. **Australian listed water feature:** chosen at build from what UNESCO's criteria actually say (Shark Bay first; the Great Barrier Reef or a national park waterfall if Shark Bay is listed for other reasons). Teacher notes acknowledge the site's Traditional Owners without writing about them.
 5. **Timing:** hold the full course until the water courses' class trial and the Head of Humanities has been asked about lesson 2. Lessons 1, 3 and 4 can be built sooner if Matthew asks, since none depends on the consultation.
+
+
+### Optional wider image comparison pilot (18 Dec 2026)
+
+In AC9HG7K01 n4, `water-7/water-changes-land`, the existing Make sketch and catchment simulation remain unchanged. An optional wider step compares aligned fictional Kerrin storm diagrams using the pinned HAX component: inspect both ends, then distinguish evidence of removal and deposition. The slider is a viewing check, not a measure of understanding. Original illustrations and activity settings are copied from waypoints-components v0.7.0. Classroom use and comprehensive accessibility testing remain outstanding. Whole-site quick publish needed for the shared board.

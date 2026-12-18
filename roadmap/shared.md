@@ -1649,3 +1649,8 @@ The native one-stage fair-event simulator is loaded on demand by `probabilitytri
 ### Shared spreadsheet grid integration
 
 Version 0.6.0 adds a bounded, host-neutral formula calculation engine extracted from the existing sheet and a small editable grid with local formula bar, read-only cells, visible errors and reset. Two local shared source assets are loaded on demand by the new `sharedsheet` board; the adapter reports numeric cell values and formula/error flags only. The full sheet remains unchanged, including its teaching tools and persistence. See ict.md for the optional wider pilot.
+
+
+### Shared HAX image comparison integration
+
+Pin 0.7.0 from waypoints-components e57bbba. The optional `imagecompare` board fetches local comparison HTML, config and two SVGs only when opened, accepts numeric position only from its own opaque sandbox, tracks viewing both ends, and removes the iframe when switching widgets. No changes to existing catchment or other board code. See geography.md for the optional wider activity. Requires whole-site quick publish.
