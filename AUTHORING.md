@@ -1780,6 +1780,10 @@ Vary, Practise, Make).
     `intercept: -2` (both from −5 to 5); checks read `m` and `c`. Use this only for changing gradient with a fixed
     intercept; the richer graph widget remains for tables, points, steps and other graph activities. The local component
     is pinned in `shared-components.json` and loaded only for this widget.
+  - `widget: imagelabel` (shared HAX pilot): `activity: lever-labelling` names a local JSON and SVG pair in
+    `playground-board/shared/image-labelling/`. The JSON supplies question, alt text, title and named labels/zones with
+    percentage coordinates (omit zone for a distractor). Checks read `label_correct` (0/1) and `n_attempts`; no learner
+    selection text or xAPI record crosses the sandbox. Use original or licensed diagrams and non-answer-revealing zone names.
   - `widget: reading` (pilot, 18 Dec 2026): choose one sentence that supplies evidence for a question or judgement.
     Use `question: ...`, 2–6 repeated `sentence: ...` lines (distinct single sentences, up to 300 characters each)
     and `answer: 2` (the one-based number of the best sentence). Use `when: "reading_correct = 1"`; the board reports

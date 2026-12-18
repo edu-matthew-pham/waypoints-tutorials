@@ -230,3 +230,9 @@ Shared refreshers (`data/refreshers/`) for "notes are numbers" and "waveform and
 - Kits, printers, slicer and laser cutter at the school; Onshape or Fusion; Raspberry Pis.
 - LiPos at all, or AA and NiMH only.
 - Site content licence (decides whether CC BY-SA kit guides can be adapted).
+
+### Shared image labelling pilot (Matthew's go)
+
+Add optional typical-width recognition practice to **Levers** using the original schematic from waypoints-components 0.4.0. Students select effort, pivot and load (one distractor); the existing minimum path and lever simulation remain untouched. Whole-site publish needed.
+
+Validation and build passed (1,076 lessons; existing MakeCode assets reused). Headless checks passed at 1280px and at 390px using keyboard input, including retry, scope isolation and switching back.

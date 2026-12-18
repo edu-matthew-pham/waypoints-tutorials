@@ -123,6 +123,19 @@ Now the pivot is 0.4 m from the rock. Start with the push.
 
 Leo puts the pivot 0.4 m from the rock.
 
+## Typical: label the parts
+
+```step
+stage: practise
+tier: typical
+insight: "Recognising effort, pivot and load in a diagram gives students another way to practise the vocabulary before comparing different levers."
+try: { playground: board, starter: "levers.yml#label-lever", height: 740 }
+hint: ["The effort is the force you apply. The pivot is the support the lever turns about.", "The load is the object the lever moves. One label in the bank does not belong."]
+check: { type: board, text: "Label the effort, pivot and load, then check your answers.", when: "label_correct = 1", explain: "The effort is the downward push on the left; the pivot supports the bar, and the load is the block on the right." }
+```
+
+Select a label, then the region it belongs on. You can also use Enter or Space to select a label and Tab to move between the regions. Check your answers when all three places are filled. The extra label is not part of this lever.
+
 ## Vary: three kinds of lever
 
 ```step

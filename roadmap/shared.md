@@ -1635,3 +1635,7 @@ The `lineargraph` adapter uses the pinned shared component, not a second impleme
 ### Shared number line integration
 
 Upgrade the vendored pin to version 0.3.0; the graph and reading hashes are unchanged. The native number-line source is loaded only for `sharednumberline`. Its small App Builder distribution uses the sandboxed Embed bridge; each host keeps its own adapter. No migration of richer numberline activities. See maths.md for the real lesson.
+
+### Shared HAX image labelling integration
+
+Pin 0.4.0; the previous shared assets are byte-identical. The `imagelabel` board loads the optional local HTML and activity JSON/SVG only when used. It accepts only its own opaque sandbox's messages, maps primitive correctness/attempt count to the normal board check and cleans up when switching boards. The original diagram/config come from the shared repo, with future curriculum-specific activities kept on the Tutorials side. See engineering.md.

@@ -58,3 +58,8 @@ push: 200
 travel: 0.5
 move: pivot, effort
 # endregion
+
+# region: label-lever
+widget: imagelabel
+activity: lever-labelling
+# endregion
