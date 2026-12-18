@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.175
+A variable and a click event
+
+2
+00:00:02.951 --> 00:00:06.801
+A variable remembers a number. Minutes, starting at zero.
+
+3
+00:00:07.752 --> 00:00:09.677
+When SaveButton is clicked.
+
+4
+00:00:15.160 --> 00:00:16.960
+Add fifteen to Minutes.
+
+5
+00:00:23.936 --> 00:00:26.636
+Click Save, and watch Minutes on the left.
+
+6
+00:00:28.905 --> 00:00:32.955
+Minutes went up to fifteen, but the screen still says zero minutes.

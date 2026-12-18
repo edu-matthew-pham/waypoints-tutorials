@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.101 --> 00:00:02.401
+MIDI sends numbers, not sound.
+
+2
+00:00:03.252 --> 00:00:07.177
+Each press sends a note on with a number. Middle C is sixty.
+
+3
+00:00:10.381 --> 00:00:12.656
+A higher note is a bigger number.
+
+4
+00:00:15.763 --> 00:00:19.588
+An octave is twelve. Every press also sends a note off.

@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.101 --> 00:00:02.301
+Every tick keeps the text right
+
+2
+00:00:03.077 --> 00:00:06.402
+Two variables first. Glasses starts at zero.
+
+3
+00:00:07.053 --> 00:00:10.878
+Goal starts at eight. Type the name, then the starting value.
+
+4
+00:00:11.640 --> 00:00:15.415
+A new event. Its condition is in System. Every tick.
+
+5
+00:00:20.085 --> 00:00:23.285
+Its action sets GlassText from both variables.
+
+6
+00:00:31.666 --> 00:00:35.116
+The preview already shows it. Every tick set the text.
