@@ -410,6 +410,10 @@ export function parseLessonText(raw, slug = 'lesson') {
     // `class:` inside the block holds the class plan (the fields of content/<course>/class/<lesson>.yml).
     if (teacher && typeof teacher === 'object' && teacher.class !== undefined) { classPlan = teacher.class || {}; delete teacher.class; }
   }
+  // ```test blocks: behaviour tests for an App Builder step or task (the one whose text they sit in; before the first
+  // ### task, the first task). Never shown; kept as text on the step's or task's config.tests for App Builder to run
+  // (waypoints-tools app-builder/src/edu/behaviour-tests.js; Project doc claude/handoff-behaviour-tests.md).
+  const takeTests = (text) => { const found = []; const out = text.replace(/^```test[ \t]*\n([\s\S]*?)\n```[ \t]*$\n?/gm, (_, b) => { found.push(b); return ''; }); return [out, found.join('\n\n')]; };
   const parts = rest.split(/^## /m);
   const intro = parts.shift().trim();
   const steps = parts.map((chunk, i) => {
@@ -431,14 +435,21 @@ export function parseLessonText(raw, slug = 'lesson') {
     }
     // "### Heading" lines inside a step are its tasks (sub-pills). One or no heading: the step has a single task.
     const secs = body.split(/^### /m);
-    const lead = secs.shift();
+    let [lead, leadTests] = takeTests(secs.shift());
     let tasks = [];
     if (secs.length >= 2) {
       tasks = secs.map((t, n) => {
         const nl2 = t.indexOf('\n');
-        return { index: n + 1, id: `step-${i + 1}#t${n + 1}`, title: (nl2 === -1 ? t : t.slice(0, nl2)).trim(), body: (nl2 === -1 ? '' : t.slice(nl2 + 1)).trim(), config: (Array.isArray(config.tasks) && config.tasks[n] && typeof config.tasks[n] === 'object') ? config.tasks[n] : {} };
+        const [tbody, tt] = takeTests(nl2 === -1 ? '' : t.slice(nl2 + 1));
+        const tests = [n === 0 ? leadTests : '', tt].filter(Boolean).join('\n\n');
+        const tconfig = (Array.isArray(config.tasks) && config.tasks[n] && typeof config.tasks[n] === 'object') ? config.tasks[n] : {};
+        return { index: n + 1, id: `step-${i + 1}#t${n + 1}`, title: (nl2 === -1 ? t : t.slice(0, nl2)).trim(), body: tbody.trim(), config: tests ? { ...tconfig, tests } : tconfig };
       });
       body = lead;
+    } else {
+      const [b, tests] = takeTests(body);
+      body = b;
+      if (tests) config = { ...config, tests };
     }
     return { index: i + 1, id: `step-${i + 1}`, title, body: body.trim(), config, tasks, ...(extraSteps ? { extraSteps } : {}) };
   });

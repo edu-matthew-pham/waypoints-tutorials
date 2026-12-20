@@ -137,6 +137,7 @@ check:
   type: code
   text: "The cheer event has Trigger once while true, so it plays once when the goal is reached."
   rules: { event: [["when Variable Glasses = Goal", "Trigger once while true", "Play Cheer"]] }
+  how: { event: [["Trigger once while true", "Play Cheer"]] }  # behaviour tests decide the tick; this is the point of the step
 ```
 
 1. In the event that plays Cheer, click **+ Condition**: **System**, **Trigger once while true**. Keep it last in the event.
@@ -144,6 +145,21 @@ check:
 3. Click **Reset**, then reach 8 again. Does it cheer again?
 
 *Once while true* means once each time the condition **becomes** true. Reset makes Glasses = Goal false, so the next time you reach 8 it's a new moment.
+
+```test
+Test: The cheer plays once at the goal
+- Click AddButton 8 times
+- Wait 1 second
+Expect:
+- Cheer played 1 time
+
+Test: Reaching the goal again cheers again
+- Click AddButton 8 times
+- Click ResetButton
+- Click AddButton 8 times
+Expect:
+- Cheer played 2 times
+```
 
 ## Check: Reset and Nib
 
@@ -211,6 +227,15 @@ check:
 ```
 
 If someone clicks Reset while the cheer is playing, stop it: in **ResetButton is clicked**, add **Cheer**, **Stop Cheer**.
+
+```test
+Test: Reset stops the cheer
+- Click AddButton 8 times
+- Click ResetButton
+Expect:
+- Cheer is not playing
+- Glasses == 0
+```
 
 More ideas: a **Pop** sound on every glass (that one *should* play every click), your own sound with **+ Upload sound**, or hide the cheer's player: untick **Show a player** in Cheer's properties. It still plays from events and takes no space; its credit shows under the app.
 

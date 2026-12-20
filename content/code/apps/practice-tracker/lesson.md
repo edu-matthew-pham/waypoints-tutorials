@@ -273,9 +273,38 @@ You've built the tracker. These two are optional. Each ticks when your app has i
 
 Add a button that clears the minutes and updates the display.
 
+
+```test
+Test: Reset clears the minutes and the display
+- Type "25" in MinutesInput
+- Click SaveButton
+- Click ResetButton
+Expect:
+- Minutes == 0
+- The screen doesn't show "25"
+```
+
 ### Count the sessions
 
 Add a second variable, *Sessions*, that goes up by 1 each time you click Save. Show it on the screen, such as *Sessions: 3*, and make Reset clear it too.
+
+
+```test
+Test: Each save counts a session
+- Type "5" in MinutesInput
+- Click SaveButton 3 times
+Expect:
+- Sessions == 3
+- The screen shows "3"
+
+Test: Reset sets the sessions back to 0
+- Type "5" in MinutesInput
+- Click SaveButton 2 times
+- Click ResetButton
+Expect:
+- Sessions == 0
+- The screen doesn't show "2"
+```
 
 Then show your tracker to someone. Ask them to use it without help. What did they try that you didn't expect?
 

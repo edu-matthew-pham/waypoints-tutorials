@@ -321,6 +321,43 @@ tasks:
 
 Add a variable *Done* (starting at 0) and a Text called *DoneText* on the card, under the jobs. A tick box has its own trigger, **BedJob is switched**, and its own condition, **BedJob is on**. Use the same shape you just built: one event **BedJob is switched**, a sub-event **BedJob is on** that adds 1 to Done, and an Else that subtracts 1. In both branches, set DoneText to `"Done: {Done} of 3"`. Then do the same for the other jobs.
 
+
+```test
+Test: Ticking jobs counts them
+- Switch BedJob on
+- Switch FeedJob on
+Expect:
+- Done == 2
+- The screen shows "2 of 3"
+
+Test: Unticking a job counts down
+- Switch BedJob on
+- Switch HomeworkJob on
+- Switch BedJob off
+Expect:
+- Done == 1
+- The screen shows "1 of 3"
+
+Test: Unticking every job goes back to 0
+- Switch BedJob on
+- Switch FeedJob on
+- Switch HomeworkJob on
+- Switch BedJob off
+- Switch FeedJob off
+- Switch HomeworkJob off
+Expect:
+- Done == 0
+- The screen shows "0 of 3"
+
+Test: Every job counts
+- Switch HomeworkJob on
+- Switch FeedJob on
+- Switch BedJob on
+Expect:
+- Done == 3
+- The screen shows "3 of 3"
+```
+
 ### A checklist for someone
 
 Make a checklist for someone you know: a packing list, a morning routine, or jobs for a club. Use their words for each job. Add a **Reset** button that unticks every job (**Turn BedJob off**) and sets Done to 0. Then watch them use it without helping. What did they expect to happen that didn't?
