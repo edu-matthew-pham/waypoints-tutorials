@@ -150,6 +150,16 @@ check:
 1. Add an event: **ResetButton is clicked**, with the action **Set variable … to …**: Glasses to 0.
 2. In the preview, click Add 12 times. What does the screen say? Then click Reset.
 
+
+```test
+Test: Reset sets the glasses back to 0
+- Click AddButton 3 times
+- Click ResetButton
+Expect:
+- Glasses == 0
+- The screen shows "0 of 8"
+```
+
 ## Check: did the cap work?
 
 ```step
@@ -192,6 +202,20 @@ check:
 
 Move **Add 1** into the sub-event: click the action on the AddButton event and choose **Delete**, then click the sub-event, choose **+ Action** and add it there. Then click Add 12 times in the preview again.
 
+
+```test
+Test: Adding stops at the goal
+- Click AddButton 12 times
+Expect:
+- Glasses == 8
+- The screen shows "8 of 8"
+
+Test: Adding still counts below the goal
+- Click AddButton 3 times
+Expect:
+- Glasses == 3
+```
+
 | When (condition) | Do (actions) |
 |---|---|
 | ⚡ AddButton is clicked | |
@@ -224,3 +248,21 @@ tasks:
 
 - **Message:** add a Text and rename it *Message*. Add an event **Variables**, **Variable … … …**: Glasses **=** Goal, with the action **Set Message text to** *Goal reached!*. From the event's **⋯** menu, choose **Add an Else below**, and give the Else the action that sets it to *Keep going*.
 - **Progress bar:** add a **Box** and rename it *BarBack*: grey, 300 wide. Then add another Box, *BarFill*, in blue, the same size and in the same place (set X and Y in Properties). The one added later sits on top. In the Every tick event add **BarFill**, **Set BarFill width to …**: `Glasses / Goal * 300`
+
+```test
+Test: The message says when the goal is reached
+- Click AddButton 8 times
+Expect:
+- The screen shows "Goal reached!"
+
+Test: Below the goal it says keep going
+- Click AddButton 3 times
+Expect:
+- The screen shows "Keep going"
+- The screen doesn't show "Goal reached!"
+
+Test: The bar follows the glasses
+- Click AddButton 2 times
+Expect:
+- BarFill.width == 75
+```

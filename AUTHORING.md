@@ -569,6 +569,25 @@ App Builder can open an App Builder lesson as a guided tutorial (`tools.learning
 
 Either way the step is shown a part at a time, split at the clip's `caption:` lines, so a caption per part is worth writing. The setting does nothing on the lesson page itself. The table of every step's setting and what a student gets is the audit's `--table` output.
 
+### ```test (App Builder behaviour tests; pilot, 21 Dec 2026)
+
+A text check asks what the sheet *says*, so a working app built another way can fail it and the right text in the wrong event can pass it. A ```test block under an open App Builder step (or under a `###` task) says what the app should *do*: App Builder runs each test from a fresh start on the student's app, so any route that works passes. Not yet run on the page or in App Builder's panel (pilot: Apps lessons 1–4; plan in the Project doc handoff-behaviour-tests); the block is never shown.
+
+```
+Test: Reset sets the glasses back to 0
+- Click AddButton 3 times
+- Click ResetButton
+Expect:
+- Glasses == 0
+- The screen shows "0 of 8"
+```
+
+- Steps: `Click X`, `Click X 3 times`, `Click X row 0`, `Type "…" in X`, `Switch X on|off`, `Choose "…" in X`, `Wait 2 seconds`, `Close and reopen the app` (remembered data stays). No `#` headings inside the block: lessons are split on them.
+- Expect: an App Builder comparison that should be true (`Glasses == 0`, `BarFill.width == 75`), `The screen shows "…"`, `The screen doesn't show "…"`, `Cheer played 1 time`, `Cheer is (not) playing`. Name only objects and variables the step's text names.
+- Test behaviour, not wording the step leaves to the student: `The screen doesn't show "25"` survives any wording of the total; `The screen shows "Total: 0"` doesn't.
+- Keep the step's text rule as well where the point is *how* (water sound's Once while true), and keep text rules on locked and guided steps.
+- `node tools/lesson-tests.mjs --content <this repo>/content [filter] --why` in waypoints-tools/app-builder checks every test passes on the step's solution and at least one fails on its starter.
+
 ### Units, optional lessons and pathways
 
 A course folder's `index.md` can group its lessons into units:
