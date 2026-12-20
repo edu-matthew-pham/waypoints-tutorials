@@ -278,3 +278,8 @@ Add a button that clears the minutes and updates the display.
 Add a second variable, *Sessions*, that goes up by 1 each time you click Save. Show it on the screen, such as *Sessions: 3*, and make Reset clear it too.
 
 Then show your tracker to someone. Ask them to use it without help. What did they try that you didn't expect?
+
+**Another idea:**
+
+- Make pressing Enter in the box save too: add an event **Enter is pressed in** *MinutesInput* and give it the same actions as Save.
+- If the box is empty when someone clicks Save, show *Type some minutes first* instead. In the Save event add a sub-event **MinutesInput text = ""** (two quote marks with nothing between) that sets TotalText, then move Save's actions into its **Else**.

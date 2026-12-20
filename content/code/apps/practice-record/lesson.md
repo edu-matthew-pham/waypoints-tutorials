@@ -218,3 +218,5 @@ check:
 Play the recording back automatically: add **Playback**, **Play Playback** at the end of **Mic finishes a recording**.
 
 More ideas: add the recording's length to the minutes practised, or a message when a recording is under 3 seconds ("Try a longer one").
+
+**Another idea:** show *Playing…* while your recording plays. Add a Text called *Status*, and an **Every tick** event with a sub-event **Playback is playing** that sets Status to *Playing…*; its **Else** sets it to `""`.

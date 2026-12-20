@@ -205,6 +205,8 @@ Change Search's test so it looks in the title and the artist. One way: `contains
 
 There's a **Show all** button. Make it copy every song into Results. Which part of the pattern does it not need?
 
+**Another idea:** search as you type. Add an event **SearchInput text changes** with the same actions as the Search button. The Found table now updates with every letter, so the Search button becomes optional.
+
 ## Extra: play the clicked song
 
 ```step

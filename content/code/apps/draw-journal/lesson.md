@@ -242,3 +242,5 @@ Add a Button *ClearButton* (text *Clear*) under the drawing, moving Add down a l
 Add *UndoButton* (text *Undo*) beside it: **UndoButton is clicked** → **Undo the last line on Drawing**.
 
 Want more? **Set pen colour** on Describe's start, with a different colour for each value (an If on Chosen).
+
+**Another idea:** pen buttons. *Red* and *Blue* buttons with **Set Drawing pen colour to** `"red"` or `"blue"`, and a *Thick* button with **Set Drawing pen size to** `10`. Lines already drawn keep their colour; only new lines change.

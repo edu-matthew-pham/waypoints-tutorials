@@ -241,3 +241,8 @@ The Journal screen has an empty Text called *Count*. Add an event: **On start of
 ### Test the flow
 
 Change the values to your school's own, or to four that matter to you. Then ask someone to add an entry without any help from you. Write down one place they paused or got stuck, and change the app so the next person doesn't.
+
+**Another idea:**
+
+- A *Clear journal* button on the Journal screen: **Clear list Journal**, then update Count.
+- Stop the same entry going in twice. In the Add event, a sub-event **List Journal contains** `"{uppercase(Chosen)}: {NoteInput.text}"` just goes to the Journal screen; its **Else** adds the entry and goes there.

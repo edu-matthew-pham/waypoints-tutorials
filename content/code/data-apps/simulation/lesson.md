@@ -159,3 +159,5 @@ There's a **Clear** button. Make it clear the *Readings* table.
 ### One more idea
 
 Add a **Jupiter** button: duplicate a Planet and set its *g* to 24.8. Or show how many readings there are with `count(Readings)`.
+
+**Another idea:** ask before clearing, so one slip doesn't lose every reading. In the Clear event, use **Ask confirm** *Clear all your readings?* as `clear` instead, and move **Clear table Readings** into a new event **Dialog clear is confirmed**.

@@ -151,3 +151,5 @@ This screen now has a *Minutes* box and a third List object, *LengthList*.
 ### What about sorting?
 
 Imagine a button that sorts *Titles* from A to Z. Write one sentence: what would happen to the artists and lengths? Keep it for the next lesson, which keeps each song's details together in one place.
+
+**Another idea:** how many songs are longer than 4 minutes? Add a button, a Text and a variable *Long*. In the button's event set Long to 0, then add a sub-event **For each item in list Lengths** with its own sub-event `item > 4` that adds 1 to Long. Show the answer in a second event for the same button, below the first: events run from the top down, so it shows Long after the counting is done.

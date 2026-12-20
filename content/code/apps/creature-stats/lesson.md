@@ -190,3 +190,5 @@ Click a creature, then choose **⋯**, **Duplicate** in the sidebar to make a fo
 ### Your own set
 
 Choose your own set: made-up creatures, pets, robots, plants or anything with at least three characters. Upload your own pictures if you like. Give each one at least three stats and a weakness as well as an ability. Make the numbers fair: be ready to say why the strongest one isn't the best at everything.
+
+**Another idea:** train the creature you click. At the top of the Creature clicked event, add **Add 5 to Creature power**. Only the copy you clicked changes, because it's the one the event picked: click Tide twice and only Tide gets stronger.

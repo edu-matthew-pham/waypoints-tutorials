@@ -324,3 +324,5 @@ Add a variable *Done* (starting at 0) and a Text called *DoneText* on the card, 
 ### A checklist for someone
 
 Make a checklist for someone you know: a packing list, a morning routine, or jobs for a club. Use their words for each job. Add a **Reset** button that unticks every job (**Turn BedJob off**) and sets Done to 0. Then watch them use it without helping. What did they expect to happen that didn't?
+
+**Another idea:** a *Start again* button that unticks every job. Give it **Turn BedJob off**, the same for the other two jobs, then set Done back to 0 and update DoneText.
