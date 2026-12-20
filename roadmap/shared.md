@@ -2,6 +2,23 @@
 
 Things more than one subject depends on: the build, publishing, the home and plain pages, and shared tools (`tools/*.mjs`, `tools/lesson-view.mjs`, `playground-shared/`, `playground-board/core.js`). Before changing one of these, check this file and `git log` for work in progress, and note here what you are changing.
 
+## Proposed (21 Dec 2026, Matthew; discussed, nothing built): a growth layer (map, badges, toolkit)
+
+**Why.** A colleague liked the idea of gamification for engagement and feedback. Matthew's aim: give students a sense of accomplishment that doesn't depend on grades, in a low-stakes way, as a quiet challenge to how much grades matter. Ungraded practice currently has no incentive except compliance, which is where students coast or offload to AI; this layer gives that space an incentive that informs rather than controls. Prior attempt: CodeSwitch (edu-matthew-pham/codeswitch) had a mock `StudentProfile.svelte` (levels, inferred "learning patterns"; sample data, never wired in) and turtle `challenges/` snippets that build up into a house.
+
+**Design principles (defaults with their reason, agreed in discussion):**
+- **A growth measure, not a ranking.** Compare a student only with their own past ("Three weeks ago you hadn't used a loop"). The test for any element: if it could compare students with each other (levels, points, counts, leaderboards, class averages), leave it out. Reason: mastery goals over performance goals (Ames 1992); grades already push the other way.
+- **Always open.** Nothing is locked. Recommendations ("try this first if you can't do X") use the existing "What you should already know" and "Build up to this" rows, backed where possible by a ten-second self-check (predict what this does) rather than "do you understand X?", since novices misjudge their own understanding. Optional idea: the student map highlights recommended next stops and fades further ones (fog, not locked doors), keeping the 28 Oct "map that starts small and grows" without gating. Fits student-nav Q4 (don't police going ahead).
+- **Badges name a capability** ("You can now use loops to repeat a pattern"), linking to the toolkit card it adds, so the reward is the new ability (as in CodeCombat). Never for effort, time or streaks. **Achievements** may recognise exploring and craft ("Fixed it without the hint", "Tried two pathways"). Reason: informational rather than controlling rewards (self-determination theory); badge-and-leaderboard designs have lowered motivation (Hanus and Fox 2015), and engagement from novelty fades, so the lasting value is the feedback.
+- **Private and low stakes.** Saved in the browser only (as `wp-progress`, `wp-projects` already are); no class view; a student may choose to show a teacher. Never part of grades or reports: once badges count, Goodhart's law turns them into one more grade. Self-ticks that could be gamed are fine for the same reason.
+- **Key the record to Kit node IDs, not lesson slugs,** so the layer can later span the suite (tools, other subjects) without redoing it.
+
+**Where it lives (advice, for Matthew to weigh).** Embedded in the tutorials and tools, not a new repo or domain for now (another front door adds to the "too much going on" feedback; hosting student data brings accounts and privacy sign-off). Browser storage is separate per subdomain, so tutorials holds the record: tools vendored into the tutorials (App Builder) report directly, the standalone tools site hands back with an "Add to my map" link, and export/import (plus a printable "what I can do" page) covers the rest. One small shared module (record format and read/write) used by both repos. A portfolio would link to evidence held in the school's own tools, not store it.
+
+**Already close:** Code cards unlocked (course footer), self-assessed project badges with Show your teacher (`wp-projects`), "Challenge complete", Now you can, trail maps with "You are here".
+
+**Next:** Matthew to discuss with the colleague; a possible pilot on one course in the colleague's class, watching whether engagement lasts past the novelty and whether students act on the feedback.
+
 ## Built (20 Nov 2026, Matthew's go; whole-site publish needed): student navigation, teacher view and search filters
 Built as planned with Matthew's decisions (`roadmap/student-nav.md` › Built): a site-wide student view / teacher view switch (`wp-view`), student-first course and lesson pages, and search filters kept in the URL.
 
