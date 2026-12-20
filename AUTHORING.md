@@ -580,6 +580,8 @@ appPicture:
   - choose: [SortBox, Price]     # pick a Dropdown option by its text
   - row: [SongTable, 1]          # click a List or Table row (from 0)
   - draw: Pad                    # a wavy line across a Drawing space
+  - key: Space                   # press a key in the app
+  - click: [Tile, 5]             # click one copy of an object (from 0)
   - wait: 1500                   # milliseconds, for timers
 ```
 

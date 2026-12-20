@@ -1,0 +1,44 @@
+summary: "An optional lesson after the water tracker. Students build a reaction timer: a Wait screen whose After event shows NOW! after a random 2 to 5 seconds, an Every 0.1 seconds event that counts the time while Ready is true, and a Key Space event that ends the round (or says it was too soon). The idea to take away: timers belong to a screen and start when it starts, so going to the screen again starts them again. Make it yours keeps a best time."
+time: 50
+timing: "Try 5 min · Build 1–4 25 min · Check 5 min · Make it yours 15 min"
+goals:
+  - I can make something happen after a wait, or again and again, with After and Every.
+  - I can say when a timer starts.
+  - I can make an app react to a key.
+struggle: "Keys only reach the app once it has been clicked, and a timer only starts when its screen starts. Both feel like the app is broken the first time; say so before Build 3."
+before: |
+  Timers belong to a screen. An After or Every event starts counting when its screen starts (On start of screen, or Go to that screen), not when it is added or when a button is clicked. That's why the Start button goes to a Wait screen: each round is a fresh start for that screen's timers. A button can't start an After timer on its own screen.
+
+  `random(4)` gives a whole number from 0 to 3, so `2 + random(4)` waits 2, 3, 4 or 5 seconds.
+
+  The time counts in tenths (Every 0.1 seconds), so it is accurate to about a tenth of a second: fine for a game, not a science measurement. Every tick would count about 60 times a second, but then Time would need dividing by 60, which is a harder step.
+
+  Keys: the app hears keys only while it has the keyboard, so students click the app (or its Start button) first. In the editor preview the same is true.
+running:
+  - "Before Build 1 (whole class): who can guess when NOW! will appear? Why does a random wait make the game fair?"
+  - "Build 2: ask what would happen without the Ready sub-event (the time would count from the moment the screen opened)."
+  - "Build 3: everyone presses too soon once on purpose."
+stuck:
+  - see: "NOW! never appears."
+    ask: "Which screen is the After event on?"
+    fix: "It must be on the Wait screen. Events on the Start screen start their timers when Start starts."
+  - see: "Pressing the space bar does nothing."
+    ask: "Have you clicked in the app since it started?"
+    fix: "Click the app once (or use the Start button) so it has the keyboard, then press Space."
+  - see: "The time is too big, such as 4.3 seconds, even when I pressed quickly."
+    ask: "When does Time start going up?"
+    fix: "The Add 0.1 must be inside the Ready = true sub-event, not on the Every event itself."
+stretch: "Make it a two-player game: one player presses A and the other L; the first to press after NOW! wins the round (Key A is pressed and Key L is pressed, each checking Ready)."
+support: "Give the finished Wait screen events as a table and have students check theirs row by row."
+leads: "Next: Goal reached: sound and video, back on the water tracker."
+exit:
+  q: "A game shows \"Go!\" 3 seconds after its Play screen opens. Which event, and on which screen?"
+  a: "After 3 seconds, on the Play screen. It starts counting when the Play screen starts, and runs once."
+explain: |
+  **After … seconds** runs once, that many seconds after its screen starts. **Every … seconds** runs again and again for as long as its screen is open.
+
+  Timers belong to a screen: going to the screen starts its timers again.
+
+  **Key … is pressed** runs when someone presses that key while the app has the keyboard.
+solutions:
+  step-7: app.json#sol-make
