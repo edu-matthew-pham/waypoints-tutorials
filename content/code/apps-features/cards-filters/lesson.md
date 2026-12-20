@@ -48,6 +48,7 @@ The `Snacks` table is already filled with 4 snacks (`name`, `kind`, `cost`, `col
 ## Goal 2: total the menu and filter the view
 
 ```step
+appPicture: [{ choose: [KindPicker, Fruit] }]
 stage: run
 insight: "Filter view narrows what a Cards/Table/List displays without mutating the underlying table; sum() replaces a manual For-each total."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }
@@ -88,6 +89,7 @@ check:
 ## Make it yours: add a price-range filter button
 
 ```step
+appPicture: [{ click: CheapBtn }]
 stage: make
 insight: "Range operators (<=, >=) on Filter view let students stack numeric filters alongside category filters."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 600 }

@@ -39,6 +39,7 @@ Open **Extensions** and turn on **Charts**. Add a **Chart** from **Data**, name 
 ## Add a reading from the text boxes
 
 ```step
+appPicture: [{ type: [DayInput, Sat] }, { type: [MmInput, "12"] }, { click: AddBtn }]
 stage: run
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }
 guide: open

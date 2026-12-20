@@ -128,6 +128,7 @@ Think back to the water tracker lesson: which events run every tick?
 ## Build 2: once while true
 
 ```step
+appPicture: [{ click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }]
 stage: run
 insight: "Trigger once while true turns a condition that's checked every tick into a single moment: it runs when the condition becomes true, then waits until it's false again."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 2, height: 680 }
@@ -178,6 +179,7 @@ Nib skipped Trigger once and put the sound somewhere else.
 ## Build 3: a video
 
 ```step
+appPicture: [{ click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }]
 stage: run
 insight: "A Video object plays a file from a link, in the browser's own player, with its source shown; nothing is uploaded."
 try: { playground: appbuilder, starter: "app.json#sol-step-5", keep: build, level: 2, height: 680 }

@@ -45,6 +45,7 @@ hint:
 ## Goal 2: respond when the choice changes
 
 ```step
+appPicture: [{ choose: [ClubPicker, Robotics] }]
 stage: run
 insight: "A Dropdown fires its own 'choice changes' trigger and exposes its current selection as ClubPicker.value."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 2, height: 600 }

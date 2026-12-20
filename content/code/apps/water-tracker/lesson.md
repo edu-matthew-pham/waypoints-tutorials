@@ -180,6 +180,7 @@ tasks:
 ## Build 4: fix the cap
 
 ```step
+appPicture: [{ click: AddButton }, { click: AddButton }, { click: AddButton }]
 stage: run
 insight: "Moving the action into the sub-event is the fix, and testing at the goal confirms students now know which actions a condition controls."
 try: { playground: appbuilder, starter: "app.json#built", keep: build, level: 2, height: 640 }
@@ -212,7 +213,8 @@ tasks:
       answer: 0
       feedback: [null, "That would be half full, 4 of 8.", "That's 300 ÷ 8, one glass's worth.", "There's no glass amount that gives 100 here."]
       explain: "2 of 8 is a quarter, and a quarter of 300 is 75. In App Builder: Glasses / Goal * 300."
-  - check:
+  - appPicture: [{ click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }]
+    check:
       type: code
       text: "A Message that says \"Goal reached!\" or \"Keep going\" (an event with Else), and a bar, BarFill, whose width follows Glasses every tick."
       rules: { event: [["when Variable Glasses = Goal", "Set Message text to"], ["else", "Set Message text to"], ["when Every tick", "Set BarFill width to", "Glasses", "Goal"]] }

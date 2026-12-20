@@ -524,7 +524,7 @@ export function validateLessonCore(lesson, read, known, shared = {}) {
   };
   // appPicture (21 Dec 2026): steps to do in the running solution app before its picture is taken (render-pictures'
   // appbuilder section, shown in App Builder's Hint panel), such as - click: SaveButton. Kept in step with
-  // playground-appbuilder/app-steps.mjs (the same four kinds); check-appbuilder checks the names against the solution.
+  // playground-appbuilder/app-steps.mjs (the same six kinds); check-appbuilder checks the names against the solution.
   const validateAppPicture = (v, where, c, own) => {
     if (v === undefined) return;
     if (c.try?.playground !== 'appbuilder') return err(where, 'appPicture is for App Builder steps (try: { playground: appbuilder })');
@@ -533,9 +533,11 @@ export function validateLessonCore(lesson, read, known, shared = {}) {
     v.forEach((st, i) => {
       const keys = st && typeof st === 'object' && !Array.isArray(st) ? Object.keys(st) : [];
       const k = keys[0], x = st?.[k];
-      if (keys.length !== 1 || !['click', 'type', 'draw', 'wait'].includes(k)) return err(where, `appPicture step ${i + 1}: use one of click, type, draw, wait (such as - click: SaveButton)`);
+      if (keys.length !== 1 || !['click', 'type', 'choose', 'row', 'draw', 'wait'].includes(k)) return err(where, `appPicture step ${i + 1}: use one of click, type, choose, row, draw, wait (such as - click: SaveButton)`);
       if ((k === 'click' || k === 'draw') && !(typeof x === 'string' && x.trim())) err(where, `appPicture step ${i + 1}: ${k} needs an object name`);
       if (k === 'type' && !(Array.isArray(x) && x.length === 2 && typeof x[0] === 'string' && x[1] != null)) err(where, `appPicture step ${i + 1}: type needs [object name, text]`);
+      if (k === 'choose' && !(Array.isArray(x) && x.length === 2 && typeof x[0] === 'string' && x[1] != null)) err(where, `appPicture step ${i + 1}: choose needs [object name, option text]`);
+      if (k === 'row' && !(Array.isArray(x) && x.length === 2 && typeof x[0] === 'string' && Number.isInteger(x[1]) && x[1] >= 0)) err(where, `appPicture step ${i + 1}: row needs [object name, position from 0]`);
       if (k === 'wait' && !(Number.isFinite(x) && x >= 0 && x <= 10000)) err(where, `appPicture step ${i + 1}: wait needs milliseconds, 0 to 10000`);
     });
   };

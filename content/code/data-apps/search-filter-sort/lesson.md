@@ -135,6 +135,7 @@ The *Results* table has the same fields as Songs, and *ResultsTable* shows it.
 ## Build 3: filter the short songs
 
 ```step
+appPicture: [{ click: ShortButton }]
 stage: run
 insight: "Filtering is the same algorithm with a different test, so the build checks students can reuse the pattern rather than copy steps."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 640 }
@@ -184,11 +185,13 @@ insight: "Searching two fields changes only the test, and Show all removes the t
 try: { playground: appbuilder, starter: "app.json#built", keep: build, level: 4, height: 640 }
 guide: open
 tasks:
-  - check:
+  - appPicture: [{ type: [SearchInput, Kai] }, { click: SearchButton }]
+    check:
       type: code
       text: "Search also finds songs whose artist contains the typed text."
       rules: { event: [["when SearchButton is clicked > when For each row in table Songs", "{row.artist}", "SearchInput.text", "Add a row to table Results"]] }
-  - check:
+  - appPicture: [{ click: AllButton }]
+    check:
       type: code
       text: "Show all clears Results and copies every row of Songs into it."
       rules: { event: [["when AllButton is clicked", "Clear table Results"], ["when AllButton is clicked > when For each row in table Songs", "Add a row to table Results"]] }

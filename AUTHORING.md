@@ -577,6 +577,8 @@ An App Builder step or task with a code check and no clip gets a picture of its 
 appPicture:
   - type: [MinutesInput, "20"]   # type into a Text input
   - click: SaveButton            # click an object
+  - choose: [SortBox, Price]     # pick a Dropdown option by its text
+  - row: [SongTable, 1]          # click a List or Table row (from 0)
   - draw: Pad                    # a wavy line across a Drawing space
   - wait: 1500                   # milliseconds, for timers
 ```

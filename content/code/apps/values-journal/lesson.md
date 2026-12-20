@@ -177,6 +177,7 @@ Why a list? A variable holds one thing at a time. A list holds many, one entry a
 ## Build 4: back to the start
 
 ```step
+appPicture: [{ click: KindnessButton }, { type: [NoteInput, "Helped a friend"] }, { click: AddButton }]
 stage: run
 insight: "Closing the loop between screens makes it a whole app a user can move through."
 try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, level: 3, height: 640 }
@@ -225,7 +226,8 @@ insight: "Showing the count reuses the list itself with count(), then watching a
 try: { playground: appbuilder, starter: "app.json#built", keep: build, level: 3, height: 640 }
 guide: open
 tasks:
-  - check:
+  - appPicture: [{ click: KindnessButton }, { type: [NoteInput, "Helped a friend"] }, { click: AddButton }]
+    check:
       type: code
       text: "When the Journal screen starts, Count shows how many entries there are."
       rules: { event: [["when On start of screen", "Set Count text to", "count(Journal)"]] }

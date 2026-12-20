@@ -39,6 +39,7 @@ Select `Gauge` in Design and find **Listens for**. Its page listens for `value`.
 ## Send a phrase and display the reply
 
 ```step
+appPicture: [{ click: CountBtn }, { wait: 800 }]
 stage: run
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }
 guide: open

@@ -81,6 +81,7 @@ The lists *Titles* and *Artists* are made for you (left side, under Lists), and 
 ## Build 2: remove from both lists
 
 ```step
+appPicture: [{ row: [TitleList, 0] }]
 stage: run
 insight: "Removing the same place from both lists keeps every pair together; TitleList.clickedIndex is the place of the clicked title."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 3, height: 600 }
@@ -131,7 +132,8 @@ insight: "Adding a third list makes the cost of keeping parallel lists in step v
 try: { playground: appbuilder, starter: "app.json#built", keep: build, level: 3, height: 600 }
 guide: open
 tasks:
-  - check:
+  - appPicture: [{ type: [TitleInput, Ocean] }, { type: [ArtistInput, Rae] }, { type: [LengthInput, "4"] }, { click: AddButton }]
+    check:
       type: code
       text: "A list Lengths, shown by LengthList; Add puts the minutes on the end of it, and clicking a title removes that place from it too."
       rules: { contains: ["list Lengths =", "object LengthList (list) text \"\" shows Lengths"], event: [["when AddButton is clicked", "to the end of list Lengths"], ["when An item in TitleList is clicked", "Remove item TitleList.clickedIndex from list Lengths"]] }

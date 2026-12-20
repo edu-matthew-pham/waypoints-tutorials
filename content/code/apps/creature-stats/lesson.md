@@ -127,6 +127,7 @@ Why does `Creature.name` give the right name? In a *Creature is clicked* event, 
 ## Build 3: bars
 
 ```step
+appPicture: [{ click: Creature }]
 stage: run
 insight: "Bars reuse the same picked values, turned into a width."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 3, height: 640 }
@@ -174,7 +175,8 @@ insight: "Adding a creature without touching the events shows the payoff of obje
 try: { playground: appbuilder, starter: "app.json#done", keep: build, level: 3, height: 640 }
 guide: open
 tasks:
-  - check:
+  - appPicture: [{ click: Creature }]
+    check:
       type: code
       text: "Four copies of Creature, and still one click event."
       rules: { contains: ["copies 4"], event: [["when Creature is clicked", "Set NameText text to Creature.name"]] }

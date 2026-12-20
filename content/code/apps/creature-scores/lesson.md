@@ -127,6 +127,7 @@ check:
 ## Build 2: Overall gives back a score
 
 ```step
+appPicture: [{ click: Creature }]
 stage: run
 insight: "A function can take several parameters and give back one answer; the call fills them in order."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 640 }
@@ -178,6 +179,7 @@ Work it out before you click Blaze.
 ## Make it yours: a rank
 
 ```step
+appPicture: [{ click: Creature }]
 stage: modify
 insight: "A function can decide what to give back, with an If inside it, and one function's answer can go straight into another."
 try: { playground: appbuilder, starter: "app.json#done", keep: build, level: 4, height: 640 }

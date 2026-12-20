@@ -38,6 +38,7 @@ This is the app you'll build, open on the **Run** tab. Click a song, then the tw
 ## Build 1: now playing
 
 ```step
+appPicture: [{ row: [SongTable, 1] }]
 stage: run
 insight: "SongTable.clickedItem is the whole clicked row, so a dot and a field name pick out the one detail the screen needs."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 640 }
@@ -108,6 +109,7 @@ The variable *total* is made for you.
 ## Build 3: the longest song
 
 ```step
+appPicture: [{ click: LongestButton }]
 stage: run
 insight: "Keeping the best row so far and swapping it when a longer one comes along is the running maximum; a variable can hold one whole row."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 640 }
@@ -160,11 +162,13 @@ insight: "The average reuses the total with count(), and the shortest song flips
 try: { playground: appbuilder, starter: "app.json#built", keep: build, level: 4, height: 640 }
 guide: open
 tasks:
-  - check:
+  - appPicture: [{ click: TotalButton }]
+    check:
       type: code
       text: "TotalText also shows the average length: total divided by the number of songs."
       rules: { event: [["when TotalButton is clicked > always", "total / count(Songs)"]] }
-  - check:
+  - appPicture: [{ click: ShortestButton }]
+    check:
       type: code
       text: "Shortest song finds the row with the smallest length and shows its title."
       rules: { event: [["when ShortestButton is clicked > when For each row in table Songs", "row.length < shortest.length", "Set variable shortest to row"], ["when ShortestButton is clicked > always", "shortest.title"]] }

@@ -109,6 +109,7 @@ Why clear it at the start? A Drawing keeps its lines, so without Clear the next 
 ## Build 2: keep the drawing
 
 ```step
+appPicture: [{ click: KindnessButton }, { type: [NoteInput, "Helped a friend"] }, { draw: Drawing }, { click: AddButton }]
 stage: run
 insight: "Drawing.picture turns what's on the page into a picture the app keeps, and a variable carries it to the next screen, as Chosen carries the value."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 3, height: 680 }
@@ -220,11 +221,13 @@ insight: "Clear and Undo are ordinary button events with Drawing actions, so a u
 try: { playground: appbuilder, starter: "app.json#done", keep: build, level: 3, height: 680 }
 guide: open
 tasks:
-  - check:
+  - appPicture: [{ click: KindnessButton }, { draw: Drawing }]
+    check:
       type: code
       text: "A ClearButton on Describe clears the Drawing."
       rules: { contains: ["object ClearButton (button)"], event: [["when ClearButton is clicked", "Clear Drawing"]] }
-  - check:
+  - appPicture: [{ click: KindnessButton }, { draw: Drawing }]
+    check:
       type: code
       text: "An UndoButton on Describe takes back the last line."
       rules: { contains: ["object UndoButton (button)"], event: [["when UndoButton is clicked", "Undo the last line on Drawing"]] }

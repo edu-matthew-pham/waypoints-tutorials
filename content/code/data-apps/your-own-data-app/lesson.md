@@ -68,6 +68,7 @@ Already have your records in a spreadsheet? Copy the rows and paste them into th
 ## Milestone 3: remember and find
 
 ```step
+appPicture: [{ click: LongButton }]
 stage: make
 insight: "Remembering the table and one way to find something are what make it a data app rather than a form."
 try: { playground: appbuilder, starter: "app.json#start", level: 4, height: 640 }

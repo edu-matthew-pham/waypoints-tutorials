@@ -84,6 +84,7 @@ No rows yet: the app will add them.
 ## Build 2: add a row for each entry
 
 ```step
+appPicture: [{ click: KindnessButton }, { type: [NoteInput, "Helped a friend"] }, { draw: Drawing }, { click: AddButton }]
 stage: run
 insight: "One Add a row action keeps the value, the words and the drawing together, so they can't get out of step."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 680 }
@@ -168,6 +169,7 @@ Run it, add two entries, and click each row.
 ## Build 4: remember it, then tidy up
 
 ```step
+appPicture: [{ click: KindnessButton }, { type: [NoteInput, "Helped a friend"] }, { draw: Drawing }, { click: AddButton }]
 stage: run
 insight: "Remembering the table keeps every entry and drawing between visits; deleting the old list and variable leaves one place for each entry, so nothing can get out of step."
 try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, level: 4, height: 680 }

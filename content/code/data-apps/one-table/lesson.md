@@ -222,7 +222,8 @@ insight: "Adding a field shows how a table grows: one new column, and Add a row 
 try: { playground: appbuilder, starter: "app.json#built", keep: build, level: 4, height: 640 }
 guide: open
 tasks:
-  - check:
+  - appPicture: [{ type: [TitleInput, Ocean] }, { type: [ArtistInput, Rae] }, { type: [LengthInput, "4"] }, { type: [GenreInput, Pop] }, { click: AddButton }]
+    check:
       type: code
       text: "Songs has a genre field, and Add a row fills it from GenreInput."
       rules: { contains: ["table Songs = [title, artist, length, genre]"], event: [["when AddButton is clicked", "Add a row to table Songs", "genre = GenreInput.text"]] }

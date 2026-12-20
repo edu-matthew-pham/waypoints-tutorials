@@ -54,6 +54,7 @@ Give **Player** three object variables: *name*, *goals* and *assists*. Then give
 ## Goal 2: a card for the player you click
 
 ```step
+appPicture: [{ click: Player }]
 stage: run
 insight: "The Details screen can't see which copy was clicked, so the click event copies its values into variables first: picking from Creature stats plus carrying between screens from the values journal."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }
@@ -81,6 +82,7 @@ On **Details**, add two Texts: *NameText* and *StatsText*. When you click a play
 ## Goal 3: a rating that's worked out once
 
 ```step
+appPicture: [{ click: Player }]
 stage: run
 insight: "A function that gives back a value keeps the rating's sum in one place: the move from Creature scores, now chosen and named by the student."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 640 }
@@ -106,6 +108,7 @@ On Details, add a Text called *RatingText*. Make a function **Rating** that take
 ## Goal 4: my team
 
 ```step
+appPicture: [{ click: Player }, { click: AddButton }]
 stage: run
 insight: "Adding to a list and showing it on another screen is the values journal's move; here the student decides where each event goes."
 try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, level: 4, height: 640 }
@@ -125,6 +128,7 @@ Add a button *AddButton* to Details, labelled *Add to my team*. Clicking it adds
 ## Goal 5: one Home for every screen
 
 ```step
+appPicture: [{ click: Player }]
 stage: run
 insight: "One All screens event, matched by object name, replaces a copy on each screen: the tidy-up move, built straight in rather than refactored."
 try: { playground: appbuilder, starter: "app.json#sol-step-5", keep: build, level: 4, height: 640 }

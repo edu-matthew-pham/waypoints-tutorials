@@ -96,6 +96,7 @@ Run it. Does the pendulum swing faster or slower on the Moon?
 ## Build 3: record a reading
 
 ```step
+appPicture: [{ click: Record }]
 stage: run
 insight: "Recording Sim.length and Sim.period into a table turns a live simulation into data the student can compare, which is the point of the lab."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 680 }

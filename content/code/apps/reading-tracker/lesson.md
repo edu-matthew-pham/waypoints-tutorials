@@ -50,6 +50,7 @@ You can't see it working yet: watch *Pages* in the sidebar while you run it.
 ## Goal 2: always show the total
 
 ```step
+appPicture: [{ type: [PagesInput, "30"] }, { click: AddButton }]
 stage: run
 insight: "Keeping the display in step whatever changed the number, including Reset, is the reason for Every tick; either route passes, and the hints point to the simpler one."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 2, height: 640 }
@@ -69,6 +70,7 @@ TotalText should always show how many pages you've read, such as *Pages: 30 of 1
 ## Goal 3: a bar and a message
 
 ```step
+appPicture: [{ type: [PagesInput, "100"] }, { click: AddButton }]
 stage: run
 insight: "The goal check uses ≥ rather than =, because pages arrive in jumps and can pass 100 without ever equalling it: a reason to choose the comparison, not just copy it."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 2, height: 640 }
@@ -100,6 +102,7 @@ If the bar runs off the end past 100, `min(…, 300)` keeps it at 300 at most.
 ## Goal 4: cheer once
 
 ```step
+appPicture: [{ type: [PagesInput, "100"] }, { click: AddButton }]
 stage: run
 insight: "A condition checked every tick plays a sound every tick; Trigger once while true is the move from the sound lesson, applied without a lead."
 try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, level: 2, height: 640 }
@@ -119,6 +122,7 @@ hint:
 ## Goal 5: a dark mode button
 
 ```step
+appPicture: [{ click: ThemeButton }]
 stage: run
 insight: "One click event with two branches, a sub-event and an Else, is the chores checklist's switch, now built from the goal alone."
 try: { playground: appbuilder, starter: "app.json#sol-step-5", keep: build, level: 2, height: 640 }

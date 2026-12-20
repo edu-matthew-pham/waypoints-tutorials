@@ -25,6 +25,7 @@ To see full apps using Object Groups and OR blocks, open **Flashcards & Quiz Tra
 ## Goal 1: handle all three vote buttons with one Object Group
 
 ```step
+appPicture: [{ click: PizzaBtn }]
 stage: run
 insight: "An Object Group (Family) lets one event pick whichever member was clicked, reading VoteBtns.text without duplicating events."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 620 }
@@ -47,6 +48,7 @@ Instead of writing three near-identical click events for `PizzaBtn`, `TriviaBtn`
 ## Goal 2: wire Reset and add an OR event
 
 ```step
+appPicture: [{ click: TriviaBtn }]
 stage: run
 insight: "A whole-event OR block runs whenever any one of its conditions is true, replacing two duplicated events."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 620 }

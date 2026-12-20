@@ -25,6 +25,7 @@ To see full apps built with Containers and Tabs, open the **Calculator & Convert
 ## Goal 1: line up the buttons in a row Container
 
 ```step
+appPicture: [{ click: Add5Btn }, { click: Add15Btn }]
 stage: run
 insight: "Nesting buttons inside a Row container replaces manual x/y placement and keeps spacing even when buttons resize or wrap."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 3, height: 640 }

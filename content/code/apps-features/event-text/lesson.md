@@ -21,6 +21,7 @@ Press **+5** twice. Look at the score and the badge. Press **Reset**, then **+1*
 ## Fix the score and add a bonus
 
 ```step
+appPicture: [{ click: PlusBtn }, { click: BonusBtn }]
 stage: run
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 640 }
 guide: open
@@ -41,6 +42,7 @@ Below it, add `## BonusBtn clicked`, followed by `- Score += 5` and `- ScoreText
 ## Set a threshold and reset the counter
 
 ```step
+appPicture: [{ click: BonusBtn }, { click: BonusBtn }]
 stage: run
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }
 guide: open

@@ -112,6 +112,7 @@ Why clear *Shown* first? It should hold only the clicked playlist's songs, so th
 ## Build 2: a heading with a count
 
 ```step
+appPicture: [{ row: [PlaylistTable, 0] }]
 stage: run
 insight: "Counting the copied rows after the loop reuses count() on the result, so the heading always matches what's shown."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }
@@ -159,7 +160,8 @@ insight: "Adding a song with Chosen in its playlist field writes the link, so th
 try: { playground: appbuilder, starter: "app.json#built", keep: build, level: 4, height: 640 }
 guide: open
 tasks:
-  - check:
+  - appPicture: [{ row: [PlaylistTable, 0] }, { type: [TitleInput, Ocean] }, { type: [ArtistInput, Rae] }, { click: AddButton }]
+    check:
       type: code
       text: "Add to playlist adds a song to Songs, with Chosen as its playlist."
       rules: { event: [["when AddButton is clicked", "Add a row to table Songs", "playlist = Chosen"]] }

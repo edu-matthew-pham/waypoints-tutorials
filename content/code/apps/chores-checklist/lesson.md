@@ -309,7 +309,8 @@ insight: "Counting jobs done uses the same shape again with the tick boxes' own 
 try: { playground: appbuilder, starter: "app.json#done", keep: build, level: 2, height: 640 }
 guide: open
 tasks:
-  - check:
+  - appPicture: [{ click: BedJob }, { click: FeedJob }]
+    check:
       type: code
       text: "Done goes up when a job is ticked and down when it's unticked, and DoneText shows it."
       rules: { contains: ["variable Done = 0"], event: [["when BedJob is switched > when BedJob is on", "Add 1 to variable Done", "Set DoneText text to"], ["when BedJob is switched > else", "Subtract 1 from variable Done", "Set DoneText text to"], ["when FeedJob is switched > when FeedJob is on", "Add 1 to variable Done"], ["when HomeworkJob is switched > else", "Subtract 1 from variable Done"]] }
