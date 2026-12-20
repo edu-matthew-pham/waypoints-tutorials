@@ -6,9 +6,11 @@
 //   3. no earlier task's solution in the same step does (a step keeps one project, so its tasks build on each other).
 // Also: every starter and solution parses as a project and names nothing that isn't in it (expressions are checked by
 // App Builder's own checker when the student opens it, so here only JSON and the check rules). Exit 1 on any failure.
+// And every object an appPicture: clicks or types into is in that solution.
 //   node tools/check-appbuilder.mjs [course]
 import { loadLessons, getSnippet, evalRules, unlockKind } from './lesson.mjs';
 import { sheetText } from '../playground-appbuilder/sheet-text.mjs';
+import { stepNames } from '../playground-appbuilder/app-steps.mjs';
 
 const only = process.argv[2];
 const lessons = loadLessons().filter((l) => l.steps.some((s) => s.config.try?.playground === 'appbuilder' || s.tasks.some((t) => t.config.try?.playground === 'appbuilder')) && (!only || l.slug.startsWith(only + '/')))
@@ -41,6 +43,13 @@ for (const l of lessons) {
     const s = sol[w.id] ? project(l, sol[w.id]) : null;
     if (!sol[w.id]) { noSolution++; console.log(`  · ${w.id}: no solution in teacher.yml`); }
     else if (s) { const f = failing(w.check.rules, s); if (f.length) fail(`${w.id}: the solution ${sol[w.id]} fails: ${f.join('; ')}`); }
+    // appPicture (render-pictures does these in the running solution app before its picture): every object it names is in the solution.
+    const steps = w.task?.config.appPicture ?? (w.task ? undefined : w.step.config.appPicture);
+    if (steps && s) {
+      const have = new Set((s.screens || []).flatMap((sc) => (sc.objects || []).map((o) => o.name)));
+      for (const n of stepNames(steps)) if (!have.has(n)) fail(`${w.id}: appPicture names ${n}, which is not an object in the solution ${sol[w.id]}`);
+    }
+    if (steps && !sol[w.id]) fail(`${w.id}: appPicture needs a solution to take the picture of`);
     const starterRef = w.task?.config.try?.starter ?? w.step.config.try?.starter;
     const st = starterRef ? project(l, starterRef) : null;
     if (!failing(w.check.rules, st).length) fail(`${w.id}: the starter ${starterRef || '(empty)'} already passes`);

@@ -260,6 +260,11 @@ tasks:
       - "Sessions counts saves, so it changes in the event that runs on each save. Where will it show?"
       - "It works like Minutes: a variable, an Add action in Save's event, then a Set text so the screen shows it. Build 2 and Build 3 again."
       - "Make a variable *Sessions* starting at 0. Add a Text called *SessionsText*. In Save's event: **Add 1 to variable Sessions**, then **Set SessionsText text to** `\"Sessions: {Sessions}\"`. In Reset's event: **Set variable Sessions to 0** and set SessionsText again."
+    appPicture:
+      - type: [MinutesInput, "20"]
+      - click: SaveButton
+      - type: [MinutesInput, "15"]
+      - click: SaveButton
 ```
 
 You've built the tracker. These two are optional. Each ticks when your app has it, and there are hints if you need them.

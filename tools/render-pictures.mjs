@@ -263,6 +263,7 @@ await pictures({
 // _pictures/appbuilder/<lesson>/<step-N[-tK]>.png. Steps with a video use the video's last frame instead.
 {
   const { unlockKind } = await import('./lesson-core.mjs');
+  const { doSteps } = await import('../playground-appbuilder/app-steps.mjs');
   const abItems = (l) => l.steps.flatMap((s) => (s.tasks.length ? s.tasks.map((t) => ({ id: t.id, step: s, task: t, check: t.config.check })) : [{ id: s.id, step: s, task: null, check: s.config.check }]));
   const jobs = [];
   for (const l of loadLessons()) {
@@ -273,7 +274,10 @@ await pictures({
       if ((Array.isArray(w.step.config.clip) && w.step.config.clip.length) || (Array.isArray(w.task?.config.clip) && w.task.config.clip.length)) continue;
       const ref = sol[w.id] || (['modify', 'make'].includes(w.step.config.stage) ? null : 'app.json#sol-' + w.id.replace('#', '-'));
       let code = null; try { code = ref && getSnippet(l.dir, ref); } catch { code = null; }
-      if (code) jobs.push({ id: `${l.slug}/${w.id.replace('#', '-')}`, code });
+      // appPicture: steps to do in the running app first (21 Dec 2026), so the picture shows it after some clicks. They are part
+      // of the cached code, so adding or changing them redraws only that picture.
+      const steps = w.task?.config.appPicture ?? (w.task ? undefined : w.step.config.appPicture);
+      if (code) jobs.push({ id: `${l.slug}/${w.id.replace('#', '-')}`, src: code, steps: steps || [], code: steps ? `${code}\n// appPicture: ${JSON.stringify(steps)}` : code });
     }
   }
   await pictures({
@@ -281,10 +285,14 @@ await pictures({
     base: hashDir('playground-appbuilder', 'appbuilder-v1'),
     jobs,
     async draw(page, j) {
-      await page.goto(`http://localhost:${port}/_playground-appbuilder/index.html?id=${encodeURIComponent('pictures/' + j.id)}&code=${encodeURIComponent(j.code)}`);
+      await page.goto(`http://localhost:${port}/_playground-appbuilder/index.html?id=${encodeURIComponent('pictures/' + j.id)}&code=${encodeURIComponent(j.src)}`);
       await page.waitForSelector("[data-ab='tab:run']", { timeout: 15000 });
       await page.click("[data-ab='tab:run']");
       await page.waitForTimeout(1200);
+      if (j.steps.length) { // throws on a missing object; then no focus ring or hover on the last thing clicked
+        await doSteps(page, j.steps);
+        await page.evaluate(() => document.activeElement?.blur()); await page.mouse.move(0, 0); await page.waitForTimeout(300);
+      }
       const stage = page.locator('.view-run .stage-host').first();
       if (!(await stage.count())) return null;
       const box = await stage.boundingBox();

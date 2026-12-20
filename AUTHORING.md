@@ -569,6 +569,20 @@ App Builder can open an App Builder lesson as a guided tutorial (`tools.learning
 
 Either way the step is shown a part at a time, split at the clip's `caption:` lines, so a caption per part is worth writing. The setting does nothing on the lesson page itself. The table of every step's setting and what a student gets is the audit's `--table` output.
 
+### `appPicture:` (the done picture after some clicks)
+
+An App Builder step or task with a code check and no clip gets a picture of its solution app (App Builder's Hint panel: "When this step is done, it looks like this"), drawn by `render-pictures` (section `appbuilder`). By default it shows the app as it opens, so a counter step shows *Sessions: 0*. `appPicture:` (21 Dec 2026) lists things to do in the running app first:
+
+```yaml
+appPicture:
+  - type: [MinutesInput, "20"]   # type into a Text input
+  - click: SaveButton            # click an object
+  - draw: Pad                    # a wavy line across a Drawing space
+  - wait: 1500                   # milliseconds, for timers
+```
+
+Names are object names in the step's solution: `check-appbuilder` fails on a name that isn't there, and the picture job fails (and keeps the old picture) if the object isn't on screen. Only that picture is redrawn when its `appPicture` changes. Leave it out where opening is already the done state, and avoid it on apps that change on their own (timers, random numbers), where the picture would differ each time. The step kinds are App Builder's own (`playground-appbuilder/app-steps.mjs`, from waypoints-tools, also used for the Blocks guide's pictures).
+
 ### Units, optional lessons and pathways
 
 A course folder's `index.md` can group its lessons into units:

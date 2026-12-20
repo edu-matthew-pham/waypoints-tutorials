@@ -522,6 +522,23 @@ export function validateLessonCore(lesson, read, known, shared = {}) {
     if (stage === 'predict' || stage === 'run') return err(where, 'picture would give the prediction away: use it on Investigate, Modify, Make or info steps');
     try { snip(sp.ref); } catch (e) { err(where, `picture: ${e.message}`); }
   };
+  // appPicture (21 Dec 2026): steps to do in the running solution app before its picture is taken (render-pictures'
+  // appbuilder section, shown in App Builder's Hint panel), such as - click: SaveButton. Kept in step with
+  // playground-appbuilder/app-steps.mjs (the same four kinds); check-appbuilder checks the names against the solution.
+  const validateAppPicture = (v, where, c, own) => {
+    if (v === undefined) return;
+    if (c.try?.playground !== 'appbuilder') return err(where, 'appPicture is for App Builder steps (try: { playground: appbuilder })');
+    if ((Array.isArray(c.clip) && c.clip.length) || (Array.isArray(own?.clip) && own.clip.length)) return err(where, 'appPicture has no effect here: a step with a clip shows the clip\'s last frame instead');
+    if (!Array.isArray(v) || !v.length) return err(where, 'appPicture must be a list of steps, such as - click: SaveButton');
+    v.forEach((st, i) => {
+      const keys = st && typeof st === 'object' && !Array.isArray(st) ? Object.keys(st) : [];
+      const k = keys[0], x = st?.[k];
+      if (keys.length !== 1 || !['click', 'type', 'draw', 'wait'].includes(k)) return err(where, `appPicture step ${i + 1}: use one of click, type, draw, wait (such as - click: SaveButton)`);
+      if ((k === 'click' || k === 'draw') && !(typeof x === 'string' && x.trim())) err(where, `appPicture step ${i + 1}: ${k} needs an object name`);
+      if (k === 'type' && !(Array.isArray(x) && x.length === 2 && typeof x[0] === 'string' && x[1] != null)) err(where, `appPicture step ${i + 1}: type needs [object name, text]`);
+      if (k === 'wait' && !(Number.isFinite(x) && x >= 0 && x <= 10000)) err(where, `appPicture step ${i + 1}: wait needs milliseconds, 0 to 10000`);
+    });
+  };
   validatePicture(lesson.explainPicture ?? undefined, 'explainPicture', 'info');
   const validateExpected = (v, where, c) => {
     if (v === undefined) return;
@@ -790,6 +807,7 @@ export function validateLessonCore(lesson, read, known, shared = {}) {
     if (c.tier !== undefined && !TIERS.slice(1).includes(c.tier)) err(where, 'tier must be typical or wider (leave it out for the minimum path)');
     validateExpected(c.expected, where, c);
     validatePicture(c.picture, where, c.stage);
+    validateAppPicture(c.appPicture, where, c, null);
     if (c.code) {
       try { snip(c.code); } catch (e) { err(where, e.message); }
     }
@@ -892,6 +910,7 @@ export function validateLessonCore(lesson, read, known, shared = {}) {
       guideOk(tc.guide, tw);
       validateExpected(tc.expected, tw, c);
       validatePicture(tc.picture, tw, c.stage);
+      validateAppPicture(tc.appPicture, tw, c, tc);
       if (tc.check !== undefined) validateCheck(tc.check, tw, c);
       validateSmaller(tc.smaller, tw, c, tc);
       validateRefresherUse(tc.refresher, tw);
