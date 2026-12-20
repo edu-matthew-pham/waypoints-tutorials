@@ -1,4 +1,4 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js @ c398993 (App Builder 2.5.0, tag app-builder-v2.5.0)
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js @ 5a3acf8 (App Builder 2.6.1, tag app-builder-v2.6.1)
 // src/core/embed-bridge.js
 var MAX_TEXT = 1e3;
 var NAME = /^[A-Za-z][A-Za-z0-9_]{0,31}$/;
@@ -52,6 +52,7 @@ var COMPONENTS = {
   table: { id: "table", label: "Table", category: "Data", hint: "Shows a table: a row for each record, a column for each field.", base: "Table", props: { text: "", w: 460, h: 240 }, extra: { source: "", columns: "", colourField: "" } },
   repeater: { id: "repeater", label: "Cards", category: "Data", hint: "Shows each row of a table as a card in a scrollable grid or stack.", base: "Cards", props: { text: "", w: 460, h: 300 }, extra: { source: "", titleField: "", bodyField: "", pictureField: "", colourField: "", layout: "grid", cols: 2 } },
   grid: { id: "grid", label: "Grid", category: "Data", hint: "Shows a 2D list as a clickable grid of cells (sequencers, keypads, board games).", base: "Grid", props: { text: "", w: 360, h: 240 }, extra: { source: "", gridStyle: "text", color: "" } },
+  lineargraph: { id: "lineargraph", label: "Linear graph", category: "Data", hint: "Explore a line y = mx + c (Interactive Graphs extension).", base: "Graph", props: { text: "", w: 360, h: 300 }, extra: { value: 1, intercept: 1 }, exposes: ["value", "intercept"] },
   chart: { id: "chart", label: "Chart", category: "Data", hint: "A live bar, line or pie chart from a table (Charts extension).", base: "Chart", props: { text: "", w: 460, h: 260 }, extra: { source: "", chartType: "bar", xField: "", yField: "" } },
   toggle: { id: "toggle", label: "Toggle", category: "Choices", hint: "An on/off switch with a label.", base: "Toggle", props: { text: "Switch", w: 180, h: 32 }, extra: { on: false, look: "switch" }, exposes: ["on"] },
   // look: 'switch' or 'tick' (a tick box), the same on/off
@@ -168,6 +169,43 @@ var LOOP_WORDS = ["item", "row", "index"];
 var LOOP_NAMES = [...LOOP_WORDS, "LoopIndex", "LoopItem", "ClickedIndex", "ClickedItem"];
 var FUNCTION_NAMES = () => [...Object.keys(FUNCS), "random", "sum", "today", "time", "minutesBetween", "daysAgo", "weekday", "if"];
 
+// src/core/instruments.js
+var INSTRUMENT_PRESETS = {
+  "Soft bells": { wave: "sine", attack: 0.01, release: 1.2, volume: 0.55 },
+  Pluck: { wave: "triangle", attack: 5e-3, release: 0.35, volume: 0.6 },
+  Organ: { wave: "square", attack: 0.03, release: 0.15, volume: 0.22 },
+  Pad: { wave: "sawtooth", attack: 0.6, release: 1.6, volume: 0.18 },
+  Chip: { wave: "square", attack: 5e-3, release: 0.08, volume: 0.25 }
+};
+var INSTRUMENT_PROGRAMS = {
+  Piano: 0,
+  "Electric piano": 4,
+  Marimba: 12,
+  "MIDI organ": 16,
+  "Acoustic guitar": 24,
+  "Electric guitar": 27,
+  "Acoustic bass": 32,
+  "Electric bass": 33,
+  Violin: 40,
+  Viola: 41,
+  Cello: 42,
+  "Double bass": 43,
+  Harp: 46,
+  Strings: 48,
+  Flute: 73,
+  "Synth lead": 80,
+  "Synth pad": 88
+};
+function instrumentVoice(instrument) {
+  if (typeof instrument === "string" && Object.hasOwn(INSTRUMENT_PRESETS, instrument)) return { preset: instrument };
+  const program = typeof instrument === "string" ? INSTRUMENT_PROGRAMS[instrument] : instrument;
+  if (Number.isInteger(program) && program >= 0 && program <= 127) {
+    const preset = [0, 4, 73].includes(program) ? "Soft bells" : [40, 41, 42, 48, 88].includes(program) ? "Pad" : program === 16 ? "Organ" : program === 80 ? "Chip" : "Pluck";
+    return { program, preset };
+  }
+  return null;
+}
+
 // src/core/colour.js
 var NAMES = "black white red green blue yellow orange purple pink brown grey gray silver gold navy teal aqua cyan lime olive maroon magenta fuchsia violet indigo coral salmon tomato crimson khaki beige ivory lavender plum orchid tan chocolate turquoise skyblue lightblue darkblue lightgreen darkgreen lightgrey lightgray darkgrey darkgray dimgray dimgrey slategray slategrey whitesmoke gainsboro midnightblue royalblue steelblue dodgerblue deepskyblue seagreen forestgreen limegreen darkorange orangered hotpink deeppink lightpink lightyellow lemonchiffon mintcream honeydew aliceblue azure snow linen wheat peru sienna firebrick darkred darkviolet rebeccapurple transparent";
 var KNOWN = new Set(NAMES.split(" "));
@@ -249,7 +287,7 @@ var CONDITIONS = {
     text: "{target} moved",
     trigger: "changed",
     object: "target",
-    params: [obj({ kinds: ["slider"] })]
+    params: [obj({ kinds: ["slider", "lineargraph"] })]
   },
   onChosen: {
     category: "Object",
@@ -645,6 +683,39 @@ var ACTIONS = {
     help: "Plays a musical note by MIDI note number (60 is middle C). Use 0 seconds to hold the note until Stop note.",
     run: (rt, ctx, p) => rt.synth("playNote", { note: num(rt.evalExpr(p.note, ctx)), dur: num(rt.evalExpr(p.seconds, ctx)) })
   },
+  playInstrument: {
+    category: "Synth",
+    label: "Play {instrument} note {note} for {seconds} seconds",
+    text: "Play instrument {instrument} note {note} for {seconds}",
+    params: [expr("instrument", '"Piano"'), expr("note", "60"), expr("seconds", "0.4")],
+    help: 'Plays a MIDI note with its own sound. Use "Pluck", "Soft bells", an instrument name like "Piano", or a General MIDI program number (0\u2013127).',
+    run: (rt, ctx, p) => {
+      const instrument = rt.evalExpr(p.instrument, ctx);
+      const voice = instrumentVoice(instrument);
+      if (!voice) throw new ExprError(`Unknown instrument "${fmt(instrument)}". Use an instrument name or a General MIDI program from 0 to 127.`);
+      const note = rt.evalExpr(p.note, ctx);
+      if (!Number.isInteger(note) || note < 0 || note > 127) throw new ExprError("A MIDI note must be a whole number from 0 to 127.");
+      const dur = rt.evalExpr(p.seconds, ctx);
+      if (!Number.isFinite(dur) || dur <= 0) throw new ExprError("An instrument note needs a positive number of seconds.");
+      rt.synth("playInstrument", { ...voice, note, dur: Math.min(dur, 8) });
+    }
+  },
+  playMidiDrum: {
+    category: "Synth",
+    label: "Hit MIDI drum {note} with kit {kit} at velocity {velocity}",
+    text: "Hit MIDI drum {note} with kit {kit} at velocity {velocity}",
+    params: [expr("note", "36"), expr("kit", '"Acoustic"'), expr("velocity", "100")],
+    help: 'Play a percussion note such as 36 (kick) or 42 (closed hi-hat). Choose "Acoustic" or "Electronic".',
+    run: (rt, ctx, p) => {
+      const note = rt.evalExpr(p.note, ctx);
+      const kit = fmt(rt.evalExpr(p.kit, ctx)).trim().toLowerCase();
+      const velocity = rt.evalExpr(p.velocity, ctx);
+      if (!Number.isInteger(note) || note < 0 || note > 127) throw new ExprError("A MIDI drum note must be a whole number from 0 to 127.");
+      if (kit !== "acoustic" && kit !== "electronic") throw new ExprError('Choose the "Acoustic" or "Electronic" drum kit.');
+      if (!Number.isInteger(velocity) || velocity < 1 || velocity > 127) throw new ExprError("Drum velocity must be a whole number from 1 to 127.");
+      rt.synth("playMidiDrum", { note, kit, velocity });
+    }
+  },
   stopNote: {
     category: "Synth",
     label: "Stop note {note}",
@@ -759,8 +830,29 @@ var ACTIONS = {
     category: "Object",
     label: "Set {target} value to {value}",
     text: "{target}.value = {value}",
-    params: [obj({ kinds: ["slider"] }), expr()],
+    params: [obj({ kinds: ["slider", "lineargraph"] }), expr()],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setProp(inst, "value", clampTo(inst, num(rt.evalExpr(p.value, c)))))
+  },
+  highlightGridCell: {
+    category: "Object",
+    label: "Highlight {target} cell {row}, {col} for {seconds} seconds",
+    text: "Highlight {target} cell {row}, {col} for {seconds} seconds",
+    params: [obj({ kinds: ["grid"] }), expr("row", "0"), expr("col", "0"), expr("seconds", "0.25")],
+    help: "Highlights a Grid cell for a short time. Row and column positions start at 0.",
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.highlightGridCell(
+      inst,
+      rt.evalExpr(p.row, c),
+      rt.evalExpr(p.col, c),
+      rt.evalExpr(p.seconds, c)
+    ))
+  },
+  setGridRows: {
+    category: "Object",
+    label: "Show {rows} in Grid {target}",
+    text: "Show rows {rows} in Grid {target}",
+    params: [expr("rows", "[[1, 2], [3, 4]]"), obj({ kinds: ["grid"] })],
+    help: "Gives this Grid its own rows while the app runs. Each row is a list of cells.",
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setGridRows(inst, rt.evalExpr(p.rows, c)))
   },
   setChoice: {
     category: "Object",
@@ -796,6 +888,14 @@ var ACTIONS = {
     params: [obj(), expr("x", "0"), expr("y", "0")],
     help: "Makes a new copy (instance) of this object at (x, y) and picks it, so the next actions set its text, colour or variables.",
     run: (rt, ctx, p) => rt.createCopy(ctx, p.target, num(rt.evalExpr(p.x, ctx)), num(rt.evalExpr(p.y, ctx)))
+  },
+  createCopyWithContents: {
+    category: "Object",
+    label: "Copy {target} with contents at {x}, {y}",
+    text: "Create {target} with contents at {x}, {y}",
+    params: [obj({ kinds: ["container", "tabs"] }), expr("x", "0"), expr("y", "0")],
+    help: "Copies a Container or Tabs and its designed contents. Subsequent actions can configure the new copies.",
+    run: (rt, ctx, p) => rt.createCopy(ctx, p.target, num(rt.evalExpr(p.x, ctx)), num(rt.evalExpr(p.y, ctx)), true)
   },
   destroy: {
     category: "Object",
@@ -1110,7 +1210,7 @@ var ACTIONS = {
     run: (rt, ctx, p) => rt.printTable(p.table)
   }
 };
-var clampTo = (inst, n) => Math.max(inst.props.min, Math.min(inst.props.max, n));
+var clampTo = (inst, n) => inst.kind === "lineargraph" ? Number.isFinite(n) ? Math.max(-5, Math.min(5, n)) : inst.props.value : Math.max(inst.props.min, Math.min(inst.props.max, n));
 function num(v) {
   if (typeof v !== "number") throw new ExprError(`Adding needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. Use int(...) to turn text into a number.`);
   return v;
@@ -1140,7 +1240,10 @@ var PARAM_HELP = {
   "repeat.count": "How many times: a number or a variable.",
   "setSize.value": "A number of pixels, or a calculation like (water / goal) * 300.",
   "setText.value": 'The text to show. Put words in "quotes", with a value in curly brackets, e.g. "Total: {minutes} min"',
-  "setSlider.value": "A number between the slider's smallest and largest. " + NUM_OR_CALC,
+  "setSlider.value": "A number between the slider's smallest and largest (or \u22125 to 5 for a linear graph's slope). " + NUM_OR_CALC,
+  "highlightGridCell.row": "Which row to highlight. The top row is 0.",
+  "highlightGridCell.col": "Which column to highlight. The leftmost column is 0.",
+  "highlightGridCell.seconds": "How long to highlight the cell. Use a positive number, such as 0.25.",
   "setChoice.value": `One of the dropdown's options, in "quotes", or a variable.`,
   "setTab.value": 'The name of the tab to switch to, in "quotes", or a variable.',
   "setInst.value": 'The new value: a number, "text in quotes", or a calculation like done + 1.',
@@ -1188,6 +1291,15 @@ var BUILTIN_IMAGES = {
 
 // src/core/extensions.js
 var EXTENSIONS = {
+  graphs: {
+    id: "graphs",
+    name: "Interactive Graphs",
+    summary: "Plot a line and explore how its slope changes.",
+    kinds: ["lineargraph"],
+    cond: [],
+    act: [],
+    globals: []
+  },
   charts: {
     id: "charts",
     name: "Charts",
@@ -1214,6 +1326,15 @@ var EXTENSIONS = {
     cond: ["onMidiNote", "onMidiNoteOff", "onMidiCC"],
     act: [],
     globals: ["MIDI"]
+  },
+  instruments: {
+    id: "instruments",
+    name: "MIDI Instruments",
+    summary: "Play General MIDI instruments and switch between acoustic and electronic drums.",
+    kinds: [],
+    cond: [],
+    act: ["playInstrument", "playMidiDrum"],
+    globals: []
   },
   model: {
     id: "model",
@@ -1290,6 +1411,7 @@ function sheetText(project) {
   }
   const walk = (events, path) => {
     for (const ev of events || []) {
+      if (ev.comment != null) continue;
       const conds = (ev.conds || []).map((c) => "when " + itemText("cond", c, project.screens));
       const condPart = conds.join(ev.or ? " or " : " and ");
       const here = [...ev.else ? ["else"] : [], ...condPart ? [condPart] : []].join(" and ") || "always";
@@ -1299,7 +1421,7 @@ function sheetText(project) {
       walk(ev.children, full);
     }
   };
-  if (allScreensEvents(project).length) {
+  if (allScreensEvents(project).some((ev) => ev.comment == null)) {
     out.push("all screens");
     walk(allScreensEvents(project), []);
   }
