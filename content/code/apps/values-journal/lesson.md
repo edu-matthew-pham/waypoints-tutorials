@@ -191,6 +191,15 @@ check:
 1. On the Journal screen: **AnotherButton is clicked** → **Go to screen** Choose.
 2. Open the Choose screen, then Run, and add three entries.
 
+```test
+Test: Add another goes back to Choose
+- Click KindnessButton
+- Click AddButton
+- Click AnotherButton
+Expect:
+- The screen is Choose
+```
+
 ## Check: lists and loops
 
 ```step
@@ -237,6 +246,23 @@ tasks:
 ### Count the entries
 
 The Journal screen has an empty Text called *Count*. Add an event: **On start of screen** → **Set Count text to** `"Entries: {count(Journal)}"`. The list grows by one each time you add an entry, so `count(Journal)` is how many there are.
+
+```test
+Test: One entry
+- Click KindnessButton
+- Click AddButton
+Expect:
+- The screen shows "1"
+
+Test: Two entries
+- Click KindnessButton
+- Click AddButton
+- Click AnotherButton
+- Click CourageButton
+- Click AddButton
+Expect:
+- The screen shows "2"
+```
 
 ### Test the flow
 

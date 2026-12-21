@@ -187,9 +187,19 @@ check:
   type: code
   text: "The Ready = true sub-event has an Else that sets Signal to a too-soon message."
   rules: { event: [["when Key Space is pressed > else", "Set Signal text to"]] }
+  how: { event: [["when Key Space is pressed > else", "Set Signal text to"]] }  # the point of the step is the Else
 ```
 
 Press Space before NOW! and nothing happens. Tell the player instead: from the Ready sub-event's **⋯** menu choose **Add an Else below**, with **Set Signal text to** `"Too soon! Wait for NOW!"`. Then try pressing too soon on the Run tab.
+
+```test
+Test: Pressing too soon says so
+- Click StartButton
+- Press Space
+Expect:
+- The screen is Wait
+- Signal.text != "Wait for it…"
+```
 
 ## Check: After or Every?
 
@@ -240,3 +250,26 @@ Keep the player's best (smallest) time and show it on the Start screen.
 Then play three rounds. Ask someone else to beat your best.
 
 **Another idea:** a fairer start. Make the wait longer or shorter by changing `2 + random(4)`, or use a different key: click the Key event and choose another key in its box. A **Key … is released** event (also in Keyboard) could time how long someone holds a key down.
+
+```test
+Test: A round sets a best time
+- Click StartButton
+- Wait 7 seconds
+- Press Space
+Expect:
+- The screen is Start
+- Best < 99
+- The screen shows "Best"
+
+Test: The best time is the smaller one
+- Click StartButton
+- Wait 7 seconds
+- Press Space
+- Click StartButton
+- Wait 7 seconds
+- Press Space
+Expect:
+- Best <= Time
+- Best < 99
+```
+

@@ -146,6 +146,7 @@ tasks:
       type: code
       text: "AnotherButton is now called HomeButton, and one All screens event, HomeButton is clicked, goes to Choose (with no Home events left on the screens)."
       rules: { contains: ["all screens event: when HomeButton is clicked | do: Go to screen Choose"], lacks: ["AnotherButton", "Go to screen Journal event: when HomeButton is clicked", "count(Journal) event: when HomeButton is clicked"] }
+      how: { contains: ["all screens"] }
 ```
 
 ### Add Home the old way
@@ -157,6 +158,14 @@ The Describe screen has no way back. Add one the way you know:
 
 Now look at the Journal screen's events too. **AnotherButton is clicked** → **Go to screen** Choose. That's the same job, written out a second time.
 
+```test
+Test: Home takes you back to Choose
+- Click KindnessButton
+- Click HomeButton
+Expect:
+- The screen is Choose
+```
+
 ### Tidy them into one
 
 1. On the Journal screen, rename *AnotherButton* to *HomeButton*. Keep its text as *Add another*: the name is for the events, the text is for the user.
@@ -165,6 +174,21 @@ Now look at the Journal screen's events too. **AnotherButton is clicked** → **
 4. Open the **Map** tab. The arrows back to Choose now come from one event.
 
 An All screens event runs on every screen. On a screen with no HomeButton, such as Choose, it just never happens.
+
+```test
+Test: Home on Describe goes to Choose
+- Click KindnessButton
+- Click HomeButton
+Expect:
+- The screen is Choose
+
+Test: Home on Journal goes to Choose
+- Click CourageButton
+- Click AddButton
+- Click HomeButton
+Expect:
+- The screen is Choose
+```
 
 ## Same journey, same result?
 

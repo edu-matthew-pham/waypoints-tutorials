@@ -1,4 +1,4 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ b3d1440 (App Builder 2.7.3): behaviour tests for App Builder steps, run by tools/check-appbuilder.mjs
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ 5129960 (App Builder 2.7.4): behaviour tests for App Builder steps, run by tools/check-appbuilder.mjs
 // src/core/media.js
 var REF_RE = /^media:[0-9a-f]{8}(#t=\d+(\.\d+)?,\d+(\.\d+)?)?$/;
 var isRef = (v) => typeof v === "string" && REF_RE.test(v);
@@ -3900,6 +3900,7 @@ var STEP_FORMS = [
   [/^choose "(.*)" in (\w+)$/i, (m) => ({ op: "choose", target: m[2], value: m[1] })],
   [/^wait (\d+(?:\.\d+)?) seconds?$/i, (m) => ({ op: "wait", seconds: Math.min(+m[1], MAX_WAIT) })],
   [/^close and reopen the app$/i, () => ({ op: "reopen" })],
+  [/^press (?:the )?(?:key )?(\S+)(?: key)?$/i, (m) => ({ op: "press", key: m[1] === "space" || m[1] === "Space" ? " " : m[1] })],
   [/^do:\s*(.+)$/i, (m) => ({ op: "do", action: m[1].trim() })]
 ];
 var EXPECT_FORMS = [
@@ -3948,7 +3949,7 @@ function parseTests(text) {
     if (part === "steps") {
       const s = parseLine(STEP_FORMS, body);
       if (s) cur.steps.push(s);
-      else errors.push({ line, message: `Unknown step "${body}". Steps: Click X, Click X 3 times, Click X row 0, Click X copy 0, Type "\u2026" in X, Switch X on, Choose "\u2026" in X, Wait 2 seconds, Close and reopen the app, Do: <action>` });
+      else errors.push({ line, message: `Unknown step "${body}". Steps: Click X, Click X 3 times, Click X row 0, Click X copy 0, Type "\u2026" in X, Switch X on, Choose "\u2026" in X, Wait 2 seconds, Press Space, Close and reopen the app, Do: <action>` });
     } else cur.expect.push(parseLine(EXPECT_FORMS, body) || { text: body, kind: "expr", src: body });
   });
   for (const t of tests) if (!t.expect.length) errors.push({ line: 0, message: `Test "${t.name}" has no Expect lines` });
@@ -4005,7 +4006,7 @@ function seeded(seed = 1) {
 var TooLong = class extends Error {
 };
 var deepest = (list) => list.filter((l) => !list.some((o) => o !== l && o.startsWith(l + " > ")));
-function runTest(project, test, { budgetMs = 2e3, seed = 1 } = {}) {
+function runTest(project, test, { budgetMs = 2e3, seed = 1, inspect = null } = {}) {
   const labels = eventLabels(project);
   const saved = /* @__PURE__ */ new Map();
   const store = { load: (k) => saved.has(k) ? structuredClone(saved.get(k)) : void 0, save: (k, v) => v === void 0 ? saved.delete(k) : saved.set(k, structuredClone(v)) };
@@ -4080,6 +4081,10 @@ function runTest(project, test, { budgetMs = 2e3, seed = 1 } = {}) {
           last = frame(rt);
           framed.push(...last);
         }
+        else if (s.op === "press") act(() => {
+          rt.key(s.key, true);
+          rt.key(s.key, false);
+        });
         else if (s.op === "reopen") {
           rt = make();
           rt.start();
@@ -4106,6 +4111,7 @@ function runTest(project, test, { budgetMs = 2e3, seed = 1 } = {}) {
       });
       if (error) break;
     }
+    if (inspect) inspect(rt, plays);
     result.expect = test.expect.map((e) => check2(rt, e, plays));
   } catch (e) {
     result.error = e instanceof TooLong ? "This took too long to run. Is something waiting or looping a lot?" : e.message;
@@ -4157,7 +4163,7 @@ function check2(rt, e, plays) {
     const m = e.src.match(CMP2);
     if (!m) return { text: e.text, pass, actual: false, message: `This isn't true yet: ${e.src}` };
     const left = rt.evalExpr(m[1], ctx);
-    const want = m[2] === "==" || m[2] === "=" ? show(rt.evalExpr(m[3], ctx)) : `${m[2]} ${m[3].trim()}`;
+    const want = m[2] === "==" || m[2] === "=" ? show(rt.evalExpr(m[3], ctx)) : m[2] === "!=" ? `anything but ${show(rt.evalExpr(m[3], ctx))}` : `${m[2]} ${m[3].trim()}`;
     return { text: e.text, pass, actual: left, message: `${m[1].trim()} is ${show(left)} (should be ${want})` };
   } catch (err) {
     return { text: e.text, pass: false, actual: null, message: err.message };
@@ -4217,6 +4223,7 @@ function lessonTests(raw) {
 export {
   allPass,
   explain,
+  isDark,
   lessonTests,
   parseTests,
   runTest,

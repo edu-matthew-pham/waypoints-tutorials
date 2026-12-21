@@ -96,6 +96,19 @@ check:
 
 Why only when ticking, not unticking? A photo shows a chore is *done*.
 
+```test
+Test: Ticking a chore remembers which one
+- Switch FeedJob on
+Expect:
+- ForChore == "Feed"
+
+Test: The last chore ticked is the one remembered
+- Switch BedJob on
+- Switch HomeworkJob on
+Expect:
+- ForChore == "Homework"
+```
+
 ## Build 3: put the photo beside its chore
 
 ```step
@@ -199,3 +212,13 @@ check:
 When a chore is unticked, its photo should go too. Select each *is on* sub-event, choose **⋯**, **Add an Else below** (it runs when the chore is unticked), and give it **Hide BedPic** (or FeedPic, HomeworkPic). A new photo shows it again.
 
 More ideas: a **Take a photo** button of your own (untick *Show a take-photo button* on the Photo, then **Take a photo with Camera** in your button's event, with what comes next in that same event), or set ForChore back to `""` when unticking, so a photo with nothing ticked goes nowhere.
+
+```test
+Test: Unticking a chore hides its photo
+- Switch BedJob on
+- Do: Show BedPic
+- Switch BedJob off
+Expect:
+- BedPic.visible == false
+```
+

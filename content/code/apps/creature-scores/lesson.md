@@ -136,6 +136,7 @@ check:
   type: code
   text: "A function Overall(power, speed, defence) gives back the rounded average, and OverallText shows it for the clicked creature."
   rules: { contains: ["function Overall(power, speed, defence)"], event: [["Set return value to", "power + speed + defence"], ["when Creature is clicked", "Set OverallText text to", "Overall(Creature.power, Creature.speed, Creature.defence)"]] }
+  how: { contains: ["function Overall("] }
 ```
 
 1. **+ Function**: *Overall*, with three parameters: *power*, *speed*, *defence* (in that order).
@@ -144,6 +145,18 @@ check:
 4. Run it. Which creature scores highest?
 
 The call fills the parameters in order: the first value goes into *power*, the second into *speed*, the third into *defence*.
+
+```test
+Test: Blaze's score
+- Click Creature copy 0
+Expect:
+- The screen shows "57"
+
+Test: Tide's score
+- Click Creature copy 1
+Expect:
+- The screen shows "60"
+```
 
 ## Check: Nib's Overall
 

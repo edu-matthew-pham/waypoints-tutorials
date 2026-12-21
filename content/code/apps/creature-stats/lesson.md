@@ -140,6 +140,23 @@ check:
 
 A full bar is 200 wide. In the same event, add **PowerBar**, **Set PowerBar width to** `Creature.power / 100 * 200`, and the same for the other two bars.
 
+```test
+Test: Each bar follows the creature's stats
+- Click Creature copy 1
+Expect:
+- PowerBar.width == 100
+- SpeedBar.width == 80
+- DefenceBar.width == 180
+
+Test: Another creature changes every bar
+- Click Creature copy 1
+- Click Creature copy 2
+Expect:
+- PowerBar.width == 60
+- SpeedBar.width == 190
+- DefenceBar.width == 80
+```
+
 ## Check: one event, many creatures
 
 ```step
@@ -186,6 +203,13 @@ tasks:
 ### A fourth creature
 
 Click a creature, then choose **⋯**, **Duplicate** in the sidebar to make a fourth copy. Move it into the row, choose its picture, and fill in its object variables. Then run it and click it. What did you change on the Events tab? Nothing: the click event already works for any copy.
+
+```test
+Test: The fourth creature shows its stats
+- Click Creature copy 3
+Expect:
+- The screen shows "Moss"
+```
 
 ### Your own set
 
