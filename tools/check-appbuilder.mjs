@@ -10,6 +10,7 @@
 //   node tools/check-appbuilder.mjs [course]
 import { loadLessons, getSnippet, evalRules, unlockKind } from './lesson.mjs';
 import { sheetText } from '../playground-appbuilder/sheet-text.mjs';
+import { parseTests, runTest, explain } from '../playground-appbuilder/behaviour-tests.mjs';
 import { stepNames } from '../playground-appbuilder/app-steps.mjs';
 
 const only = process.argv[2];
@@ -57,7 +58,22 @@ for (const l of lessons) {
       const es = sol[e.id] ? project(l, sol[e.id]) : null;
       if (es && !failing(w.check.rules, es).length) fail(`${w.id}: the solution to ${e.id} already passes it, so it ticks for free`);
     }
-    if (fails === before) console.log(`  ✓ ${w.id}`);
+    // ```test blocks (behaviour tests, App Builder 2.7): each reads, passes on the solution, and at least one fails on the
+    // starter (others may pass there: guards for what must keep working). how: rules (kept beside tests) pass on the solution.
+    const testText = w.task ? w.task.config.tests : w.step.config.tests;
+    if (testText) {
+      const { tests, errors } = parseTests(testText);
+      for (const e of errors) fail(`${w.id}: test block: ${e.message}`);
+      if (!s) fail(`${w.id}: tests need a solution to pass on`);
+      let failsOnStart = 0;
+      for (const t of tests) {
+        if (s) { const r = runTest(s, t); if (!r.pass) fail(`${w.id}: test "${t.name}" fails on the solution ${sol[w.id]}: ${explain(r).join(' / ')}`); }
+        if (!st || !runTest(st, t).pass) failsOnStart++;
+      }
+      if (tests.length && !failsOnStart) fail(`${w.id}: every test passes on the starter ${starterRef}, so they don't check this step`);
+    }
+    if (w.check.how && s) { const f = failing(w.check.how, s); if (f.length) fail(`${w.id}: the solution fails its how: rules: ${f.join('; ')}`); }
+    if (fails === before) console.log(`  ✓ ${w.id}${testText ? ' (tests)' : ''}`);
   }
 }
 console.log(`\n${tasks} code-checked task(s) in ${lessons.length} App Builder lesson(s); ${noSolution} without a solution; ${fails ? `${fails} FAILED` : 'all passed'}`);
