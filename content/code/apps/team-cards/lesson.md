@@ -79,6 +79,23 @@ hint:
 
 On **Details**, add two Texts: *NameText* and *StatsText*. When you click a player on Home, the app should go to Details and show that player's name, and their goals and assists (such as *Goals: 5   Assists: 11*).
 
+```test
+Test: Clicking the second player shows her card
+- Click Player copy 1
+Expect:
+- The screen is Details
+- The screen shows "Bea"
+- The screen shows "5"
+- The screen shows "11"
+
+Test: Clicking the first player shows his card
+- Click Player copy 0
+Expect:
+- The screen is Details
+- The screen shows "Ari"
+- The screen shows "12"
+```
+
 ## Goal 3: a rating that's worked out once
 
 ```step
@@ -91,6 +108,7 @@ check:
   type: code
   text: "A function Rating gives back goals × 2 + assists, and RatingText on Details shows it for the player you clicked."
   rules: { contains: ["function Rating(", "Set return value to"], event: [["Set RatingText text to", "Rating("]] }
+  how: { contains: ["function Rating("], event: [["Set RatingText text to", "Rating("]] }
 smaller:
   check:
     type: number
@@ -105,6 +123,18 @@ hint:
 
 On Details, add a Text called *RatingText*. Make a function **Rating** that takes a player's goals and assists and gives back their rating: goals × 2 + assists. Use it so RatingText shows the rating of the player you clicked. Ari's is 28.
 
+```test
+Test: Ari's rating is 28
+- Click Player copy 0
+Expect:
+- The screen shows "28"
+
+Test: Bea's rating is 21
+- Click Player copy 1
+Expect:
+- The screen shows "21"
+```
+
 ## Goal 4: my team
 
 ```step
@@ -117,6 +147,7 @@ check:
   type: code
   text: "A list Team; Add to my team (on Details) adds the player's name to it; the Team screen's List shows it; and My team on Home goes there."
   rules: { contains: ["list Team", "shows Team", "object AddButton (button) text \"Add to my team\""], event: [["when AddButton is clicked", "to the end of list Team"], ["when TeamButton is clicked", "Go to screen Team"]] }
+  how: { contains: ["shows Team"] }
 hint:
   - "The app has to remember every name you add, and the Team screen shows them all."
   - "You did this in [the values journal, Build 3](../values-journal/#step-4): each entry was added to the end of a list, and a List object showed it."
@@ -124,6 +155,20 @@ hint:
 ```
 
 Add a button *AddButton* to Details, labelled *Add to my team*. Clicking it adds the player's name to a list called **Team**. On the **Team** screen, show the list with a List object called *TeamList*. The **My team** button on Home should open the Team screen.
+
+```test
+Test: Add to my team puts the player in Team
+- Click Player copy 1
+- Click AddButton
+Expect:
+- count(Team) == 1
+- Team[0] == "Bea"
+
+Test: My team opens the Team screen
+- Click TeamButton
+Expect:
+- The screen is Team
+```
 
 ## Goal 5: one Home for every screen
 
@@ -137,6 +182,7 @@ check:
   type: code
   text: "A button called HomeButton on Details and on Team, and one All screens event that goes Home when it's clicked."
   rules: { contains: ["all screens"], event: [["when HomeButton is clicked", "Go to screen Home"]] }
+  how: { contains: ["all screens"], event: [["when HomeButton is clicked", "Go to screen Home"]] }
 hint:
   - "Two screens need the same button doing the same thing. You can write that event once."
   - "You did this in [Tidy up the journal, Tidy 2](../tidy-up-journal/#step-5): one Home event for every screen."
@@ -144,6 +190,20 @@ hint:
 ```
 
 Add a **Home** button to Details and to Team, both called *HomeButton*. Write one event that sends either of them back to Home, not one event on each screen.
+
+```test
+Test: Home from a player's card
+- Click Player copy 0
+- Click HomeButton
+Expect:
+- The screen is Home
+
+Test: Home from my team
+- Click TeamButton
+- Click HomeButton
+Expect:
+- The screen is Home
+```
 
 ## Hand it in, and look back
 

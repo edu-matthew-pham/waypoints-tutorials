@@ -1,4 +1,4 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ c631a84 (App Builder 2.7.1): behaviour tests for App Builder steps, run by tools/check-appbuilder.mjs
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ 5c5351f (App Builder 2.7.2): behaviour tests for App Builder steps, run by tools/check-appbuilder.mjs
 // src/core/media.js
 var REF_RE = /^media:[0-9a-f]{8}(#t=\d+(\.\d+)?,\d+(\.\d+)?)?$/;
 var isRef = (v) => typeof v === "string" && REF_RE.test(v);
@@ -3308,6 +3308,7 @@ var MAX_WAIT = 120;
 var name = (s) => String(s).trim();
 var STEP_FORMS = [
   [/^click (\w+) row (\d+)$/i, (m) => ({ op: "row", target: m[1], index: +m[2] })],
+  [/^click (\w+) copy (\d+)$/i, (m) => ({ op: "click", target: m[1], times: 1, copy: +m[2] })],
   [/^click (\w+) (\d+) times?$/i, (m) => ({ op: "click", target: m[1], times: +m[2] })],
   [/^click (\w+)$/i, (m) => ({ op: "click", target: m[1], times: 1 })],
   [/^type "(.*)" in(?:to)? (\w+)$/i, (m) => ({ op: "type", target: m[2], value: m[1] })],
@@ -3320,7 +3321,9 @@ var EXPECT_FORMS = [
   [/^the screen shows "(.*)"$/i, (m) => ({ kind: "shows", value: m[1] })],
   [/^the screen (?:doesn't|does not) show "(.*)"$/i, (m) => ({ kind: "hides", value: m[1] })],
   [/^(\w+) played (\d+) times?$/i, (m) => ({ kind: "played", target: m[1], count: +m[2] })],
-  [/^(\w+) is (not )?playing$/i, (m) => ({ kind: "playing", target: m[1], value: !m[2] })]
+  [/^(\w+) is (not )?playing$/i, (m) => ({ kind: "playing", target: m[1], value: !m[2] })],
+  [/^the screen is (\w+)$/i, (m) => ({ kind: "screen", value: m[1] })],
+  [/^the background is (dark|light)$/i, (m) => ({ kind: "background", value: m[1].toLowerCase() })]
 ];
 function parseLine(forms, text) {
   for (const [re, make] of forms) {
@@ -3360,7 +3363,7 @@ function parseTests(text) {
     if (part === "steps") {
       const s = parseLine(STEP_FORMS, body);
       if (s) cur.steps.push(s);
-      else errors.push({ line, message: `Unknown step "${body}". Steps: Click X, Click X 3 times, Click X row 0, Type "\u2026" in X, Switch X on, Choose "\u2026" in X, Wait 2 seconds, Close and reopen the app` });
+      else errors.push({ line, message: `Unknown step "${body}". Steps: Click X, Click X 3 times, Click X row 0, Click X copy 0, Type "\u2026" in X, Switch X on, Choose "\u2026" in X, Wait 2 seconds, Close and reopen the app` });
     } else cur.expect.push(parseLine(EXPECT_FORMS, body) || { text: body, kind: "expr", src: body });
   });
   for (const t of tests) if (!t.expect.length) errors.push({ line: 0, message: `Test "${t.name}" has no Expect lines` });
@@ -3397,7 +3400,8 @@ function changes(before, after) {
     if (Array.isArray(b) && Array.isArray(a) && b.length !== a.length) {
       const d = b.length - a.length;
       out.push(`${k}: ${d > 0 ? `${d} added` : b.length ? `${-d} removed` : "emptied"} (${show(a)} \u2192 ${show(b)})`);
-    } else out.push(`${k}: ${show(a)} \u2192 ${show(b)}`);
+    } else if (Array.isArray(b) && Array.isArray(a)) out.push(`${k}: ${b.length === 1 ? "its item" : `its ${b.length} items`} changed`);
+    else out.push(`${k}: ${show(a)} \u2192 ${show(b)}`);
   }
   return out;
 }
@@ -3476,7 +3480,8 @@ function runTest(project, test, { budgetMs = 2e3, seed = 1 } = {}) {
       const one = () => {
         const all = rt.instancesOf(s.target);
         if (!all.length) throw new Error(`There's no ${s.target} on the ${rt.screen?.name} screen`);
-        const inst = all[0];
+        const inst = all[s.copy || 0];
+        if (!inst) throw new Error(`There are only ${all.length} copies of ${s.target}`);
         if (!rt.isEffectivelyVisible(inst)) throw new Error(`${s.target} is hidden, so it can't be used`);
         if (inst.props.disabled) throw new Error(`${s.target} is turned off, so it can't be used`);
         return inst;
@@ -3519,6 +3524,17 @@ function runTest(project, test, { budgetMs = 2e3, seed = 1 } = {}) {
   result.pass = !result.error && result.steps.every((s) => !s.error) && result.expect.length > 0 && result.expect.every((x) => x.pass);
   return result;
 }
+var DARK_NAMES = new Set("black navy darkblue midnightblue darkgreen maroon darkred indigo purple dimgray dimgrey slategray slategrey rebeccapurple darkviolet teal olive brown firebrick sienna forestgreen seagreen royalblue steelblue crimson darkslategray darkslategrey darkolivegreen".split(" "));
+function isDark(c) {
+  const s = String(c).trim().toLowerCase().replace(/\s+/g, "");
+  let m = s.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/);
+  if (m) {
+    const h = m[1].length === 3 ? m[1].replace(/./g, "$&$&") : m[1];
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+    return 0.299 * r + 0.587 * g + 0.114 * b < 128;
+  }
+  return DARK_NAMES.has(s);
+}
 var CMP2 = /^(.+?)\s*(==|!=|<=|>=|<|>|=)\s*(.+)$/;
 function check(rt, e, plays) {
   const ctx = { picked: /* @__PURE__ */ new Map(), loop: [], clicked: null, fn: null };
@@ -3527,6 +3543,15 @@ function check(rt, e, plays) {
       const found = visibleTexts(rt).some((t) => t.includes(e.value));
       const pass2 = e.kind === "shows" ? found : !found;
       return { text: e.text, pass: pass2, actual: null, message: pass2 ? "" : e.kind === "shows" ? `Nothing on the screen shows "${e.value}"` : `The screen still shows "${e.value}"` };
+    }
+    if (e.kind === "screen") {
+      const now = rt.screen?.name;
+      return { text: e.text, pass: now === e.value, actual: now, message: now === e.value ? "" : `The app is on the ${now} screen (should be ${e.value})` };
+    }
+    if (e.kind === "background") {
+      const dark = rt.background ? isDark(rt.background) : false;
+      const pass2 = e.value === "dark" === dark;
+      return { text: e.text, pass: pass2, actual: rt.background, message: pass2 ? "" : `The background is ${dark ? "dark" : "light"} (should be ${e.value})` };
     }
     if (e.kind === "played") {
       const n = plays[e.target] || 0;

@@ -47,6 +47,17 @@ Make two variables: *Pages*, starting at 0, and *Goal*, starting at 100. Then ma
 
 You can't see it working yet: watch *Pages* in the sidebar while you run it.
 
+```test
+Test: Adding pages adds them up
+- Type "30" in PagesInput
+- Click AddButton
+- Type "15" in PagesInput
+- Click AddButton
+Expect:
+- Pages == 45
+- Goal == 100
+```
+
 ## Goal 2: always show the total
 
 ```step
@@ -66,6 +77,23 @@ hint:
 ```
 
 TotalText should always show how many pages you've read, such as *Pages: 30 of 100*. Make **Reset** set *Pages* back to 0, and check the screen says 0 again after you press it.
+
+```test
+Test: The screen shows the pages read
+- Type "30" in PagesInput
+- Click AddButton
+Expect:
+- The screen shows "30 of 100"
+
+Test: Reset goes back to 0, on the screen too
+- Type "30" in PagesInput
+- Click AddButton
+- Click ResetButton
+Expect:
+- Pages == 0
+- The screen shows "0 of 100"
+- The screen doesn't show "30"
+```
 
 ## Goal 3: a bar and a message
 
@@ -99,6 +127,30 @@ Then make **Message** say *Goal reached!* once you've read 100 pages or more, an
 
 If the bar runs off the end past 100, `min(…, 300)` keeps it at 300 at most.
 
+```test
+Test: The bar follows the pages
+- Type "50" in PagesInput
+- Click AddButton
+Expect:
+- BarFill.width == 150
+- The screen shows "Keep going"
+
+Test: 100 pages or more says Goal reached
+- Type "90" in PagesInput
+- Click AddButton
+- Type "25" in PagesInput
+- Click AddButton
+Expect:
+- The screen shows "Goal reached!"
+- The screen doesn't show "Keep going"
+
+Test: Exactly 100 counts as reached
+- Type "100" in PagesInput
+- Click AddButton
+Expect:
+- The screen shows "Goal reached!"
+```
+
 ## Goal 4: cheer once
 
 ```step
@@ -118,6 +170,30 @@ hint:
 ```
 
 **Cheer** is a sound object, already on the screen. Make it play once when you reach the goal: not again on every tick, and not again when you add more pages. After **Reset**, reaching 100 again should cheer again.
+
+```test
+Test: The cheer plays once at the goal
+- Type "60" in PagesInput
+- Click AddButton 2 times
+- Wait 1 second
+Expect:
+- Cheer played 1 time
+
+Test: Adding more pages doesn't cheer again
+- Type "100" in PagesInput
+- Click AddButton 3 times
+- Wait 1 second
+Expect:
+- Cheer played 1 time
+
+Test: After Reset, reaching the goal cheers again
+- Type "100" in PagesInput
+- Click AddButton
+- Click ResetButton
+- Click AddButton
+Expect:
+- Cheer played 2 times
+```
 
 ## Goal 5: a dark mode button
 
@@ -146,6 +222,20 @@ hint:
 ```
 
 Make **🌙 Dark** switch the screen to a dark background and change the button to *☀️ Light*. The next click switches it back. Changing the Title's colour to white (and back) keeps it readable.
+
+```test
+Test: One click makes it dark
+- Click ThemeButton
+Expect:
+- The background is dark
+- The screen shows "Light"
+
+Test: The next click makes it light again
+- Click ThemeButton 2 times
+Expect:
+- The background is light
+- The screen shows "Dark"
+```
 
 ## Look back
 

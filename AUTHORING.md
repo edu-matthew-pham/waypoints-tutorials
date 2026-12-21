@@ -600,8 +600,8 @@ Expect:
 - The screen shows "0 of 8"
 ```
 
-- Steps: `Click X`, `Click X 3 times`, `Click X row 0`, `Type "…" in X`, `Switch X on|off`, `Choose "…" in X`, `Wait 2 seconds`, `Close and reopen the app` (remembered data stays). No `#` headings inside the block: lessons are split on them.
-- Expect: an App Builder comparison that should be true (`Glasses == 0`, `BarFill.width == 75`), `The screen shows "…"`, `The screen doesn't show "…"`, `Cheer played 1 time`, `Cheer is (not) playing`. Name only objects and variables the step's text names.
+- Steps: `Click X`, `Click X 3 times`, `Click X row 0`, `Click X copy 1` (one copy of an object, from 0), `Type "…" in X`, `Switch X on|off`, `Choose "…" in X`, `Wait 2 seconds`, `Close and reopen the app` (remembered data stays). No `#` headings inside the block: lessons are split on them.
+- Expect: an App Builder comparison that should be true (`Glasses == 0`, `BarFill.width == 75`), `The screen shows "…"`, `The screen doesn't show "…"`, `Cheer played 1 time`, `Cheer is (not) playing`, `The screen is Details`, `The background is dark` (or light). A test may have no steps (what the app shows when it opens). Name only objects and variables the step's text names.
 - Test behaviour, not wording the step leaves to the student: `The screen doesn't show "25"` survives any wording of the total; `The screen shows "Total: 0"` doesn't.
 - Keep the step's text rule as well where the point is *how* (water sound's Once while true), and keep text rules on locked and guided steps.
 - `npm run check-appbuilder` checks every test passes on the step's solution and at least one fails on its starter (and `how:` passes on the solution).

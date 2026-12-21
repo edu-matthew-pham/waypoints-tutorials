@@ -36,6 +36,7 @@ check:
   type: code
   text: "Songs over 4 min goes through every song, counts the ones longer than 4 minutes, and shows the count in CountText."
   rules: { event: [["when CountButton is clicked", "For each row in table Songs", "row.length", "Add 1 to variable"], ["when CountButton is clicked", "Set CountText text to"]] }
+  how: { event: [["when CountButton is clicked", "For each row in table Songs"]] }
 hint:
   - "Start a count at 0, go through every song, and add 1 for each one that's longer than 4 minutes. Show the count when the loop's done."
   - "You added up lengths with For each in [Records and fields, Build 2](../records-and-fields/#step-3) (there's a video there), and tested each row in [Search, filter and sort, Build 3](../search-filter-sort/#step-4)."
@@ -43,6 +44,18 @@ hint:
 ```
 
 Make **Songs over 4 min** count the songs longer than 4 minutes and show it in **CountText**, such as *Over 4 min: 2*. Click it twice: the count should stay the same.
+
+```test
+Test: Counts the songs over 4 minutes
+- Click CountButton
+Expect:
+- contains(CountText.text, "2") == true
+
+Test: Clicking twice gives the same count
+- Click CountButton 2 times
+Expect:
+- contains(CountText.text, "2") == true
+```
 
 ## Goal 2: songs by one artist
 
@@ -64,6 +77,25 @@ hint:
 
 Type an artist's name in the search box and click **By artist**. Results should show only that artist's songs, and the songs table stays as it is.
 
+```test
+Test: Shows only that artist's songs
+- Type "Mo" in SearchInput
+- Click ArtistButton
+Expect:
+- count(Results) == 2
+- count(filter(Results, "artist", "Mo")) == 2
+- count(Songs) == 6
+
+Test: A new search replaces the old results
+- Type "Mo" in SearchInput
+- Click ArtistButton
+- Type "Kai" in SearchInput
+- Click ArtistButton
+Expect:
+- count(Results) == 2
+- count(filter(Results, "artist", "Kai")) == 2
+```
+
 ## Goal 3: how many minutes?
 
 ```step
@@ -83,6 +115,24 @@ hint:
 ```
 
 When **By artist** has filled Results, make **SummaryText** say how many songs were found and how long they are altogether, such as *2 songs, 8 min* for Mo.
+
+```test
+Test: Says how many songs and how many minutes
+- Type "Mo" in SearchInput
+- Click ArtistButton
+Expect:
+- contains(SummaryText.text, "2") == true
+- contains(SummaryText.text, "8") == true
+
+Test: A second search counts again from 0
+- Type "Mo" in SearchInput
+- Click ArtistButton
+- Type "Kai" in SearchInput
+- Click ArtistButton
+Expect:
+- contains(SummaryText.text, "5") == true
+- contains(SummaryText.text, "13") == false
+```
 
 ## Goal 4: the longest one found
 
@@ -112,6 +162,28 @@ hint:
 
 Make the summary end with the longest song found: *2 songs, 8 min. Longest: Arc*. Then try an artist with no songs at all: the app shouldn't stop with an error.
 
+```test
+Test: Names the longest song found
+- Type "Mo" in SearchInput
+- Click ArtistButton
+Expect:
+- contains(SummaryText.text, "Longest: Arc") == true
+
+Test: Each search finds its own longest
+- Type "Mo" in SearchInput
+- Click ArtistButton
+- Type "Kai" in SearchInput
+- Click ArtistButton
+Expect:
+- contains(SummaryText.text, "Longest: Blue Sky") == true
+
+Test: An artist with no songs doesn't stop the app
+- Type "Zed" in SearchInput
+- Click ArtistButton
+Expect:
+- count(Results) == 0
+```
+
 ## Goal 5: remember who you looked for
 
 ```step
@@ -131,6 +203,19 @@ hint:
 ```
 
 Make the app remember the last artist you looked for, even after it's closed. **WelcomeText** at the top says *Welcome!* the first time, and *Last time: Mo* when you come back. Test it with **↻ Restart**, then **Forget saved data**.
+
+```test
+Test: A first visit says Welcome
+Expect:
+- contains(WelcomeText.text, "Welcome") == true
+
+Test: Coming back names the last artist
+- Type "Mo" in SearchInput
+- Click ArtistButton
+- Close and reopen the app
+Expect:
+- contains(WelcomeText.text, "Mo") == true
+```
 
 ## Look back
 
