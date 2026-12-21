@@ -41,7 +41,9 @@
     var stamps = {}; try { stamps = JSON.parse(localStorage.getItem('wp-stamps')) || {}; } catch (e) { /* storage unavailable */ }
     function stampedCourse(n) { return !!n.path && !!stamps[n.path]; }
     function stampedTopics(n) { return n.path ? Object.keys(stamps).filter(function (k) { return k.indexOf(n.path + '#') === 0; }).length : 0; }
-    var anywhere = Object.keys(stamps).length > 0 || pws.some(function (pw) { return pw.nodes.some(function (n) { var k = st[pw.id + '|' + n.id].kind; return k === 'done' || k === 'going'; }); }) || !!here;
+    // Only this subject's own progress and stamps count as "been somewhere" (a Maths stamp doesn't fog Code's lands).
+    var mineStamped = pws.some(function (pw) { return pw.nodes.some(function (n) { return stampedCourse(n) || stampedTopics(n) > 0; }); });
+    var anywhere = mineStamped || pws.some(function (pw) { return pw.nodes.some(function (n) { var k = st[pw.id + '|' + n.id].kind; return k === 'done' || k === 'going'; }); }) || !!here;
 
     pws.forEach(function (pw) {
       var card = document.querySelector('.wpt-card[data-pw="' + pw.id + '"]');
