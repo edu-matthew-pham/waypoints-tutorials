@@ -97,7 +97,7 @@ export const SCENES = {
   forest: (props) => `<path d="M480 210v90H250c40-30 80-40 130-60s70-30 100-30z" fill="var(--wl-sea)"/>${waves(400, 268, 3)}` +
     `<path d="M260 0h220v210c-30 0-60 10-100 30s-80 28-120 60c-8-80-20-150 0-300z" fill="var(--wl-grass)"/><path d="M330 0h150v120c-50 10-100 0-150-30z" fill="var(--wl-hill)"/>` +
     tree(350, 60) + tree(400, 50, 1.1) + tree(450, 70) + tree(320, 120, .9) + tree(440, 140, .9) + tree(300, 175, .75) +
-    `<path d="M392 262l46-16" stroke="var(--wl-wood)" stroke-width="7" stroke-linecap="round"/>` + SIGNS.forward(300, 228) + (props[0] ? PROPS[props[0]](370, 214) : ''),
+    `<path d="M392 262l46-16" stroke="var(--wl-wood)" stroke-width="7" stroke-linecap="round"/>` + (props[0] === 'turtle' ? SIGNS.forward(300, 228) : '') + (props[0] ? PROPS[props[0]](370, 214) : ''),
   // Harbour: a pier over the water, a hill behind, the boat moored at the pier.
   harbour: (props) => `<path d="M240 0h240v300H240z" fill="var(--wl-sea)"/><path d="M300 0h180v80c-40 20-100 24-180 0z" fill="var(--wl-hill)"/><path d="M240 0h80c-10 30-30 50-80 60z" fill="var(--wl-grass)"/>` +
     waves(300, 140, 4) + waves(270, 280, 5) + `<path d="M250 196h86" stroke="var(--wl-wood)" stroke-width="8"/><path d="M264 196v34M298 196v34M330 196v34" stroke="var(--wl-wood)" stroke-width="4"/>` +
