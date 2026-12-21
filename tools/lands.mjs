@@ -91,7 +91,7 @@ export const STOP_ICONS = {
   camp: `<svg class="tic-camp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20z" fill="var(--wl-tree2)"/><path d="M12 11l-4.5 10h9z" fill="var(--wl-tile)"/><path d="M12 3l1.6-2" stroke="var(--wl-wood)" stroke-width="2"/></svg>`,
   flag: `<svg class="tic-flag" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v21" stroke="var(--wl-wood)" stroke-width="2.5" stroke-linecap="round"/><path d="M6 3h13l-3.5 4.5L19 12H6z" fill="var(--accent)"/></svg>`,
   // The student's own "I've done this" stamp (site/trail.js, wp-stamps): a passport-style stamp with a tick.
-  stamp: `<svg class="tic-stamp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="var(--wl-tile)" stroke="var(--wl-roof)" stroke-width="2" stroke-dasharray="3 2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="var(--wl-roof)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  stamp: `<svg class="tic-stamp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="var(--wl-tile)" stroke="var(--wl-sig)" stroke-width="2" stroke-dasharray="3 2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="var(--wl-sig)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   sign: `<svg class="tic-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6v17" stroke="var(--wl-wood)" stroke-width="2.5"/><path d="M3 4h15l4 3.5-4 3.5H3z" fill="var(--wl-wood)"/></svg>`,
 };
 
@@ -103,6 +103,37 @@ const DECO = {
 export function landDeco(land, i) {
   const kinds = { coast: ['tree', 'waves'], forest: ['tree', 'tree', 'waves'], harbour: ['waves', 'tree', 'waves'], isles: ['waves'] }[land.scene] || ['tree'];
   return DECO[kinds[i % kinds.length]];
+}
+
+// Worlds (22 Dec 2026, Matthew): each subject with lands has its own palette and one signature colour, used in the
+// subject tab, the land tiles' borders and their "Explore" links. `world: code | maths | science` in the subject's
+// index.md. The tab sits once beside the subject's heading and the pathway heading (and on each tile where subjects
+// mix, later). Signature colours keep 4.5:1 for the tab's text and the links in light and dark.
+const ICON = {
+  code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  maths: '<path d="M3 18L18 3l3 3L6 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 14l2 2M10 11l1.5 1.5M13 8l2 2M16 5l1.5 1.5" stroke="currentColor" stroke-width="1.6"/>',
+  science: '<g fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="2.2" fill="currentColor"/>',
+};
+export const WORLDS = {
+  code: { name: 'Code', light: '--wl-sig:#1b6f8c', dark: '--wl-sig:#62b6d4' },
+  maths: { name: 'Maths',
+    light: '--wl-sig:#b04a22;--wl-sea:#bfe2dc;--wl-sea2:#86c3ba;--wl-sand:#f3e2c2;--wl-sand2:#e0a43a;--wl-grass:#f0d6a8;--wl-hill:#dba57c;--wl-tree:#9bb67e;--wl-tree2:#6f9659;--wl-roof:#c4552d;--wl-tile:#fcf4e8;--wl-sky:#f8eddc;--wl-fog:#f1e6d2',
+    dark: '--wl-sig:#e58a5f;--wl-sea:#1f3d3a;--wl-sea2:#3f7a72;--wl-sand:#4e4230;--wl-grass:#4a3c28;--wl-hill:#6b4430;--wl-tree:#6f8a55;--wl-tree2:#526b40;--wl-roof:#d0683f;--wl-tile:#231d15;--wl-sky:#2a2218' },
+  science: { name: 'Science',
+    light: '--wl-sig:#7b56c4;--wl-sea:#cde3f0;--wl-sea2:#8fb3d9;--wl-sand:#e6e0f2;--wl-sand2:#d9b53c;--wl-grass:#cfe8df;--wl-hill:#bfc8ea;--wl-tree:#6fb3a2;--wl-tree2:#3f8c86;--wl-roof:#7b56c4;--wl-tile:#f1f3fb;--wl-sky:#e7eaf8;--wl-fog:#e4e6f0',
+    dark: '--wl-sig:#ab8cf0;--wl-sea:#1d3046;--wl-sea2:#41658f;--wl-sand:#352f47;--wl-grass:#203a35;--wl-hill:#33395e;--wl-tree:#4f8f80;--wl-tree2:#3a7069;--wl-roof:#9a7ae0;--wl-tile:#171a28;--wl-sky:#1a1d30' },
+};
+/** The page's world: its palette as CSS (after LANDS_CSS), or '' for none. Throws on an unknown world. */
+export function worldCss(world, where = '') {
+  if (!world) return '';
+  const w = WORLDS[world];
+  if (!w) throw new Error(`${where}world "${world}" is not one of ${Object.keys(WORLDS).join(', ')}`);
+  return `:root{${w.light}}@media(prefers-color-scheme:dark){:root{${w.dark}}}`;
+}
+/** The subject tab: the world's icon and name on its signature colour. Decoration beside a heading that says it too. */
+export function subjectTab(world) {
+  const w = WORLDS[world];
+  return w ? `<span class="wl-tab" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON[world]}</svg>${w.name}</span>` : '';
 }
 
 /** The land of a pathway, checked: { name, scene, props } or null. Throws on a scene or prop that has no drawing. */
@@ -121,10 +152,15 @@ export function landSvg(land, cls = 'wl-scene', viewBox = '240 0 240 300') {
 }
 
 export const LANDS_CSS = `
-:root{--wl-sea:#cfe3ec;--wl-sea2:#9fc3d6;--wl-sand:#efe3c4;--wl-sand2:#d9b65c;--wl-grass:#cfe3c3;--wl-hill:#b5d1a8;--wl-tree:#86b694;--wl-tree2:#5e9a70;--wl-trunk:#8a6b4a;--wl-wood:#9c7a55;--wl-roof:#b0603a;--wl-white:#fff;--wl-device:#3e4a57;--wl-line:#d8dde2;--wl-led:#e0483a;--wl-ledoff:#4a5560;--wl-fog:#ebe7dc;--wl-btn:#2f6fd6;--wl-sky:#e4eff3;--wl-tile:#f1f6ef}
-@media(prefers-color-scheme:dark){:root{--wl-sea:#1d3946;--wl-sea2:#3b6a80;--wl-sand:#4d4533;--wl-sand2:#a88a3c;--wl-grass:#263d2b;--wl-hill:#31502f;--wl-tree:#5b8f69;--wl-tree2:#3f6e4c;--wl-trunk:#6b5138;--wl-wood:#7d6245;--wl-roof:#8e4a2b;--wl-white:#dde3e8;--wl-device:#0e1318;--wl-line:#9aa6b2;--wl-led:#ff6a55;--wl-ledoff:#3a444e;--wl-fog:#262b31;--wl-btn:#4f8ff0;--wl-sky:#17262f;--wl-tile:#18221d}}
+:root{--wl-sea:#cfe3ec;--wl-sea2:#9fc3d6;--wl-sand:#efe3c4;--wl-sand2:#d9b65c;--wl-grass:#cfe3c3;--wl-hill:#b5d1a8;--wl-tree:#86b694;--wl-tree2:#5e9a70;--wl-trunk:#8a6b4a;--wl-wood:#9c7a55;--wl-roof:#b0603a;--wl-white:#fff;--wl-device:#3e4a57;--wl-line:#d8dde2;--wl-led:#e0483a;--wl-ledoff:#4a5560;--wl-fog:#ebe7dc;--wl-btn:#2f6fd6;--wl-sky:#e4eff3;--wl-sig:#2f6b4f;--wl-tile:#f1f6ef}
+@media(prefers-color-scheme:dark){:root{--wl-sea:#1d3946;--wl-sea2:#3b6a80;--wl-sand:#4d4533;--wl-sand2:#a88a3c;--wl-grass:#263d2b;--wl-hill:#31502f;--wl-tree:#5b8f69;--wl-tree2:#3f6e4c;--wl-trunk:#6b5138;--wl-wood:#7d6245;--wl-roof:#8e4a2b;--wl-white:#dde3e8;--wl-device:#0e1318;--wl-line:#9aa6b2;--wl-led:#ff6a55;--wl-ledoff:#3a444e;--wl-fog:#262b31;--wl-btn:#4f8ff0;--wl-sky:#17262f;--wl-sig:#7fc79f;--wl-tile:#18221d}}
 .wpt-lands{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}.wpt-lands.wl-many{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.wl-many .wpt-land h2{font-size:1.35rem}
-.wpt-land{position:relative;overflow:hidden;min-height:280px;padding:0;background:var(--wl-tile);border-radius:28px 40px 30px 44px;border:2px solid color-mix(in srgb,var(--wl-tree2) 55%,var(--line))}
+.wpt-land{position:relative;overflow:hidden;min-height:280px;padding:0;background:var(--wl-tile);border-radius:28px 40px 30px 44px;border:2px solid color-mix(in srgb,var(--wl-sig) 55%,var(--line))}
+.wpt-land .wpt-go{color:var(--wl-sig)}
+.wl-tab{display:inline-flex;align-items:center;gap:7px;vertical-align:middle;height:30px;padding:0 13px 0 10px;margin-right:12px;border-radius:99px;background:var(--wl-sig);color:#fff;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1}
+.wl-tab svg{width:18px;height:18px}
+@media(prefers-color-scheme:dark){.wl-tab{color:#111}}
+@media print{.wl-tab{background:none;color:inherit;border:1px solid currentColor}}
 .wpt-land:hover{border-color:var(--accent)}
 .wl-scene{position:absolute;top:0;right:0;width:44%;height:100%;pointer-events:none}
 .wl-fogart{display:none}.wl-fog .wl-fogart{display:inline}
@@ -153,8 +189,8 @@ export const LANDS_CSS = `
 .is-here.is-done .tic-camp{display:none}
 .is-stamped .tic-stamp{display:block}.is-stamped:not(.is-here) .tic-flag{display:none}.is-here.is-stamped .tic-stamp,.is-done .tic-stamp{display:none}
 .tme{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:2px;position:relative;z-index:1}
-.tme button{font:inherit;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:2px dashed color-mix(in srgb,var(--wl-roof) 70%,var(--line));background:var(--card);color:var(--ink);cursor:pointer}
-.tme button[aria-pressed=true]{border-style:solid;background:color-mix(in srgb,var(--wl-roof) 14%,var(--card))}
+.tme button{font:inherit;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:2px dashed color-mix(in srgb,var(--wl-sig) 70%,var(--line));background:var(--card);color:var(--ink);cursor:pointer}
+.tme button[aria-pressed=true]{border-style:solid;background:color-mix(in srgb,var(--wl-sig) 14%,var(--card))}
 .tme button svg{width:20px;height:20px}.tme button:focus-visible,.tme a:focus-visible{outline:3px solid var(--investigate);outline-offset:3px}
 .tme a{font-size:14px;font-weight:600;color:var(--accent)}.tme small{font-size:13px;color:var(--muted)}
 .tland .is-fog::before{content:'';position:absolute;z-index:-1;inset:-6px -12px;border-radius:40px;pointer-events:none;filter:blur(5px);

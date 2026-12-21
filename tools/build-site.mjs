@@ -25,7 +25,7 @@ import { refresherPageBody, REFRESH_CSS, REFRESH_JS } from './refreshers.mjs';
 import { buildPlayground, buildPyPlayground, buildMicrostudioPlayground, buildP5Playground, buildSqlPlayground, buildDomPlayground, buildHtmlPlayground, buildMathsPlayground, buildSciencePlayground, buildKatex, buildNumbas, buildMakecodePlayground, buildAppBuilderPlayground, buildPicosimPlayground, buildExplainStage } from './build-playground.mjs';
 import { buildCreate } from './build-create.mjs';
 import { layoutTrail, trailHtml, TRAIL_CSS, trailheadsHtml, TRAILHEADS_CSS } from './trail.mjs';
-import { landOf, LANDS_CSS } from './lands.mjs';
+import { landOf, LANDS_CSS, worldCss, subjectTab } from './lands.mjs';
 import { loadCurriculum, curriculumMapHtml, CMAP_CSS } from './curriculum-map.mjs';
 import { buildPointerPages, POINTER_SUBJECTS } from './pointer-pages.mjs';
 import { reviewSheet } from './review-sheet.mjs';
@@ -1164,9 +1164,9 @@ for (const node of dirs.values()) {
     const purposesBlock = Array.isArray(node.meta?.purposes) ? purposesHtml({ purposes: node.meta.purposes, start: node.meta.start,
       href: (p) => `${up}${p}/`, titleOf: (p) => { if (!dirs.has(p)) throw new Error(`${node.path}/index.md: purposes names no course "${p}"`); return dirs.get(p).title; } }) : '';
     writeFileSync(join(outDir, 'index.html'), sharedPage(node.path, node.summary, node.title,
-      (heads ? `<style>${TRAIL_CSS}${TRAILHEADS_CSS}${pathways.some((pw) => pw.land) ? LANDS_CSS : ''}</style>` : '') +
+      (heads ? `<style>${TRAIL_CSS}${TRAILHEADS_CSS}${pathways.some((pw) => pw.land) ? LANDS_CSS + worldCss(node.meta?.world, `${node.path}/index.md: `) : ''}</style>` : '') +
       // Student view (20 Nov 2026, roadmap/student-nav.md): one plain line; the summary, written for teachers, in teacher view.
-      `<header class="top">${crumb}<h1>${esc(node.title)}</h1>${node.summary ? (heads ? `<p class="lede wpt-s-only">${esc(node.meta?.students || 'Find your lesson below, or pick a trail and follow it.')}</p><p class="lede wpt-t-only">${esc(node.summary)}</p>` : `<p class="lede">${esc(node.summary)}</p>`) : ''}</header>${subjSearch}${heads ? '' : purposesBlock + mapLink}` +
+      `<header class="top">${crumb}<h1>${heads && node.meta?.world ? subjectTab(node.meta.world) : ''}${esc(node.title)}</h1>${node.summary ? (heads ? `<p class="lede wpt-s-only">${esc(node.meta?.students || 'Find your lesson below, or pick a trail and follow it.')}</p><p class="lede wpt-t-only">${esc(node.summary)}</p>` : `<p class="lede">${esc(node.summary)}</p>`) : ''}</header>${subjSearch}${heads ? '' : purposesBlock + mapLink}` +
       // With trails, students start on the trailheads; the curriculum map card follows them (both views).
       (heads ? `${viewToggle}<div class="pview-map">${heads}</div><div class="pview-list">${teacherStartLinks(up)}${purposesBlock}${pindex}</div>${mapLink}${lookbackLinks}` : body + lookbackLinks) + create,
       `<script src="${up}progress.js" data-root="${up}" defer></script>` + (heads ? `<script src="${up}trailheads.js" data-root="${up}" defer></script>` : ''), navFor(node.path, 'home')));
@@ -1186,10 +1186,10 @@ for (const node of dirs.values()) {
       const view = `<script>(function(){var d=document.documentElement;d.classList.add('js-on');if(!d.classList.contains('wpt-tv'))d.classList.add('trail-on')})()</script>` +
         `<div class="ptoggle" role="group" aria-label="View"><button type="button" data-wpt-view="student">Student view</button><button type="button" data-wpt-view="teacher">Teacher view</button></div>`;
       writeFileSync(join(OUT, pp, 'index.html'), sharedPage(pp, pw.summary, `${pw.title}: ${node.title}`,
-        (useTrail ? `<style>${TRAIL_CSS}${pw.land ? LANDS_CSS : ''}</style>` : '') + `<style>.pswitch{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 10px}.pswitch a{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--card)}.pswitch a:hover{border-color:var(--accent)}.pswitch a[aria-current]{background:var(--ink);color:var(--card);border-color:var(--ink)}.pswitch .pall{border-style:dashed}</style>` +
+        (useTrail ? `<style>${TRAIL_CSS}${pw.land ? LANDS_CSS + worldCss(node.meta?.world, `${node.path}/index.md: `) : ''}</style>` : '') + `<style>.pswitch{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 10px}.pswitch a{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--card)}.pswitch a:hover{border-color:var(--accent)}.pswitch a[aria-current]{background:var(--ink);color:var(--card);border-color:var(--ink)}.pswitch .pall{border-style:dashed}</style>` +
         `<header class="top"><nav class="pswitch" aria-label="Pathways in ${esc(node.title)}"><a class="pall" href="../../">← All ${esc(node.title)} pathways</a>${pathways.map((x) => `<a href="../${esc(x.id)}/"${x === pw ? ' aria-current="page"' : ''}>${esc(x.title)}</a>`).join('')}</nav>${(() => { const land = useTrail && landOf(pw);
           // A land (22 Dec 2026): students see the place name first, teachers the real name with "Students see".
-          return land ? `<h1 class="wl-landh"><span class="wpt-s-only">${esc(land.name)} <small>${esc(pw.title)} pathway</small></span><span class="wpt-t-only">${esc(pw.title)} <small>Students see: ${esc(land.name)}</small></span></h1>` : `<h1>${esc(pw.title)}</h1>`; })()}${pw.summary ? `<p class="lede">${esc(pw.summary)}</p>` : ''}</header>` +
+          return land ? `<h1 class="wl-landh">${subjectTab(node.meta?.world)}<span class="wpt-s-only">${esc(land.name)} <small>${esc(pw.title)} pathway</small></span><span class="wpt-t-only">${esc(pw.title)} <small>Students see: ${esc(land.name)}</small></span></h1>` : `<h1>${esc(pw.title)}</h1>`; })()}${pw.summary ? `<p class="lede">${esc(pw.summary)}</p>` : ''}</header>` +
         (useTrail ? view + `<div class="pview-map">${trail}</div>` : '') + `<div class="pview-list">` +
         (pw.about ? `<div class="pabout">${new Marked().parse(String(pw.about))}</div>` : '') +
         // How coding ideas build › Part 2: this pathway's own ideas, linking to their section of the ideas page.
