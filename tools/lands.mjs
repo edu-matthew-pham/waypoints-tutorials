@@ -7,25 +7,38 @@
 // the words on the tile say everything the art shows.
 
 const tree = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-46l18 30h-36z" fill="var(--wl-tree)"/><path d="M0-30l22 36h-44z" fill="var(--wl-tree2)"/><rect x="-3" y="6" width="6" height="10" fill="var(--wl-trunk)"/></g>`;
+const CODE = 'font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700"';
 const waves = (x, y, n) => `<path d="M${x} ${y}${' q10-6 20 0t20 0'.repeat(n)}" fill="none" stroke="var(--wl-sea2)" stroke-width="2.5" stroke-linecap="round"/>`;
 
 // Props: one small thing per land that says what the pathway makes.
 export const PROPS = {
   // A browser window as a beach hut, on stilts.
-  hut: (x, y) => `<g transform="translate(${x} ${y})"><path d="M-4 0l42-20 42 20z" fill="var(--wl-roof)"/><rect x="0" y="0" width="76" height="52" rx="4" fill="var(--wl-white)" stroke="var(--wl-device)" stroke-width="2.5"/><path d="M0 12h76" stroke="var(--wl-device)" stroke-width="2.5"/><circle cx="8" cy="6" r="2" fill="var(--wl-roof)"/><circle cx="15" cy="6" r="2" fill="var(--wl-sand2)"/><circle cx="22" cy="6" r="2" fill="var(--wl-tree)"/><rect x="8" y="19" width="34" height="5" rx="2" fill="var(--wl-sea2)"/><rect x="8" y="29" width="60" height="4" rx="2" fill="var(--wl-line)"/><rect x="8" y="37" width="48" height="4" rx="2" fill="var(--wl-line)"/><path d="M12 52v18M64 52v18" stroke="var(--wl-wood)" stroke-width="4"/></g>`,
+  hut: (x, y) => `<g transform="translate(${x} ${y})"><path d="M-4 0l42-20 42 20z" fill="var(--wl-roof)"/><rect x="0" y="0" width="76" height="56" rx="4" fill="var(--wl-white)" stroke="var(--wl-device)" stroke-width="2.5"/><path d="M0 12h76" stroke="var(--wl-device)" stroke-width="2.5"/><circle cx="8" cy="6" r="2" fill="var(--wl-roof)"/><circle cx="15" cy="6" r="2" fill="var(--wl-sand2)"/><circle cx="22" cy="6" r="2" fill="var(--wl-tree)"/>` +
+    // a nod to the first page students build: a <h1> heading, a list and a picture
+    `<text x="7" y="25" font-size="9" ${CODE} fill="var(--wl-roof)">&lt;h1&gt;</text><g fill="var(--wl-line)"><circle cx="10" cy="34" r="2"/><circle cx="10" cy="42" r="2"/><circle cx="10" cy="50" r="2"/><rect x="15" y="32" width="28" height="4" rx="2"/><rect x="15" y="40" width="24" height="4" rx="2"/><rect x="15" y="48" width="26" height="4" rx="2"/></g><circle cx="60" cy="41" r="9" fill="none" stroke="var(--wl-device)" stroke-width="2"/><path d="M60 36l4 3-1.5 5h-5L56 39z" fill="var(--wl-device)"/><path d="M12 56v16M64 56v16" stroke="var(--wl-wood)" stroke-width="4"/></g>`,
   // A turtle on the sand.
   turtle: (x, y) => `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="24" ry="15" fill="var(--wl-tree2)"/><path d="M-12-6l12-6 12 6-4 10h-16z" fill="var(--wl-tree)"/><circle cx="29" cy="-3" r="7" fill="var(--wl-tree)"/><circle cx="31" cy="-5" r="1.6" fill="var(--wl-device)"/><ellipse cx="-14" cy="13" rx="6" ry="3.5" fill="var(--wl-tree)"/><ellipse cx="14" cy="13" rx="6" ry="3.5" fill="var(--wl-tree)"/><path d="M-24 2l-8 4" stroke="var(--wl-tree)" stroke-width="4" stroke-linecap="round"/></g>`,
   // A boat whose sail is an app screen.
-  boat: (x, y) => `<g transform="translate(${x} ${y})"><path d="M-46 0h92l-14 20h-64z" fill="var(--wl-roof)"/><path d="M0 0v-82" stroke="var(--wl-wood)" stroke-width="4"/><rect x="4" y="-80" width="44" height="72" rx="8" fill="var(--wl-white)" stroke="var(--wl-device)" stroke-width="2.5"/><rect x="11" y="-70" width="30" height="6" rx="3" fill="var(--wl-sea2)"/><rect x="11" y="-58" width="30" height="16" rx="3" fill="var(--wl-line)"/><rect x="11" y="-36" width="30" height="9" rx="4.5" fill="var(--wl-tree2)"/><rect x="18" y="-20" width="16" height="3" rx="1.5" fill="var(--wl-line)"/></g>`,
-  // A micro:bit: a 5 x 5 grid of lights (a smile) and two buttons.
+  // A boat whose sail is an app screen: a nod to the tracker apps (a count, a button, a progress bar).
+  boat: (x, y) => `<g transform="translate(${x} ${y})"><path d="M-46 0h92l-14 20h-64z" fill="var(--wl-roof)"/><path d="M0 0v-82" stroke="var(--wl-wood)" stroke-width="4"/><rect x="4" y="-80" width="48" height="72" rx="8" fill="var(--wl-white)" stroke="var(--wl-device)" stroke-width="2.5"/>` +
+    `<text x="28" y="-60" text-anchor="middle" font-size="11" font-weight="700" font-family="system-ui,sans-serif" fill="var(--wl-device)">8 of 8</text><rect x="11" y="-50" width="34" height="11" rx="4" fill="var(--wl-btn)"/><rect x="18" y="-46" width="20" height="3" rx="1.5" fill="var(--wl-white)"/><rect x="11" y="-31" width="34" height="5" rx="2.5" fill="var(--wl-line)"/><rect x="11" y="-31" width="34" height="5" rx="2.5" fill="var(--wl-sea2)"/><path d="M26 -19l4 4 8-8" fill="none" stroke="var(--wl-tree2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+  // A micro:bit: a 5 x 5 grid of lights showing a heart (the first forever loop) and two buttons.
   microbit: (x, y) => {
-    const on = new Set(['1,1', '3,1', '0,3', '4,3', '1,4', '2,4', '3,4']);
+    const on = new Set(['1,0', '3,0', '0,1', '1,1', '2,1', '3,1', '4,1', '0,2', '1,2', '2,2', '3,2', '4,2', '1,3', '2,3', '3,3', '2,4']);  // a heart
     let leds = '';
     for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) leds += `<rect x="${-14 + c * 7}" y="${-14 + r * 7}" width="4" height="4" fill="${on.has(`${c},${r}`) ? 'var(--wl-led)' : 'var(--wl-ledoff)'}"/>`;
     return `<g transform="translate(${x} ${y})"><rect x="-34" y="-24" width="68" height="48" rx="6" fill="var(--wl-device)"/>${leds}<circle cx="-24" cy="0" r="4.5" fill="var(--wl-white)"/><circle cx="24" cy="0" r="4.5" fill="var(--wl-white)"/><g fill="var(--wl-sand2)"><circle cx="-22" cy="20" r="2.5"/><circle cx="0" cy="20" r="2.5"/><circle cx="22" cy="20" r="2.5"/></g></g>`;
   },
   // A game controller.
   controller: (x, y) => `<g transform="translate(${x} ${y})"><path d="M-30-12h60a14 14 0 0 1 12 18l-5 12a9 9 0 0 1-15 2l-7-8h-30l-7 8a9 9 0 0 1-15-2l-5-12a14 14 0 0 1 12-18z" fill="var(--wl-device)"/><path d="M-20-4v12M-26 2h12" stroke="var(--wl-white)" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="-2" r="3.5" fill="var(--wl-led)"/><circle cx="26" cy="5" r="3.5" fill="var(--wl-tree)"/></g>`,
+};
+
+// Small signs: a nod to the language of each land, big enough to read. Code is real, short and the land's own.
+export const SIGNS = {
+  // Python's Landing: the turtle's first command.
+  forward: (x, y) => `<g transform="translate(${x} ${y})"><path d="M0 0v30" stroke="var(--wl-wood)" stroke-width="4"/><rect x="-40" y="-20" width="80" height="22" rx="4" fill="var(--wl-white)" stroke="var(--wl-wood)" stroke-width="2.5"/><text x="0" y="-5" text-anchor="middle" font-size="11" ${CODE} fill="var(--wl-device)">forward(50)</text></g>`,
+  // Maker's Isle: two MakeCode blocks in their own colours (a forever loop round a show icon).
+  blocks: (x, y) => `<g transform="translate(${x} ${y})"><path d="M0 0v24" stroke="var(--wl-wood)" stroke-width="4"/><rect x="-38" y="-46" width="76" height="48" rx="4" fill="var(--wl-white)" stroke="var(--wl-wood)" stroke-width="2.5"/><g transform="translate(7 0)"><path d="M-32-40h50v12h-40v12h40v10h-50z" fill="#1e90ff"/><text x="-28" y="-31" font-size="8" font-weight="700" font-family="system-ui,sans-serif" fill="#fff">forever</text><rect x="-22" y="-28" width="38" height="12" rx="2" fill="#00a4a6"/><text x="-18" y="-19" font-size="8" font-weight="700" font-family="system-ui,sans-serif" fill="#fff">show ♥</text></g></g>`,
 };
 
 // Scenes: the landscape behind a land, in the right part of a 480 x 300 box. props are drawn where the scene says.
@@ -38,7 +51,7 @@ export const SCENES = {
   forest: (props) => `<path d="M480 210v90H250c40-30 80-40 130-60s70-30 100-30z" fill="var(--wl-sea)"/>${waves(400, 268, 3)}` +
     `<path d="M260 0h220v210c-30 0-60 10-100 30s-80 28-120 60c-8-80-20-150 0-300z" fill="var(--wl-grass)"/><path d="M330 0h150v120c-50 10-100 0-150-30z" fill="var(--wl-hill)"/>` +
     tree(350, 60) + tree(400, 50, 1.1) + tree(450, 70) + tree(320, 120, .9) + tree(440, 140, .9) + tree(300, 175, .75) +
-    `<path d="M392 262l46-16" stroke="var(--wl-wood)" stroke-width="7" stroke-linecap="round"/>` + (props[0] ? PROPS[props[0]](350, 214) : ''),
+    `<path d="M392 262l46-16" stroke="var(--wl-wood)" stroke-width="7" stroke-linecap="round"/>` + SIGNS.forward(300, 228) + (props[0] ? PROPS[props[0]](370, 214) : ''),
   // Harbour: a pier over the water, a hill behind, the boat moored at the pier.
   harbour: (props) => `<path d="M240 0h240v300H240z" fill="var(--wl-sea)"/><path d="M300 0h180v80c-40 20-100 24-180 0z" fill="var(--wl-hill)"/><path d="M240 0h80c-10 30-30 50-80 60z" fill="var(--wl-grass)"/>` +
     waves(300, 140, 4) + waves(270, 280, 5) + `<path d="M250 196h86" stroke="var(--wl-wood)" stroke-width="8"/><path d="M264 196v34M298 196v34M330 196v34" stroke="var(--wl-wood)" stroke-width="4"/>` +
@@ -48,7 +61,7 @@ export const SCENES = {
     `<path d="M256 220c0-60 30-104 74-104s70 40 70 104z" fill="var(--wl-grass)"/><path d="M372 200c0-50 22-90 58-90s50 34 50 90z" fill="var(--wl-hill)"/>` +
     `<path d="M382 186q-12-26-24 0" fill="none" stroke="var(--wl-wood)" stroke-width="4"/><path d="M356 188h32" stroke="var(--wl-wood)" stroke-width="3"/>` +
     `<path d="M256 220h144" stroke="var(--wl-sand)" stroke-width="10" stroke-linecap="round"/><path d="M372 200h108" stroke="var(--wl-sand)" stroke-width="10"/>` +
-    tree(300, 140, .7) + (props[0] ? PROPS[props[0]](310, 182) : '') + (props[1] ? PROPS[props[1]](420, 166) : ''),
+    tree(296, 150, .7) + SIGNS.blocks(345, 118) + (props[0] ? PROPS[props[0]](310, 182) : '') + (props[1] ? PROPS[props[1]](420, 166) : ''),
 };
 
 // Fog over the art only (never over the words): shown when the land has not been visited (.wl-fog).
@@ -70,8 +83,8 @@ export function landSvg(land, cls = 'wl-scene') {
 }
 
 export const LANDS_CSS = `
-:root{--wl-sea:#cfe3ec;--wl-sea2:#9fc3d6;--wl-sand:#efe3c4;--wl-sand2:#d9b65c;--wl-grass:#cfe3c3;--wl-hill:#b5d1a8;--wl-tree:#86b694;--wl-tree2:#5e9a70;--wl-trunk:#8a6b4a;--wl-wood:#9c7a55;--wl-roof:#b0603a;--wl-white:#fff;--wl-device:#3e4a57;--wl-line:#d8dde2;--wl-led:#e0483a;--wl-ledoff:#56626e;--wl-fog:#ebe7dc;--wl-tile:#f1f6ef}
-@media(prefers-color-scheme:dark){:root{--wl-sea:#1d3946;--wl-sea2:#3b6a80;--wl-sand:#4d4533;--wl-sand2:#a88a3c;--wl-grass:#263d2b;--wl-hill:#31502f;--wl-tree:#5b8f69;--wl-tree2:#3f6e4c;--wl-trunk:#6b5138;--wl-wood:#7d6245;--wl-roof:#8e4a2b;--wl-white:#dde3e8;--wl-device:#0e1318;--wl-line:#9aa6b2;--wl-led:#ff6a55;--wl-ledoff:#3a444e;--wl-fog:#262b31;--wl-tile:#18221d}}
+:root{--wl-sea:#cfe3ec;--wl-sea2:#9fc3d6;--wl-sand:#efe3c4;--wl-sand2:#d9b65c;--wl-grass:#cfe3c3;--wl-hill:#b5d1a8;--wl-tree:#86b694;--wl-tree2:#5e9a70;--wl-trunk:#8a6b4a;--wl-wood:#9c7a55;--wl-roof:#b0603a;--wl-white:#fff;--wl-device:#3e4a57;--wl-line:#d8dde2;--wl-led:#e0483a;--wl-ledoff:#4a5560;--wl-fog:#ebe7dc;--wl-btn:#2f6fd6;--wl-tile:#f1f6ef}
+@media(prefers-color-scheme:dark){:root{--wl-sea:#1d3946;--wl-sea2:#3b6a80;--wl-sand:#4d4533;--wl-sand2:#a88a3c;--wl-grass:#263d2b;--wl-hill:#31502f;--wl-tree:#5b8f69;--wl-tree2:#3f6e4c;--wl-trunk:#6b5138;--wl-wood:#7d6245;--wl-roof:#8e4a2b;--wl-white:#dde3e8;--wl-device:#0e1318;--wl-line:#9aa6b2;--wl-led:#ff6a55;--wl-ledoff:#3a444e;--wl-fog:#262b31;--wl-btn:#4f8ff0;--wl-tile:#18221d}}
 .wpt-lands{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
 .wpt-land{position:relative;overflow:hidden;min-height:280px;padding:0;background:var(--wl-tile);border-radius:28px 40px 30px 44px;border:2px solid color-mix(in srgb,var(--wl-tree2) 55%,var(--line))}
 .wpt-land:hover{border-color:var(--accent)}
