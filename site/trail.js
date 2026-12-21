@@ -1,7 +1,8 @@
 // Trail map on a pathway page: marks each course (and each unit of an expandable course) with this browser's
 // progress (wp-progress via progress.js), picks "You are here", fills the card (hover or focus a waypoint to preview
 // it), opens one course at a time into its units (the current course, else the first; click another to open it),
-// draws the trail between waypoints, on a land fogs stops beyond the next step (tools/lands.mjs), and shows the map in student view and the list in teacher view (wp-view).
+// draws the trail between waypoints, on a land fogs stops beyond the next step and keeps the student's own
+// "I've done this" stamps (tools/lands.mjs), and shows the map in student view and the list in teacher view (wp-view).
 // Nothing is sent anywhere.
 (function () {
   var dataEl = document.getElementById('trail-data'), map = document.getElementById('tmap'), card = document.getElementById('tcard');
@@ -11,7 +12,18 @@
   var here = null, hereUnit = null, hereWord = '', pinned = null, openId = null, fogged = {};
   // A land (tools/lands.mjs): stops beyond the next step are in the fog. Clear: anything started or done, starting
   // points, the stop you are at, and the next step after anything you've started. Fog is a look, never a lock.
-  var isLand = !!map.closest('.tland');
+  var landEl = map.closest('.tland'), isLand = !!landEl, fogOn = isLand && landEl.dataset.fog !== '0';
+  // The student's own "I've done this" stamps (22 Dec 2026): a private mark for work done in class or on the site,
+  // kept in this browser only (wp-stamps), never counted as lesson progress. Keyed by course path, or path#unit.
+  var STAMPS = 'wp-stamps', stamps = {};
+  try { stamps = JSON.parse(localStorage.getItem(STAMPS)) || {}; } catch (e) { /* storage unavailable */ }
+  function skey(n) { return n.path ? n.path + (n.unit ? '#' + n.unit : '') : ''; }
+  function stamped(n) { var k = skey(n); return !!(k && stamps[k]); }
+  function setStamp(n, on) {
+    var k = skey(n); if (!k) return;
+    if (on) stamps[k] = new Date().toLocaleDateString('en-CA'); else delete stamps[k];
+    try { localStorage.setItem(STAMPS, JSON.stringify(stamps)); } catch (e) { /* storage unavailable */ }
+  }
   nodes.forEach(function (n) {
     byId[n.id] = n; stops.push(n);
     status[n.id] = { kind: n.portal ? 'portal' : n.soon ? 'soon' : 'todo', done: 0, total: n.lessons, next: null };
@@ -70,8 +82,10 @@
     var isHere = (here && here.id === n.id) || (hereUnit && hereUnit.id === n.id);
     if (isHere) e.classList.add('is-here');
     badge.hidden = !isHere; badge.textContent = isHere ? hereWord : '';
+    var mine = isLand && stamped(n) && s.kind !== 'done';
     e.classList.toggle('is-fog', !!fogged[n.id]);
-    e.setAttribute('aria-label', n.title + ': ' + meta.textContent + (isHere ? '. ' + hereWord : '') + (fogged[n.id] ? '. Not explored yet' : ''));
+    e.classList.toggle('is-stamped', mine);
+    e.setAttribute('aria-label', n.title + ': ' + meta.textContent + (isHere ? '. ' + hereWord : '') + (mine ? ". You marked this: I've done this" : '') + (fogged[n.id] ? '. Not explored yet' : ''));
   }
   function apply(sum) {
     var last = null; try { last = JSON.parse(localStorage.getItem('wp-last-lesson')); } catch (e) { /* ignore */ }
@@ -99,17 +113,32 @@
         us.filter(function (u) { return status[u.id].kind === 'going'; })[0] ||
         us.filter(function (u) { return status[u.id].kind !== 'done'; })[0] || null;
     }
-    if (isLand) nodes.forEach(function (n) {
-      if (n.portal || n.soon) return;
-      var k = function (x) { return status[x.id].kind === 'going' || status[x.id].kind === 'done'; };
-      var ps = inner(n), clear = k(n) || n === here || !ps.length || ps.some(k);
-      fogged[n.id] = !clear;
-    });
+    fogAll();
     stops.forEach(mark);
     // Open the current course, else the first course that has units.
     var first = nodes.filter(function (n) { return n.units; })[0];
     setOpen(here ? (here.units ? here.id : null) : first ? first.id : null);
     show(hereUnit || here || nodes[0]);
+  }
+
+  // Fog (lands with fog on): a stop is fogged when it is not started, done or stamped, and nothing it comes after is.
+  function touched(x) { return status[x.id].kind === 'going' || status[x.id].kind === 'done' || stamped(x) || (x.units || []).some(stamped); }
+  function fogAll() {
+    fogged = {};
+    if (!fogOn) return;
+    nodes.forEach(function (n) {
+      if (n.portal || n.soon) return;
+      var ps = inner(n);
+      fogged[n.id] = !(touched(n) || n === here || !ps.length || ps.some(touched));
+    });
+  }
+
+  // "How sure am I? Check in": opens My progress with this stop filled in (site/progress-link.js, the link contract).
+  function checkInHref(n) {
+    var title = n.isUnit ? byId[n.course].title + ': ' + n.title : n.title, pw = landEl.dataset.pathway || '';
+    var ctx = { from: { name: 'Waypoints tutorials › ' + (landEl.dataset.land || pw), url: location.href.split('#')[0] },
+      unit: { key: 'unit:tutorials/' + skey(n).replace('#', '/'), title: title }, aims: [] };
+    return import(root + 'progress-link.js').then(function (m) { return m.checkInLink(ctx); }).then(function (r) { return r.href; });
   }
 
   // ---- the card ----
@@ -130,7 +159,7 @@
       text.append(bar);
     }
     card.append(text);
-    var go = el('div', 'tgo'), link = nodeEl(n.id), a = null;
+    var go = el('div', 'tgo'), link = nodeEl(n.id), a = null, me = null;
     if (n.portal) { a = el('a', 'tbtn', 'Go to the ' + n.pathway + ' pathway'); a.href = link.href; }
     else if (n.soon) go.append(el('span', 'tck', 'Coming later'));
     else {
@@ -139,18 +168,42 @@
       a.href = s.kind === 'going' && s.next ? s.next : link.href;
     }
     if (a) go.append(a);
+    // On a land: the student's own stamp and the way into My progress (never on a portal, a planned course or a done one).
+    if (isLand && !n.portal && !n.soon && n.path) {
+      me = el('div', 'tme'); var on = stamped(n);
+      if (s.kind !== 'done') {
+        var b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        b.append(document.createTextNode("I've done this"));
+        b.title = on ? 'Your own mark. Press again to take it off.' : 'Mark it yourself, for example if you did it in class. Only you see it.';
+        b.addEventListener('click', function () { setStamp(n, !stamped(n)); fogAll(); stops.forEach(mark); pinned = n.id; show(n); var nb = card.querySelector('.tme button'); if (nb) nb.focus(); });
+        me.append(b);
+        if (on) me.append(el('small', null, 'Your own mark'));
+      }
+      var ci = el('a', null, 'How sure am I? Check in ↗'); ci.target = '_blank'; ci.rel = 'noopener'; ci.href = 'https://tools.learningwaypoints.com/progress/';
+      checkInHref(n).then(function (h) { ci.href = h; }).catch(function () { /* the plain address still opens My progress */ });
+      me.append(ci);
+    }
     // A side branch: the course's open projects (tools/projects.mjs).
     var pn = n.isUnit ? byId[n.course] : n;   // a unit's card offers its course's projects
     if (pn && pn.projects && pn.projectsHref) { var pj = el('a', 'tbtn tpj', '◆ ' + pn.projects + (pn.projects === 1 ? ' project' : ' projects') + ' to build'); pj.href = pn.projectsHref; go.append(pj); }
     card.append(go);
+    if (me) card.append(me);
   }
   function rest() { show(pinned ? byId[pinned] : hereUnit || here || nodes[0]); }
+  // On a land the card holds the stop's own buttons (I've done this, Check in), so it waits a moment before going
+  // back, and stays while the pointer or focus is inside it.
+  var later = null;
+  function restSoon() { clearTimeout(later); if (isLand) later = setTimeout(rest, 400); else rest(); }
+  card.addEventListener('mouseenter', function () { clearTimeout(later); });
+  card.addEventListener('mouseleave', restSoon);
+  card.addEventListener('focusout', function (ev) { if (!card.contains(ev.relatedTarget)) restSoon(); });
   [].forEach.call(map.querySelectorAll('.tnode'), function (e) {
     var n = byId[e.dataset.id];
-    e.addEventListener('mouseenter', function () { show(n); });
-    e.addEventListener('focus', function () { show(n); });
-    e.addEventListener('mouseleave', rest);
-    e.addEventListener('blur', rest);
+    e.addEventListener('mouseenter', function () { clearTimeout(later); show(n); });
+    e.addEventListener('focus', function () { clearTimeout(later); show(n); });
+    e.addEventListener('mouseleave', restSoon);
+    e.addEventListener('blur', function (ev) { if (!card.contains(ev.relatedTarget)) restSoon(); });
     if (e.classList.contains('has-units')) {
       // A course with units opens on the map (closing the open one); the card's button goes into it.
       e.addEventListener('click', function (ev) {

@@ -29,6 +29,8 @@ export const PROPS = {
     for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) leds += `<rect x="${-14 + c * 7}" y="${-14 + r * 7}" width="4" height="4" fill="${on.has(`${c},${r}`) ? 'var(--wl-led)' : 'var(--wl-ledoff)'}"/>`;
     return `<g transform="translate(${x} ${y})"><rect x="-34" y="-24" width="68" height="48" rx="6" fill="var(--wl-device)"/>${leds}<circle cx="-24" cy="0" r="4.5" fill="var(--wl-white)"/><circle cx="24" cy="0" r="4.5" fill="var(--wl-white)"/><g fill="var(--wl-sand2)"><circle cx="-22" cy="20" r="2.5"/><circle cx="0" cy="20" r="2.5"/><circle cx="22" cy="20" r="2.5"/></g></g>`;
   },
+  // A tent and a campfire (Base Camp: Before Year 7 in every subject).
+  tent: (x, y) => `<g transform="translate(${x} ${y})"><path d="M0-50l-46 50h92z" fill="var(--wl-roof)"/><path d="M0-50l-14 50h28z" fill="var(--wl-tile)"/><path d="M0-50l3-8" stroke="var(--wl-wood)" stroke-width="3"/><g transform="translate(66 -4)"><path d="M-12 6l24-8M-12-2l24 8" stroke="var(--wl-wood)" stroke-width="4" stroke-linecap="round"/><path d="M0-22c8 8 8 14 0 18-8-4-8-10 0-18z" fill="var(--wl-sand2)"/><path d="M0-12c4 4 4 7 0 9-4-2-4-5 0-9z" fill="var(--wl-roof)"/></g></g>`,
   // A game controller.
   controller: (x, y) => `<g transform="translate(${x} ${y})"><path d="M-30-12h60a14 14 0 0 1 12 18l-5 12a9 9 0 0 1-15 2l-7-8h-30l-7 8a9 9 0 0 1-15-2l-5-12a14 14 0 0 1 12-18z" fill="var(--wl-device)"/><path d="M-20-4v12M-26 2h12" stroke="var(--wl-white)" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="-2" r="3.5" fill="var(--wl-led)"/><circle cx="26" cy="5" r="3.5" fill="var(--wl-tree)"/></g>`,
 };
@@ -56,6 +58,22 @@ export const SCENES = {
   harbour: (props) => `<path d="M240 0h240v300H240z" fill="var(--wl-sea)"/><path d="M300 0h180v80c-40 20-100 24-180 0z" fill="var(--wl-hill)"/><path d="M240 0h80c-10 30-30 50-80 60z" fill="var(--wl-grass)"/>` +
     waves(300, 140, 4) + waves(270, 280, 5) + `<path d="M250 196h86" stroke="var(--wl-wood)" stroke-width="8"/><path d="M264 196v34M298 196v34M330 196v34" stroke="var(--wl-wood)" stroke-width="4"/>` +
     tree(440, 52, .8) + (props[0] ? PROPS[props[0]](372, 240) : ''),
+  // Mountains: peaks with snow, foothills below; the prop on the grass.
+  mountains: (props) => `<path d="M240 0h240v300H240z" fill="var(--wl-sky)"/><path d="M240 210l60-120 50 80 50-130 80 140v120H240z" fill="var(--wl-hill)"/><path d="M300 90l-16 32 16-8 14 10zM400 40l-20 42 20-10 18 14z" fill="var(--wl-white)"/>` +
+    `<path d="M240 230c60-30 140-40 240-20v90H240z" fill="var(--wl-grass)"/>` + tree(262, 250, .7) + (props[0] ? PROPS[props[0]](370, 250) : ''),
+  // River: a river winding down through grass, trees on its banks; the prop on the near bank.
+  river: (props) => `<path d="M240 0h240v300H240z" fill="var(--wl-grass)"/><path d="M420 0c-40 60 30 90-30 150s-120 80-80 150h60c-30-60 50-80 90-140s-10-100 30-160z" fill="var(--wl-sea)"/>` +
+    waves(370, 200, 1) + tree(450, 70) + tree(300, 60, .9) + tree(460, 240, .8) + (props[0] ? PROPS[props[0]](320, 190) : ''),
+  // Plains: rolling bands of field, a few trees; the prop in the middle field.
+  plains: (props) => `<path d="M240 0h240v300H240z" fill="var(--wl-sky)"/><path d="M240 110c60-20 160-30 240-10v200H240z" fill="var(--wl-hill)"/><path d="M240 170c80-30 170-20 240 0v130H240z" fill="var(--wl-grass)"/>` +
+    `<path d="M240 240c80-20 170-10 240 10v50H240z" fill="var(--wl-sand)"/>` + tree(270, 140, .7) + tree(455, 120, .7) + (props[0] ? PROPS[props[0]](370, 220) : ''),
+  // Sky: a small island under an open sky with a sun and a ringed planet; the prop on the island.
+  sky: (props) => `<path d="M240 0h240v300H240z" fill="var(--wl-sky)"/><circle cx="440" cy="50" r="22" fill="var(--wl-sand2)"/><g transform="translate(300 60)"><circle r="14" fill="var(--wl-sea2)"/><ellipse rx="26" ry="6" fill="none" stroke="var(--wl-wood)" stroke-width="2.5" transform="rotate(-18)"/></g>` +
+    `<g fill="var(--wl-sand2)"><circle cx="370" cy="30" r="2.5"/><circle cx="400" cy="100" r="2"/><circle cx="270" cy="120" r="2"/></g><path d="M240 250h240v50H240z" fill="var(--wl-sea)"/>${waves(260, 280, 2)}` +
+    `<path d="M280 252c10-40 40-60 80-60s70 20 80 60z" fill="var(--wl-grass)"/>` + (props[0] ? PROPS[props[0]](360, 220) : ''),
+  // Camp: a clearing ringed by trees (Base Camp); the tent and fire in the middle.
+  camp: (props) => `<path d="M240 0h240v300H240z" fill="var(--wl-grass)"/><ellipse cx="360" cy="220" rx="100" ry="46" fill="var(--wl-sand)"/>` +
+    tree(270, 90) + tree(320, 60, .9) + tree(420, 70) + tree(465, 130, .9) + tree(262, 180, .8) + (props[0] ? PROPS[props[0]](340, 236) : ''),
   // Twin isles: two small islands joined by a bridge, a prop on each (Maker's Isle: devices and games).
   isles: (props) => `<path d="M240 0h240v300H240z" fill="var(--wl-sea)"/>${waves(260, 40, 3)}${waves(380, 280, 3)}` +
     `<path d="M256 220c0-60 30-104 74-104s70 40 70 104z" fill="var(--wl-grass)"/><path d="M372 200c0-50 22-90 58-90s50 34 50 90z" fill="var(--wl-hill)"/>` +
@@ -68,10 +86,12 @@ export const SCENES = {
 const FOG = `<g class="wl-fogart" fill="var(--wl-fog)" opacity=".82"><circle cx="290" cy="50" r="64"/><circle cx="420" cy="60" r="74"/><circle cx="340" cy="150" r="70"/><circle cx="450" cy="190" r="70"/><circle cx="280" cy="240" r="62"/><circle cx="390" cy="280" r="64"/></g>`;
 
 // Stop icons on a land's trail map (shown by site/trail.js's classes): camp = done, flag = in progress or you are
-// here, signpost = a link to another pathway. Beside the lesson-count dot, never instead of the words.
+// here, stamp = the student marked it "I've done this", signpost = a link to another pathway. Beside the lesson-count dot, never instead of the words.
 export const STOP_ICONS = {
   camp: `<svg class="tic-camp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20z" fill="var(--wl-tree2)"/><path d="M12 11l-4.5 10h9z" fill="var(--wl-tile)"/><path d="M12 3l1.6-2" stroke="var(--wl-wood)" stroke-width="2"/></svg>`,
   flag: `<svg class="tic-flag" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v21" stroke="var(--wl-wood)" stroke-width="2.5" stroke-linecap="round"/><path d="M6 3h13l-3.5 4.5L19 12H6z" fill="var(--accent)"/></svg>`,
+  // The student's own "I've done this" stamp (site/trail.js, wp-stamps): a passport-style stamp with a tick.
+  stamp: `<svg class="tic-stamp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="var(--wl-tile)" stroke="var(--wl-roof)" stroke-width="2" stroke-dasharray="3 2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="var(--wl-roof)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   sign: `<svg class="tic-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6v17" stroke="var(--wl-wood)" stroke-width="2.5"/><path d="M3 4h15l4 3.5-4 3.5H3z" fill="var(--wl-wood)"/></svg>`,
 };
 
@@ -101,9 +121,9 @@ export function landSvg(land, cls = 'wl-scene', viewBox = '240 0 240 300') {
 }
 
 export const LANDS_CSS = `
-:root{--wl-sea:#cfe3ec;--wl-sea2:#9fc3d6;--wl-sand:#efe3c4;--wl-sand2:#d9b65c;--wl-grass:#cfe3c3;--wl-hill:#b5d1a8;--wl-tree:#86b694;--wl-tree2:#5e9a70;--wl-trunk:#8a6b4a;--wl-wood:#9c7a55;--wl-roof:#b0603a;--wl-white:#fff;--wl-device:#3e4a57;--wl-line:#d8dde2;--wl-led:#e0483a;--wl-ledoff:#4a5560;--wl-fog:#ebe7dc;--wl-btn:#2f6fd6;--wl-tile:#f1f6ef}
-@media(prefers-color-scheme:dark){:root{--wl-sea:#1d3946;--wl-sea2:#3b6a80;--wl-sand:#4d4533;--wl-sand2:#a88a3c;--wl-grass:#263d2b;--wl-hill:#31502f;--wl-tree:#5b8f69;--wl-tree2:#3f6e4c;--wl-trunk:#6b5138;--wl-wood:#7d6245;--wl-roof:#8e4a2b;--wl-white:#dde3e8;--wl-device:#0e1318;--wl-line:#9aa6b2;--wl-led:#ff6a55;--wl-ledoff:#3a444e;--wl-fog:#262b31;--wl-btn:#4f8ff0;--wl-tile:#18221d}}
-.wpt-lands{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+:root{--wl-sea:#cfe3ec;--wl-sea2:#9fc3d6;--wl-sand:#efe3c4;--wl-sand2:#d9b65c;--wl-grass:#cfe3c3;--wl-hill:#b5d1a8;--wl-tree:#86b694;--wl-tree2:#5e9a70;--wl-trunk:#8a6b4a;--wl-wood:#9c7a55;--wl-roof:#b0603a;--wl-white:#fff;--wl-device:#3e4a57;--wl-line:#d8dde2;--wl-led:#e0483a;--wl-ledoff:#4a5560;--wl-fog:#ebe7dc;--wl-btn:#2f6fd6;--wl-sky:#e4eff3;--wl-tile:#f1f6ef}
+@media(prefers-color-scheme:dark){:root{--wl-sea:#1d3946;--wl-sea2:#3b6a80;--wl-sand:#4d4533;--wl-sand2:#a88a3c;--wl-grass:#263d2b;--wl-hill:#31502f;--wl-tree:#5b8f69;--wl-tree2:#3f6e4c;--wl-trunk:#6b5138;--wl-wood:#7d6245;--wl-roof:#8e4a2b;--wl-white:#dde3e8;--wl-device:#0e1318;--wl-line:#9aa6b2;--wl-led:#ff6a55;--wl-ledoff:#3a444e;--wl-fog:#262b31;--wl-btn:#4f8ff0;--wl-sky:#17262f;--wl-tile:#18221d}}
+.wpt-lands{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}.wpt-lands.wl-many{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.wl-many .wpt-land h2{font-size:1.35rem}
 .wpt-land{position:relative;overflow:hidden;min-height:280px;padding:0;background:var(--wl-tile);border-radius:28px 40px 30px 44px;border:2px solid color-mix(in srgb,var(--wl-tree2) 55%,var(--line))}
 .wpt-land:hover{border-color:var(--accent)}
 .wl-scene{position:absolute;top:0;right:0;width:44%;height:100%;pointer-events:none}
@@ -131,6 +151,12 @@ export const LANDS_CSS = `
 .tic svg{display:none;width:24px;height:24px}
 .is-done .tic-camp,.is-going .tic-flag,.is-here .tic-flag,.is-portal .tic-sign{display:block}
 .is-here.is-done .tic-camp{display:none}
+.is-stamped .tic-stamp{display:block}.is-stamped:not(.is-here) .tic-flag{display:none}.is-here.is-stamped .tic-stamp,.is-done .tic-stamp{display:none}
+.tme{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:2px;position:relative;z-index:1}
+.tme button{font:inherit;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:2px dashed color-mix(in srgb,var(--wl-roof) 70%,var(--line));background:var(--card);color:var(--ink);cursor:pointer}
+.tme button[aria-pressed=true]{border-style:solid;background:color-mix(in srgb,var(--wl-roof) 14%,var(--card))}
+.tme button svg{width:20px;height:20px}.tme button:focus-visible,.tme a:focus-visible{outline:3px solid var(--investigate);outline-offset:3px}
+.tme a{font-size:14px;font-weight:600;color:var(--accent)}.tme small{font-size:13px;color:var(--muted)}
 .tland .is-fog::before{content:'';position:absolute;z-index:-1;inset:-6px -12px;border-radius:40px;pointer-events:none;filter:blur(5px);
 background:radial-gradient(closest-side,var(--wl-fog) 70%,transparent),radial-gradient(circle at 25% 40%,var(--wl-fog) 0 34%,transparent 36%),radial-gradient(circle at 75% 55%,var(--wl-fog) 0 38%,transparent 40%);opacity:.95}
 .tland .is-fog .tdot{border-style:dashed;border-color:color-mix(in srgb,var(--muted) 75%,transparent);background:var(--wl-fog)}

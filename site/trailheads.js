@@ -36,7 +36,12 @@
     here = here || going;
     // Lands (tools/lands.mjs): a land you have not visited is in the fog, but only once you have been somewhere, so a
     // first visit shows every land clear. Fog is a look, never a lock: the tile opens as usual and says so in words.
-    var anywhere = pws.some(function (pw) { return pw.nodes.some(function (n) { var k = st[pw.id + '|' + n.id].kind; return k === 'done' || k === 'going'; }); }) || !!here;
+    var cardsEl = document.querySelector('.wpt-cards'), fogOn = !(cardsEl && cardsEl.dataset.fog === '0');
+    // The student's own "I've done this" stamps (site/trail.js, wp-stamps) count as explored on a land's tile.
+    var stamps = {}; try { stamps = JSON.parse(localStorage.getItem('wp-stamps')) || {}; } catch (e) { /* storage unavailable */ }
+    function stampedCourse(n) { return !!n.path && !!stamps[n.path]; }
+    function stampedTopics(n) { return n.path ? Object.keys(stamps).filter(function (k) { return k.indexOf(n.path + '#') === 0; }).length : 0; }
+    var anywhere = Object.keys(stamps).length > 0 || pws.some(function (pw) { return pw.nodes.some(function (n) { var k = st[pw.id + '|' + n.id].kind; return k === 'done' || k === 'going'; }); }) || !!here;
 
     pws.forEach(function (pw) {
       var card = document.querySelector('.wpt-card[data-pw="' + pw.id + '"]');
@@ -60,10 +65,16 @@
       if (here && here.pw === pw) card.querySelector('.wpt-go').textContent = pw.land ? 'Continue on ' + pw.land + ' →' : 'Continue the ' + pw.title + ' trail →';
       var status = card.querySelector('.wl-status');
       if (status) {
-        var visited = done || started || (here && here.pw === pw);
-        var line = here && here.pw === pw ? 'You are here · ' + here.n.title : built.length && done === built.length ? 'Every stop done' : !visited && anywhere ? 'Not visited yet · take a look' : '';
+        var explored = built.filter(function (n) { return st[pw.id + '|' + n.id].kind === 'done' || stampedCourse(n); }).length;
+        var topics = built.reduce(function (t, n) { return t + stampedTopics(n); }, 0);
+        var visited = done || started || explored || topics || (here && here.pw === pw);
+        if (explored > done || topics) {
+          prog.hidden = false;
+          prog.textContent = (explored > done ? explored + ' of ' + built.length + ' explored' : done + ' of ' + built.length + ' courses done') + (started ? ' · ' + started + ' in progress' : '') + (topics ? ' · ' + topics + (topics === 1 ? ' topic' : ' topics') + ' marked by you' : '');
+        }
+        var line = here && here.pw === pw ? 'You are here · ' + here.n.title : built.length && done === built.length ? 'Every stop done' : !visited && anywhere && fogOn ? 'Not visited yet · take a look' : '';
         if (line) { status.textContent = line; status.hidden = false; }
-        card.classList.toggle('wl-fog', !visited && anywhere);
+        card.classList.toggle('wl-fog', fogOn && !visited && anywhere);
       }
     });
 

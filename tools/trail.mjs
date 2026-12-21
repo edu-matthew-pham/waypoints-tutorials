@@ -194,7 +194,7 @@ export function trailHtml(layout, up, esc, opts = {}) {
   // opts.back: { href, label } draws a "← All <subject> pathways" link at the map's top left (and first in the phone list).
   // opts.land: the pathway's land (tools/lands.mjs): a scene in the card, decorations in empty cells, stop icons.
   const land = opts.land || null;
-  const icons = (n) => (land && !n.soon ? `<span class="tic" aria-hidden="true">${n.portal ? STOP_ICONS.sign : STOP_ICONS.camp + STOP_ICONS.flag}</span>` : '');
+  const icons = (n) => (land && !n.soon ? `<span class="tic" aria-hidden="true">${n.portal ? STOP_ICONS.sign : STOP_ICONS.camp + STOP_ICONS.flag + STOP_ICONS.stamp}</span>` : '');
   const projects = (n) => (n.path && !n.unit && opts.projects ? opts.projects(n.path) : 0);
   const { nodes, cols, rows, fcols } = layout;
   // Stage words only when the pathway has extensions (maths and science have none: Year 9 is the next year, not an extension).
@@ -229,7 +229,7 @@ export function trailHtml(layout, up, esc, opts = {}) {
     let i = 0;
     for (let r = 1; r <= rows; r++) for (let c = 0; c < cols; c++) if (!used.has(`${c},${r}`) && (c + r) % 2 === 0) deco += `<span class="wl-deco" aria-hidden="true" style="--dc:${c + 1};--dr:${r}">${landDeco(land, i++)}</span>`;
   }
-  return `<section class="trail tbreak${land ? ' tland' : ''}" aria-label="Trail map">` +
+  return `<section class="trail tbreak${land ? ' tland' : ''}" aria-label="Trail map"${land && opts.fog === false ? ' data-fog="0"' : ''}${land ? ` data-land="${esc(land.name)}" data-pathway="${esc(opts.pathway || '')}"` : ''}>` +
     `<div class="tcard" id="tcard" aria-live="polite">${land ? landSvg(land, 'wl-cardscene', '240 110 240 170') : ''}</div>` +
     `<div class="tscroll"><div class="tmap${narrow ? ' tunits' : ''}${layout.expand ? ' texp' : ''}" id="tmap" style="--cols:${cols};--rows:${rows};--per:${layout.per || 2};--fz:${(100 * fcols / cols).toFixed(2)}%">` +
     deco + `<svg class="tlines" aria-hidden="true"></svg>` +
@@ -328,7 +328,7 @@ export function trailThumb(layout, esc) {
 }
 
 /** The subject page with trail: true: Continue, one trailhead card per pathway, and the list for teachers. */
-export function trailheadsHtml(pathways, layouts, esc) {
+export function trailheadsHtml(pathways, layouts, esc, opts = {}) {
   // A pathway with a land (tools/lands.mjs) is drawn as a land tile: its scene, the place name, the real name under it,
   // one status line (filled by site/trailheads.js) and the small trail picture. Others keep the plain card.
   const landCard = (pw, i, land) => `<a class="wpt-card wpt-land" href="paths/${esc(pw.id)}/" data-pw="${esc(pw.id)}">${landSvg(land)}` +
@@ -342,7 +342,7 @@ export function trailheadsHtml(pathways, layouts, esc) {
     (pw.fit ? `<p class="wpt-fit">${esc(pw.fit)}</p>` : '') +
     `<span class="wpt-prog" hidden></span><span class="wpt-go">Open the ${esc(pw.title)} trail →</span></a>`).join('');
   const data = pathways.map((pw, i) => ({ id: pw.id, title: pw.title, land: lands[i] ? lands[i].name : null, nodes: layouts[i].nodes.filter((n) => !n.portal).map((n) => ({ id: n.id, path: n.path, unit: n.unit || null, title: n.title, soon: !!n.soon })) }));
-  return `<div class="tbreak"><a class="wpt-cont" id="wpt-cont" hidden></a><div class="wpt-cards${lands.some(Boolean) ? ' wpt-lands' : ''}">${cards}</div></div>` +
+  return `<div class="tbreak"><a class="wpt-cont" id="wpt-cont" hidden></a><div class="wpt-cards${lands.some(Boolean) ? ' wpt-lands' : ''}${lands.filter(Boolean).length >= 6 ? ' wl-many' : ''}"${opts.fog === false ? ' data-fog="0"' : ''}>${cards}</div></div>` +
     `<script type="application/json" id="trailheads-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
 

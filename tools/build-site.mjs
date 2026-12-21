@@ -573,6 +573,7 @@ for (const path of [...new Set(lessons.map((l) => l.slug.split('/').slice(0, -1)
 writeFileSync(join(OUT, 'progress-manifest.json'), JSON.stringify(manifest));
 copyFileSync(join('site', 'progress.js'), join(OUT, 'progress.js'));
 copyFileSync(join('site', 'trail.js'), join(OUT, 'trail.js')); // the trail map on pathway pages (tools/trail.mjs)
+copyFileSync(join('site', 'progress-link.js'), join(OUT, 'progress-link.js')); // My progress's link contract (Check in links on land trails)
 copyFileSync(join('site', 'trailheads.js'), join(OUT, 'trailheads.js')); // the trailheads on a subject page (tools/trail.mjs)
 copyFileSync(join('site', 'curriculum-map.js'), join(OUT, 'curriculum-map.js')); // the curriculum map (tools/curriculum-map.mjs)
 copyFileSync(join('site', 'my-path.js'), join(OUT, 'my-path.js')); // My path (content/my-path.md)
@@ -1107,7 +1108,9 @@ for (const node of dirs.values()) {
     const lessonCount = (path, unit) => lessons.filter((l) => l.slug.split('/').slice(0, -1).join('/') === path && !l.optional && (unit == null || l.unit === unit)).length;
     const trailOn = node.meta?.trail === true || node.meta?.trail === 'units';
     const trailOpts = { stops: node.meta?.trail === 'units' ? 'units' : 'courses' };
-    const heads = trailOn ? trailheadsHtml(pathways, pathways.map((pw) => layoutTrail(pw, pathways, dirs, lessonCount, { stops: 'courses' })), esc) : '';
+    // fog: false in a subject's index.md (22 Dec 2026, Maths and Science): lands show marks only, never fog.
+    const fogOn = node.meta?.fog !== false;
+    const heads = trailOn ? trailheadsHtml(pathways, pathways.map((pw) => layoutTrail(pw, pathways, dirs, lessonCount, { stops: 'courses' })), esc, { fog: fogOn }) : '';
     // List for teachers (25 Oct 2026): one screen per subject. Each pathway with its courses as plain links, years and
     // lesson counts; the full course cards are on each pathway's page.
     // List for teachers (25 Oct 2026; one pass over every subject 1 Nov 2026, roadmap/navigation.md): one screen per
@@ -1179,7 +1182,7 @@ for (const node of dirs.values()) {
       // Trail map (students, the default) and list (teachers: about, what each course covers). The choice
       // is remembered per browser; without JavaScript the list shows. tools/trail.mjs, site/trail.js.
       // trail: units opens courses into their units on the map (one at a time); trailheads keep one dot per course.
-      const trail = useTrail && trailHtml(layoutTrail(pw, pathways, dirs, lessonCount, { stops: trailOpts.stops === 'units' ? 'expand' : 'courses' }), pup, esc, { projects: (path) => PROJECTS.get(path)?.projects.length || 0, back: { href: '../../', label: `All ${node.title} pathways` }, land: landOf(pw, `${node.path}/index.md: `) });
+      const trail = useTrail && trailHtml(layoutTrail(pw, pathways, dirs, lessonCount, { stops: trailOpts.stops === 'units' ? 'expand' : 'courses' }), pup, esc, { projects: (path) => PROJECTS.get(path)?.projects.length || 0, back: { href: '../../', label: `All ${node.title} pathways` }, land: landOf(pw, `${node.path}/index.md: `), fog: fogOn, pathway: pw.title });
       const view = `<script>(function(){var d=document.documentElement;d.classList.add('js-on');if(!d.classList.contains('wpt-tv'))d.classList.add('trail-on')})()</script>` +
         `<div class="ptoggle" role="group" aria-label="View"><button type="button" data-wpt-view="student">Student view</button><button type="button" data-wpt-view="teacher">Teacher view</button></div>`;
       writeFileSync(join(OUT, pp, 'index.html'), sharedPage(pp, pw.summary, `${pw.title}: ${node.title}`,
