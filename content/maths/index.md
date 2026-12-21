@@ -5,6 +5,8 @@ blurb: "Predict, try, then make your own"
 order: 2
 map: true
 trail: units
+fog: false
+world: maths
 summary: Interactive maths lessons. Predict, try it on a board, study a worked example, change one thing at a time, practise, then make your own. One course per strand per year, as the curriculum sets it out (Number, Algebra, Measurement, Space, Statistics, Probability); start with whichever your class is working on. Earlier years stay a click away under What you should already know. Teachers will find a ten-minute tour on the page For maths teachers, under Teachers in the menu.
 lookback:
   - { year: 7, courses: [maths/number-7, maths/algebra-7, maths/measurement-7, maths/space-7, maths/statistics-7, maths/probability-7] }
@@ -16,6 +18,7 @@ pathways:
     title: Number
     summary: Integers, fractions, decimals and percentages, ratios, powers and the real numbers.
     fit: "Start here for negative numbers, fractions, percentages and powers: the tools every other strand uses."
+    land: { name: Number Port, scene: harbour, props: [cargo] }
     about: "One course per year, as the curriculum sets it out. Rates and ratio models are in Measurement, and Year 9 and 10 index laws in Algebra, as the curriculum places them."
     courses:
       - { path: maths/number-7, tagline: "Integers, powers, fractions, decimals, percentages and ratios." }
@@ -26,6 +29,7 @@ pathways:
     title: Algebra
     summary: Expressions and equations, rules and straight-line graphs, then quadratics, exponentials and models.
     fit: "Start here to use letters for numbers, solve equations and turn rules into graphs."
+    land: { name: Algebra Heights, scene: mountains, props: [graph] }
     about: "One course per year, as the curriculum sets it out. Year 9 and 10 index laws are here (the curriculum puts them in Algebra); Year 8 index laws are in Year 8 Number."
     courses:
       - { path: maths/algebra-7, after: [maths/number-7], tagline: "Letters for numbers, rules and graphs, and equations." }
@@ -36,6 +40,7 @@ pathways:
     title: Measurement
     summary: Area, volume and circles, angle facts, Pythagoras, rates, then trigonometry, error and scale.
     fit: "Start here to measure angles, areas and volumes, and see why the formulas work."
+    land: { name: Measure Mesa, scene: plains, props: [protractor] }
     about: "One course per year, as the curriculum sets it out. Year 7 angle facts (parallel lines, angle sums) are here; Year 9 trigonometry starts in Year 9 Space (the ratios) and is used here (finding sides and angles)."
     courses:
       - { path: maths/measurement-7, after: [maths/number-7, maths/algebra-7], tagline: "Area, volume, circles and angle facts." }
@@ -46,6 +51,7 @@ pathways:
     title: Space
     summary: Shapes, nets and transformations, congruence and similarity, then the trigonometric ratios, proof and networks.
     fit: "Start here to name and draw shapes, move them around and prove things about them."
+    land: { name: Shape Shores, scene: isles, props: [mirror] }
     about: "One course per year, as the curriculum sets it out. Year 9 Space introduces sine, cosine and tangent; Year 9 Measurement uses them."
     courses:
       - { path: maths/space-7, after: [maths/measurement-7], tagline: "Naming shapes, nets, views, transformations and algorithms." }
@@ -56,6 +62,7 @@ pathways:
     title: Statistics
     summary: Collecting and displaying data, averages and spread, samples, and judging claims made with data.
     fit: "Start here to collect and display data, compare data sets and judge the claims people make with them."
+    land: { name: Data Delta, scene: river, props: [dotplot] }
     about: "One course per year, as the curriculum sets it out. **Year 7 Statistics**: kinds of data, mean, median, mode and range, stem-and-leaf plots and a first investigation. **Year 8**: samples, bias and how samples vary. **Year 9**: where data came from, distributions and a whole investigation. **Year 10**: misleading graphs, boxplots, association and two-way tables."
     courses:
       - { path: maths/statistics-7, tagline: "Kinds of data, averages, displays and comparing." }
@@ -66,6 +73,7 @@ pathways:
     title: Probability
     summary: Sample spaces and experiments, compound events, then conditional chance.
     fit: "Start here to work out how likely things are, then test it with experiments and simulations."
+    land: { name: Chance Cove, scene: coast, props: [dice] }
     about: "One course per year, as the curriculum sets it out. **Year 7 Probability**: sample spaces, probabilities and experiments. **Year 8**: complements, Venn diagrams, two-way tables, trees and simulations. **Year 9**: two-step events, with and without replacement, and simulations. **Year 10**: conditional chance and independence."
     courses:
       - { path: maths/probability-7, after: [maths/number-7], tagline: "Sample spaces, probability and experiments." }
@@ -76,6 +84,7 @@ pathways:
     title: Before Year 7
     summary: Short catch-up lessons for the ideas Year 7 maths builds on, from tenths to probability.
     fit: "Start here if a Year 7 lesson feels like it skips something. One idea at a time, none of them required."
+    land: { name: Base Camp, scene: camp, props: [tent] }
     about: "Twelve short lessons, one idea and one common mistake each, about 15 to 20 minutes. Most ideas come from Years 4 to 6. Each Year 7 lesson that leans on one lists it under **What you should already know**. They are optional: a Year 7 student can finish every Year 7 course without them."
     courses:
       - { path: maths/before-year-7, tagline: "One idea at a time, from tenths to probability." }

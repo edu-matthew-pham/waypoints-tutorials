@@ -2,6 +2,17 @@
 
 The maths chat's file. Lessons live in `content/maths/`. Design notes and status so far are in the project docs (`maths-structure`, `maths-boards-plan`, `maths-expressions-status`, `maths-graphs-7a04-status`, `board-embed-contract`); record new decisions here.
 
+
+## Built (22 Dec 2026, Matthew agreed the names and pictures from a mockup): Maths lands
+
+Plan: Project docs claude/handoff-lands-maths.md and claude/world-view-and-trails-plan.md. Needs a **whole-site publish, Matthew's go** (W1: `tools/lands.mjs` is shared).
+
+- **Lands** (`land:` in `content/maths/index.md`; the strand's name stays underneath): Number Port (boat with 3 of 4 crates full, a 3/4 sign), Algebra Heights (the graph of y = 2x + 1), Measure Mesa (a protractor at 70 degrees), Shape Shores (a triangle and its reflection on twin isles), Data Delta (a dot plot), Chance Cove (two dice), Base Camp (the shared tent).
+- **Why these pictures:** each echoes something in the Year 7 lessons. A dot plot rather than a bar chart (the lessons use it more); a reflection rather than a lone right-angled triangle for Space, so it doesn't read as Pythagoras, which is in Measurement.
+- `fog: false` (the year and class set the order) and `world: maths` (palette, signature colour, tab).
+- **Checked:** `/maths/`, all seven pathway pages and `/code/`, at 1280 and 390 px, light and dark, with and without stamps: no page errors, nothing fogged in Maths, no sideways scroll.
+- **Parked:** a link from trail stops to the ACARA standard (roadmap/shared.md).
+
 ## Proposed (1 Nov 2026, Matthew: "at some point", after the Humanities pilot): a maths pilot
 
 Not started; Matthew is following up the Humanities pilot first. When it comes, reuse that pilot's pieces rather than building new ones (`roadmap/shared.md` › Planned: teacher introduction and Humanities pilot): a short `content/maths-pilot.md` page beside `humanities-pilot.md`, a maths version of the 10-minute talk's demo slides (one Year 7–8 lesson with a board, a planted mistake and its feedback, a `smaller:` step, and the same lesson's teacher guide and Prepare deck), the existing Getting Started course as the self-paced route, and the same three feedback routes. Things to settle then:
