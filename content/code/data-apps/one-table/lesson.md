@@ -239,6 +239,18 @@ This screen has a new *Genre* box.
 
 Compare that with last lesson's third list: one new field, and nothing else to keep in step.
 
+```test
+Test: Add fills in the genre
+- Type "Lo-fi" in TitleInput
+- Type "Sam" in ArtistInput
+- Type "6" in LengthInput
+- Type "Pop" in GenreInput
+- Click AddButton
+Expect:
+- count(Songs) == 3
+- Songs[2].genre == "Pop"
+```
+
 ### Test it with someone
 
 Ask someone to add three songs without any help from you. Watch where they pause. Labels, an example in a box, or a message after adding are all good fixes.

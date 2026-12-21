@@ -93,6 +93,21 @@ The three planet buttons are copies of one object, *Planet*, and each copy has i
 
 Run it. Does the pendulum swing faster or slower on the Moon?
 
+```test
+Test: A planet sets the gravity and shows it
+- Click Planet copy 1
+Expect:
+- Gravity == 1.6
+- The screen shows "1.6"
+
+Test: Another planet changes it again
+- Click Planet copy 1
+- Click Planet copy 2
+Expect:
+- Gravity == 3.7
+- The screen shows "3.7"
+```
+
 ## Build 3: record a reading
 
 ```step
@@ -108,6 +123,25 @@ check:
 ```
 
 Add an event: **Record is clicked** → **Add a row to table Readings**, with *length* `Sim.length`, *gravity* `Gravity` and *period* `Sim.period`.
+
+```test
+Test: Record adds a reading with the gravity
+- Click Planet copy 1
+- Sim sends length 1
+- Sim sends period 4.97
+- Click Record
+Expect:
+- count(Readings) == 1
+- Readings[0].gravity == 1.6
+- Readings[0].period == 4.97
+
+Test: Each click records another reading
+- Sim sends length 1
+- Sim sends period 2.01
+- Click Record 3 times
+Expect:
+- count(Readings) == 3
+```
 
 ## Check: what gets through?
 
@@ -155,6 +189,16 @@ tasks:
 ### Clear the readings
 
 There's a **Clear** button. Make it clear the *Readings* table.
+
+```test
+Test: Clear empties the readings
+- Sim sends length 1
+- Sim sends period 2.01
+- Click Record 2 times
+- Click ClearButton
+Expect:
+- count(Readings) == 0
+```
 
 ### One more idea
 

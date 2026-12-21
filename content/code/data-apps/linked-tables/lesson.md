@@ -125,6 +125,20 @@ check:
 
 Add a sub-event with no condition, below the loop: **Set Heading text to** `"{Chosen} ({count(Shown)} songs)"`
 
+```test
+Test: The heading names the playlist and counts its songs
+- Click PlaylistTable row 0
+Expect:
+- The screen shows "Study"
+- contains(Heading.text, "3") == true
+
+Test: The count follows the songs
+- Do: Add row to Songs: title = "Zed", artist = "Ola", playlist = "Study"
+- Click PlaylistTable row 0
+Expect:
+- contains(Heading.text, "4") == true
+```
+
 ## Check: what links them?
 
 ```step
@@ -171,6 +185,18 @@ tasks:
 ### Add a song
 
 There are boxes for a title and an artist, and an **Add to playlist** button. Make it add a row to *Songs*, with `Chosen` as the playlist. Then click the playlist again: is the new song there?
+
+```test
+Test: Add puts a song in the chosen playlist
+- Click PlaylistTable row 1
+- Type "Lo-fi" in TitleInput
+- Type "Sam" in ArtistInput
+- Click AddButton
+Expect:
+- count(Songs) == 7
+- Songs[6].playlist == "Gym"
+- Songs[6].title == "Lo-fi"
+```
 
 ### Check it stays put
 

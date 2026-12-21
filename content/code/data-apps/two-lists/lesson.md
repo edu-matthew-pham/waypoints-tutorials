@@ -78,6 +78,25 @@ The lists *Titles* and *Artists* are made for you (left side, under Lists), and 
 3. Add a second action to the same event: `ArtistInput.text` to the end of *Artists*.
 4. Run it and add a song. Is the new title level with its artist?
 
+```test
+Test: Adding puts the song on the end of both lists
+- Type "Lo-fi" in TitleInput
+- Type "Sam" in ArtistInput
+- Click AddButton
+Expect:
+- count(Titles) == 4
+- Titles[3] == "Lo-fi"
+- Artists[3] == "Sam"
+
+Test: Each click adds one more to each list
+- Type "Lo-fi" in TitleInput
+- Type "Sam" in ArtistInput
+- Click AddButton 2 times
+Expect:
+- count(Titles) == 5
+- count(Artists) == 5
+```
+
 ## Build 2: remove from both lists
 
 ```step
@@ -96,6 +115,22 @@ check:
 2. Add the action **Lists**, **Remove item … from list**: index `TitleList.clickedIndex`, list *Titles*.
 3. Add the same action for *Artists*.
 4. Run it and remove the middle song. Check every title still sits next to its own artist.
+
+```test
+Test: Clicking a title removes it from both lists
+- Click TitleList row 1
+Expect:
+- count(Titles) == 2
+- count(Artists) == 2
+- Titles[1] == "Cove"
+- Artists[1] == "Lu"
+
+Test: The first title goes with its artist
+- Click TitleList row 0
+Expect:
+- Titles[0] == "Arc"
+- Artists[0] == "Mo"
+```
 
 ## Check: when the lists disagree
 
@@ -147,6 +182,23 @@ This screen now has a *Minutes* box and a third List object, *LengthList*.
 1. Add a list called *Lengths* (left side, under Lists), and set *LengthList* to show it (click it, then **Shows** in Properties).
 2. In the AddButton event, add `int(LengthInput.text)` to the end of *Lengths*. `int(...)` turns the typed text into a number.
 3. In the title-clicked event, remove item `TitleList.clickedIndex` from *Lengths* too.
+
+```test
+Test: Add puts the minutes on the end of Lengths
+- Type "Lo-fi" in TitleInput
+- Type "Sam" in ArtistInput
+- Type "6" in LengthInput
+- Click AddButton
+Expect:
+- count(Lengths) == 4
+- Lengths[3] == 6
+
+Test: Clicking a title removes its minutes too
+- Click TitleList row 0
+Expect:
+- count(Lengths) == 2
+- Lengths[0] == 5
+```
 
 ### What about sorting?
 

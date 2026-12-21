@@ -166,6 +166,18 @@ On the **Journal** screen, swap the List for a Table called *EntriesTable* that 
 
 Run it, add two entries, and click each row.
 
+```test
+Test: The Journal counts the entries
+- Click KindnessButton
+- Click AddButton
+- Click AnotherButton
+- Click CourageButton
+- Click AddButton
+Expect:
+- The screen is Journal
+- The screen shows "2"
+```
+
 ## Build 4: remember it, then tidy up
 
 ```step
@@ -178,6 +190,7 @@ check:
   type: code
   text: "Entries is remembered between visits, and the old Journal list and LastDrawing are gone."
   rules: { contains: ["table Entries =", "(remembered)"], lacks: ["list Journal", "LastDrawing"] }
+  how: { lacks: ["list Journal", "LastDrawing"] }  # the tidy-up is the point
 ```
 
 1. Click the **💾** beside *Entries*, as in [Saving between visits](../saving/). The entries and their drawings are kept in this browser.
@@ -186,6 +199,15 @@ check:
 4. Run it, add an entry, then **↻ Restart**. Is it still there? Does each row still show its own drawing?
 
 The drawings are kept in this browser, like the rows. **Forget saved data** removes both.
+
+```test
+Test: Entries are kept after the app closes
+- Click KindnessButton
+- Click AddButton
+- Close and reopen the app
+Expect:
+- count(Entries) == 1
+```
 
 ## Check: Nib and handing it in
 

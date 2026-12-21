@@ -144,9 +144,29 @@ check:
   type: code
   text: "Short songs clears Results, then adds every row of Songs with a length of 3 or less."
   rules: { event: [["when ShortButton is clicked", "Clear table Results"], ["when ShortButton is clicked > when For each row in table Songs", "row.length ≤ 3", "Add a row to table Results"]] }
+  how: { event: [["when ShortButton is clicked > when For each row in table Songs", "Add a row to table Results"]] }
 ```
 
 Build **Short songs** the same way as Search. Only the test changes: **Compare** `row.length` **≤** `3`.
+
+```test
+Test: Shows the songs of 3 minutes or less
+- Click ShortButton
+Expect:
+- count(Results) == 3
+- count(Songs) == 6
+
+Test: Clicking again doesn't add them twice
+- Click ShortButton 2 times
+Expect:
+- count(Results) == 3
+
+Test: A new short song is found too
+- Do: Add row to Songs: title = "Tiny", artist = "Ola", length = 1
+- Click ShortButton
+Expect:
+- count(Results) == 4
+```
 
 ## Check: keep the songs safe
 
@@ -201,11 +221,38 @@ tasks:
 
 Change Search's test so it looks in the title and the artist. One way: `contains(lower("{row.title} {row.artist}"), lower(SearchInput.text))`
 
+```test
+Test: Search finds an artist
+- Type "Mo" in SearchInput
+- Click SearchButton
+Expect:
+- count(Results) == 2
+
+Test: Search still finds a title
+- Type "cove" in SearchInput
+- Click SearchButton
+Expect:
+- count(Results) == 1
+```
+
 ### Show all
 
 There's a **Show all** button. Make it copy every song into Results. Which part of the pattern does it not need?
 
 **Another idea:** search as you type. Add an event **SearchInput text changes** with the same actions as the Search button. The Found table now updates with every letter, so the Search button becomes optional.
+
+```test
+Test: Show all shows every song
+- Click ShortButton
+- Click AllButton
+Expect:
+- count(Results) == 6
+
+Test: Clicking again doesn't add them twice
+- Click AllButton 2 times
+Expect:
+- count(Results) == 6
+```
 
 ## Extra: play the clicked song
 

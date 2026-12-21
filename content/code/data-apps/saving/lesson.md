@@ -84,6 +84,24 @@ check:
 3. Add an **Else** below the sub-event (its ⋯ menu), with **Set WelcomeText text to** `"Welcome back. Songs saved: {count(Songs)}"`.
 4. Test both visits: Restart with songs saved, then remove every song and Restart again.
 
+```test
+Test: A return visit says how many songs are saved
+- Type "Lo-fi" in TitleInput
+- Type "Sam" in ArtistInput
+- Type "6" in LengthInput
+- Click AddButton
+- Close and reopen the app
+Expect:
+- contains(WelcomeText.text, "2") == true
+
+Test: With no songs it says to add the first one
+- Do: Clear Songs
+- Close and reopen the app
+Expect:
+- contains(WelcomeText.text, "1") == false
+- WelcomeText.text != ""
+```
+
 ## Check: where is it kept?
 
 ```step
@@ -134,6 +152,17 @@ There's a variable *LastAdded*.
 1. Click its **💾** so it's remembered too.
 2. In the AddButton event, add **Set variable LastAdded to** `TitleInput.text`.
 3. Add it to the welcome back message, inside its quotes, such as `. Last added: {LastAdded}` at the end.
+
+```test
+Test: The welcome back names the last song added
+- Type "Lo-fi" in TitleInput
+- Type "Sam" in ArtistInput
+- Type "6" in LengthInput
+- Click AddButton
+- Close and reopen the app
+Expect:
+- The screen shows "Lo-fi"
+```
 
 ### On a shared computer
 

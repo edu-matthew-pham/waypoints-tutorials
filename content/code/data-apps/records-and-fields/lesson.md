@@ -53,6 +53,21 @@ check:
 2. Add the action **NowText**, **Set NowText text to** `"Now playing: {SongTable.clickedItem.title} by {SongTable.clickedItem.artist}"`
 3. Run it and click a few songs.
 
+```test
+Test: Clicking a song shows its title and artist
+- Click SongTable row 1
+Expect:
+- The screen shows "Arc"
+- The screen shows "Mo"
+
+Test: A new song shows too
+- Do: Add row to Songs: title = "Zed", artist = "Ola", length = 9
+- Click SongTable row 4
+Expect:
+- The screen shows "Zed"
+- The screen shows "Ola"
+```
+
 ## Build 2: a running total
 
 ```step
@@ -118,6 +133,7 @@ check:
   type: code
   text: "Longest song starts with row 0 (the first), swaps in any longer row inside For each row, then shows its title."
   rules: { event: [["when LongestButton is clicked", "Set variable longest to Songs[0]"], ["when LongestButton is clicked > when For each row in table Songs", "row.length > longest.length", "Set variable longest to row"], ["when LongestButton is clicked > always", "longest.title"]] }
+  how: { event: [["when LongestButton is clicked > when For each row in table Songs"]] }
 ```
 
 A variable can hold a whole row. *longest* will hold the longest song found so far.
@@ -126,6 +142,19 @@ A variable can hold a whole row. *longest* will hold the longest song found so f
 2. Add a sub-event: **For each row in table** *Songs*, and a second condition **Compare** `row.length` **>** `longest.length`. Its action: **Set variable longest to** `row`.
 3. Add a sub-event with no condition: **Set LongestText text to** `"Longest: {longest.title}"`
 4. Run it. Then add a song longer than all the others, and try again.
+
+```test
+Test: Finds the longest song
+- Click LongestButton
+Expect:
+- The screen shows "Longest: Arc"
+
+Test: A new longer song becomes the longest
+- Do: Add row to Songs: title = "Zed", artist = "Ola", length = 9
+- Click LongestButton
+Expect:
+- The screen shows "Longest: Zed"
+```
 
 ## Check: trace the loop
 
@@ -172,12 +201,42 @@ tasks:
       type: code
       text: "Shortest song finds the row with the smallest length and shows its title."
       rules: { event: [["when ShortestButton is clicked > when For each row in table Songs", "row.length < shortest.length", "Set variable shortest to row"], ["when ShortestButton is clicked > always", "shortest.title"]] }
+      how: { event: [["when ShortestButton is clicked > when For each row in table Songs"]] }
 ```
 
 ### The average
 
 `count(Songs)` is how many rows there are. Change TotalText's text to also show `round(total / count(Songs))`, such as `"Total: {total} min, average {round(total / count(Songs))}"`.
 
+```test
+Test: The average is the total divided by the number of songs
+- Do: Add row to Songs: title = "Zed", artist = "Ola", length = 6
+- Click TotalButton
+Expect:
+- contains(TotalText.text, "4") == true
+
+Test: The average follows the songs
+- Do: Add row to Songs: title = "Zed", artist = "Ola", length = 10
+- Do: Add row to Songs: title = "Yo", artist = "Ola", length = 6
+- Click TotalButton
+Expect:
+- contains(TotalText.text, "5") == true
+```
+
 ### The shortest song
 
 There's a *Shortest song* button, a *ShortestText* and a variable *shortest*. Build it like the longest song. Which one thing changes?
+
+```test
+Test: Finds the shortest song
+- Click ShortestButton
+Expect:
+- The screen shows "Nova"
+
+Test: A new shorter song becomes the shortest
+- Do: Add row to Songs: title = "Tiny", artist = "Ola", length = 1
+- Click ShortestButton
+Expect:
+- The screen shows "Tiny"
+```
+

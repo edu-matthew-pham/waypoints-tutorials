@@ -1,4 +1,4 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ 5129960 (App Builder 2.7.4): behaviour tests for App Builder steps, run by tools/check-appbuilder.mjs
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ ab3bd67 (App Builder 2.7.5): behaviour tests for App Builder steps, run by tools/check-appbuilder.mjs
 // src/core/media.js
 var REF_RE = /^media:[0-9a-f]{8}(#t=\d+(\.\d+)?,\d+(\.\d+)?)?$/;
 var isRef = (v) => typeof v === "string" && REF_RE.test(v);
@@ -3901,7 +3901,8 @@ var STEP_FORMS = [
   [/^wait (\d+(?:\.\d+)?) seconds?$/i, (m) => ({ op: "wait", seconds: Math.min(+m[1], MAX_WAIT) })],
   [/^close and reopen the app$/i, () => ({ op: "reopen" })],
   [/^press (?:the )?(?:key )?(\S+)(?: key)?$/i, (m) => ({ op: "press", key: m[1] === "space" || m[1] === "Space" ? " " : m[1] })],
-  [/^do:\s*(.+)$/i, (m) => ({ op: "do", action: m[1].trim() })]
+  [/^do:\s*(.+)$/i, (m) => ({ op: "do", action: m[1].trim() })],
+  [/^(\w+) sends (\w+)(?: =)? (.+)$/i, (m) => ({ op: "sends", target: m[1], name: m[2], value: /^-?\d+(\.\d+)?$/.test(m[3].trim()) ? +m[3] : m[3].trim().replace(/^"(.*)"$/, "$1") })]
 ];
 var EXPECT_FORMS = [
   [/^the screen shows "(.*)"$/i, (m) => ({ kind: "shows", value: m[1] })],
@@ -3949,7 +3950,7 @@ function parseTests(text) {
     if (part === "steps") {
       const s = parseLine(STEP_FORMS, body);
       if (s) cur.steps.push(s);
-      else errors.push({ line, message: `Unknown step "${body}". Steps: Click X, Click X 3 times, Click X row 0, Click X copy 0, Type "\u2026" in X, Switch X on, Choose "\u2026" in X, Wait 2 seconds, Press Space, Close and reopen the app, Do: <action>` });
+      else errors.push({ line, message: `Unknown step "${body}". Steps: Click X, Click X 3 times, Click X row 0, Click X copy 0, Type "\u2026" in X, Switch X on, Choose "\u2026" in X, Wait 2 seconds, Press Space, Close and reopen the app, Do: <action>, Sim sends period 2.01` });
     } else cur.expect.push(parseLine(EXPECT_FORMS, body) || { text: body, kind: "expr", src: body });
   });
   for (const t of tests) if (!t.expect.length) errors.push({ line: 0, message: `Test "${t.name}" has no Expect lines` });
@@ -4081,7 +4082,10 @@ function runTest(project, test, { budgetMs = 2e3, seed = 1, inspect = null } = {
           last = frame(rt);
           framed.push(...last);
         }
-        else if (s.op === "press") act(() => {
+        else if (s.op === "sends") {
+          const inst = one();
+          act(() => rt.embedMessage(inst.id, s.name, s.value));
+        } else if (s.op === "press") act(() => {
           rt.key(s.key, true);
           rt.key(s.key, false);
         });
