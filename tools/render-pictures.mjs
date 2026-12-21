@@ -285,8 +285,12 @@ await pictures({
     base: hashDir('playground-appbuilder', 'appbuilder-v1'),
     jobs,
     async draw(page, j) {
-      await page.goto(`http://localhost:${port}/_playground-appbuilder/index.html?id=${encodeURIComponent('pictures/' + j.id)}&code=${encodeURIComponent(j.src)}`);
+      // A big app makes an address the local server refuses (21 Dec 2026: Containers & tabs step 5, Export & backup
+      // step 3 never drew), so those open App Builder first and load the app the way its Open button does.
+      const long = j.src.length > 6000;
+      await page.goto(`http://localhost:${port}/_playground-appbuilder/index.html?id=${encodeURIComponent('pictures/' + j.id)}${long ? '' : `&code=${encodeURIComponent(j.src)}`}`);
       await page.waitForSelector("[data-ab='tab:run']", { timeout: 15000 });
+      if (long) { await page.evaluate((src) => window.__app.loadProject(JSON.parse(src)), j.src); await page.waitForTimeout(400); }
       await page.click("[data-ab='tab:run']");
       await page.waitForTimeout(1200);
       if (j.steps.length) { // throws on a missing object; then no focus ring or hover on the last thing clicked

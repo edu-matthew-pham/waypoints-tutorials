@@ -88,14 +88,14 @@ caption: "Every 0.1 seconds, while Ready"
 clip:
   - click: { selector: "[data-ab='screen:Wait']" }
   - click: { selector: "[data-ab='tab:events']" }
-  - caption: { text: "Another timer: Every … seconds runs again and again.", say: "Another timer. Every seconds runs again and again." }
+  - caption: { text: "Every … seconds repeats.", say: "Every seconds repeats." }
   - click: { selector: ".view-events [data-ab='add-event']" }
   - click: { selector: ".view-events .ev.sel [data-ab='add-condition']" }
   - click: { selector: "[data-ab='group:System']" }
   - click: { selector: "[data-ab='entry:onEvery']" }
   - type: { selector: "dialog[open] [data-ab='param:seconds']", text: "0.1" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - caption: { text: "Only count once NOW! is showing: a sub-event, Ready = true.", say: "Only count once NOW is showing. A sub-event: Ready equals true." }
+  - caption: { text: "Only after NOW!: a sub-event, Ready = true.", say: "Only after NOW. Ready is true." }
   - click: { selector: ".view-events .ev.sel [data-ab='event-menu']" }
   - click: { selector: "[data-ab='menu:add-a-sub-event']" }
   - click: { selector: ".view-events .ev.sel [data-ab='add-condition']" }
@@ -103,7 +103,7 @@ clip:
   - click: { selector: "[data-ab='entry:compareVar']" }
   - type: { selector: "dialog[open] [data-ab='param:value']", text: "true" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - caption: { text: "Inside it, add 0.1 to Time. Choose Time in the variable box.", say: "Inside it, add point one to Time. Choose Time in the variable box." }
+  - caption: { text: "Add 0.1 to Time.", say: "Add point one to Time." }
   - click: { selector: ".view-events .ev.sel [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:Variables']" }
   - click: { selector: "[data-ab='entry:addTo']" }
@@ -112,8 +112,8 @@ clip:
   - press: Enter
   - type: { selector: "dialog[open] [data-ab='param:value']", text: "0.1" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - caption: { text: "Ten times a second, Time goes up by 0.1, but only after NOW!", say: "Ten times a second, Time goes up by point one, but only after NOW." }
-  - wait: 1200
+  - caption: { text: "Time now counts in tenths.", say: "Time now counts in tenths." }
+  - wait: 800
 insight: "An Every event repeats for as long as its screen is open; a sub-event decides when its actions count."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 2, height: 640 }
 guide: guided
