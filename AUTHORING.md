@@ -589,7 +589,7 @@ Names are object names in the step's solution: `check-appbuilder` fails on a nam
 
 ### ```test (App Builder behaviour tests; pilot, 21 Dec 2026)
 
-A text check asks what the sheet *says*, so a working app built another way can fail it and the right text in the wrong event can pass it. A ```test block under an open App Builder step (or under a `###` task) says what the app should *do*: App Builder runs each test from a fresh start on the student's app, so any route that works passes. Not yet run on the page or in App Builder's panel (pilot: Apps lessons 1–4; plan in the Project doc handoff-behaviour-tests); the block is never shown.
+A text check asks what the sheet *says*, so a working app built another way can fail it and the right text in the wrong event can pass it. A ```test block under an open App Builder step (or under a `###` task) says what the app should *do*: App Builder runs each test from a fresh start on the student's app, so any route that works passes. App Builder's tutorial panel (2.7.0) ticks a tested step by its tests, not its `rules`, and Check my work says what each failing test did; the lesson page's own check still reads `rules` until the page runs tests (pilot: Apps lessons 1–4; plan in the Project doc handoff-behaviour-tests). The block is never shown. `how:` beside `rules` in the check keeps a text rule that must also pass in the panel, where the point is *how* (water sound's Once while true).
 
 ```
 Test: Reset sets the glasses back to 0
@@ -604,7 +604,7 @@ Expect:
 - Expect: an App Builder comparison that should be true (`Glasses == 0`, `BarFill.width == 75`), `The screen shows "…"`, `The screen doesn't show "…"`, `Cheer played 1 time`, `Cheer is (not) playing`. Name only objects and variables the step's text names.
 - Test behaviour, not wording the step leaves to the student: `The screen doesn't show "25"` survives any wording of the total; `The screen shows "Total: 0"` doesn't.
 - Keep the step's text rule as well where the point is *how* (water sound's Once while true), and keep text rules on locked and guided steps.
-- `node tools/lesson-tests.mjs --content <this repo>/content [filter] --why` in waypoints-tools/app-builder checks every test passes on the step's solution and at least one fails on its starter.
+- `npm run check-appbuilder` checks every test passes on the step's solution and at least one fails on its starter (and `how:` passes on the solution).
 
 ### Units, optional lessons and pathways
 
