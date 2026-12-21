@@ -144,8 +144,8 @@
             {
               "type": "createCopy",
               "target": "Star",
-              "x": "80 + random(220)",
-              "y": "100 + random(70)"
+              "x": "random(80, 300)",
+              "y": "random(100, 170)"
             }
           ],
           "children": []
@@ -459,8 +459,8 @@
             {
               "type": "createCopy",
               "target": "Star",
-              "x": "80 + random(220)",
-              "y": "100 + random(70)"
+              "x": "random(80, 300)",
+              "y": "random(100, 170)"
             }
           ],
           "children": []
@@ -650,8 +650,8 @@
             {
               "type": "createCopy",
               "target": "Star",
-              "x": "80 + random(220)",
-              "y": "100 + random(70)"
+              "x": "random(80, 300)",
+              "y": "random(100, 170)"
             }
           ],
           "children": []

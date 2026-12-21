@@ -35,12 +35,12 @@ check:
   rules: { event: [["when SpawnBtn is clicked", "Create copy of Star at"], ["when Star is clicked", "Destroy Star", "Add 1 to variable Popped", "Set ScoreText text to"]] }
   how: { event: [["when SpawnBtn is clicked", "Create copy of Star at"], ["when Star is clicked", "Destroy Star"]] }
 hint:
-  - "Under `SpawnBtn is clicked`, look under Star's actions for **Create copy of Star at x, y** — use `80 + random(220)` for x and `100 + random(70)` for y."
+  - "Under `SpawnBtn is clicked`, look under Star's actions for **Create copy of Star at x, y** — use `random(80, 300)` for x and `random(100, 170)` for y."
   - "Add a `Star is clicked` event with **Destroy Star**, **Add 1 to variable Popped**, and **Set ScoreText text to** `\"Popped: {Popped}\"`."
   - "Because `Star is clicked` picks only the star you clicked, `Destroy Star` removes just that one copy."
 ```
 
-1. When `SpawnBtn` is clicked, **Create copy of Star** at `80 + random(220)`, `100 + random(70)`.
+1. When `SpawnBtn` is clicked, **Create copy of Star** at `random(80, 300)`, `random(100, 170)`.
 2. When `Star` is clicked, **Destroy Star**, add `1` to `Popped`, and update `ScoreText` to `"Popped: {Popped}"`.
 
 ```test

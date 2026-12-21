@@ -1,4 +1,4 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ 2703021 (App Builder 2.7.6): behaviour tests for App Builder steps, run by tools/check-appbuilder.mjs
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ 2a5b9fb (App Builder 2.7.7): behaviour tests for App Builder steps, run by tools/check-appbuilder.mjs
 // src/core/media.js
 var REF_RE = /^media:[0-9a-f]{8}(#t=\d+(\.\d+)?,\d+(\.\d+)?)?$/;
 var isRef = (v) => typeof v === "string" && REF_RE.test(v);
@@ -554,8 +554,11 @@ function evaluate(n, env) {
     }
     case "call": {
       if (n.name === "random") {
-        if (n.args.length !== 1) throw new ExprError("random() needs 1 value, e.g. random(6)");
-        return Math.floor(env.random() * needNum(ev(n.args[0])));
+        if (n.args.length === 1) return Math.floor(env.random() * needNum(ev(n.args[0])));
+        if (n.args.length !== 2) throw new ExprError("random() needs 1 or 2 values: random(6) or random(1, 6)");
+        let lo = Math.ceil(needNum(ev(n.args[0]))), hi = Math.floor(needNum(ev(n.args[1])));
+        if (lo > hi) [lo, hi] = [hi, lo];
+        return lo + Math.floor(env.random() * (hi - lo + 1));
       }
       if (n.name === "sum") {
         if (n.args.length !== 1 && n.args.length !== 2) throw new ExprError('sum() needs a list, or a table and a field name: sum(Scores) or sum(Expenses, "amount")');
