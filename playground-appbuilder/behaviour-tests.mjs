@@ -1,4 +1,4 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ 5c5351f (App Builder 2.7.2): behaviour tests for App Builder steps, run by tools/check-appbuilder.mjs
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ b3d1440 (App Builder 2.7.3): behaviour tests for App Builder steps, run by tools/check-appbuilder.mjs
 // src/core/media.js
 var REF_RE = /^media:[0-9a-f]{8}(#t=\d+(\.\d+)?,\d+(\.\d+)?)?$/;
 var isRef = (v) => typeof v === "string" && REF_RE.test(v);
@@ -55,6 +55,7 @@ var READABLE_PROPS = {
   chart: { ...PLACE, shows: "source" }
 };
 var storedProp = (kind, name2) => (READABLE_PROPS[kind] || PLACE)[name2] ?? name2;
+var readableProps = (kind) => Object.keys(READABLE_PROPS[kind] || PLACE);
 var tabNames = (tabs) => String(tabs ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 var COMPONENTS = {
   button: { id: "button", label: "Button", category: "Basics", hint: "Something to tap or click.", base: "Button", props: { text: "Button", w: 150, h: 46 }, extra: { color: "" } },
@@ -609,6 +610,110 @@ function evaluate(n, env) {
   }
   throw new ExprError("Unknown expression");
 }
+function check(src, scope) {
+  const checkField = (name2) => {
+    if (!scope.fields || scope.fields.has(name2)) return;
+    const lower = [...scope.fields].find((f) => f.toLowerCase() === name2.toLowerCase());
+    throw new ExprError(lower ? `Use .${lower} (small letters), not .${name2}` : scope.fields.size ? `No table has a field called "${name2}".${meant(name2, scope.fields)}` : `"${name2}" would be a field of a table, but there are no tables yet`);
+  };
+  const owns = (name2) => scope.vars.has(name2) || scope.objects.has(name2);
+  const checkAsset = (coll, name2) => {
+    const kind = COLLECTIONS[coll], names = scope[kind === "picture" ? "pictures" : "sounds"];
+    if (names && !names.includes(name2)) throw new ExprError(`There's no ${kind} called "${name2}".${meant(name2, names)}`);
+  };
+  try {
+    const ast = parse(String(src ?? ""));
+    (function walk(n) {
+      switch (n.k) {
+        case "index":
+          if (n.e.k === "var" && isCollection(n.e.name, owns)) {
+            if (n.i.k === "str") checkAsset(n.e.name, n.i.v);
+            walk(n.i);
+            break;
+          }
+          if (n.i.k === "str") throw new ExprError("Put a position number inside [ ], like Songs[0] (0 is the first)");
+          walk(n.e);
+          walk(n.i);
+          break;
+        case "list":
+          n.items.forEach(walk);
+          break;
+        case "var":
+          if (isCollection(n.name, owns)) throw new ExprError(`${n.name} holds the app's ${COLLECTIONS[n.name]}s: pick one, like ${n.name === "Pictures" ? "Pictures.heart" : "Sounds.win"} or ${n.name}[Choice]`);
+          if (!scope.vars.has(n.name) && !LOOP_NAMES.includes(n.name)) {
+            if (scope.objects.has(n.name)) throw new ExprError(`${n.name} is an object, not a variable: use one of its properties, like ${n.name}.text`);
+            throw new ExprError(`There's no variable called "${n.name}".${meant(n.name, [...scope.vars, ...LOOP_WORDS])}`);
+          }
+          break;
+        case "prop": {
+          if (isCollection(n.obj, owns)) {
+            checkAsset(n.obj, n.prop);
+            break;
+          }
+          if (n.obj === "Screen" && !owns("Screen")) {
+            if (n.prop !== "background") throw new ExprError(`Screen has one property a formula can read: Screen.background`);
+            break;
+          }
+          if (n.obj === "Key" && !owns("Key")) {
+            if (n.prop !== "last") throw new ExprError("Key has one property a formula can read: Key.last");
+            break;
+          }
+          if (n.obj === "Dialog" && !owns("Dialog")) {
+            if (n.prop !== "value" && n.prop !== "tag") throw new ExprError("Dialog has: Dialog.value and Dialog.tag");
+            break;
+          }
+          const props = scope.objects.get(n.obj);
+          if (!props && (scope.vars.has(n.obj) || LOOP_NAMES.includes(n.obj))) {
+            checkField(n.prop);
+            break;
+          }
+          if (!props) throw new ExprError(`There's no object called "${n.obj}" on this screen.${meant(n.obj, [...scope.objects.keys(), ...scope.vars])}`);
+          if (!props.has(n.prop)) {
+            const lower = [...props].find((p) => p.toLowerCase() === n.prop.toLowerCase());
+            throw new ExprError(lower ? `Use ${n.obj}.${lower} (small letters), not ${n.obj}.${n.prop}` : `${n.obj} has no property "${n.prop}".${meant(n.prop, props)}`);
+          }
+          break;
+        }
+        case "neg":
+          walk(n.e);
+          break;
+        case "cmp":
+        case "logic":
+          walk(n.l);
+          walk(n.r);
+          break;
+        case "if": {
+          walk(n.cond);
+          walk(n.yes);
+          walk(n.no);
+          if (n.yes.k !== n.no.k && ["num", "str"].includes(n.yes.k) && ["num", "str"].includes(n.no.k)) {
+            throw new ExprError("Both choices in if() should be the same kind: both text or both numbers");
+          }
+          break;
+        }
+        case "bin":
+          walk(n.l);
+          walk(n.r);
+          break;
+        case "field":
+          walk(n.e);
+          if (!(n.e.k === "prop" && n.e.obj === "Model" && n.e.prop === "scores")) checkField(n.name);
+          break;
+        case "call": {
+          const own = scope.functions?.get(n.name);
+          if (own && n.args.length !== own.length) throw new ExprError(`${n.name}() needs ${own.length} value${own.length === 1 ? "" : "s"}${own.length ? ` (${own.join(", ")})` : ""}`);
+          if (!own && !FUNCTION_NAMES().includes(n.name)) throw new ExprError(`There's no function called "${n.name}".${meant(n.name, [...scope.functions?.keys() || [], ...FUNCTION_NAMES()])}`);
+          n.args.forEach(walk);
+          break;
+        }
+      }
+    })(ast);
+    return null;
+  } catch (e) {
+    if (e instanceof ExprError) return e.message;
+    throw e;
+  }
+}
 function strPieces(t) {
   if (!/[{}]/.test(t)) return [["str", t]];
   const out = [];
@@ -702,6 +807,13 @@ function colourValue(v) {
 
 // src/core/embed-bridge.js
 var MAX_TEXT = 1e3;
+var NAME = /^[A-Za-z][A-Za-z0-9_]{0,31}$/;
+var RESERVED = /* @__PURE__ */ new Set(["text", "x", "y", "w", "h", "visible", "page", "sends", "listens"]);
+function messageNames(s) {
+  const out = [];
+  for (const n of String(s ?? "").split(/[\s,;]+/)) if (NAME.test(n) && !RESERVED.has(n) && !out.includes(n)) out.push(n);
+  return out;
+}
 function plainValue(v) {
   if (typeof v === "number") return Number.isFinite(v) ? v : void 0;
   if (typeof v === "boolean") return v;
@@ -1803,13 +1915,34 @@ function sharedEventsFor(project, screen) {
   const present = (n) => here.has(n) || (groups.get(n)?.some((m) => here.has(m)) ?? false);
   return events.filter((ev) => ev.comment == null && [...objectsMentioned(ev, known)].every(present));
 }
+function allObjectsScreen(project) {
+  const byName = /* @__PURE__ */ new Map();
+  for (const s of project.screens || []) {
+    for (const o of s.objects || []) {
+      const have = byName.get(o.name);
+      if (!have) {
+        byName.set(o.name, { ...o, instanceVars: [...o.instanceVars || []] });
+        continue;
+      }
+      for (const iv of o.instanceVars || []) if (!have.instanceVars.some((x) => x.name === iv.name)) have.instanceVars.push(iv);
+    }
+  }
+  return { id: "__all", name: "All screens", objects: [...byName.values()], events: allScreensEvents(project) };
+}
 
 // src/core/functions.js
 var functionsOf = (project) => project?.functions || [];
 var findFunction = (project, name2) => functionsOf(project).find((f) => f.name === name2);
+var givesValue = (fn) => [...allEvents(fn?.events)].some((ev) => (ev.actions || []).some((a) => a.type === "setReturn"));
+function* allEvents(events) {
+  for (const ev of events || []) {
+    yield ev;
+    yield* allEvents(ev.children);
+  }
+}
 
 // src/core/rename.js
-var RESERVED = /* @__PURE__ */ new Set([...FUNCTION_NAMES(), ...LOOP_WORDS, "Pictures", "Sounds", "Screen", "true", "false", "and", "or", "not"]);
+var RESERVED2 = /* @__PURE__ */ new Set([...FUNCTION_NAMES(), ...LOOP_WORDS, "Pictures", "Sounds", "Screen", "true", "false", "and", "or", "not"]);
 
 // src/core/extensions.js
 var EXTENSIONS = {
@@ -1881,9 +2014,19 @@ var EXTENSION_LIST = Object.values(EXTENSIONS);
 var EXTENSION_KINDS = new Set(EXTENSION_LIST.flatMap((e) => e.kinds));
 var EXTENSION_CONDS = new Set(EXTENSION_LIST.flatMap((e) => e.cond));
 var EXTENSION_ACTS = new Set(EXTENSION_LIST.flatMap((e) => e.act));
+function enabledExtensions(project) {
+  return (project?.extensions || []).filter((id) => id in EXTENSIONS);
+}
+function hasExtension(project, id) {
+  return enabledExtensions(project).includes(id);
+}
 
 // src/core/project.js
+var PROP_NAMES = ["text", "x", "y", "w", "h", "visible"];
 var uid = (prefix = "") => prefix + Math.random().toString(36).slice(2, 8);
+var isTable = (v) => !!v?.table;
+var isList = (v) => Array.isArray(v?.value) && !v.table;
+var tableFields = (v) => (v?.table?.fields || []).map((f) => f.name);
 function fieldValue(type, v) {
   if (type === "list") {
     if (Array.isArray(v)) return { value: [...v] };
@@ -1904,6 +2047,100 @@ function fieldValue(type, v) {
   if (t === "") return { value: 0 };
   const n = Number(t);
   return Number.isFinite(n) ? { value: n } : { error: `"${v}" isn't a number` };
+}
+function groupsOf(project) {
+  return project?.groups || [];
+}
+function objectMatchesKinds(o, kinds) {
+  if (!kinds) return true;
+  if (o.kind !== "group") return kinds.includes(o.kind);
+  return (o.memberKinds?.length || 0) > 0 && o.memberKinds.every((k) => kinds.includes(k));
+}
+function groupInfo(project, screen, g) {
+  const byName = new Map((screen?.objects || []).map((o) => [o.name, o]));
+  let present = g.members.map((n) => byName.get(n)).filter(Boolean);
+  if (!present.length && project?.screens) {
+    const all = /* @__PURE__ */ new Map();
+    for (const s of project.screens) for (const o of s.objects || []) if (!all.has(o.name)) all.set(o.name, o);
+    present = g.members.map((n) => all.get(n)).filter(Boolean);
+  }
+  const memberKinds = [...new Set(present.map((o) => o.kind))];
+  const vars = present.length ? present[0].instanceVars.map((v) => v.name).filter((n) => present.every((o) => o.instanceVars.some((v) => v.name === n))) : [];
+  return { present, memberKinds, vars };
+}
+function scopeFor(project, screen) {
+  const objs = (screen?.objects || []).map((o) => ({
+    name: o.name,
+    kind: o.kind,
+    vars: o.instanceVars.map((v) => v.name),
+    ...o.kind === "embed" ? { sends: messageNames(o.instances[0]?.sends), listens: messageNames(o.instances[0]?.listens) } : {}
+  }));
+  const groups = groupsOf(project).map((g) => {
+    const { memberKinds, vars } = groupInfo(project, screen, g);
+    return { name: g.name, kind: "group", members: [...g.members], memberKinds, vars };
+  });
+  return {
+    objects: [...objs, ...groups],
+    groups: groupsOf(project).map((g) => ({ name: g.name, members: [...g.members] })),
+    variables: project.variables.filter((v) => !Array.isArray(v.value)).map((v) => v.name),
+    lists: project.variables.filter(isList).map((v) => v.name),
+    tables: project.variables.filter(isTable).map((v) => v.name),
+    tableFields: Object.fromEntries(project.variables.filter(isTable).map((v) => [v.name, tableFields(v)])),
+    screens: project.screens.map((s) => ({ id: s.id, name: s.name })),
+    functions: (project.functions || []).map((f) => ({ name: f.name, params: [...f.params], gives: givesValue(f) })),
+    pictures: imageNames(project),
+    sounds: soundNames(project)
+  };
+}
+function exprScopeFor(project, screen, fn) {
+  const objStarts = Object.fromEntries((screen?.objects || []).map((o) => {
+    const i = o.instances[0] || {};
+    const k = OBJECT_KINDS[o.kind] || {};
+    const vals = { text: i.text ?? "", x: i.x ?? 0, y: i.y ?? 0, w: i.w ?? 0, h: i.h ?? 0, visible: i.visible !== false };
+    for (const [key, v] of Object.entries(k.extra || {})) vals[key] = i[key] ?? v;
+    for (const name2 of readableProps(o.kind)) if (!(name2 in vals) && storedProp(o.kind, name2) in vals) vals[name2] = vals[storedProp(o.kind, name2)];
+    if (k.exposes?.includes("playing")) vals.playing = false;
+    for (const iv of o.instanceVars) vals[iv.name] = i.vars && iv.name in i.vars ? i.vars[iv.name] : iv.value;
+    return [o.name, vals];
+  }));
+  const groupEntries = groupsOf(project).map((g) => {
+    const { present, vars } = groupInfo(project, screen, g);
+    if (present.length && objStarts[present[0].name]) objStarts[g.name] = { ...objStarts[present[0].name] };
+    const props = /* @__PURE__ */ new Set([...PROP_NAMES, ...vars]);
+    if (present.length) {
+      const firstReadable = [...readableProps(present[0].kind), ...OBJECT_KINDS[present[0].kind]?.exposes || []];
+      for (const p of firstReadable) {
+        if (present.every((o) => readableProps(o.kind).includes(p) || (OBJECT_KINDS[o.kind]?.exposes || []).includes(p))) props.add(p);
+      }
+    }
+    return [g.name, props];
+  });
+  const start = {
+    vars: Object.fromEntries(project.variables.map((v) => [v.name, v.value])),
+    objects: objStarts
+  };
+  return {
+    start,
+    fields: new Set(project.variables.filter(isTable).flatMap(tableFields)),
+    vars: /* @__PURE__ */ new Set([...project.variables.map((v) => v.name), ...fn?.params || []]),
+    params: new Set(fn?.params || []),
+    pictures: imageNames(project),
+    sounds: soundNames(project),
+    functions: new Map((project.functions || []).map((f) => [f.name, f.params])),
+    // an Embed's values are the names it sends (Sim.period)
+    objects: new Map([
+      ...(screen?.objects || []).map((o) => [o.name, /* @__PURE__ */ new Set([
+        ...PROP_NAMES,
+        ...readableProps(o.kind),
+        ...OBJECT_KINDS[o.kind]?.exposes || [],
+        ...o.instanceVars.map((v) => v.name),
+        ...o.kind === "embed" ? messageNames(o.instances[0]?.sends) : []
+      ])]),
+      ...groupEntries,
+      ...hasExtension(project, "midi") ? [["MIDI", /* @__PURE__ */ new Set(["note", "velocity", "channel", "cc", "value", "device", "input"])]] : [],
+      ...hasExtension(project, "model") ? [["Model", /* @__PURE__ */ new Set(["label", "confidence", "scores", "classes", "probs"])]] : []
+    ])
+  };
 }
 function parseValue(s) {
   const t = String(s).trim();
@@ -2396,10 +2633,10 @@ var Runtime = class {
       const field = f ?? slot;
       const targets = Array.isArray(value) ? value : [value];
       if (!targets.length) return true;
-      const check2 = op === "containsAll" || op === "\u2260" ? "every" : "some";
-      if (!isRecord(row)) return targets[check2]((t) => matchOne(row, op, t));
-      if (field.toLowerCase() === "any") return targets[check2]((t) => Object.values(row).some((v) => matchOne(v, op, t)));
-      return field in row && targets[check2]((t) => matchOne(row[field], op, t));
+      const check3 = op === "containsAll" || op === "\u2260" ? "every" : "some";
+      if (!isRecord(row)) return targets[check3]((t) => matchOne(row, op, t));
+      if (field.toLowerCase() === "any") return targets[check3]((t) => Object.values(row).some((v) => matchOne(v, op, t)));
+      return field in row && targets[check3]((t) => matchOne(row[field], op, t));
     };
     const combine = inst?.props?.filterMode === "any" ? "some" : "every";
     return items.filter((row) => entries[combine]((entry) => matchEntry(row, entry)));
@@ -3302,6 +3539,353 @@ function paramWords(prm, v, screens) {
   return String(v);
 }
 
+// src/core/event-text.js
+var q = (v) => JSON.stringify(String(v ?? ""));
+var word = (v) => /^[\w-]+$/.test(String(v)) ? String(v) : q(v);
+var SETTINGS = [
+  // project key, text key, how it's written (null: the default, so left out)
+  ["device", "size", (v) => v && v !== "web" ? word(v) : null],
+  ["theme", "theme", (v) => v && v !== "light" ? word(v) : null],
+  ["allowCamera", "camera", (v) => v ? "on" : null],
+  ["allowMic", "mic", (v) => v ? "on" : null],
+  ["allowYoutube", "YouTube", (v) => v ? "on" : null],
+  ["allowAnyEmbed", "any embed", (v) => v ? "on" : null]
+];
+var KNOWN_TOP = /* @__PURE__ */ new Set(["version", "name", "features", "variables", "screens", "allScreens", "functions", "groups", "assets", "sounds", "pages", "extensions", "model", ...SETTINGS.map((s) => s[0])]);
+var KIND_WORD = Object.fromEntries(Object.values(COMPONENTS).map((c) => [c.id, c.label.toLowerCase()]));
+
+// src/core/event-text-read.js
+var NAME2 = /^[A-Za-z_]\w*$/;
+var QUOTE_CHARS = /* @__PURE__ */ new Set(['"', "\u201C", "\u201D"]);
+function balanced(s) {
+  let depth = 0, inQ = false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (inQ) {
+      if (QUOTE_CHARS.has(c)) inQ = false;
+      continue;
+    }
+    if (QUOTE_CHARS.has(c)) {
+      inQ = true;
+      continue;
+    }
+    if ("([{".includes(c)) depth++;
+    else if (")]}".includes(c)) {
+      depth--;
+      if (depth < 0) return false;
+    }
+  }
+  return !inQ && depth === 0;
+}
+function splitTop(s, sep) {
+  const out = [];
+  let depth = 0, inQ = false, start = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (inQ) {
+      if (QUOTE_CHARS.has(c)) inQ = false;
+      continue;
+    }
+    if (QUOTE_CHARS.has(c)) {
+      inQ = true;
+      continue;
+    }
+    if ("([{".includes(c)) depth++;
+    else if (")]}".includes(c)) depth--;
+    else if (depth === 0 && s.startsWith(sep, i)) {
+      out.push(s.slice(start, i));
+      start = i + sep.length;
+      i += sep.length - 1;
+    }
+  }
+  out.push(s.slice(start));
+  return out;
+}
+function collectionName(set, s) {
+  const t = s.trim();
+  let m = t.match(new RegExp(`^${set}\\.([A-Za-z_]\\w*)$`));
+  if (m) return m[1];
+  m = t.match(new RegExp(`^${set}\\[\\s*(".*")\\s*\\]$`));
+  if (m) {
+    try {
+      return JSON.parse(m[1]);
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+function compile(template) {
+  const parts = [];
+  let at = 0;
+  const src = template.trim();
+  const add = (lit, before, after) => {
+    if (!lit) return;
+    let re = "";
+    for (const m of lit.matchAll(/(\s+)|([^\s]+)/g)) {
+      if (m[1]) {
+        const i = m.index;
+        const prev = i === 0 ? before : lit[i - 1];
+        const next = i + m[1].length >= lit.length ? after : lit[i + m[1].length];
+        re += /\w/.test(prev) && /\w/.test(next) ? "\\s+" : "\\s*";
+      } else re += m[2].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+    parts.push({ lit, re: new RegExp(re, "iy"), size: lit.replace(/\s/g, "").length });
+  };
+  for (const m of src.matchAll(/\{(\w+)\}/g)) {
+    add(src.slice(at, m.index), "a", "a");
+    parts.push({ hole: m[1] });
+    at = m.index + m[0].length;
+  }
+  add(src.slice(at), "a", "a");
+  return parts;
+}
+function fits(parts, line, shapeOk) {
+  const out = [], seen = /* @__PURE__ */ new Set();
+  const go = (pi, pos, acc) => {
+    if (pi === parts.length) {
+      if (line.slice(pos).trim() !== "") return;
+      const key = JSON.stringify(acc);
+      if (!seen.has(key)) {
+        seen.add(key);
+        out.push({ ...acc });
+      }
+      return;
+    }
+    const p = parts[pi];
+    if (p.lit) {
+      p.re.lastIndex = pos;
+      const m = p.re.exec(line);
+      if (m) go(pi + 1, pos + m[0].length, acc);
+      return;
+    }
+    for (let end = line.length; end >= pos; end--) {
+      const piece = line.slice(pos, end).trim();
+      if (!shapeOk(p.hole, piece)) continue;
+      acc[p.hole] = piece;
+      go(pi + 1, end, acc);
+      delete acc[p.hole];
+    }
+  };
+  go(0, 0, {});
+  return out;
+}
+var OPS = { "==": "=", "!=": "\u2260", "<=": "\u2264", ">=": "\u2265", "<": "<", ">": ">", "=": "=", "\u2260": "\u2260", "\u2264": "\u2264", "\u2265": "\u2265" };
+var OLD_OPS = /* @__PURE__ */ new Set(["=", "\u2260", "\u2264", "\u2265"]);
+var KEY_IDS = new Map(KEYS.map(([id, label]) => [id.toLowerCase(), id]));
+var KEY_LABELS = new Map(KEYS.map(([id, label]) => [label.toLowerCase(), id]));
+function shape(type, s, old) {
+  switch (type) {
+    case "object":
+    case "variable":
+    case "list":
+    case "table":
+    case "instVar":
+    case "field":
+    case "function":
+    case "message":
+      return NAME2.test(s);
+    case "screen":
+      return s !== "" && balanced(s);
+    case "key":
+      return old ? /^[\w ]+$/.test(s) : /^\w+$/.test(s);
+    case "operator":
+      return s in OPS;
+    case "filterOp":
+      return s in OPS || /^(is|contains(?:\s*all)?)$/i.test(s);
+    case "onoff":
+      return old ? /^(on|off)$/i.test(s) : /^(true|false)$/i.test(s);
+    case "showhide":
+      return /^(show|hide)$/i.test(s);
+    case "posSize":
+      return old ? /^(width|height|x position|y position)$/i.test(s) : /^(width|height|x|y)$/i.test(s);
+    case "sortdir":
+      return old ? /^(A to Z, smallest first|Z to A, biggest first)$/i.test(s) : s === "" || /^,\s*biggest first$/i.test(s);
+    case "picture":
+      return collectionName("Pictures", s) != null || old && /^[\w -]+$/.test(s);
+    case "sound":
+      return collectionName("Sounds", s) != null || old && /^[\w -]+$/.test(s);
+    case "fields":
+    case "args":
+      return balanced(s);
+    default:
+      return s !== "" && balanced(s);
+  }
+}
+function templatesOf(kind) {
+  const book = kind === "cond" ? CONDITIONS : ACTIONS;
+  const out = [];
+  let order = 0;
+  for (const [type, entry] of Object.entries(book)) {
+    const t = entry.text ?? entry.label;
+    const parts = compile(t);
+    const size = parts.reduce((n, p) => n + (p.size || 0), 0);
+    out.push({ type, entry, parts, size, order: order++, old: false });
+    const bare = t.replace(/:\s*\{(\w+)\}$/, (m, name2) => entry.params.find((p) => p.name === name2)?.type === "fields" ? "" : m);
+    if (bare !== t) out.push({ type, entry, parts: compile(bare), size, order: order++, old: false });
+  }
+  for (const [type, entry] of Object.entries(book)) {
+    if (!entry.text || entry.text === entry.label) continue;
+    const parts = compile(entry.label);
+    const size = parts.reduce((n, p) => n + (p.size || 0), 0);
+    out.push({ type, entry, parts, size, order: order++, old: true });
+    const bare = entry.label.replace(/\s*\{args\}$/, "");
+    if (bare !== entry.label) out.push({ type, entry, parts: compile(bare), size, order: order++, old: true });
+  }
+  return out;
+}
+var TEMPLATES;
+var templates = (kind) => (TEMPLATES ||= { cond: templatesOf("cond"), act: templatesOf("act") })[kind];
+function nameKinds(project, { screen, fn } = {}) {
+  const scr = screen || allObjectsScreen(project);
+  const scope = scopeFor(project, scr);
+  return { scope, exprScope: exprScopeFor(project, scr, fn), objects: new Map(scope.objects.map((o) => [o.name, o])), screen: scr };
+}
+var KIND_NAME = Object.fromEntries(Object.values(COMPONENTS).map((c) => [c.id, c.label]));
+var kindList = (kinds) => kinds.map((k) => `a ${KIND_NAME[k] ?? k}`).join(" or ");
+function readPiece(prm, piece, item, names, { old } = {}) {
+  const { scope, objects } = names;
+  const notAnother = (name2) => {
+    if (objects.has(name2)) return ` ${name2} is an object.`;
+    if (scope.lists.includes(name2)) return ` ${name2} is a list.`;
+    if (scope.tables.includes(name2)) return ` ${name2} is a table.`;
+    if (scope.variables.includes(name2)) return ` ${name2} is a variable.`;
+    return "";
+  };
+  switch (prm.type) {
+    case "object": {
+      const o = objects.get(piece);
+      if (!o) return { error: `There's no object called "${piece}".${notAnother(piece) || meant(piece, objects.keys())}`, name: true };
+      if (prm.kinds && !objectMatchesKinds(o, prm.kinds)) {
+        if (o.kind === "group") return { error: `${piece} is a group whose objects don't all match: this needs ${kindList(prm.kinds)}.`, name: true };
+        return { error: `${piece} is ${kindList([o.kind])}: this needs ${kindList(prm.kinds)}.`, name: true };
+      }
+      return { value: piece };
+    }
+    case "variable":
+      return scope.variables.includes(piece) ? { value: piece } : { error: `There's no variable called "${piece}".${notAnother(piece) || meant(piece, scope.variables)}`, name: true };
+    case "list":
+      return scope.lists.includes(piece) ? { value: piece } : { error: `There's no list called "${piece}".${notAnother(piece) || meant(piece, scope.lists)}`, name: true };
+    case "table":
+      return scope.tables.includes(piece) ? { value: piece } : { error: `There's no table called "${piece}".${notAnother(piece) || meant(piece, scope.tables)}`, name: true };
+    case "instVar": {
+      const t = objects.get(item.target);
+      const vars = t?.vars || [];
+      return vars.includes(piece) ? { value: piece } : { error: `${item.target} has no object variable called "${piece}".${meant(piece, vars)}`, name: true };
+    }
+    case "field": {
+      const tableName = item.table;
+      const fields = scope.tableFields[tableName] || [];
+      return fields.includes(piece) ? { value: piece } : { error: `The table ${tableName} has no field called "${piece}".${meant(piece, fields)}`, name: true };
+    }
+    case "function": {
+      const f = scope.functions.find((x) => x.name === piece);
+      return f ? { value: piece } : { error: `There's no function called "${piece}".${meant(piece, scope.functions.map((x) => x.name))}`, name: true };
+    }
+    case "message": {
+      const o = objects.get(item.target);
+      const list = o?.[prm.list] || [];
+      return !list.length || list.includes(piece) ? { value: piece } : { error: `${item.target} doesn't ${prm.list === "sends" ? "send" : "listen for"} "${piece}".${meant(piece, list)}`, name: true };
+    }
+    case "screen": {
+      const s = scope.screens.find((x) => x.name === piece);
+      return s ? { value: s.id } : { error: `There's no screen called "${piece}".${meant(piece, scope.screens.map((x) => x.name))}`, name: true };
+    }
+    case "key": {
+      if (old) {
+        const id2 = KEY_LABELS.get(piece.toLowerCase());
+        if (id2) return { value: id2 };
+      }
+      if (/^any$/i.test(piece)) return { value: "any" };
+      const id = KEY_IDS.get(piece.toLowerCase());
+      return id ? { value: id } : { error: `"${piece}" isn't a key App Builder knows. Use a letter, a number, Space, Enter, Backspace, Escape, ArrowUp, ArrowDown, ArrowLeft, ArrowRight or Any.` };
+    }
+    case "operator":
+      return { value: OPS[piece], oldOp: OLD_OPS.has(piece) };
+    case "filterOp":
+      return { value: /^contains\s*all$/i.test(piece) ? "containsAll" : /^contains$/i.test(piece) ? "contains" : OPS[piece] ?? "=" };
+    case "onoff":
+      return { value: /^(true|on)$/i.test(piece) ? "on" : "off" };
+    case "showhide":
+      return { value: piece.toLowerCase() };
+    case "posSize":
+      return { value: { width: "w", height: "h", x: "x", y: "y", "x position": "x", "y position": "y" }[piece.toLowerCase()] };
+    case "sortdir":
+      return { value: /biggest/i.test(piece) ? "down" : "up" };
+    case "picture":
+      return { value: collectionName("Pictures", piece) ?? piece };
+    // the 2.0.0 English: "to heart"
+    case "sound":
+      return { value: collectionName("Sounds", piece) ?? piece };
+    case "fields":
+    case "args": {
+      const out = {};
+      let body = piece.trim();
+      if (old && prm.type === "args") body = body.replace(/^with\s+/i, "");
+      if (body === "") return { value: out };
+      const allowed = prm.type === "fields" ? scope.tableFields[item.table] || [] : scope.functions.find((f) => f.name === item.fn)?.params || [];
+      for (const pair of splitTop(body, ",")) {
+        const m = pair.match(/^\s*([A-Za-z_]\w*)\s*=(?!=)\s*(.*?)\s*$/);
+        if (!m || m[2] === "") return { error: `Write each value as name = value, like ${allowed[0] ?? "name"} = 1` };
+        if (!allowed.includes(m[1])) {
+          return { error: prm.type === "fields" ? `The table ${item.table} has no field called "${m[1]}".${meant(m[1], allowed)}` : `${item.fn} has no parameter called "${m[1]}".${meant(m[1], allowed)}`, name: true };
+        }
+        out[m[1]] = m[2];
+      }
+      return { value: out };
+    }
+    default:
+      return { value: piece };
+  }
+}
+function valuesOf(entry, item) {
+  const out = [];
+  for (const p of entry.params) {
+    if (p.type === "expr") out.push(item[p.name]);
+    else if (p.type === "fields" || p.type === "args") out.push(...Object.values(item[p.name] || {}));
+  }
+  return out.filter((v) => String(v ?? "").trim() !== "");
+}
+var FIRST = /* @__PURE__ */ new Set(["object", "table", "function"]);
+var byNeed = (params) => [...params.filter((p) => FIRST.has(p.type)), ...params.filter((p) => !FIRST.has(p.type))];
+var inOrder = (entry, item) => Object.fromEntries([["type", item.type], ...entry.params.filter((p) => p.name in item).map((p) => [p.name, item[p.name]])]);
+function matchLine(kind, line, names) {
+  const text = line.trim();
+  const tried = [];
+  for (const t of templates(kind)) {
+    for (const pieces of fits(t.parts, text, (type, piece) => shape(t.entry.params.find((p) => p.name === type)?.type, piece, t.old))) {
+      const item = { type: t.type };
+      let problem = null, nameProblems = 0, oldOp = false;
+      for (const prm of byNeed(t.entry.params)) {
+        const r = readPiece(prm, pieces[prm.name] ?? "", item, names, { old: t.old });
+        if (r.error) {
+          problem ||= r.error;
+          if (r.name) nameProblems++;
+          else nameProblems += 10;
+          continue;
+        }
+        if (r.oldOp) oldOp = true;
+        item[prm.name] = r.value;
+      }
+      if (!problem) for (const v of valuesOf(t.entry, item)) {
+        const msg = check(v, names.exprScope);
+        if (msg) {
+          problem = msg;
+          nameProblems++;
+          break;
+        }
+      }
+      tried.push({ t, item, problem, nameProblems, oldOp });
+    }
+  }
+  if (!tried.length) return { error: kind === "cond" ? `I can't read this as a condition.` : `I can't read this as an action.` };
+  tried.sort((a, b) => a.nameProblems - b.nameProblems || a.t.old - b.t.old || b.t.size - a.t.size || a.t.order - b.t.order);
+  const best = tried[0];
+  if (best.problem) return { error: best.problem };
+  return { item: inOrder(best.t.entry, best.item), old: best.t.old, oldOp: best.oldOp, entry: best.t.entry };
+}
+var KIND_WORDS = Object.values(COMPONENTS).map((c) => [c.label.toLowerCase(), c.id]).sort((a, b) => b[0].length - a[0].length);
+
 // src/edu/behaviour-tests.js
 var FRAME = 1e3 / 60;
 var MAX_WAIT = 120;
@@ -3315,7 +3899,8 @@ var STEP_FORMS = [
   [/^switch (\w+) (on|off)$/i, (m) => ({ op: "switch", target: m[1], value: m[2].toLowerCase() === "on" })],
   [/^choose "(.*)" in (\w+)$/i, (m) => ({ op: "choose", target: m[2], value: m[1] })],
   [/^wait (\d+(?:\.\d+)?) seconds?$/i, (m) => ({ op: "wait", seconds: Math.min(+m[1], MAX_WAIT) })],
-  [/^close and reopen the app$/i, () => ({ op: "reopen" })]
+  [/^close and reopen the app$/i, () => ({ op: "reopen" })],
+  [/^do:\s*(.+)$/i, (m) => ({ op: "do", action: m[1].trim() })]
 ];
 var EXPECT_FORMS = [
   [/^the screen shows "(.*)"$/i, (m) => ({ kind: "shows", value: m[1] })],
@@ -3363,7 +3948,7 @@ function parseTests(text) {
     if (part === "steps") {
       const s = parseLine(STEP_FORMS, body);
       if (s) cur.steps.push(s);
-      else errors.push({ line, message: `Unknown step "${body}". Steps: Click X, Click X 3 times, Click X row 0, Click X copy 0, Type "\u2026" in X, Switch X on, Choose "\u2026" in X, Wait 2 seconds, Close and reopen the app` });
+      else errors.push({ line, message: `Unknown step "${body}". Steps: Click X, Click X 3 times, Click X row 0, Click X copy 0, Type "\u2026" in X, Switch X on, Choose "\u2026" in X, Wait 2 seconds, Close and reopen the app, Do: <action>` });
     } else cur.expect.push(parseLine(EXPECT_FORMS, body) || { text: body, kind: "expr", src: body });
   });
   for (const t of tests) if (!t.expect.length) errors.push({ line: 0, message: `Test "${t.name}" has no Expect lines` });
@@ -3499,6 +4084,10 @@ function runTest(project, test, { budgetMs = 2e3, seed = 1 } = {}) {
           rt = make();
           rt.start();
           last = frame(rt);
+        } else if (s.op === "do") {
+          const r = matchLine("act", s.action, nameKinds(project, { screen: rt.screen }));
+          if (r.error) throw new Error(`I can't read "${s.action}": ${r.error}`);
+          act(() => ACTIONS[r.item.type].run(rt, { picked: /* @__PURE__ */ new Map(), loop: [], clicked: null, fn: null }, r.item));
         }
       } catch (e) {
         if (e instanceof TooLong) throw e;
@@ -3517,7 +4106,7 @@ function runTest(project, test, { budgetMs = 2e3, seed = 1 } = {}) {
       });
       if (error) break;
     }
-    result.expect = test.expect.map((e) => check(rt, e, plays));
+    result.expect = test.expect.map((e) => check2(rt, e, plays));
   } catch (e) {
     result.error = e instanceof TooLong ? "This took too long to run. Is something waiting or looping a lot?" : e.message;
   }
@@ -3536,7 +4125,7 @@ function isDark(c) {
   return DARK_NAMES.has(s);
 }
 var CMP2 = /^(.+?)\s*(==|!=|<=|>=|<|>|=)\s*(.+)$/;
-function check(rt, e, plays) {
+function check2(rt, e, plays) {
   const ctx = { picked: /* @__PURE__ */ new Map(), loop: [], clicked: null, fn: null };
   try {
     if (e.kind === "shows" || e.kind === "hides") {
@@ -3582,6 +4171,10 @@ function explain(result) {
   for (const s of result.steps) {
     if (s.error) {
       lines.push(`${s.text}: ${s.error}`);
+      continue;
+    }
+    if (s.op === "do") {
+      lines.push(`First the test changed the data: ${s.text.replace(/^do:\s*/i, "")}${s.changes.length ? ` (${s.changes.join(", ")})` : ""}`);
       continue;
     }
     if (s.op === "wait" || s.op === "reopen") {

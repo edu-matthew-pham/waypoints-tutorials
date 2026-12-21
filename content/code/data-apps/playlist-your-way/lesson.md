@@ -55,6 +55,12 @@ Test: Clicking twice gives the same count
 - Click CountButton 2 times
 Expect:
 - contains(CountText.text, "2") == true
+
+Test: Counts a new long song too
+- Do: Add row to Songs: title = "Zed", artist = "Ola", length = 9
+- Click CountButton
+Expect:
+- contains(CountText.text, "3") == true
 ```
 
 ## Goal 2: songs by one artist
@@ -94,6 +100,14 @@ Test: A new search replaces the old results
 Expect:
 - count(Results) == 2
 - count(filter(Results, "artist", "Kai")) == 2
+
+Test: Finds a new song by that artist too
+- Do: Add row to Songs: title = "Echo", artist = "Mo", length = 6
+- Type "Mo" in SearchInput
+- Click ArtistButton
+Expect:
+- count(Results) == 3
+- count(filter(Results, "artist", "Mo")) == 3
 ```
 
 ## Goal 3: how many minutes?
@@ -132,6 +146,14 @@ Test: A second search counts again from 0
 Expect:
 - contains(SummaryText.text, "5") == true
 - contains(SummaryText.text, "13") == false
+
+Test: Adds up a new song too
+- Do: Add row to Songs: title = "Echo", artist = "Mo", length = 6
+- Type "Mo" in SearchInput
+- Click ArtistButton
+Expect:
+- contains(SummaryText.text, "3") == true
+- contains(SummaryText.text, "14") == true
 ```
 
 ## Goal 4: the longest one found
@@ -182,6 +204,13 @@ Test: An artist with no songs doesn't stop the app
 - Click ArtistButton
 Expect:
 - count(Results) == 0
+
+Test: A new longer song becomes the longest
+- Do: Add row to Songs: title = "Echo", artist = "Mo", length = 6
+- Type "Mo" in SearchInput
+- Click ArtistButton
+Expect:
+- contains(SummaryText.text, "Longest: Echo") == true
 ```
 
 ## Goal 5: remember who you looked for
