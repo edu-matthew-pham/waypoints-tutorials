@@ -9,8 +9,11 @@
 const tree = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-46l18 30h-36z" fill="var(--wl-tree)"/><path d="M0-30l22 36h-44z" fill="var(--wl-tree2)"/><rect x="-3" y="6" width="6" height="10" fill="var(--wl-trunk)"/></g>`;
 const CODE = 'font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700"';
 const waves = (x, y, n) => `<path d="M${x} ${y}${' q10-6 20 0t20 0'.repeat(n)}" fill="none" stroke="var(--wl-sea2)" stroke-width="2.5" stroke-linecap="round"/>`;
+const SANS = 'font-family="system-ui,sans-serif" font-weight="700"';
+const frac = (x,y,a,b)=>`<g ${SANS} font-size="15" text-anchor="middle" fill="var(--wl-device)"><text x="${x}" y="${y-3}">${a}</text><text x="${x}" y="${y+15}">${b}</text></g><path d="M${x-8} ${y+1}h16" stroke="var(--wl-device)" stroke-width="2"/>`;
 
-// Props: one small thing per land that says what the pathway makes.
+// Props: one small thing per land that says what the pathway makes. With six or more lands the tiles are narrow and tall:
+// only about x 303 to 417 of the drawing shows, so keep those props within 57 of x 360.
 export const PROPS = {
   // A browser window as a beach hut, on stilts.
   hut: (x, y) => `<g transform="translate(${x} ${y})"><path d="M-4 0l42-20 42 20z" fill="var(--wl-roof)"/><rect x="0" y="0" width="76" height="56" rx="4" fill="var(--wl-white)" stroke="var(--wl-device)" stroke-width="2.5"/><path d="M0 12h76" stroke="var(--wl-device)" stroke-width="2.5"/><circle cx="8" cy="6" r="2" fill="var(--wl-roof)"/><circle cx="15" cy="6" r="2" fill="var(--wl-sand2)"/><circle cx="22" cy="6" r="2" fill="var(--wl-tree)"/>` +
@@ -33,6 +36,28 @@ export const PROPS = {
   tent: (x, y) => `<g transform="translate(${x} ${y})"><path d="M0-50l-46 50h92z" fill="var(--wl-roof)"/><path d="M0-50l-14 50h28z" fill="var(--wl-tile)"/><path d="M0-50l3-8" stroke="var(--wl-wood)" stroke-width="3"/><g transform="translate(66 -4)"><path d="M-12 6l24-8M-12-2l24 8" stroke="var(--wl-wood)" stroke-width="4" stroke-linecap="round"/><path d="M0-22c8 8 8 14 0 18-8-4-8-10 0-18z" fill="var(--wl-sand2)"/><path d="M0-12c4 4 4 7 0 9-4-2-4-5 0-9z" fill="var(--wl-roof)"/></g></g>`,
   // A game controller.
   controller: (x, y) => `<g transform="translate(${x} ${y})"><path d="M-30-12h60a14 14 0 0 1 12 18l-5 12a9 9 0 0 1-15 2l-7-8h-30l-7 8a9 9 0 0 1-15-2l-5-12a14 14 0 0 1 12-18z" fill="var(--wl-device)"/><path d="M-20-4v12M-26 2h12" stroke="var(--wl-white)" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="-2" r="3.5" fill="var(--wl-led)"/><circle cx="26" cy="5" r="3.5" fill="var(--wl-tree)"/></g>`,
+  // Maths, Number Port: a boat with 3 of 4 equal crates full (the fraction bars) and its sign.
+  cargo: (x, y) => `<g transform="translate(${x - 12} ${y}) scale(.8)"><path d="M-68 0h136l-16 24h-104z" fill="var(--wl-roof)"/><path d="M-50-30v-52" stroke="var(--wl-wood)" stroke-width="4"/>`+
+  `<rect x="-66" y="-92" width="34" height="42" rx="5" fill="var(--wl-white)" stroke="var(--wl-device)" stroke-width="2.5"/>${frac(-49,-72,3,4)}`+
+  [0,1,2,3].map(i=>`<rect x="${-58+i*29}" y="-30" width="29" height="30" fill="${i<3?'var(--wl-sand2)':'var(--wl-white)'}" stroke="var(--wl-device)" stroke-width="2.5"/>`).join('')+`</g>`,
+  // Algebra Heights: the graph of y = 2x + 1 with its first four pairs (Year 7, Plotting a rule).
+  graph: (x, y) => {const X=v=>-30+v*19,Y=v=>-22-v*9.5;return `<g transform="translate(${x - 10} ${y})"><path d="M-30 0v32M30 0v32" stroke="var(--wl-wood)" stroke-width="4"/><rect x="-46" y="-104" width="92" height="112" rx="5" fill="var(--wl-white)" stroke="var(--wl-wood)" stroke-width="2.5"/>`+
+  `<path d="${[1,2,3].map(v=>`M${X(v)} -96v74`).join('')}${[2,4,6].map(v=>`M-30 ${Y(v)}h68`).join('')}" stroke="var(--wl-line)" stroke-width="1.5"/><path d="M-30-98v76h70" fill="none" stroke="var(--wl-device)" stroke-width="2.5"/>`+
+  `<path d="M${X(0)} ${Y(1)}L${X(3)} ${Y(7)}" stroke="var(--wl-roof)" stroke-width="3"/>${[0,1,2,3].map(v=>`<circle cx="${X(v)}" cy="${Y(2*v+1)}" r="4" fill="var(--wl-roof)"/>`).join('')}`+
+  `<text x="0" y="-4" text-anchor="middle" font-size="13" ${SANS} fill="var(--wl-device)">y = 2x + 1</text></g>`},
+  // Measure Mesa: a protractor reading 70 degrees, in front of a mesa.
+  protractor: (x, y) => {const r=66,p=(a,q)=>[(-q*Math.cos(a*Math.PI/180)),(-q*Math.sin(a*Math.PI/180))].map(v=>v.toFixed(1));let t='';for(let a=10;a<180;a+=10){const l=a%30?7:12;t+=`M${p(a,r)}L${p(a,r-l)}`}
+  const e=p(110,r+16),m=p(110,26);return `<g transform="translate(${x - 14} ${y + 16}) scale(.74)"><path d="M-62-62l14-70h92l14 70z" fill="var(--wl-roof)"/><path d="M-48-132h92l3 13h-98z" fill="var(--wl-sand2)"/>`+
+  `<path d="M-${r} 0a${r} ${r} 0 0 1 ${2*r} 0z" fill="var(--wl-white)" stroke="var(--wl-device)" stroke-width="2.5"/><path d="${t}" stroke="var(--wl-device)" stroke-width="1.6"/>`+
+  `<path d="M${r+16} 0H0L${e}" fill="none" stroke="var(--wl-roof)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 0A26 26 0 0 0 ${m}" fill="none" stroke="var(--wl-roof)" stroke-width="2.5"/><text x="21" y="-27" font-size="14" ${SANS} fill="var(--wl-device)">70°</text></g>`},
+  // Shape Shores: a triangle on one isle, its reflection on the other, the mirror line between (one prop for both isles).
+  mirror: (x, y) => `<g transform="translate(${x + 52} ${y}) scale(.92)"><path d="M0-96v90" stroke="var(--wl-roof)" stroke-width="3" stroke-dasharray="7 5"/><path d="M-16 0h-42l42-52z" fill="var(--wl-roof)" stroke="var(--wl-white)" stroke-width="2"/><path d="M16 0h42l-42-52z" fill="var(--wl-sand2)" stroke="var(--wl-white)" stroke-width="2"/></g>`,
+  // Data Delta: a dot plot of counts, 0 to 3.
+  dotplot: (x, y) => `<g transform="translate(${x + 40} ${y + 22})"><path d="M-28 0v34M28 0v34" stroke="var(--wl-wood)" stroke-width="4"/><rect x="-46" y="-86" width="92" height="94" rx="5" fill="var(--wl-white)" stroke="var(--wl-wood)" stroke-width="2.5"/><path d="M-38-14h76" stroke="var(--wl-device)" stroke-width="2.5"/>`+
+  [2,4,3,1].map((n,i)=>Array.from({length:n},(_,k)=>`<circle cx="${-27+i*18}" cy="${-23-k*15}" r="5.5" fill="var(--wl-roof)"/>`).join('')+`<text x="${-27+i*18}" y="0" text-anchor="middle" font-size="11" ${SANS} fill="var(--wl-device)">${i}</text>`).join('')+`</g>`,
+  // Chance Cove: two dice.
+  dice: (x, y) => {const d=(cx,cy,r,ps,f,c)=>`<g transform="translate(${cx} ${cy}) rotate(${r})"><rect x="-24" y="-24" width="48" height="48" rx="9" fill="${f}" stroke="var(--wl-device)" stroke-width="2.5"/>${ps.map(([a,b])=>`<circle cx="${a*12}" cy="${b*12}" r="4.6" fill="${c}"/>`).join('')}</g>`;
+  return `<g transform="translate(${x + 30} ${y + 40})"><ellipse cx="-4" cy="44" rx="58" ry="20" fill="var(--wl-sand)"/>`+d(-10,-28,-12,[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],'var(--wl-white)','var(--wl-device)')+d(4,30,14,[[-1,-1],[1,1]],'var(--wl-roof)','var(--wl-white)')+`</g>`},
 };
 
 // Small signs: a nod to the language of each land, big enough to read. Code is real, short and the land's own.
@@ -74,12 +99,13 @@ export const SCENES = {
   // Camp: a clearing ringed by trees (Base Camp); the tent and fire in the middle.
   camp: (props) => `<path d="M240 0h240v300H240z" fill="var(--wl-grass)"/><ellipse cx="360" cy="220" rx="100" ry="46" fill="var(--wl-sand)"/>` +
     tree(270, 90) + tree(320, 60, .9) + tree(420, 70) + tree(465, 130, .9) + tree(262, 180, .8) + (props[0] ? PROPS[props[0]](340, 236) : ''),
-  // Twin isles: two small islands joined by a bridge, a prop on each (Maker's Isle: devices and games).
+  // Twin isles: two small islands joined by a bridge, a prop on each (Maker's Isle: devices and games, with its MakeCode
+  // blocks sign; Shape Shores: one prop across both).
   isles: (props) => `<path d="M240 0h240v300H240z" fill="var(--wl-sea)"/>${waves(260, 40, 3)}${waves(380, 280, 3)}` +
     `<path d="M256 220c0-60 30-104 74-104s70 40 70 104z" fill="var(--wl-grass)"/><path d="M372 200c0-50 22-90 58-90s50 34 50 90z" fill="var(--wl-hill)"/>` +
     `<path d="M382 186q-12-26-24 0" fill="none" stroke="var(--wl-wood)" stroke-width="4"/><path d="M356 188h32" stroke="var(--wl-wood)" stroke-width="3"/>` +
     `<path d="M256 220h144" stroke="var(--wl-sand)" stroke-width="10" stroke-linecap="round"/><path d="M372 200h108" stroke="var(--wl-sand)" stroke-width="10"/>` +
-    tree(296, 150, .7) + SIGNS.blocks(345, 118) + (props[0] ? PROPS[props[0]](310, 182) : '') + (props[1] ? PROPS[props[1]](420, 166) : ''),
+    tree(296, 150, .7) + (props[0] === 'microbit' ? SIGNS.blocks(345, 118) : '') + (props[0] ? PROPS[props[0]](310, 182) : '') + (props[1] ? PROPS[props[1]](420, 166) : ''),
 };
 
 // Fog over the art only (never over the words): shown when the land has not been visited (.wl-fog).
@@ -146,9 +172,13 @@ export function landOf(pw, where = '') {
   return { name: String(l.name), scene: l.scene, props };
 }
 
+// Phones: the tile's scene is a strip half as tall as it is wide (240 x 120 of the 240 x 300 drawing). Each scene says
+// where the strip starts, so the prop is in view rather than whatever is in the middle.
+const PHONE_Y = { coast: 122, forest: 146, harbour: 146, isles: 88, mountains: 142, river: 118, plains: 128, sky: 140, camp: 146 };
+
 /** The scene of a land as one SVG, with its fog layer. A wide box (the trail card) passes a viewBox nearer the props. */
 export function landSvg(land, cls = 'wl-scene', viewBox = '240 0 240 300') {
-  return `<svg class="${cls}" viewBox="${viewBox}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${SCENES[land.scene](land.props)}${FOG}</svg>`;
+  return `<svg class="${cls}" style="--wl-y:${PHONE_Y[land.scene] ?? 90}" viewBox="${viewBox}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${SCENES[land.scene](land.props)}${FOG}</svg>`;
 }
 
 export const LANDS_CSS = `
@@ -173,7 +203,7 @@ export const LANDS_CSS = `
 .wl-status{font-size:14px;font-weight:700;color:var(--ink)}.wl-status[hidden]{display:none}
 .wpt-land .wpt-prog{font-size:13.5px}
 .wl-landname{display:block;font-size:13px;font-weight:600;color:var(--muted)}
-@media(max-width:640px){.wpt-lands{grid-template-columns:1fr}.wpt-land{min-height:0}.wl-scene{position:static;display:block;flex:none;width:100%;height:120px}.wl-body{max-width:none;min-height:0;padding:14px 18px 18px}}
+@media(max-width:640px){.wpt-lands{grid-template-columns:1fr}.wpt-land{min-height:0}.wl-scene{position:static;display:block;flex:none;width:100%;height:auto;aspect-ratio:4/5;margin:calc(var(--wl-y)/-240*100%) 0 calc((var(--wl-y) - 180)/240*100%)}.wl-body{max-width:none;min-height:0;padding:14px 18px 18px;background:var(--wl-tile)}}
 @media print{.wl-scene{display:none}.wl-body{max-width:none}}
 
 /* A land's trail map (pathway page): the scene in the card, decorations in empty cells, stop icons, fog. */
