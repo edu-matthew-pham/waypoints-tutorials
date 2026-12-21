@@ -1,12 +1,12 @@
 summary: "Students write tests for the finished water tracker on App Builder's Tests tab. They sketch two tests in their own words, make one runnable by recording it (choosing what should happen from what did), break the cap on purpose and watch the test catch it, run the test on test data (7, 8 and 9 clicks: normal, boundary, over), then see one test at three levels of abstraction: Table, Flow and the app's data flow diagram. The Make step makes the second sketch runnable."
 time: 50
-timing: "Sketch 8 min · Record 10 min · Break it 8 min · Test data 10 min · Up a layer 7 min · Make it yours 7 min"
+timing: "Sketch 8 min · Record 10 min · Break it 8 min · More numbers 10 min · Three ways 7 min · Test Reset 7 min"
 goals:
   - I can say what my app should do in a sketch, before I test it.
   - I can record a test and choose what should happen.
-  - I can use a test to catch a slip without clicking through the app myself.
-  - I can test a normal value, a boundary and a value past it.
-  - I can explain how a test's table, flow and data flow diagram show the same run in more or less detail.
+  - I can use a test to catch a slip without clicking through the app.
+  - I can test a number below the goal, at it and past it.
+  - I can say what the Table, the Flow and the whole-app view each show.
 struggle: "Ticking what should happen is a judgement, and the recording offers everything that did happen, bugs included. Some students will tick everything. Ask, for each line: would it be wrong if this weren't true?"
 before: |
   This lesson starts from the finished water tracker (Level 2), so it comes straight after A water tracker. It needs App Builder 2.8.1 (the Tests tab).
@@ -24,7 +24,7 @@ running:
   - "Before recording (whole class): read a sketch aloud. Ask what the computer would need to know to check it. That gap is what the runnable test fills."
   - "After Break it: how many clicks would you have needed to find that by hand? How often would you do it?"
   - "Test data: on the board, 7 | 8 | 9. Which one is the boundary, and why do slips like ≤ hide there?"
-  - "Up a layer: put a Table and the data flow diagram side by side. What did the diagram leave out? Why is that useful?"
+  - "Three ways to see a test: put a Table and the data flow diagram side by side. What did the diagram leave out? Why is that useful?"
 stuck:
   - see: "The Record panel doesn't offer the sketch."
     ask: "Is the sketch's Test: line followed only by words, with no dashes?"
@@ -45,12 +45,12 @@ exit:
   q: "Your test passes. Does that mean your app has no bugs?"
   a: "No. It means the app does what that test checks, for those steps and values. A part no test runs (dashed in the data flow diagram) hasn't been checked at all."
 explain: |
-  A **test** says what the user does and what should be true then. App Builder runs it on a fresh copy of the app, so it can run every time you change something.
+  A **test** says what someone does and what should happen. App Builder runs it on a fresh copy of your app, so you can run it after every change.
 
-  A **sketch** is the plan in your own words. A **runnable test** has exact steps and checks. Recording writes the steps for you; you choose what should happen.
+  A **sketch** is the test in your own words. Recording adds the exact steps; you tick what should happen.
 
-  **Test data** runs one test on several values. The **boundary** (exactly the goal) is where slips hide.
+  **Test data** runs one test on several numbers. Slips often hide right at the goal.
 
-  The same run can be shown at different levels: the **Table** (real values, in order), the **Flow** (the steps as a picture), and the **data flow diagram** (the whole app, values and order left out).
+  **Table** shows one run's numbers, **Flow** draws the steps, and **In the whole app** shows how data moves through the whole app.
 solutions:
   step-6: app.json#sol-make
