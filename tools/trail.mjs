@@ -1,3 +1,4 @@
+import { landOf, landSvg } from './lands.mjs';
 // Trail map for a pathway page (<subject>/paths/<id>/): courses as waypoints, laid out from `after:`.
 // Columns are steps along the trail (a course sits one column after its latest prerequisite); rows line a
 // course up with what it follows. A prerequisite from another pathway (Flask needs HTML & CSS) is a portal
@@ -318,13 +319,20 @@ export function trailThumb(layout, esc) {
 
 /** The subject page with trail: true: Continue, one trailhead card per pathway, and the list for teachers. */
 export function trailheadsHtml(pathways, layouts, esc) {
-  const cards = pathways.map((pw, i) => `<a class="wpt-card" href="paths/${esc(pw.id)}/" data-pw="${esc(pw.id)}">` +
+  // A pathway with a land (tools/lands.mjs) is drawn as a land tile: its scene, the place name, the real name under it,
+  // one status line (filled by site/trailheads.js) and the small trail picture. Others keep the plain card.
+  const landCard = (pw, i, land) => `<a class="wpt-card wpt-land" href="paths/${esc(pw.id)}/" data-pw="${esc(pw.id)}">${landSvg(land)}` +
+    `<span class="wl-body"><h2>${esc(land.name)}</h2><span class="wl-real">${esc(pw.title)} pathway</span>${pw.summary ? `<p class="wpt-sum">${esc(pw.summary)}</p>` : ''}` +
+    `<span class="wl-status" hidden></span><span class="wpt-pic">${trailThumb(layouts[i], esc)}</span><span class="wpt-prog" hidden></span>` +
+    `<span class="wpt-go">Explore ${esc(land.name)} →</span></span></a>`;
+  const lands = pathways.map((pw) => landOf(pw));
+  const cards = pathways.map((pw, i) => lands[i] ? landCard(pw, i, lands[i]) : `<a class="wpt-card" href="paths/${esc(pw.id)}/" data-pw="${esc(pw.id)}">` +
     `<h2>${esc(pw.title)}</h2>${pw.summary ? `<p class="wpt-sum">${esc(pw.summary)}</p>` : ''}` +
     `<span class="wpt-pic">${trailThumb(layouts[i], esc)}</span>` +
     (pw.fit ? `<p class="wpt-fit">${esc(pw.fit)}</p>` : '') +
     `<span class="wpt-prog" hidden></span><span class="wpt-go">Open the ${esc(pw.title)} trail →</span></a>`).join('');
-  const data = pathways.map((pw, i) => ({ id: pw.id, title: pw.title, nodes: layouts[i].nodes.filter((n) => !n.portal).map((n) => ({ id: n.id, path: n.path, unit: n.unit || null, title: n.title, soon: !!n.soon })) }));
-  return `<div class="tbreak"><a class="wpt-cont" id="wpt-cont" hidden></a><div class="wpt-cards">${cards}</div></div>` +
+  const data = pathways.map((pw, i) => ({ id: pw.id, title: pw.title, land: lands[i] ? lands[i].name : null, nodes: layouts[i].nodes.filter((n) => !n.portal).map((n) => ({ id: n.id, path: n.path, unit: n.unit || null, title: n.title, soon: !!n.soon })) }));
+  return `<div class="tbreak"><a class="wpt-cont" id="wpt-cont" hidden></a><div class="wpt-cards${lands.some(Boolean) ? ' wpt-lands' : ''}">${cards}</div></div>` +
     `<script type="application/json" id="trailheads-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
 

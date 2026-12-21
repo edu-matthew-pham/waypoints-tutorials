@@ -19,6 +19,8 @@ The code chat's file: current status, what is open and the decisions that still 
 
 **Code chat can do next**
 
+**Trails and lands (22 Dec 2026):** the Code trail maps, trailheads and the lands on them (Python's Landing, Browser Bay, Maker's Isle, Builder's Harbour) are shared tools, logged in `roadmap/shared.md` (search "lands"); the trail history is there too.
+
 ## Courses
 
 Lesson counts include optional lessons. "Pictures" are drawn by `render-pictures`; "clips" are explain clips unless named.

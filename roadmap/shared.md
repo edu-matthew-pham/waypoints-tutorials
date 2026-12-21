@@ -2,6 +2,18 @@
 
 Things more than one subject depends on: the build, publishing, the home and plain pages, and shared tools (`tools/*.mjs`, `tools/lesson-view.mjs`, `playground-shared/`, `playground-board/core.js`). Before changing one of these, check this file and `git log` for work in progress, and note here what you are changing.
 
+## In progress (22 Dec 2026, Matthew said go; branch `lands`, not on main): lands on the Code world view
+
+Plan: Project doc claude/world-view-and-trails-plan.md (names, both views, icons, fog rule decided by Matthew 22 Dec). Step 1 of 2 built on branch `lands`; step 2 (illustrated layer on pathway trail pages) after Matthew reviews the screenshots.
+
+- **Data:** `land: { name, scene, props }` on a pathway in a subject's index.md (Code: Python's Landing, Browser Bay, Maker's Isle drawn as twin isles, Builder's Harbour). Opt-in per pathway: pathways without it look as before (all 14 subjects have trails now).
+- **Art:** new `tools/lands.mjs`: four scenes (coast, forest, harbour, isles), props (hut, turtle, boat, microbit, controller), flat SVG coloured only by `--wl-*` variables with a dark set, `aria-hidden`; `landOf` throws on an unknown scene or prop at build.
+- **World view:** `trailheadsHtml` (`tools/trail.mjs`) draws a land tile (scene panel on the right; place name, "<real> pathway", summary, status line, trail picture, "Explore <land> →"). `site/trailheads.js` fills the status ("You are here · <course>", "Every stop done", "Not visited yet · take a look") and fogs unvisited lands, but only once the student has been somewhere (a first visit shows every land clear). Fog covers the art only, never the words, and never locks. Continue reads "Continue · <land>".
+- **Teacher view:** the list's pathway headings add "Students see: <land>" (`tools/build-site.mjs`).
+- **Phones:** tiles stack, the scene becomes a 120 px banner above the words.
+- Tested headless: 1280 and 390 px, light and dark, no progress and seeded progress, teacher view; no page errors; validate clean.
+- **Whole-site publish** when merged (shared tools: W1, Matthew's go).
+
 ## Proposed (21 Dec 2026, Matthew; discussed, nothing built): a coaching log, with a growth layer (map, badges, toolkit) feeding it
 
 **The main idea: a coaching log.** Feedback has no clear home in the suite: checks and hints answer "how am I going?" in the moment and then let it go; Signal and Insight are teacher-facing. Matthew's picture is a coaching log, like a music student's practice notebook or a sports coach's notes: the learner owns it; the student, peers and teachers all add to it; entries are short, frequent and forward-looking (what I worked on, what changed, one thing to try next, who wrote it); notes matter, not formal summative marks. Strip out the school structure: think trainer, music teacher, coach. It answers Hattie and Timperley's three questions over time (where am I going: waypoints; how am I going: the log; where to next: the "next" line and the trail). Waypoints and badges become anchors for entries ("Working on: loops"). The parked quick-checks idea (Project doc claude/quick-checks-idea.md) is the teacher's side of the same log: its "quick notes: what the student said or did, not a mark" are teacher entries.

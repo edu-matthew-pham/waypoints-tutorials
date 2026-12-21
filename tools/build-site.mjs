@@ -25,6 +25,7 @@ import { refresherPageBody, REFRESH_CSS, REFRESH_JS } from './refreshers.mjs';
 import { buildPlayground, buildPyPlayground, buildMicrostudioPlayground, buildP5Playground, buildSqlPlayground, buildDomPlayground, buildHtmlPlayground, buildMathsPlayground, buildSciencePlayground, buildKatex, buildNumbas, buildMakecodePlayground, buildAppBuilderPlayground, buildPicosimPlayground, buildExplainStage } from './build-playground.mjs';
 import { buildCreate } from './build-create.mjs';
 import { layoutTrail, trailHtml, TRAIL_CSS, trailheadsHtml, TRAILHEADS_CSS } from './trail.mjs';
+import { landOf, LANDS_CSS } from './lands.mjs';
 import { loadCurriculum, curriculumMapHtml, CMAP_CSS } from './curriculum-map.mjs';
 import { buildPointerPages, POINTER_SUBJECTS } from './pointer-pages.mjs';
 import { reviewSheet } from './review-sheet.mjs';
@@ -1147,7 +1148,9 @@ for (const node of dirs.values()) {
           return `<li><div class="wpt-prow">${link(label || cont || dirs.get(c.path)?.title || c.path)}<span>${yrs ? `${esc(yrs)} · ` : ''}${count}</span></div>${label && cont && cont.toLowerCase() !== label.toLowerCase() ? `<small class="wpt-pcont">${esc(cont)}</small>` : ''}</li>`;
         };
         const cs = pw.courses || [], f = cs.filter((c) => (c.stage || 'foundations') === 'foundations'), x = cs.filter((c) => c.stage === 'extensions');
-        return `<section><h2><a href="paths/${esc(pw.id)}/">${esc(pw.title)} <span aria-hidden="true">›</span></a></h2><ul>${f.map(row).join('')}${x.length ? `${f.length ? '<li class="pst">After the foundations</li>' : ''}${x.map(row).join('')}` : ''}</ul></section>`;
+        // Teacher view names the land students see (22 Dec 2026), so teachers know what "Browser Bay" means.
+        const land = trailOn && landOf(pw, `${node.path}/index.md: `);
+        return `<section><h2><a href="paths/${esc(pw.id)}/">${esc(pw.title)} <span aria-hidden="true">›</span></a>${land ? `<small class="wl-landname">Students see: ${esc(land.name)}</small>` : ''}</h2><ul>${f.map(row).join('')}${x.length ? `${f.length ? '<li class="pst">After the foundations</li>' : ''}${x.map(row).join('')}` : ''}</ul></section>`;
       }).join('') + `</div><p class="pmore">Each pathway's page has the full course descriptions, in order.</p>`;
     const viewToggle = `<script>(function(){var d=document.documentElement;d.classList.add('js-on');if(!d.classList.contains('wpt-tv'))d.classList.add('trail-on')})()</script>` +
       `<div class="ptoggle" role="group" aria-label="View"><button type="button" data-wpt-view="student">Student view</button><button type="button" data-wpt-view="teacher">Teacher view</button></div>`;
@@ -1158,7 +1161,7 @@ for (const node of dirs.values()) {
     const purposesBlock = Array.isArray(node.meta?.purposes) ? purposesHtml({ purposes: node.meta.purposes, start: node.meta.start,
       href: (p) => `${up}${p}/`, titleOf: (p) => { if (!dirs.has(p)) throw new Error(`${node.path}/index.md: purposes names no course "${p}"`); return dirs.get(p).title; } }) : '';
     writeFileSync(join(outDir, 'index.html'), sharedPage(node.path, node.summary, node.title,
-      (heads ? `<style>${TRAIL_CSS}${TRAILHEADS_CSS}</style>` : '') +
+      (heads ? `<style>${TRAIL_CSS}${TRAILHEADS_CSS}${pathways.some((pw) => pw.land) ? LANDS_CSS : ''}</style>` : '') +
       // Student view (20 Nov 2026, roadmap/student-nav.md): one plain line; the summary, written for teachers, in teacher view.
       `<header class="top">${crumb}<h1>${esc(node.title)}</h1>${node.summary ? (heads ? `<p class="lede wpt-s-only">${esc(node.meta?.students || 'Find your lesson below, or pick a trail and follow it.')}</p><p class="lede wpt-t-only">${esc(node.summary)}</p>` : `<p class="lede">${esc(node.summary)}</p>`) : ''}</header>${subjSearch}${heads ? '' : purposesBlock + mapLink}` +
       // With trails, students start on the trailheads; the curriculum map card follows them (both views).

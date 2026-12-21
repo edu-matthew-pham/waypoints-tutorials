@@ -1,6 +1,6 @@
 // Trailheads on a subject page (tools/trail.mjs › trailheadsHtml): marks each pathway's trail picture with this
 // browser's progress (wp-progress via progress.js), shows "n of m courses done", fills Continue with the course of
-// the last lesson opened (else one in progress), and follows the teacher view switch (wp-view): trails in student view, the list in teacher view.
+// the last lesson opened (else one in progress), lights a land's status line and fog (tools/lands.mjs), and follows the teacher view switch (wp-view): trails in student view, the list in teacher view.
 (function () {
   var dataEl = document.getElementById('trailheads-data');
   if (!dataEl) return;
@@ -34,6 +34,9 @@
       });
     });
     here = here || going;
+    // Lands (tools/lands.mjs): a land you have not visited is in the fog, but only once you have been somewhere, so a
+    // first visit shows every land clear. Fog is a look, never a lock: the tile opens as usual and says so in words.
+    var anywhere = pws.some(function (pw) { return pw.nodes.some(function (n) { var k = st[pw.id + '|' + n.id].kind; return k === 'done' || k === 'going'; }); }) || !!here;
 
     pws.forEach(function (pw) {
       var card = document.querySelector('.wpt-card[data-pw="' + pw.id + '"]');
@@ -54,13 +57,20 @@
         prog.hidden = false;
         prog.textContent = done + ' of ' + built.length + (built.some(function (n) { return n.unit; }) ? ' topics done' : ' courses done') + (started ? ' · ' + started + ' in progress' : '');
       }
-      if (here && here.pw === pw) card.querySelector('.wpt-go').textContent = 'Continue the ' + pw.title + ' trail →';
+      if (here && here.pw === pw) card.querySelector('.wpt-go').textContent = pw.land ? 'Continue on ' + pw.land + ' →' : 'Continue the ' + pw.title + ' trail →';
+      var status = card.querySelector('.wl-status');
+      if (status) {
+        var visited = done || started || (here && here.pw === pw);
+        var line = here && here.pw === pw ? 'You are here · ' + here.n.title : built.length && done === built.length ? 'Every stop done' : !visited && anywhere ? 'Not visited yet · take a look' : '';
+        if (line) { status.textContent = line; status.hidden = false; }
+        card.classList.toggle('wl-fog', !visited && anywhere);
+      }
     });
 
     var cont = document.getElementById('wpt-cont');
     if (cont && here) {
       cont.textContent = '';
-      var k = document.createElement('small'); k.textContent = 'Continue on the ' + here.pw.title + ' trail';
+      var k = document.createElement('small'); k.textContent = here.pw.land ? 'Continue · ' + here.pw.land : 'Continue on the ' + here.pw.title + ' trail';
       var b = document.createElement('b'); b.textContent = here.n.title;
       cont.append(k, b);
       if (here.s.next) { var sp = document.createElement('span'); sp.textContent = (here.s.next.order != null ? 'Lesson ' + here.s.next.order + ': ' : 'Next: ') + here.s.next.title; cont.append(sp); }

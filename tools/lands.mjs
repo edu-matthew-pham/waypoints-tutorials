@@ -1,0 +1,91 @@
+// Lands (22 Dec 2026, Project doc claude/world-view-and-trails-plan.md): a light illustrated layer for pathways.
+// A pathway in a subject's index.md may carry `land: { name, scene, props }`; students then see it as a place on the
+// world view (the subject page's trailheads), with the real name underneath; teacher view shows the real name first
+// and "Students see: <name>". Pathways without land: look as before.
+// Art: flat SVG, coloured only by the --wl-* variables below (a light and a dark set), drawn into the right-hand part
+// (x 240 to 480) of a 480 x 300 box, shown as a panel on the right of the tile, so the text on the left stays on a plain background. Every drawing is decoration (aria-hidden):
+// the words on the tile say everything the art shows.
+
+const tree = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-46l18 30h-36z" fill="var(--wl-tree)"/><path d="M0-30l22 36h-44z" fill="var(--wl-tree2)"/><rect x="-3" y="6" width="6" height="10" fill="var(--wl-trunk)"/></g>`;
+const waves = (x, y, n) => `<path d="M${x} ${y}${' q10-6 20 0t20 0'.repeat(n)}" fill="none" stroke="var(--wl-sea2)" stroke-width="2.5" stroke-linecap="round"/>`;
+
+// Props: one small thing per land that says what the pathway makes.
+export const PROPS = {
+  // A browser window as a beach hut, on stilts.
+  hut: (x, y) => `<g transform="translate(${x} ${y})"><path d="M-4 0l42-20 42 20z" fill="var(--wl-roof)"/><rect x="0" y="0" width="76" height="52" rx="4" fill="var(--wl-white)" stroke="var(--wl-device)" stroke-width="2.5"/><path d="M0 12h76" stroke="var(--wl-device)" stroke-width="2.5"/><circle cx="8" cy="6" r="2" fill="var(--wl-roof)"/><circle cx="15" cy="6" r="2" fill="var(--wl-sand2)"/><circle cx="22" cy="6" r="2" fill="var(--wl-tree)"/><rect x="8" y="19" width="34" height="5" rx="2" fill="var(--wl-sea2)"/><rect x="8" y="29" width="60" height="4" rx="2" fill="var(--wl-line)"/><rect x="8" y="37" width="48" height="4" rx="2" fill="var(--wl-line)"/><path d="M12 52v18M64 52v18" stroke="var(--wl-wood)" stroke-width="4"/></g>`,
+  // A turtle on the sand.
+  turtle: (x, y) => `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="24" ry="15" fill="var(--wl-tree2)"/><path d="M-12-6l12-6 12 6-4 10h-16z" fill="var(--wl-tree)"/><circle cx="29" cy="-3" r="7" fill="var(--wl-tree)"/><circle cx="31" cy="-5" r="1.6" fill="var(--wl-device)"/><ellipse cx="-14" cy="13" rx="6" ry="3.5" fill="var(--wl-tree)"/><ellipse cx="14" cy="13" rx="6" ry="3.5" fill="var(--wl-tree)"/><path d="M-24 2l-8 4" stroke="var(--wl-tree)" stroke-width="4" stroke-linecap="round"/></g>`,
+  // A boat whose sail is an app screen.
+  boat: (x, y) => `<g transform="translate(${x} ${y})"><path d="M-46 0h92l-14 20h-64z" fill="var(--wl-roof)"/><path d="M0 0v-82" stroke="var(--wl-wood)" stroke-width="4"/><rect x="4" y="-80" width="44" height="72" rx="8" fill="var(--wl-white)" stroke="var(--wl-device)" stroke-width="2.5"/><rect x="11" y="-70" width="30" height="6" rx="3" fill="var(--wl-sea2)"/><rect x="11" y="-58" width="30" height="16" rx="3" fill="var(--wl-line)"/><rect x="11" y="-36" width="30" height="9" rx="4.5" fill="var(--wl-tree2)"/><rect x="18" y="-20" width="16" height="3" rx="1.5" fill="var(--wl-line)"/></g>`,
+  // A micro:bit: a 5 x 5 grid of lights (a smile) and two buttons.
+  microbit: (x, y) => {
+    const on = new Set(['1,1', '3,1', '0,3', '4,3', '1,4', '2,4', '3,4']);
+    let leds = '';
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) leds += `<rect x="${-14 + c * 7}" y="${-14 + r * 7}" width="4" height="4" fill="${on.has(`${c},${r}`) ? 'var(--wl-led)' : 'var(--wl-ledoff)'}"/>`;
+    return `<g transform="translate(${x} ${y})"><rect x="-34" y="-24" width="68" height="48" rx="6" fill="var(--wl-device)"/>${leds}<circle cx="-24" cy="0" r="4.5" fill="var(--wl-white)"/><circle cx="24" cy="0" r="4.5" fill="var(--wl-white)"/><g fill="var(--wl-sand2)"><circle cx="-22" cy="20" r="2.5"/><circle cx="0" cy="20" r="2.5"/><circle cx="22" cy="20" r="2.5"/></g></g>`;
+  },
+  // A game controller.
+  controller: (x, y) => `<g transform="translate(${x} ${y})"><path d="M-30-12h60a14 14 0 0 1 12 18l-5 12a9 9 0 0 1-15 2l-7-8h-30l-7 8a9 9 0 0 1-15-2l-5-12a14 14 0 0 1 12-18z" fill="var(--wl-device)"/><path d="M-20-4v12M-26 2h12" stroke="var(--wl-white)" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="-2" r="3.5" fill="var(--wl-led)"/><circle cx="26" cy="5" r="3.5" fill="var(--wl-tree)"/></g>`,
+};
+
+// Scenes: the landscape behind a land, in the right part of a 480 x 300 box. props are drawn where the scene says.
+export const SCENES = {
+  // Coast: sand curving into the sea, two trees, the prop on the beach.
+  coast: (props) => `<path d="M480 0v300H250c30-40 60-60 70-110s-10-110 40-190z" fill="var(--wl-sea)"/>${waves(390, 250, 3)}${waves(410, 278, 2)}` +
+    `<path d="M240 300c26-46 52-70 62-112s0-102 40-188h-104z" fill="var(--wl-sand)"/><path d="M240 0h80c-34 70-22 120-36 160s-34 70-44 140z" fill="var(--wl-grass)"/>` +
+    tree(282, 70) + tree(258, 120, .8) + (props[0] ? PROPS[props[0]](330, 150) : ''),
+  // Forest: a wooded hill running down to a landing stage, the prop by the water.
+  forest: (props) => `<path d="M480 210v90H250c40-30 80-40 130-60s70-30 100-30z" fill="var(--wl-sea)"/>${waves(400, 268, 3)}` +
+    `<path d="M260 0h220v210c-30 0-60 10-100 30s-80 28-120 60c-8-80-20-150 0-300z" fill="var(--wl-grass)"/><path d="M330 0h150v120c-50 10-100 0-150-30z" fill="var(--wl-hill)"/>` +
+    tree(350, 60) + tree(400, 50, 1.1) + tree(450, 70) + tree(320, 120, .9) + tree(440, 140, .9) + tree(300, 175, .75) +
+    `<path d="M392 262l46-16" stroke="var(--wl-wood)" stroke-width="7" stroke-linecap="round"/>` + (props[0] ? PROPS[props[0]](350, 214) : ''),
+  // Harbour: a pier over the water, a hill behind, the boat moored at the pier.
+  harbour: (props) => `<path d="M240 0h240v300H240z" fill="var(--wl-sea)"/><path d="M300 0h180v80c-40 20-100 24-180 0z" fill="var(--wl-hill)"/><path d="M240 0h80c-10 30-30 50-80 60z" fill="var(--wl-grass)"/>` +
+    waves(300, 140, 4) + waves(270, 280, 5) + `<path d="M250 196h86" stroke="var(--wl-wood)" stroke-width="8"/><path d="M264 196v34M298 196v34M330 196v34" stroke="var(--wl-wood)" stroke-width="4"/>` +
+    tree(440, 52, .8) + (props[0] ? PROPS[props[0]](372, 240) : ''),
+  // Twin isles: two small islands joined by a bridge, a prop on each (Maker's Isle: devices and games).
+  isles: (props) => `<path d="M240 0h240v300H240z" fill="var(--wl-sea)"/>${waves(260, 40, 3)}${waves(380, 280, 3)}` +
+    `<path d="M256 220c0-60 30-104 74-104s70 40 70 104z" fill="var(--wl-grass)"/><path d="M372 200c0-50 22-90 58-90s50 34 50 90z" fill="var(--wl-hill)"/>` +
+    `<path d="M382 186q-12-26-24 0" fill="none" stroke="var(--wl-wood)" stroke-width="4"/><path d="M356 188h32" stroke="var(--wl-wood)" stroke-width="3"/>` +
+    `<path d="M256 220h144" stroke="var(--wl-sand)" stroke-width="10" stroke-linecap="round"/><path d="M372 200h108" stroke="var(--wl-sand)" stroke-width="10"/>` +
+    tree(300, 140, .7) + (props[0] ? PROPS[props[0]](310, 182) : '') + (props[1] ? PROPS[props[1]](420, 166) : ''),
+};
+
+// Fog over the art only (never over the words): shown when the land has not been visited (.wl-fog).
+const FOG = `<g class="wl-fogart" fill="var(--wl-fog)" opacity=".82"><circle cx="290" cy="50" r="64"/><circle cx="420" cy="60" r="74"/><circle cx="340" cy="150" r="70"/><circle cx="450" cy="190" r="70"/><circle cx="280" cy="240" r="62"/><circle cx="390" cy="280" r="64"/></g>`;
+
+/** The land of a pathway, checked: { name, scene, props } or null. Throws on a scene or prop that has no drawing. */
+export function landOf(pw, where = '') {
+  const l = pw && pw.land;
+  if (!l) return null;
+  const props = Array.isArray(l.props) ? l.props : l.props ? [l.props] : [];
+  if (!l.name || !SCENES[l.scene]) throw new Error(`${where}pathway ${pw.id}: land needs a name and a scene (${Object.keys(SCENES).join(', ')})`);
+  for (const p of props) if (!PROPS[p]) throw new Error(`${where}pathway ${pw.id}: land prop "${p}" has no drawing (${Object.keys(PROPS).join(', ')})`);
+  return { name: String(l.name), scene: l.scene, props };
+}
+
+/** The scene of a land as one SVG, with its fog layer. */
+export function landSvg(land, cls = 'wl-scene') {
+  return `<svg class="${cls}" viewBox="240 0 240 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${SCENES[land.scene](land.props)}${FOG}</svg>`;
+}
+
+export const LANDS_CSS = `
+:root{--wl-sea:#cfe3ec;--wl-sea2:#9fc3d6;--wl-sand:#efe3c4;--wl-sand2:#d9b65c;--wl-grass:#cfe3c3;--wl-hill:#b5d1a8;--wl-tree:#86b694;--wl-tree2:#5e9a70;--wl-trunk:#8a6b4a;--wl-wood:#9c7a55;--wl-roof:#b0603a;--wl-white:#fff;--wl-device:#3e4a57;--wl-line:#d8dde2;--wl-led:#e0483a;--wl-ledoff:#56626e;--wl-fog:#ebe7dc;--wl-tile:#f1f6ef}
+@media(prefers-color-scheme:dark){:root{--wl-sea:#1d3946;--wl-sea2:#3b6a80;--wl-sand:#4d4533;--wl-sand2:#a88a3c;--wl-grass:#263d2b;--wl-hill:#31502f;--wl-tree:#5b8f69;--wl-tree2:#3f6e4c;--wl-trunk:#6b5138;--wl-wood:#7d6245;--wl-roof:#8e4a2b;--wl-white:#dde3e8;--wl-device:#0e1318;--wl-line:#9aa6b2;--wl-led:#ff6a55;--wl-ledoff:#3a444e;--wl-fog:#262b31;--wl-tile:#18221d}}
+.wpt-lands{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.wpt-land{position:relative;overflow:hidden;min-height:280px;padding:0;background:var(--wl-tile);border-radius:28px 40px 30px 44px;border:2px solid color-mix(in srgb,var(--wl-tree2) 55%,var(--line))}
+.wpt-land:hover{border-color:var(--accent)}
+.wl-scene{position:absolute;top:0;right:0;width:44%;height:100%;pointer-events:none}
+.wl-fogart{display:none}.wl-fog .wl-fogart{display:inline}
+.wpt-land.wl-fog{border-style:dashed;border-color:color-mix(in srgb,var(--muted) 55%,var(--line))}
+.wl-body{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px;max-width:56%;padding:20px 22px;min-height:100%;box-sizing:border-box}
+.wpt-land h2{margin:0;font-size:1.55rem;line-height:1.15}
+.wl-real{font-size:14px;font-weight:700;color:var(--muted);margin-top:-2px}
+.wpt-land .wpt-sum{font-size:14.5px}
+.wpt-land .wpt-pic{background:var(--card);border:1px solid var(--line);padding:6px}.wpt-land .wpt-thumb{max-height:84px;width:auto}
+.wl-status{font-size:14px;font-weight:700;color:var(--ink)}.wl-status[hidden]{display:none}
+.wpt-land .wpt-prog{font-size:13.5px}
+.wl-landname{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+@media(max-width:640px){.wpt-lands{grid-template-columns:1fr}.wpt-land{min-height:0}.wl-scene{position:static;display:block;flex:none;width:100%;height:120px}.wl-body{max-width:none;min-height:0;padding:14px 18px 18px}}
+@media print{.wl-scene{display:none}.wl-body{max-width:none}}
+`;
