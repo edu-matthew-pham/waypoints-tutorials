@@ -230,7 +230,7 @@ export function trailHtml(layout, up, esc, opts = {}) {
     for (let r = 1; r <= rows; r++) for (let c = 0; c < cols; c++) if (!used.has(`${c},${r}`) && (c + r) % 2 === 0) deco += `<span class="wl-deco" aria-hidden="true" style="--dc:${c + 1};--dr:${r}">${landDeco(land, i++)}</span>`;
   }
   return `<section class="trail tbreak${land ? ' tland' : ''}" aria-label="Trail map"${land && opts.fog === false ? ' data-fog="0"' : ''}${land ? ` data-land="${esc(land.name)}" data-pathway="${esc(opts.pathway || '')}"` : ''}>` +
-    `<div class="tcard" id="tcard" aria-live="polite">${land ? landSvg(land, 'wl-cardscene', '240 110 240 170') : ''}</div>` +
+    `<div class="tcard" id="tcard" aria-live="polite">${land ? landSvg(land, 'wl-cardscene', '240 100 240 170') : ''}</div>` +
     `<div class="tscroll"><div class="tmap${narrow ? ' tunits' : ''}${layout.expand ? ' texp' : ''}" id="tmap" style="--cols:${cols};--rows:${rows};--per:${layout.per || 2};--fz:${(100 * fcols / cols).toFixed(2)}%">` +
     deco + `<svg class="tlines" aria-hidden="true"></svg>` +
     (opts.back ? `<a class="wpt-tback" href="${esc(opts.back.href)}"><span aria-hidden="true">←</span> ${esc(opts.back.label)}</a>` : '') +
