@@ -55,6 +55,17 @@ hint:
 
 When `AddBtn` is clicked, add a row to `Rainfall`. Set `day` to `DayInput.text` and `mm` to `float(MmInput.text)`. The rainfall box holds text even when it looks like a number. `float(...)` converts it and keeps decimals. Try **Fri** and **9.5** and check that the new bar sits between Wednesday and Tuesday.
 
+```test
+Test: Add puts the day and a number in Rainfall
+- Type "Sat" in DayInput
+- Type "12" in MmInput
+- Click AddBtn
+Expect:
+- count(Rainfall) == 5
+- Rainfall[4].day == "Sat"
+- Rainfall[4].mm == 12
+```
+
 ## Check the flow of data
 
 ```step

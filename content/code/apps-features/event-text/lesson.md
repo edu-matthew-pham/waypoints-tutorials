@@ -39,6 +39,20 @@ Open **Events → Text**. In the `## PlusBtn clicked` event, change `ScoreText.t
 
 Below it, add `## BonusBtn clicked`, followed by `- Score += 5` and `- ScoreText.text = "Score: {Score}"` on separate lines. The heading says when the event runs. The lines beginning with dashes say what it does. Wait for the valid status. In **Blocks**, find the new event, then run the app and try **+1** followed by **+5**. You should see **Score: 6**.
 
+```test
+Test: +1 adds one and shows it
+- Click PlusBtn 3 times
+Expect:
+- Score == 3
+- The screen shows "3"
+
+Test: +5 adds five and shows it
+- Click BonusBtn 2 times
+Expect:
+- Score == 10
+- The screen shows "10"
+```
+
 ## Set a threshold and reset the counter
 
 ```step
@@ -57,6 +71,26 @@ hint:
 ```
 
 Write a new heading `## Score >= 10` and give it one action that sets `BadgeText.text` to `"Double digits!"`. Add a `## ResetBtn clicked` event that sets `Score = 0`, `ScoreText.text = "Score: 0"` and `BadgeText.text = "Keep playing"` on three action lines. Check **9**, **10** and **Reset** in Run. If Text shows a red underline, read the message and fix the line before you test.
+
+```test
+Test: A score of 10 shows the badge
+- Click BonusBtn 2 times
+Expect:
+- The screen shows "Double digits!"
+
+Test: Below 10 there's no badge
+- Click BonusBtn
+Expect:
+- The screen doesn't show "Double digits!"
+
+Test: Reset goes back to the start
+- Click BonusBtn 2 times
+- Click ResetBtn
+Expect:
+- Score == 0
+- The screen shows "0"
+- The screen doesn't show "Double digits!"
+```
 
 ## Check what gets displayed
 

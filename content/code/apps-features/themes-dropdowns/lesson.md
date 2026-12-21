@@ -62,6 +62,19 @@ hint:
 
 When the user picks a club from `ClubPicker`, update `StatusText` to show their choice, such as `Selected: Robotics`.
 
+```test
+Test: Choosing a club shows it
+- Choose "Robotics" in ClubPicker
+Expect:
+- contains(StatusText.text, "Robotics") == true
+
+Test: Choosing again shows the new club
+- Choose "Robotics" in ClubPicker
+- Choose "Choir" in ClubPicker
+Expect:
+- contains(StatusText.text, "Choir") == true
+```
+
 ## Check: why use a Dropdown instead of a Text input?
 
 ```step
@@ -100,3 +113,13 @@ hint:
 Make **Reset** set `ClubPicker` back to `"Chess"` and update `StatusText` to match.
 
 *Tip for your own data apps:* At Level 3–4, a Dropdown's **Shows** setting can read its choices straight from a **List** or a **Table** column, so you don't have to keep the same list updated in two places.
+
+```test
+Test: Reset goes back to Chess
+- Choose "Choir" in ClubPicker
+- Click ResetBtn
+Expect:
+- ClubPicker.value == "Chess"
+- contains(StatusText.text, "Chess") == true
+```
+

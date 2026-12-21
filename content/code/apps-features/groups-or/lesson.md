@@ -34,6 +34,7 @@ check:
   type: code
   text: "An Object Group called VoteBtns containing PizzaBtn, TriviaBtn and RelayBtn, with one VoteBtns clicked event updating Votes, LastPick and StatusText."
   rules: { contains: ["group VoteBtns = [PizzaBtn, TriviaBtn, RelayBtn]"], event: [["when VoteBtns is clicked", "Add 1 to variable Votes", "VoteBtns.text", "Set StatusText text to"]] }
+  how: { contains: ["group VoteBtns = [PizzaBtn, TriviaBtn, RelayBtn]"], event: [["when VoteBtns is clicked"]] }  # one group event is the point
 hint:
   - "In the sidebar, look for **Groups** and create a group named `VoteBtns` containing `PizzaBtn`, `TriviaBtn`, and `RelayBtn`."
   - "Add one event: `VoteBtns is clicked`. Inside it, `VoteBtns.text` automatically reads the text of whichever button was clicked."
@@ -44,6 +45,22 @@ Instead of writing three near-identical click events for `PizzaBtn`, `TriviaBtn`
 
 1. Create an **Object Group** in the sidebar called `VoteBtns` and add `PizzaBtn`, `TriviaBtn`, and `RelayBtn` to it.
 2. Write **one** event: when `VoteBtns` is clicked, add `1` to `Votes`, set `LastPick` to `VoteBtns.text`, and update `StatusText` to `"Votes: {Votes} (last: {LastPick})"`.
+
+```test
+Test: Any vote button counts a vote
+- Click PizzaBtn
+- Click RelayBtn
+Expect:
+- Votes == 2
+- LastPick == "Relay"
+- The screen shows "Relay"
+
+Test: The first button counts too
+- Click PizzaBtn
+Expect:
+- Votes == 1
+- LastPick == "Dodgeball"
+```
 
 ## Goal 2: wire Reset and add an OR event
 
@@ -57,6 +74,7 @@ check:
   type: code
   text: "ResetBtn resets Votes and LastPick; an OR event shows \"Popular choice!\" when Votes >= 5 OR LastPick = \"Trivia\"."
   rules: { event: [["when ResetBtn is clicked", "Set variable Votes to 0"], ["when Variable Votes ≥ 5 or when Variable LastPick = \"Trivia\"", "Set StatusText text to"]] }
+  how: { event: [["when Variable Votes ≥ 5 or when Variable LastPick = \"Trivia\""]] }  # the OR event is the point
 hint:
   - "First add a `ResetBtn is clicked` event that sets `Votes` to `0`, `LastPick` to `\"\"`, and `StatusText` to `\"Votes: 0\"`."
   - "Add a new event with two conditions: `Variable Votes ≥ 5` and `Variable LastPick = \"Trivia\"`."
@@ -65,6 +83,25 @@ hint:
 
 1. Make `ResetBtn` reset `Votes` to `0`, `LastPick` to `""`, and `StatusText` to `"Votes: 0"`.
 2. Add an **OR** event: when `Votes ≥ 5` **OR** `LastPick = "Trivia"`, set `StatusText` to `"Popular choice! Votes: {Votes}"`.
+
+```test
+Test: Trivia is popular straight away
+- Click TriviaBtn
+Expect:
+- The screen shows "Popular choice!"
+
+Test: Five votes are popular
+- Click RelayBtn 5 times
+Expect:
+- The screen shows "Popular choice!"
+
+Test: Reset starts again
+- Click RelayBtn 2 times
+- Click ResetBtn
+Expect:
+- Votes == 0
+- LastPick == ""
+```
 
 ## Check: why doesn't an AND event work for Goal 2?
 

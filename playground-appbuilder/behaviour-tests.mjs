@@ -1,4 +1,4 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ ab3bd67 (App Builder 2.7.5): behaviour tests for App Builder steps, run by tools/check-appbuilder.mjs
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ 2703021 (App Builder 2.7.6): behaviour tests for App Builder steps, run by tools/check-appbuilder.mjs
 // src/core/media.js
 var REF_RE = /^media:[0-9a-f]{8}(#t=\d+(\.\d+)?,\d+(\.\d+)?)?$/;
 var isRef = (v) => typeof v === "string" && REF_RE.test(v);
@@ -3910,6 +3910,7 @@ var EXPECT_FORMS = [
   [/^(\w+) played (\d+) times?$/i, (m) => ({ kind: "played", target: m[1], count: +m[2] })],
   [/^(\w+) is (not )?playing$/i, (m) => ({ kind: "playing", target: m[1], value: !m[2] })],
   [/^the screen is (\w+)$/i, (m) => ({ kind: "screen", value: m[1] })],
+  [/^(\w+) has (\d+) cop(?:y|ies)$/i, (m) => ({ kind: "copies", target: m[1], count: +m[2] })],
   [/^the background is (dark|light)$/i, (m) => ({ kind: "background", value: m[1].toLowerCase() })]
 ];
 function parseLine(forms, text) {
@@ -4142,6 +4143,10 @@ function check2(rt, e, plays) {
       const found = visibleTexts(rt).some((t) => t.includes(e.value));
       const pass2 = e.kind === "shows" ? found : !found;
       return { text: e.text, pass: pass2, actual: null, message: pass2 ? "" : e.kind === "shows" ? `Nothing on the screen shows "${e.value}"` : `The screen still shows "${e.value}"` };
+    }
+    if (e.kind === "copies") {
+      const n = rt.instancesOf(e.target).length;
+      return { text: e.text, pass: n === e.count, actual: n, message: n === e.count ? "" : `${e.target} has ${n} ${n === 1 ? "copy" : "copies"} (should be ${e.count})` };
     }
     if (e.kind === "screen") {
       const now = rt.screen?.name;
