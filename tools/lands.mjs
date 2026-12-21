@@ -31,6 +31,25 @@ export const PROPS = {
   },
   // A tent and a campfire (Base Camp: Before Year 7 in every subject).
   tent: (x, y) => `<g transform="translate(${x} ${y})"><path d="M0-50l-46 50h92z" fill="var(--wl-roof)"/><path d="M0-50l-14 50h28z" fill="var(--wl-tile)"/><path d="M0-50l3-8" stroke="var(--wl-wood)" stroke-width="3"/><g transform="translate(66 -4)"><path d="M-12 6l24-8M-12-2l24 8" stroke="var(--wl-wood)" stroke-width="4" stroke-linecap="round"/><path d="M0-22c8 8 8 14 0 18-8-4-8-10 0-18z" fill="var(--wl-sand2)"/><path d="M0-12c4 4 4 7 0 9-4-2-4-5 0-9z" fill="var(--wl-roof)"/></g></g>`,
+  // Particle Peaks (Chemistry): a particle box on legs: a packed solid below, loose gas particles above.
+  particles: (x, y) => {
+    const dot = (cx, cy, c) => `<circle cx="${cx}" cy="${cy}" r="5.4" fill="var(--wl-${c})"/>`;
+    let solid = '';
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 8; c++) solid += dot(-42 + c * 12, -65 - r * 11, 'roof');
+    const gas = [[-30, -96], [2, -92], [33, -100], [-12, -114], [20, -120], [-42, -120]].map(([a, b]) => dot(a, b, 'tree2')).join('');
+    return `<g transform="translate(${x} ${y})"><path d="M-40-55v55M40-55v55" stroke="var(--wl-wood)" stroke-width="5"/><rect x="-54" y="-132" width="108" height="78" rx="5" fill="var(--wl-white)" stroke="var(--wl-device)" stroke-width="3"/>${solid}${gas}</g>`;
+  },
+  // Living Woods (Biology): a plant cell under a hand lens (wall, large vacuole, nucleus, chloroplasts).
+  cell: (x, y) => `<g transform="translate(${x} ${y})"><path d="M36 2l34 40" stroke="var(--wl-wood)" stroke-width="11" stroke-linecap="round"/><circle cx="0" cy="-30" r="50" fill="var(--wl-white)" stroke="var(--wl-device)" stroke-width="5"/><path d="M-30-56h54l10 14v30l-10 14h-54l-8-14v-30z" fill="var(--wl-grass)" stroke="var(--wl-tree2)" stroke-width="5" stroke-linejoin="round"/><path d="M-6-48h26l6 9v20l-8 10h-24q-8-20 0-39z" fill="var(--wl-sea)" stroke="var(--wl-sea2)" stroke-width="1.5"/><circle cx="-20" cy="-30" r="8.5" fill="var(--wl-roof)"/><g fill="var(--wl-tree2)"><ellipse cx="-22" cy="-49" rx="7" ry="3.8"/><ellipse cx="-22" cy="-11" rx="7" ry="3.8"/><ellipse cx="6" cy="-7" rx="7" ry="3.8"/></g></g>`,
+  // Force Falls (Physics): a crate with a big push one way and a smaller friction arrow the other.
+  forces: (x, y) => `<g transform="translate(${x} ${y})"><rect x="-17" y="-34" width="34" height="34" rx="3" fill="var(--wl-sand2)" stroke="var(--wl-wood)" stroke-width="3"/><path d="M-17-34l34 34M17-34l-34 34" stroke="var(--wl-wood)" stroke-width="2"/><path d="M19-17h30" stroke="var(--wl-roof)" stroke-width="6"/><path d="M60-17l-13-9v18z" fill="var(--wl-roof)"/><path d="M-19-17h-9" stroke="var(--wl-tree2)" stroke-width="6"/><path d="M-39-17l13-9v18z" fill="var(--wl-tree2)"/></g>`,
+  // Orbit Island (Earth and space): the moon's phases in order as seen from Australia (a waxing moon is lit on the
+  // left, as on the sky board), over a telescope.
+  phases: (x, y) => {
+    const lit = ['M0-13A13 13 0 0 0 0 13A7 13 0 0 1 0-13', 'M0-13A13 13 0 0 0 0 13Z', 'M0-13A13 13 0 0 0 0 13A13 13 0 0 0 0-13', 'M0-13A13 13 0 0 1 0 13Z', 'M0-13A13 13 0 0 1 0 13A7 13 0 0 0 0-13'];
+    const moons = [[-86, -54], [-46, -78], [0, -87], [46, -78], [86, -54]].map(([a, b], i) => `<g transform="translate(${a} ${b})"><circle r="14.5" fill="var(--wl-device)"/><path d="${lit[i]}" fill="var(--wl-sand2)"/></g>`).join('');
+    return `<g transform="translate(${x} ${y})">${moons}<path d="M-14 14l14-32 14 32M0-18v32" stroke="var(--wl-wood)" stroke-width="4" stroke-linecap="round" fill="none"/><g transform="translate(0 -22) rotate(-32)"><rect x="-22" y="-7" width="42" height="14" rx="3" fill="var(--wl-roof)"/><rect x="18" y="-9" width="9" height="18" rx="2" fill="var(--wl-device)"/><rect x="-29" y="-4" width="8" height="8" fill="var(--wl-device)"/></g></g>`;
+  },
   // A game controller.
   controller: (x, y) => `<g transform="translate(${x} ${y})"><path d="M-30-12h60a14 14 0 0 1 12 18l-5 12a9 9 0 0 1-15 2l-7-8h-30l-7 8a9 9 0 0 1-15-2l-5-12a14 14 0 0 1 12-18z" fill="var(--wl-device)"/><path d="M-20-4v12M-26 2h12" stroke="var(--wl-white)" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="-2" r="3.5" fill="var(--wl-led)"/><circle cx="26" cy="5" r="3.5" fill="var(--wl-tree)"/></g>`,
 };
@@ -64,6 +83,11 @@ export const SCENES = {
   // River: a river winding down through grass, trees on its banks; the prop on the near bank.
   river: (props) => `<path d="M240 0h240v300H240z" fill="var(--wl-grass)"/><path d="M420 0c-40 60 30 90-30 150s-120 80-80 150h60c-30-60 50-80 90-140s-10-100 30-160z" fill="var(--wl-sea)"/>` +
     waves(370, 200, 1) + tree(450, 70) + tree(300, 60, .9) + tree(460, 240, .8) + (props[0] ? PROPS[props[0]](320, 190) : ''),
+  // Falls: a waterfall over a wooded cliff into a pool; the prop on the near bank.
+  falls: (props) => `<path d="M240 0h240v300H240z" fill="var(--wl-sky)"/><path d="M240 76c70-14 160-14 240 0v160H240z" fill="var(--wl-hill)"/><path d="M240 76c70-14 160-14 240 0v18c-80-14-170-14-240 0z" fill="var(--wl-grass)"/>` +
+    tree(258, 58, .9) + tree(388, 50) + tree(430, 54, .8) + tree(464, 58, .9) + `<path d="M240 214h240v86H240z" fill="var(--wl-sea)"/><path d="M290 66h50l6 156h-62z" fill="var(--wl-sea)"/>` +
+    `<path d="M300 78v46M315 70v70M330 82v40M298 142v52M314 158v42M333 140v56" stroke="var(--wl-sea2)" stroke-width="3" stroke-linecap="round"/><g fill="var(--wl-white)"><circle cx="286" cy="220" r="9"/><circle cx="302" cy="224" r="11"/><circle cx="322" cy="225" r="12"/><circle cx="342" cy="220" r="9"/></g>` +
+    waves(256, 262, 3) + `<path d="M480 176h-94q-22 0-18 22c4 26 34 34 112 40z" fill="var(--wl-grass)"/>` + (props[0] ? PROPS[props[0]](412, 180) : ''),
   // Plains: rolling bands of field, a few trees; the prop in the middle field.
   plains: (props) => `<path d="M240 0h240v300H240z" fill="var(--wl-sky)"/><path d="M240 110c60-20 160-30 240-10v200H240z" fill="var(--wl-hill)"/><path d="M240 170c80-30 170-20 240 0v130H240z" fill="var(--wl-grass)"/>` +
     `<path d="M240 240c80-20 170-10 240 10v50H240z" fill="var(--wl-sand)"/>` + tree(270, 140, .7) + tree(455, 120, .7) + (props[0] ? PROPS[props[0]](370, 220) : ''),
@@ -71,9 +95,9 @@ export const SCENES = {
   sky: (props) => `<path d="M240 0h240v300H240z" fill="var(--wl-sky)"/><circle cx="440" cy="50" r="22" fill="var(--wl-sand2)"/><g transform="translate(300 60)"><circle r="14" fill="var(--wl-sea2)"/><ellipse rx="26" ry="6" fill="none" stroke="var(--wl-wood)" stroke-width="2.5" transform="rotate(-18)"/></g>` +
     `<g fill="var(--wl-sand2)"><circle cx="370" cy="30" r="2.5"/><circle cx="400" cy="100" r="2"/><circle cx="270" cy="120" r="2"/></g><path d="M240 250h240v50H240z" fill="var(--wl-sea)"/>${waves(260, 280, 2)}` +
     `<path d="M280 252c10-40 40-60 80-60s70 20 80 60z" fill="var(--wl-grass)"/>` + (props[0] ? PROPS[props[0]](360, 220) : ''),
-  // Camp: a clearing ringed by trees (Base Camp); the tent and fire in the middle.
-  camp: (props) => `<path d="M240 0h240v300H240z" fill="var(--wl-grass)"/><ellipse cx="360" cy="220" rx="100" ry="46" fill="var(--wl-sand)"/>` +
-    tree(270, 90) + tree(320, 60, .9) + tree(420, 70) + tree(465, 130, .9) + tree(262, 180, .8) + (props[0] ? PROPS[props[0]](340, 236) : ''),
+  // Camp: a clearing ringed by trees (Base Camp); the tent and fire in the middle, inside the strip phones show.
+  camp: (props) => `<path d="M240 0h240v300H240z" fill="var(--wl-grass)"/><ellipse cx="360" cy="172" rx="100" ry="40" fill="var(--wl-sand)"/>` +
+    tree(270, 90) + tree(320, 60, .9) + tree(420, 70) + tree(464, 250, .9) + tree(268, 262, .8) + (props[0] ? PROPS[props[0]](340, 180) : ''),
   // Twin isles: two small islands joined by a bridge, a prop on each (Maker's Isle: devices and games).
   isles: (props) => `<path d="M240 0h240v300H240z" fill="var(--wl-sea)"/>${waves(260, 40, 3)}${waves(380, 280, 3)}` +
     `<path d="M256 220c0-60 30-104 74-104s70 40 70 104z" fill="var(--wl-grass)"/><path d="M372 200c0-50 22-90 58-90s50 34 50 90z" fill="var(--wl-hill)"/>` +

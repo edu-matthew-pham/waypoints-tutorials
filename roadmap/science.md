@@ -2,6 +2,16 @@
 
 The science chat's file. Lessons live in `content/science/` (see CLAUDE.md › Science).
 
+## Done: lands for Science (22 Dec 2026, science chat; Matthew said yes)
+
+From the handoff `claude/handoff-lands-science.md`; how lands work: BUILDING › 1 › Lands.
+
+- **Names, scenes, props:** Particle Peaks (Chemistry; mountains, a particle box), Living Woods (Biology; river, a plant cell under a hand lens), Force Falls (Physics; a new `falls` scene, a crate with a push and a smaller friction arrow), Orbit Island (Earth and space; sky, moon phases as seen from Australia and a telescope), Base Camp (Before Year 7). `fog: false` and `world: science` in `content/science/index.md`.
+- **The scene is only a place (Matthew, 22 Dec):** the exploring theme doesn't have to match the topic; the name says the subject and the prop is the one nod to the lessons. The whole layer is an optional extra, easy to rename or redraw later (for example by a marketing team): names and scenes are one line per pathway, drawings are all in `tools/lands.mjs`, and lessons, progress and stamps don't depend on it.
+- **Biology uses `river`, not `forest`:** the forest scene has Python's `forward(50)` sign drawn into it.
+- Tested headless: `/science/` and the five pathway pages at 1280 and 390 px, light and dark, with no progress, with progress and stamps, and in teacher view; no page errors, nothing fogged; Code's pages still fog. On phones the pathway page's thin strip cuts the top off some props (shared crop, left as is).
+- **Needs a whole-site publish** (W1: Matthew starts it).
+
 ## Done: prior-knowledge support in science lessons (10 Nov 2026, science chat; Matthew approved the plan)
 
 From the handoff `claude/handoff-prior-knowledge-next.md` › B (Science), checked against the node pass's link tables and the 9 Nov prerequisite audit (finding 1, plus finding 2's cross-strand links). Tools: AUTHORING › Refreshers.
