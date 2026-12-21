@@ -1,4 +1,4 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ 7199248 (App Builder 2.7.9): behaviour tests for App Builder steps, run by tools/check-appbuilder.mjs
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ e856bfe (App Builder 2.8.0): behaviour tests for App Builder steps, run by tools/check-appbuilder.mjs
 // src/core/media.js
 var REF_RE = /^media:[0-9a-f]{8}(#t=\d+(\.\d+)?,\d+(\.\d+)?)?$/;
 var isRef = (v) => typeof v === "string" && REF_RE.test(v);
@@ -2256,12 +2256,12 @@ function sheetXml(fields, rows) {
   const allRows = [cols, ...(rows || []).map((r) => cols.map((f) => r && typeof r === "object" ? r[f] : ""))];
   const widths = cols.map((f, j) => Math.min(42, Math.max(12, ...allRows.slice(0, 200).map((row) => cellStr(row[j]).length + 3))));
   const rowsXml = allRows.map((row, i) => {
-    const cells = row.map((v, j) => {
+    const cells2 = row.map((v, j) => {
       const ref = `${colRef(j)}${i + 1}`;
       if (i > 0 && typeof v === "number" && Number.isFinite(v)) return `<c r="${ref}"><v>${v}</v></c>`;
       return `<c r="${ref}" t="inlineStr"${i === 0 ? ' s="1"' : ""}><is><t xml:space="preserve">${xmlEsc(cellStr(v))}</t></is></c>`;
     }).join("");
-    return `<row r="${i + 1}">${cells}</row>`;
+    return `<row r="${i + 1}">${cells2}</row>`;
   }).join("");
   const lastCol = colRef(cols.length - 1);
   return `<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${rowsXml}</sheetData><autoFilter ref="A1:${lastCol}${allRows.length}"/></worksheet>`;
@@ -2574,9 +2574,9 @@ var Runtime = class {
     const items = this.gridRows(inst);
     if (!Array.isArray(items)) throw new ExprError(`${inst.object} needs a list of rows`);
     checkPosition(items, row, inst.object, "row");
-    const cells = items[row];
-    if (!Array.isArray(cells)) throw new ExprError(`Row ${row} of ${inst.object} must be a list`);
-    checkPosition(cells, col, `Row ${row} of ${inst.object}`, "column");
+    const cells2 = items[row];
+    if (!Array.isArray(cells2)) throw new ExprError(`Row ${row} of ${inst.object} must be a list`);
+    checkPosition(cells2, col, `Row ${row} of ${inst.object}`, "column");
     if (typeof seconds !== "number" || !Number.isFinite(seconds * 1e3) || seconds <= 0) {
       throw new ExprError("A cell highlight needs a positive number of seconds");
     }
@@ -2833,6 +2833,7 @@ var Runtime = class {
   }
   getVar(name2) {
     if (!this.globals.has(name2)) throw this.#noVar(name2);
+    this.hooks.onRead?.(name2);
     return this.globals.get(name2);
   }
   setVar(name2, value) {
@@ -2840,6 +2841,7 @@ var Runtime = class {
     if (this.tables.has(name2)) throw new ExprError(`${name2} is a table: use the table actions (Add a row, Set a field ...)`);
     if (Array.isArray(this.globals.get(name2))) throw new ExprError(`${name2} is a list: use the list actions (Add to list, Clear list ...)`);
     if (Array.isArray(value)) throw new ExprError(`A variable can't hold a whole list or table. Use one item, like ${name2}[0]`);
+    this.hooks.onWrite?.(name2);
     if (this.globals.get(name2) !== value) {
       this.globals.set(name2, isRecord(value) ? { ...value } : value);
       this.#changed(name2);
@@ -2854,6 +2856,7 @@ var Runtime = class {
   listChange(name2, fn) {
     if (this.tables.has(name2)) throw new ExprError(`${name2} is a table: use the table actions (Add a row ...)`);
     fn(this.listOf(name2));
+    this.hooks.onWrite?.(name2);
     this.#changed(name2);
   }
   // ---------- tables ----------
@@ -2883,6 +2886,7 @@ var Runtime = class {
   }
   tableChange(name2, fn) {
     fn(this.tableOf(name2));
+    this.hooks.onWrite?.(name2);
     this.#changed(name2);
   }
   // positions count from 0: the first row is row 0, the last is row count - 1
@@ -2970,6 +2974,7 @@ var Runtime = class {
     this.hooks.openLink?.(link);
   }
   setProp(inst, name2, value) {
+    this.hooks.onWrite?.(inst.object, name2);
     if (inst.props[name2] !== value) {
       inst.props[name2] = value;
       this.#changed();
@@ -3115,6 +3120,7 @@ var Runtime = class {
         const list = this.pickList(ctx, o);
         const inst = list[0];
         const kind = inst?.kind ?? this.objects.get(o)?.kind;
+        this.hooks.onRead?.(o, p);
         if ((kind === "list" || kind === "table" || kind === "repeater" || kind === "grid") && (p === "clickedItem" || p === "clickedIndex" || p === "clickedRow" || p === "clickedCol")) {
           const clickedMatch = ctx.clicked?.object === o || this.groups.get(o)?.has(ctx.clicked?.object);
           if (!clickedMatch) throw new ExprError(`${o}.${p} only works in a "${o} item clicked" event`);
@@ -3362,6 +3368,7 @@ var Runtime = class {
       for (const round of rounds) {
         if (ctx.fn?.returned) break;
         const rctx = round ? { picked: new Map(ctx.picked), loop: [...ctx.loop, round], clicked: ctx.clicked, fn: ctx.fn } : ctx;
+        this.hooks.onEventCheck?.(ev.id);
         if (!this.#testConds(ev, rctx, trig)) continue;
         ran = true;
         this.hooks.onEventRan?.(ev.id);
@@ -3379,8 +3386,10 @@ var Runtime = class {
   #loopRounds(ev, c, ctx) {
     try {
       let items;
-      if (CONDITIONS[c.type].loop === "each") items = [...this.listOf(c.list ?? c.table)];
-      else {
+      if (CONDITIONS[c.type].loop === "each") {
+        items = [...this.listOf(c.list ?? c.table)];
+        this.hooks.onRead?.(c.list ?? c.table);
+      } else {
         const n = this.evalExpr(c.count, ctx);
         if (typeof n !== "number" || n < 0) throw new ExprError("Repeat needs a number of times, like 3");
         items = Array.from({ length: Math.floor(n) }, (_, i) => i);
@@ -3913,6 +3922,9 @@ var EXPECT_FORMS = [
   [/^(\w+) played (\d+) times?$/i, (m) => ({ kind: "played", target: m[1], count: +m[2] })],
   [/^(\w+) is (not )?playing$/i, (m) => ({ kind: "playing", target: m[1], value: !m[2] })],
   [/^the screen is (\w+)$/i, (m) => ({ kind: "screen", value: m[1] })],
+  [/^(\w+) shows "(.*)"$/i, (m) => ({ kind: "objshows", target: m[1], value: m[2] })],
+  // TotalText shows "25 minutes"
+  [/^(\w+) (?:doesn't|does not) show "(.*)"$/i, (m) => ({ kind: "objhides", target: m[1], value: m[2] })],
   [/^(\w+) has (\d+) cop(?:y|ies)$/i, (m) => ({ kind: "copies", target: m[1], count: +m[2] })],
   [/^the background is (dark|light)$/i, (m) => ({ kind: "background", value: m[1].toLowerCase() })]
 ];
@@ -3923,44 +3935,86 @@ function parseLine(forms, text) {
   }
   return null;
 }
+var cells = (l) => l.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
 function parseTests(text) {
-  const tests = [], errors = [];
+  const raw = [], errors = [];
   let cur = null, part = null;
-  String(text || "").replace(/\r\n/g, "\n").split("\n").forEach((raw, i) => {
-    const l = raw.trim();
+  String(text || "").replace(/\r\n/g, "\n").split("\n").forEach((rawLine, i) => {
+    const l = rawLine.trim();
     const line = i + 1;
     if (!l) return;
     let m;
-    if ((m = l.match(/^(?:#\s*)?Test:?\s+(.+)$/i)) && !l.startsWith("-")) {
-      cur = { name: name(m[1]), steps: [], expect: [] };
-      tests.push(cur);
+    if ((m = l.match(/^(?:#\s*)?Test:?\s+(.+)$/i)) && !/^Test data:?$/i.test(l) && !l.startsWith("-")) {
+      cur = { name: name(m[1]), line, steps: [], expect: [], data: null, notes: [] };
+      raw.push(cur);
       part = "steps";
       return;
     }
-    if (m = l.match(/^(?:##\s*)?(Steps|Expect):?$/i)) {
+    if (m = l.match(/^(?:##\s*)?(Steps|Expect|Test data):?$/i)) {
       part = m[1].toLowerCase();
       if (!cur) errors.push({ line, message: `"${l}" comes before any Test: line` });
+      else if (part === "test data") cur.data = { line, columns: null, rows: [] };
+      return;
+    }
+    if (part === "test data" && cur && l.startsWith("|")) {
+      if (/^\|[\s:|-]+\|?$/.test(l)) return;
+      const c = cells(l);
+      if (!cur.data.columns) cur.data.columns = c;
+      else if (c.length !== cur.data.columns.length) errors.push({ line, message: `This row has ${c.length} values, but the table has ${cur.data.columns.length} columns (${cur.data.columns.join(", ")})` });
+      else cur.data.rows.push({ line, values: Object.fromEntries(cur.data.columns.map((k, n) => [k, c[n]])) });
+      return;
+    }
+    if (!l.startsWith("- ") && cur && part === "steps" && !cur.steps.length) {
+      cur.notes.push(l);
       return;
     }
     if (!l.startsWith("- ")) {
-      errors.push({ line, message: `I don't understand "${l}". Lines start with Test:, Expect: or "- "` });
+      errors.push({ line, message: cur ? `I don't understand "${l}". Words go straight under the Test: line; after that, lines start with "- ", Expect:, Test data: or "|"` : `"${l}" comes before any Test: line` });
       return;
     }
     if (!cur) {
       errors.push({ line, message: `"${l}" comes before any Test: line` });
       return;
     }
-    const body = l.slice(2).trim();
-    if (part === "steps") {
-      const s = parseLine(STEP_FORMS, body);
-      if (s) cur.steps.push(s);
-      else errors.push({ line, message: `Unknown step "${body}". Steps: Click X, Click X 3 times, Click X row 0, Click X copy 0, Type "\u2026" in X, Switch X on, Choose "\u2026" in X, Wait 2 seconds, Press Space, Close and reopen the app, Do: <action>, Sim sends period 2.01` });
-    } else cur.expect.push(parseLine(EXPECT_FORMS, body) || { text: body, kind: "expr", src: body });
+    if (part === "test data") {
+      errors.push({ line, message: "Test data is a table: a line of column names like | minutes | total |, then one line per row" });
+      return;
+    }
+    (part === "steps" ? cur.steps : cur.expect).push({ line, body: l.slice(2).trim() });
   });
-  for (const t of tests) if (!t.expect.length) errors.push({ line: 0, message: `Test "${t.name}" has no Expect lines` });
-  return { tests, errors };
+  const tests = [], sketches = [];
+  for (const t of raw) {
+    if (!t.steps.length && !t.expect.length && !t.data) {
+      sketches.push({ name: t.name, notes: t.notes, line: t.line });
+      continue;
+    }
+    if (!t.expect.length) errors.push({ line: t.line, message: `Test "${t.name}" has no Expect lines` });
+    const rows = t.data?.rows.length ? t.data.rows : [null];
+    if (t.data && !t.data.rows.length) errors.push({ line: t.data.line, message: `Test "${t.name}" has a Test data table with no rows` });
+    rows.forEach((row, n) => {
+      const fill = (body, line) => body.replace(/\{(\w+)\}/g, (all, k) => {
+        if (row && k in row.values) return row.values[k];
+        if (n === 0) errors.push({ line, message: row ? `There's no column "${k}" in the test data (${t.data.columns.join(", ")})` : `{${k}} needs a Test data table with a "${k}" column` });
+        return all;
+      });
+      const test = { name: row ? `${t.name} (${Object.entries(row.values).map(([k, v]) => `${k} ${v}`).join(", ")})` : t.name, steps: [], expect: [], notes: t.notes };
+      if (row) Object.assign(test, { group: t.name, row: row.values, columns: t.data.columns });
+      for (const s of t.steps) {
+        const body = fill(s.body, s.line);
+        const st = parseLine(STEP_FORMS, body);
+        if (st) test.steps.push({ ...st, given: s.body });
+        else if (n === 0) errors.push({ line: s.line, message: `Unknown step "${body}". Steps: Click X, Click X 3 times, Click X row 0, Click X copy 0, Type "\u2026" in X, Switch X on, Choose "\u2026" in X, Wait 2 seconds, Press Space, Close and reopen the app, Do: <action>, Sim sends period 2.01` });
+      }
+      for (const e of t.expect) {
+        const body = fill(e.body, e.line);
+        test.expect.push({ ...parseLine(EXPECT_FORMS, body) || { text: body, kind: "expr", src: body }, given: e.body });
+      }
+      tests.push(test);
+    });
+  }
+  return { tests, errors, sketches };
 }
-function eventLabels(project) {
+function eventLabels(project, roots = /* @__PURE__ */ new Map()) {
   const labels = /* @__PURE__ */ new Map();
   const screens = project.screens || [];
   const walk = (evs, path) => {
@@ -3968,16 +4022,23 @@ function eventLabels(project) {
     for (const ev of evs || []) {
       if (ev.comment != null) continue;
       const conds = (ev.conds || []).map((c) => "when " + itemText("cond", c, screens)).join(ev.or ? " or " : " and ");
-      const otherwise = !path.length && prev ? `else (not ${prev})` : "else";
+      const otherwise = prev ? `else (not ${prev})` : "else";
       const here = [...ev.else ? [otherwise] : [], ...conds ? [conds] : []].join(" and ") || "always";
       if (!ev.else) prev = conds || "always";
       const p = [...path, here];
       labels.set(ev.id, p.join(" > "));
+      if (root !== null) roots.set(ev.id, root ?? ev.id);
+      const was = root;
+      if (root === void 0) root = ev.id;
       walk(ev.children, p);
+      root = was;
     }
   };
+  let root;
   walk(allScreensEvents(project), []);
+  root = null;
   for (const f of functionsOf(project)) walk(f.events, [`function ${f.name}`]);
+  root = void 0;
   for (const s of screens) walk(s.events, []);
   return labels;
 }
@@ -4012,7 +4073,50 @@ var TooLong = class extends Error {
 };
 var deepest = (list) => list.filter((l) => !list.some((o) => o !== l && o.startsWith(l + " > ")));
 function runTest(project, test, { budgetMs = 2e3, seed = 1, inspect = null } = {}) {
-  const labels = eventLabels(project);
+  const roots = /* @__PURE__ */ new Map();
+  const labels = eventLabels(project, roots);
+  const flow = /* @__PURE__ */ new Map();
+  let rec = false, cur = null, buf = null, via = null;
+  let stepWrites = null;
+  const proc = (id) => {
+    if (!flow.has(id)) flow.set(id, { id, label: labels.get(id), from: /* @__PURE__ */ new Set(), reads: /* @__PURE__ */ new Set(), writes: /* @__PURE__ */ new Set() });
+    return flow.get(id);
+  };
+  const key = (o, p) => p ? `${o}.${p}` : o;
+  const trace = {
+    onEventCheck: (id) => {
+      if (rec && roots.get(id) === id) buf = /* @__PURE__ */ new Set();
+    },
+    // a top-level event's conditions are read before it runs
+    onEventRan: (id) => {
+      if (!rec || roots.get(id) !== id) return;
+      cur = proc(id);
+      for (const r of buf || []) cur.reads.add(r);
+      buf = null;
+      if (via) cur.from.add(`${via.op}:${via.target ?? ""}`);
+    },
+    onRead: (o, p) => {
+      if (rec) (buf || cur?.reads)?.add(key(o, p));
+    },
+    onWrite: (o, p) => {
+      if (rec) cur?.writes.add(key(o, p));
+      if (via && p === "text") stepWrites?.add(o);
+    }
+  };
+  const recording = (fn, step = null) => {
+    rec = true;
+    cur = null;
+    buf = null;
+    via = step;
+    try {
+      return fn();
+    } finally {
+      rec = false;
+      cur = null;
+      buf = null;
+      via = null;
+    }
+  };
   const saved = /* @__PURE__ */ new Map();
   const store = { load: (k) => saved.has(k) ? structuredClone(saved.get(k)) : void 0, save: (k, v) => v === void 0 ? saved.delete(k) : saved.set(k, structuredClone(v)) };
   const plays = {};
@@ -4025,11 +4129,17 @@ function runTest(project, test, { budgetMs = 2e3, seed = 1, inspect = null } = {
       store,
       random: seeded(seed),
       clock: () => new Date(2027, 1, 1, 9, 0, 0),
-      hooks: { onEventRan: (id) => sink?.push(id), synth: noop, sendToEmbed: noop, toast: noop, dialog: noop, download: noop, openLink: noop, classify: noop }
+      hooks: { ...trace, onEventRan: (id) => {
+        sink?.push(id);
+        trace.onEventRan(id);
+      }, synth: noop, sendToEmbed: noop, toast: noop, dialog: noop, download: noop, openLink: noop, classify: noop }
     });
     const media = rt2.media.bind(rt2);
     rt2.media = (inst, op) => {
-      if (op === "play") plays[inst.object] = (plays[inst.object] || 0) + 1;
+      if (op === "play") {
+        plays[inst.object] = (plays[inst.object] || 0) + 1;
+        if (rec) cur?.writes.add(key(inst.object, "play"));
+      }
       return media(inst, op);
     };
     return rt2;
@@ -4039,28 +4149,33 @@ function runTest(project, test, { budgetMs = 2e3, seed = 1, inspect = null } = {
     const got = [], was = sink;
     sink = got;
     try {
-      if (rt2.hasTimers) rt2.advance(ms);
-      if (rt2.needsTick) rt2.tick();
+      recording(() => {
+        if (rt2.hasTimers) rt2.advance(ms);
+        if (rt2.needsTick) rt2.tick();
+      });
     } finally {
       sink = was;
     }
     return got;
   };
-  const result = { name: test.name, pass: false, steps: [], expect: [], error: null };
+  const result = { name: test.name, group: test.group ?? test.name, row: test.row ?? null, columns: test.columns ?? null, pass: false, steps: [], expect: [], error: null, flow: [] };
   let rt;
   try {
     rt = make();
-    rt.start();
+    recording(() => rt.start());
     let last = frame(rt);
     for (const s of test.steps) {
       const before = { ...rt.watch().vars, ...texts(rt) };
+      const playsBefore = { ...plays };
+      stepWrites = /* @__PURE__ */ new Set();
       const screen = rt.screen?.name;
       const errs = rt.errors.length;
       const quiet = new Set(last), acted = [], framed = [];
-      const act = (fn) => {
+      const act = (fn, user = true) => {
         sink = acted;
         try {
-          fn();
+          if (user) recording(fn, s);
+          else fn();
         } finally {
           sink = null;
         }
@@ -4095,12 +4210,12 @@ function runTest(project, test, { budgetMs = 2e3, seed = 1, inspect = null } = {
         });
         else if (s.op === "reopen") {
           rt = make();
-          rt.start();
+          recording(() => rt.start());
           last = frame(rt);
         } else if (s.op === "do") {
           const r = matchLine("act", s.action, nameKinds(project, { screen: rt.screen }));
           if (r.error) throw new Error(`I can't read "${s.action}": ${r.error}`);
-          act(() => ACTIONS[r.item.type].run(rt, { picked: /* @__PURE__ */ new Map(), loop: [], clicked: null, fn: null }, r.item));
+          act(() => ACTIONS[r.item.type].run(rt, { picked: /* @__PURE__ */ new Map(), loop: [], clicked: null, fn: null }, r.item), false);
         }
       } catch (e) {
         if (e instanceof TooLong) throw e;
@@ -4108,7 +4223,20 @@ function runTest(project, test, { budgetMs = 2e3, seed = 1, inspect = null } = {
       }
       const after = { ...rt.watch().vars, ...texts(rt) };
       const appErrors = rt.errors.slice(errs).map((e) => e.message);
+      const vars = new Set(Object.keys(rt.watch().vars));
+      const diff = Object.keys(after).filter((k) => !same(before[k], after[k])).map((k) => ({ name: k, from: before[k], to: after[k] }));
+      const played = Object.keys(plays).filter((k) => plays[k] > (playsBefore[k] || 0));
+      const shownNow = diff.filter((d) => !vars.has(d.name)).map((d) => ({ ...d, name: d.name.replace(/ text$/, "") }));
+      for (const o of stepWrites) if (!shownNow.some((d) => d.name === o)) {
+        const t = rt.instancesOf(o)[0]?.props?.text;
+        if (typeof t === "string") shownNow.push({ name: o, from: t, to: t });
+      }
+      stepWrites = null;
       result.steps.push({
+        given: s.given ?? s.text,
+        data: diff.filter((d) => vars.has(d.name)),
+        shown: shownNow,
+        played,
         text: s.text,
         op: s.op,
         screen,
@@ -4125,6 +4253,7 @@ function runTest(project, test, { budgetMs = 2e3, seed = 1, inspect = null } = {
     result.error = e instanceof TooLong ? "This took too long to run. Is something waiting or looping a lot?" : e.message;
   }
   result.pass = !result.error && result.steps.every((s) => !s.error) && result.expect.length > 0 && result.expect.every((x) => x.pass);
+  result.flow = [...flow.values()].map((f) => ({ ...f, from: [...f.from], reads: [...f.reads], writes: [...f.writes] }));
   return result;
 }
 var DARK_NAMES = new Set("black navy darkblue midnightblue darkgreen maroon darkred indigo purple dimgray dimgrey slategray slategrey rebeccapurple darkviolet teal olive brown firebrick sienna forestgreen seagreen royalblue steelblue crimson darkslategray darkslategrey darkolivegreen".split(" "));
@@ -4143,9 +4272,19 @@ function check2(rt, e, plays) {
   const ctx = { picked: /* @__PURE__ */ new Map(), loop: [], clicked: null, fn: null };
   try {
     if (e.kind === "shows" || e.kind === "hides") {
-      const found = visibleTexts(rt).some((t) => t.includes(e.value));
+      const hit = visibleTexts(rt).find((t) => t.includes(e.value));
+      const found = hit !== void 0;
       const pass2 = e.kind === "shows" ? found : !found;
-      return { text: e.text, pass: pass2, actual: null, message: pass2 ? "" : e.kind === "shows" ? `Nothing on the screen shows "${e.value}"` : `The screen still shows "${e.value}"` };
+      return { text: e.text, pass: pass2, actual: hit ?? null, message: pass2 ? "" : e.kind === "shows" ? `Nothing on the screen shows "${e.value}"` : `The screen still shows "${e.value}"` };
+    }
+    if (e.kind === "objshows" || e.kind === "objhides") {
+      const insts = rt.instancesOf(e.target);
+      if (!insts.length) return { text: e.text, pass: false, actual: null, message: `There's no ${e.target} on this screen` };
+      const seen = insts.filter((i) => rt.isEffectivelyVisible(i) && typeof i.props?.text === "string").map((i) => i.props.text);
+      const found = seen.some((t) => t.includes(e.value));
+      const pass2 = e.kind === "objshows" ? found : !found;
+      const now = seen.length ? seen.map((t) => JSON.stringify(t)).join(", ") : "nothing (hidden)";
+      return { text: e.text, pass: pass2, actual: seen[0] ?? null, message: pass2 ? "" : e.kind === "objshows" ? `${e.target} shows ${now} (should show "${e.value}")` : `${e.target} still shows "${e.value}"` };
     }
     if (e.kind === "copies") {
       const n = rt.instancesOf(e.target).length;
@@ -4171,8 +4310,15 @@ function check2(rt, e, plays) {
       return { text: e.text, pass: on === e.value, actual: on, message: on === e.value ? "" : `${e.target} is ${on ? "still playing" : "not playing"}` };
     }
     const pass = rt.evalExpr(`if(${e.src}, 1, 0)`, ctx) === 1;
-    if (pass) return { text: e.text, pass, actual: true, message: "" };
     const m = e.src.match(CMP2);
+    if (pass) {
+      let actual = true;
+      try {
+        if (m) actual = rt.evalExpr(m[1], ctx);
+      } catch {
+      }
+      return { text: e.text, pass, actual, message: "" };
+    }
     if (!m) return { text: e.text, pass, actual: false, message: `This isn't true yet: ${e.src}` };
     const left = rt.evalExpr(m[1], ctx);
     const want = m[2] === "==" || m[2] === "=" ? show(rt.evalExpr(m[3], ctx)) : m[2] === "!=" ? `anything but ${show(rt.evalExpr(m[3], ctx))}` : `${m[2]} ${m[3].trim()}`;
@@ -4234,6 +4380,7 @@ function lessonTests(raw) {
 }
 export {
   allPass,
+  eventLabels,
   explain,
   isDark,
   lessonTests,
