@@ -11,8 +11,9 @@ import { createRequire } from 'node:module';
 import { expandContext } from './context-core.mjs';
 import { loadRefreshers } from './refreshers.mjs';
 import { snippetFrom, extractInlineCode, parseLessonText, validateLessonCore, LOCAL_VIDEO, snippetId, FEATURES, setSqlRunner, setAppBuilderText } from './lesson-core.mjs';
-import { sheetText } from '../playground-appbuilder/sheet-text.mjs';
-setAppBuilderText((src) => sheetText(JSON.parse(src)));
+// the text App Builder lesson checks read: the sheet text plus a line per test the student wrote (App Builder 2.8.1)
+import { checkText } from '../playground-appbuilder/behaviour-tests.mjs';
+setAppBuilderText((src) => checkText(JSON.parse(src)));
 
 // SQL lessons: run a solution against its starting database (the same sql.js the playground uses), so a check on the rows can be tested.
 {

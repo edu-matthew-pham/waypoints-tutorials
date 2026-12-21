@@ -9,8 +9,7 @@
 // And every object an appPicture: clicks or types into is in that solution.
 //   node tools/check-appbuilder.mjs [course]
 import { loadLessons, getSnippet, evalRules, unlockKind } from './lesson.mjs';
-import { sheetText } from '../playground-appbuilder/sheet-text.mjs';
-import { parseTests, runTest, explain } from '../playground-appbuilder/behaviour-tests.mjs';
+import { parseTests, runTest, explain, checkText } from '../playground-appbuilder/behaviour-tests.mjs';
 import { stepNames } from '../playground-appbuilder/app-steps.mjs';
 
 const only = process.argv[2];
@@ -22,7 +21,8 @@ const project = (l, ref) => {
   let src; try { src = getSnippet(l.dir, ref); } catch (e) { fail(`${ref}: ${e.message}`); return null; }
   try { return JSON.parse(src); } catch (e) { fail(`${ref} is not a project (JSON): ${e.message}`); return null; }
 };
-const text = (p) => (p ? sheetText(p) : '');
+// the text a lesson's checks read: the sheet text, plus a line per test the student wrote (App Builder 2.8.1)
+const text = (p) => (p ? checkText(p) : '');
 // every step or task with a code check, on a step whose playground is App Builder
 const items = (l) => l.steps.flatMap((s) => (s.tasks.length ? s.tasks.map((t) => ({ id: t.id, step: s, task: t, check: t.config.check })) : [{ id: s.id, step: s, task: null, check: s.config.check }]));
 const failing = (rules, p) => evalRules(rules, text(p), 'appbuilder').filter((r) => !r.ok).map((r) => r.label);

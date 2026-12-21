@@ -1,4 +1,4 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js @ e856bfe (App Builder 2.8.0)
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js @ fdaf639 (App Builder 2.8.1)
 // src/core/embed-bridge.js
 var MAX_TEXT = 1e3;
 var NAME = /^[A-Za-z][A-Za-z0-9_]{0,31}$/;

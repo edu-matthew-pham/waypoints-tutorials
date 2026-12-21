@@ -607,6 +607,8 @@ Expect:
 - To start, `node tools/draft-tests.mjs --content <this repo>/content [filter] --out drafts.md` in waypoints-tools/app-builder drafts tests from each untested open step's starter and solution; read and trim them before use.
 - `npm run check-appbuilder` checks every test passes on the step's solution and at least one fails on its starter (and `how:` passes on the solution).
 
+**Checks on the student's own tests (App Builder 2.8.1, 22 Dec 2026).** Students can write tests in App Builder's Tests tab (saved in their app). The text an App Builder code check reads is the sheet text plus one line per such test: `test: <name> (passes)`, `(fails)`, or `(planned)` for a sketch (words only, no steps). So `rules: { contains: ["test: Reset starts the day again (passes)"], lacks: ["(planned)"] }` ticks when that test exists and passes, however it was made (typed or recorded). Apps with no tests read exactly as before. Used by *Test your water tracker*; `check-appbuilder` and `validate` read the same text (`checkText` in `playground-appbuilder/behaviour-tests.mjs`).
+
 ### Units, optional lessons and pathways
 
 A course folder's `index.md` can group its lessons into units:
