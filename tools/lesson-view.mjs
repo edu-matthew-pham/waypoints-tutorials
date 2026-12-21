@@ -1,7 +1,7 @@
 import { PLAYGROUNDS } from './playground-registry.mjs';
 // Lesson page rendering shared by the Node build and the in-browser /create/ preview.
 // Pure: Marked and highlightCode are injected; no fs, no DOM.
-import { unlockKind, evalRules, appMissing, parseTrace, splitFiles, bugKeys, makecodePackage, makecodeExtensions, sourceList } from './lesson-core.mjs';
+import { unlockKind, evalRules, appMissing, ownTestWords, parseTrace, splitFiles, bugKeys, makecodePackage, makecodeExtensions, sourceList } from './lesson-core.mjs';
 import { MATH_JS } from './math-expr.mjs';
 import { refresherUse, refresherView, yearFromNodes } from './refreshers.mjs';
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -406,7 +406,7 @@ var b=n.querySelector('.sn-back'),f=null;try{f=JSON.parse(sessionStorage.getItem
 if(f&&f.href){b.href=f.href;b.textContent='\\u2190 Back to '+f.title+(f.step?' \\u203a '+f.step:'');b.title=b.textContent;b.hidden=false;return}
 if(here==='playground'||here==='reference'){try{var l=JSON.parse(localStorage.getItem('wp-last-lesson'));if(l&&l.href){b.href=l.href;b.textContent='Continue: '+(l.title||'your lesson');b.hidden=false}}catch(e){}}})();/*wp-nav-js-end*/`;
 
-export const JS = `var evalRules=${evalRules.toString()};var appMissing=${appMissing.toString()};
+export const JS = `var ownTestWords=${ownTestWords.toString()};var evalRules=${evalRules.toString()};var appMissing=${appMissing.toString()};
 ${MATH_JS}
 (function(){var t=document.querySelector('.cb-toggle'),m=document.getElementById('cb-menu');if(!t||!m)return;
 t.addEventListener('click',function(){var o=m.hidden;m.hidden=!o;t.setAttribute('aria-expanded',String(o))});
@@ -456,7 +456,7 @@ var tid=box.dataset.testid,tnames=tid?JSON.parse(box.dataset.tests):null,how=box
 function tested(m){var r=m.tests&&m.tests[tid];if(!r)return null;var out=r.map(function(x){return {label:x.name,ok:!!x.ok}});return how?out.concat(evalRules(how,m.code||'',kind)):out}
 var done0=(load().done||{})[key];paint(tid?tnames.concat(how?evalRules(how,'',kind).map(function(r){return r.label}):[]).map(function(l){return {label:l,ok:!!done0}}):evalRules(rules,'',kind).map(function(r){return {label:r.label,ok:!!done0}}));
 // Check my work (App Builder): what's still missing, in plain words, from the app's last report
-var lastApp=null,gaps=null;if(kind==='appbuilder'){var cw=document.createElement('button');cw.type='button';cw.className='wpt-checkwork';cw.textContent='Check my work';gaps=document.createElement('div');gaps.className='wpt-gaps';gaps.setAttribute('role','status');ul.after(cw,gaps);
+var ownTests=kind==='appbuilder'&&(rules.contains||[]).concat(rules.lacks||[]).some(function(f){return ownTestWords(f,false,'')||ownTestWords(f,true,'')});var lastApp=null,gaps=null;if(kind==='appbuilder'){var cw=document.createElement('button');cw.type='button';cw.className='wpt-checkwork';cw.textContent='Check my work';gaps=document.createElement('div');gaps.className='wpt-gaps';gaps.setAttribute('role','status');ul.after(cw,gaps);
 cw.addEventListener('click',function(){var t=lastApp===null?null:lastTests?[]:appMissing(rules,lastApp);gaps.replaceChildren();var p=document.createElement('p');
 if(lastTests&&lastApp!==null){var bad=lastTests.filter(function(x){return !x.ok}),hw=how?appMissing(how,lastApp):[];
 if(!bad.length&&!hw.length){p.textContent='\u2713 Your app does everything this asks.';gaps.appendChild(p);return}
@@ -474,7 +474,7 @@ if(m.quiet&&!(load().done||{})[key]){}
 else if(res.every(function(r){return r.ok})&&(m.status==='done'||m.status==='stopped')){pass()}
 else if(m.kind==='html'){if(!m.quiet){msg.className='msg';msg.textContent='Not quite yet. Keep going: the list shows what your page still needs.'}}
 else if(m.kind==='microbit'||m.kind==='arcade'){if(!m.quiet){msg.className='msg';msg.textContent='Not quite yet. Keep building: this ticks by itself when your blocks do what is asked.'}}
-else if(m.kind==='appbuilder'){if(!m.quiet){msg.className='msg';msg.textContent='Not quite yet. Keep building: this ticks by itself when your events do what is asked.'}}
+else if(m.kind==='appbuilder'){if(!m.quiet){msg.className='msg';msg.textContent=ownTests?'Not quite yet. This ticks by itself when your tests do what is asked.':'Not quite yet. Keep building: this ticks by itself when your events do what is asked.'}}
 else{msg.className='msg';msg.textContent=m.status==='done'?'Not quite yet. Change your code, then run it again.':'Fix the error, then run it again.'}})}
 var cb=box.querySelector('input[type=checkbox]');
 if(cb){if((load().done||{})[key])cb.checked=true;cb.addEventListener('change',function(){if(cb.checked)pass()})}

@@ -100,6 +100,33 @@ export const setAppBuilderText = (fn) => { appBuilderText = fn; };
 export const MAKECODE_RULES = ['contains', 'inside', 'count', 'defs', 'calls', 'params'];
 export const APPBUILDER_RULES = ['contains', 'event', 'lacks']; // App Builder's project as plain text (evalRules, kind appbuilder)
 
+// A rule about the student's own tests (App Builder's Tests tab: checkText adds `test: <name> (passes|fails|planned)`
+// lines) in words a student can use. lacks: whether the rule is a lacks: one. Returns { label, fix } (what the check asks,
+// and what to do when it isn't met), or null for any other rule. Self-contained: lesson-view.mjs puts its source in the page.
+export function ownTestWords(frag, lacks, text) {
+  var m = /^(?:test:\s*(.*?))?\s*(?:\((passes|fails|planned)\))?$/.exec(String(frag).trim());
+  if (!m || (m[1] === undefined && !m[2])) return null;
+  var name = m[1] || '', state = m[2] || '', q = function (n) { return '\u201C' + n + '\u201D'; };
+  var own = String(text || '').split('\n').map(function (l) { return /^test: (.*) \((passes|fails|planned)\)$/.exec(l); }).filter(Boolean);
+  var named = function (st) { return own.filter(function (t) { return t[2] === st; }).map(function (t) { return t[1]; }); };
+  var fails = named('fails'), planned = named('planned');
+  var check = ' Check your app first, then your test.', run = ' Record it, or type its steps and what should happen.';
+  if (lacks) {
+    if (name) return state === 'planned' ? { label: 'Your sketch has its own name', fix: 'Give your sketch a name of its own, in place of ' + q(name) + '.' } : null;
+    if (state === 'fails') return { label: 'None of your tests fail', fix: (fails.length > 1 ? fails.length + ' of your tests fail.' : 'Your test ' + (fails.length ? q(fails[0]) + ' ' : '') + 'fails.') + check };
+    if (state === 'planned') return { label: 'No tests are still sketches', fix: (planned.length > 1 ? planned.length + ' of your tests are still sketches. Record them, or type their steps and what should happen.' : (planned.length ? q(planned[0]) : 'Your test') + ' is still a sketch.' + run) };
+    return null;
+  }
+  if (!name) {
+    if (state === 'passes') return { label: 'At least one of your tests passes', fix: fails.length ? 'None of your tests pass yet.' + check : planned.length ? 'Your test is still a sketch.' + run : 'Add a test on the Tests tab: record it, or type its steps and what should happen.' };
+    if (state) return null;
+    return { label: 'A test on the Tests tab', fix: 'Add a test: press + Sketch on the Tests tab.' };
+  }
+  if (state === 'planned') return { label: 'A sketch called ' + q(name), fix: 'Add a sketch called ' + q(name) + ' on the Tests tab.' };
+  if (state === 'passes') return { label: q(name) + ' runs and passes', fix: fails.indexOf(name) >= 0 ? q(name) + ' fails.' + check : planned.indexOf(name) >= 0 ? q(name) + ' is still a sketch.' + run : 'Add a test called ' + q(name) + ' on the Tests tab.' };
+  return null;
+}
+
 /**
  * Evaluates a code check's rules against the student's code (all their files joined). Pure and
  * self-contained: the lesson page inlines this function's source, so it must not use anything outside itself.
@@ -115,6 +142,13 @@ export function appMissing(rules, text) {
   var lines = String(text).split('\n').filter(function (l) { return l.indexOf('event:') === 0; }).map(flat);
   (rules.contains || []).forEach(function (frag) {
     if (all.indexOf(flat(frag)) >= 0) return;
+    var own = ownTestWords(frag, false, text);
+    if (own) {
+      // said once: a test that fails (or is still a sketch) is named by its own lacks: rule below
+      var why = / fails\.|Check your app first/.test(own.fix) ? '(fails)' : /still a sketch/.test(own.fix) ? '(planned)' : '';
+      if (!why || (rules.lacks || []).map(flat).indexOf(why) < 0) out.push(own.fix);
+      return;
+    }
     var f = String(frag), m = /^object (\S+) \(([^)]+)\)\s*(.*)$/.exec(f);
     if (m) {
       var kind = m[2].charAt(0).toUpperCase() + m[2].slice(1);
@@ -136,7 +170,7 @@ export function appMissing(rules, text) {
     var miss = fs.filter(function (x) { return best.indexOf(flat(x)) < 0; });
     out.push('Your event with \u201C' + has + '\u201D still needs: ' + miss.map(function (x) { return '\u201C' + x + '\u201D'; }).join(', then ') + '. Check the spelling and the order.');
   });
-  (rules.lacks || []).forEach(function (frag) { if (all.indexOf(flat(frag)) >= 0) out.push('Take this out: ' + frag + '.'); });
+  (rules.lacks || []).forEach(function (frag) { if (all.indexOf(flat(frag)) < 0) return; var own = ownTestWords(frag, true, text); out.push(own ? own.fix : 'Take this out: ' + frag + '.'); });
   return out;
 }
 
@@ -204,9 +238,10 @@ export function evalRules(rules, text, kind, output) {
     const lines = String(text).split('\n').filter((l) => l.startsWith('event:')).map(flatA);
     const all = flatA(text);
     const out = [];
-    (rules.contains || []).forEach((frag) => out.push({ label: `Has ${frag}`, ok: all.includes(flatA(frag)) }));
+    const own = (frag, lacks) => ownTestWords(frag, lacks, text)?.label; // about the student's own tests: in plain words
+    (rules.contains || []).forEach((frag) => out.push({ label: own(frag, false) || `Has ${frag}`, ok: all.includes(flatA(frag)) }));
     (rules.event || []).forEach((frags) => { const fs = [].concat(frags); out.push({ label: `One event with ${fs.join(' + ')}`, ok: lines.some((l) => fs.every((f) => l.includes(flatA(f)))) }); });
-    (rules.lacks || []).forEach((frag) => out.push({ label: `No ${frag}`, ok: !all.includes(flatA(frag)) }));
+    (rules.lacks || []).forEach((frag) => out.push({ label: own(frag, true) || `No ${frag}`, ok: !all.includes(flatA(frag)) }));
     return out;
   }
   if (kind === 'microbit' || kind === 'arcade') {

@@ -30,6 +30,10 @@ Matthew's idea, raised while planning the Maths lands: is a subtle link from a t
 - **Students:** probably no codes on the trail (they mean little to a Year 7 and compete with the place names). If students should see something, a quiet "Where this fits in the curriculum" link on the pathway page to the curriculum map.
 - **Open:** teachers, students or both; where it sits (teacher view opens on the list, not the map); which subjects (shared trail code, so any subject with tagged lessons; Code is barely tagged).
 
+## Built (22 Dec 2026, Matthew said go; branch `tests-on-your-own`): plain words for checks on a student's own tests
+
+`ownTestWords` in `tools/lesson-core.mjs`, used by `evalRules` (labels) and `appMissing` (Check my work) and put in the lesson page by `lesson-view.mjs`. Only App Builder rules about `test:` lines change words; nothing changes about what passes. Whole-site publish (every lesson page inlines it). Test: `node experiments/own-tests-smoke.mjs`.
+
 ## Proposed (21 Dec 2026, Matthew; discussed, nothing built): a coaching log, with a growth layer (map, badges, toolkit) feeding it
 
 **The main idea: a coaching log.** Feedback has no clear home in the suite: checks and hints answer "how am I going?" in the moment and then let it go; Signal and Insight are teacher-facing. Matthew's picture is a coaching log, like a music student's practice notebook or a sports coach's notes: the learner owns it; the student, peers and teachers all add to it; entries are short, frequent and forward-looking (what I worked on, what changed, one thing to try next, who wrote it); notes matter, not formal summative marks. Strip out the school structure: think trainer, music teacher, coach. It answers Hattie and Timperley's three questions over time (where am I going: waypoints; how am I going: the log; where to next: the "next" line and the trail). Waypoints and badges become anchors for entries ("Working on: loops"). The parked quick-checks idea (Project doc claude/quick-checks-idea.md) is the teacher's side of the same log: its "quick notes: what the student said or did, not a mark" are teacher entries.

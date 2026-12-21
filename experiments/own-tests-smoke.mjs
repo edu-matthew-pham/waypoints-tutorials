@@ -58,7 +58,11 @@ for (const [slug, L] of Object.entries(LESSONS)) {
   o = await open(slug, 'step-8');
   await type(o, 'Test: Right\n- Wait 1 second\nExpect:\n- 1 == 1\n\nTest: Wrong\n- Wait 1 second\nExpect:\n- 1 == 2');
   assert.equal(await o.done(), false, slug + ' step 8 doesn\'t tick while a test fails');
-  if (shots) { const b = o.s.getByText('Check my work'); if (await b.count()) await b.first().click(); await o.page.waitForTimeout(400); await o.s.screenshot({ path: join(shots, slug.split('/').pop() + '-fail.png') }); console.log('  check says:', JSON.stringify(await o.s.locator('.check').first().innerText())); }
+  await o.s.getByText('Check my work').first().click();
+  const says = await o.s.locator('.check').first().innerText();
+  assert.match(says, /None of your tests fail/); assert.match(says, /Your test “Wrong” fails\. Check your app first, then your test\./);
+  assert.doesNotMatch(says, /Take this out|\(fails\)|\(passes\)|your events/, 'the check is in plain words: ' + says);
+  if (shots) await o.s.locator('.check').first().screenshot({ path: join(shots, slug.split('/').pop() + '-fail.png') });
   await o.page.context().close();
 
   // step 8: a sketch alone doesn't tick it; recording it does; an extra sketch doesn't matter
