@@ -143,7 +143,7 @@ try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, leve
 guide: open
 check:
   type: code
-  text: "ResetButton is clicked sets Glasses to 0."
+  text: "Clicking Reset sets the glasses back to 0."
   rules: { event: [["when ResetButton is clicked", "Set variable Glasses to 0"]] }
 ```
 
@@ -197,7 +197,7 @@ try: { playground: appbuilder, starter: "app.json#built", keep: build, level: 2,
 guide: open
 check:
   type: code
-  text: "Add 1 to Glasses is inside the sub-event, and no longer on the AddButton event itself."
+  text: "Adding stops at the goal: clicking Add 12 times still shows 8 of 8."
   rules: { event: [["when AddButton is clicked > when Variable Glasses < Goal", "Add 1 to variable Glasses"]], lacks: ["event: when AddButton is clicked | do: Add 1 to variable Glasses"] }
 ```
 
@@ -240,7 +240,7 @@ tasks:
   - appPicture: [{ click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }]
     check:
       type: code
-      text: "A Message that says \"Goal reached!\" or \"Keep going\" (an event with Else), and a bar, BarFill, whose width follows Glasses every tick."
+      text: "A message that says \"Goal reached!\" or \"Keep going\", and a bar, BarFill, whose width follows the glasses."
       rules: { event: [["when Variable Glasses = Goal", "Set Message text to"], ["else", "Set Message text to"], ["when Every tick", "Set BarFill width to", "Glasses", "Goal"]] }
 ```
 

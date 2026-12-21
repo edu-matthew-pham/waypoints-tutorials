@@ -155,7 +155,7 @@ section.step{scroll-margin-top:calc(var(--nav,0px) + var(--cb,0px) + 64px)}
 .nextcard small{display:block;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}.nextcard b{display:block;font-size:1.15rem}.nextcard span{color:var(--muted);font-size:15px}
 .nextcard:hover{border-color:var(--accent)}
 .nowcan{margin:34px 0 0;padding:16px 22px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 14px 14px 0}.nowcan small{display:block;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}.nowcan ul{margin:6px 0 0;padding-left:20px}.nowcan+.nextcard{margin-top:14px}.practicecard+.nextcard{margin-top:14px}.practicecard{border-left:4px solid var(--accent)}
-.wpt-checkwork{margin:8px 0 0;font:inherit;font-size:13px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card,#fff);color:inherit;cursor:pointer}.wpt-gaps:not(:empty){margin:6px 0 0;padding:6px 10px;border-radius:8px;background:rgba(245,158,11,.12);font-size:14px}.wpt-gaps p{margin:0 0 4px;font-weight:600}.wpt-gaps ul{margin:0;padding-left:18px}.rules{list-style:none;margin:6px 0 0;padding:0}.rules li{display:flex;gap:8px;align-items:center;margin:3px 0}.rules li::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none}.rules li.ok::before{background:var(--run);border-color:var(--run)}
+.wpt-checkwork{margin:8px 0 0;font:inherit;font-size:13px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card,#fff);color:inherit;cursor:pointer}.wpt-gaps:not(:empty){margin:6px 0 0;padding:6px 10px;border-radius:8px;background:rgba(245,158,11,.12);font-size:14px}.wpt-gaps p{margin:0 0 4px;font-weight:600}.wpt-gaps ul{margin:0;padding-left:18px}.wpt-gaps ul ul{margin:2px 0 6px;font-size:13px;opacity:.85}.rules{list-style:none;margin:6px 0 0;padding:0}.rules li{display:flex;gap:8px;align-items:center;margin:3px 0}.rules li::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none}.rules li.ok::before{background:var(--run);border-color:var(--run)}
 
 nav.steps a{font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);padding:5px 11px;border-radius:99px}
 nav.steps a i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--c)}
@@ -451,17 +451,25 @@ if(box.dataset.type==='code'){var rules=JSON.parse(box.dataset.rules),ul=box.que
 // The last report from each playground, so a task's check can catch up when its pill opens (window.wpLast, below).
 if(!window.wpLast){window.wpLast={};window.addEventListener('message',function(e){var m=e.data;if(e.origin===location.origin&&m&&m.wp==='run'&&m.id)window.wpLast[m.id]=m})}
 function paint(res){ul.replaceChildren();res.forEach(function(r){var li=document.createElement('li');li.textContent=r.label;if(r.ok)li.className='ok';ul.appendChild(li)})}
-var done0=(load().done||{})[key];paint(evalRules(rules,'',kind).map(function(r){return {label:r.label,ok:!!done0}}));
+var tid=box.dataset.testid,tnames=tid?JSON.parse(box.dataset.tests):null,how=box.dataset.how?JSON.parse(box.dataset.how):null,lastTests=null;
+// tested (App Builder behaviour tests): the list is the tests by name (then any how: rules), ticked from the app's report
+function tested(m){var r=m.tests&&m.tests[tid];if(!r)return null;var out=r.map(function(x){return {label:x.name,ok:!!x.ok}});return how?out.concat(evalRules(how,m.code||'',kind)):out}
+var done0=(load().done||{})[key];paint(tid?tnames.concat(how?evalRules(how,'',kind).map(function(r){return r.label}):[]).map(function(l){return {label:l,ok:!!done0}}):evalRules(rules,'',kind).map(function(r){return {label:r.label,ok:!!done0}}));
 // Check my work (App Builder): what's still missing, in plain words, from the app's last report
 var lastApp=null,gaps=null;if(kind==='appbuilder'){var cw=document.createElement('button');cw.type='button';cw.className='wpt-checkwork';cw.textContent='Check my work';gaps=document.createElement('div');gaps.className='wpt-gaps';gaps.setAttribute('role','status');ul.after(cw,gaps);
-cw.addEventListener('click',function(){var t=lastApp===null?null:appMissing(rules,lastApp);gaps.replaceChildren();var p=document.createElement('p');
+cw.addEventListener('click',function(){var t=lastApp===null?null:lastTests?[]:appMissing(rules,lastApp);gaps.replaceChildren();var p=document.createElement('p');
+if(lastTests&&lastApp!==null){var bad=lastTests.filter(function(x){return !x.ok}),hw=how?appMissing(how,lastApp):[];
+if(!bad.length&&!hw.length){p.textContent='\u2713 Your app does everything this asks.';gaps.appendChild(p);return}
+var n=bad.length+hw.length;p.textContent=n===1?'Nearly. One thing doesn\u2019t work yet:':'Not there yet. '+n+' things don\u2019t work yet:';var L=document.createElement('ul');
+bad.forEach(function(x){var li=document.createElement('li'),b=document.createElement('strong');b.textContent=x.name;li.appendChild(b);var u=document.createElement('ul');(x.lines||[]).forEach(function(z){var l2=document.createElement('li');l2.textContent=z;u.appendChild(l2)});li.appendChild(u);L.appendChild(li)});
+hw.forEach(function(z){var li=document.createElement('li');li.textContent=z;L.appendChild(li)});gaps.append(p,L);return}
 if(t===null){p.textContent='Build in the app below first: this checks what it has so far.';gaps.appendChild(p);return}
 if(!t.length){p.textContent='\u2713 Everything this asks for is there.';gaps.appendChild(p);return}
 p.textContent=t.length===1?'Nearly. One thing to fix:':'Not there yet. '+t.length+' things to fix:';var l=document.createElement('ul');t.forEach(function(x){var li=document.createElement('li');li.textContent=x;l.appendChild(li)});gaps.append(p,l)})}
 window.addEventListener('message',function(e){var m=e.data;if(e.origin!==location.origin||!m||m.wp!=='run'||m.id!==(box.dataset.play||key))return;var pn=box.closest('.tpanel'),stp=box.closest('.step');
 // Only the open task listens. MakeCode in full screen is the exception: the bar shows every task of the step and pills cannot be switched.
 if(pn&&!pn.classList.contains('active')&&!((m.kind==='microbit'||m.kind==='arcade')&&stp&&stp.querySelector('.try.full')))return;
-var res=evalRules(rules,m.code||'',kind,m.output);paint(res);if(kind==='appbuilder'){lastApp=m.code||'';if(gaps&&gaps.childNodes.length){var t2=appMissing(rules,lastApp);gaps.querySelector('ul')&&!t2.length&&gaps.replaceChildren()}}
+var tr=tid?tested(m):null;var res=tr||evalRules(rules,m.code||'',kind,m.output);paint(res);if(kind==='appbuilder'){lastApp=m.code||'';lastTests=tr?m.tests[tid]:null;if(gaps&&gaps.childNodes.length){var t2=tr?res.filter(function(r){return !r.ok}):appMissing(rules,lastApp);gaps.querySelector('ul')&&!t2.length&&gaps.replaceChildren()}}
 if(m.quiet&&!(load().done||{})[key]){}
 else if(res.every(function(r){return r.ok})&&(m.status==='done'||m.status==='stopped')){pass()}
 else if(m.kind==='html'){if(!m.quiet){msg.className='msg';msg.textContent='Not quite yet. Keep going: the list shows what your page still needs.'}}
@@ -658,7 +666,12 @@ export function checkHtml(lesson, step, names = {}, snippet = null, task = null,
   if (k.type === 'code') {
     // MakeCode: students build with blocks, so the rule list (code fragments) stays hidden and the task text says what to do.
     const mk = kind === 'microbit' || kind === 'arcade';
-    return `<div class="check" ${base} data-rules="${esc(JSON.stringify(k.rules))}"><p class="check-q">${esc(k.text)}</p><ul class="rules" aria-label="What your code needs"${mk ? ' hidden' : ''}></ul><p class="msg" aria-live="polite">${kind === 'html' ? 'This ticks when your page has all of the above.' : mk ? 'This ticks by itself when your blocks do what is asked.' : 'Run your program. This ticks when your code does all of the above.'}</p></div>`;
+    // App Builder behaviour tests (```test blocks, issue log 26): the app reports their results and they tick the check in
+    // place of its rules, plus any how: rules (the point of the step is how). data-tests names them for the list.
+    const tt = kind === 'appbuilder' && !lead ? (task ? task.config.tests : step.config.tests) : '';
+    const tnames = tt ? [...String(tt).matchAll(/^\s*(?:#\s*)?Test:?\s+(.+)$/gim)].map((m) => m[1].trim()) : [];
+    const testAttrs = tnames.length ? ` data-testid="${esc(task ? task.id : step.id)}" data-tests="${esc(JSON.stringify(tnames))}"${k.how ? ` data-how="${esc(JSON.stringify(k.how))}"` : ''}` : '';
+    return `<div class="check" ${base}${testAttrs} data-rules="${esc(JSON.stringify(k.rules))}"><p class="check-q">${esc(k.text)}</p><ul class="rules" aria-label="What your code needs"${mk ? ' hidden' : ''}></ul><p class="msg" aria-live="polite">${kind === 'html' ? 'This ticks when your page has all of the above.' : mk ? 'This ticks by itself when your blocks do what is asked.' : 'Run your program. This ticks when your code does all of the above.'}</p></div>`;
   }
   if (k.type === 'answer') {
     const data = (k.equation ? `data-equation="${esc(JSON.stringify(k.equation))}"` : `data-answer="${esc(String(k.answer))}"`) + (k.form !== undefined ? ` data-form="${esc(String(k.form))}"` : '');
@@ -1117,6 +1130,7 @@ export function tryEmbed(lesson, step, starter, siteRoot, locks = '', mods = nul
   if (t.boxes) q.set('boxes', '1'); // HTML playground: start with the Boxes view on
   if (t.boxmodel) q.set('boxmodel', '1'); // ... or with the Box model view on
   if (t.db) q.set('db', t.db); // SQL playground: the starting database, data/<name>.sql
+  if (t.playground === 'appbuilder') { const tests = Object.fromEntries([[step.id, step.config.tests], ...step.tasks.map((x) => [x.id, x.config.tests])].filter(([, v]) => v)); if (Object.keys(tests).length) q.set('tests', JSON.stringify(tests)); } // behaviour tests by check: App Builder reports their results
   if (t.playground === 'appbuilder') { if (t.level) q.set('level', t.level); if (t.tab) q.set('tab', t.tab); q.set('lock', '1'); if (t.keep) q.set('store', `${lesson.slug}/${t.keep}`); } // keep: steps with the same keep share one project (a build in short steps) // App Builder: blocks offered, opening tab; lessons keep the level switch and Samples menu away
   if (t.playground === 'microbit' || t.playground === 'arcade') {
     q.set('target', t.playground); // one MakeCode playground, two editors

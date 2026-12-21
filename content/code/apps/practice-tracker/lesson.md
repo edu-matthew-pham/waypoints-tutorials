@@ -246,7 +246,7 @@ guide: open
 tasks:
   - check:
       type: code
-      text: "A button called ResetButton whose event sets Minutes to 0 and sets TotalText's text."
+      text: "A Reset button that sets the minutes back to 0, and the screen shows it."
       rules: { contains: ["object ResetButton (button) text \"Reset\""], event: [["when ResetButton is clicked", "Set variable Minutes to 0", "Set TotalText text to"]] }
     hint:
       - "Reset is a second button with its own click event, like Save's. What should happen to Minutes, and what does the screen need after that?"
