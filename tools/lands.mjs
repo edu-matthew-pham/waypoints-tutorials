@@ -67,6 +67,24 @@ export const SCENES = {
 // Fog over the art only (never over the words): shown when the land has not been visited (.wl-fog).
 const FOG = `<g class="wl-fogart" fill="var(--wl-fog)" opacity=".82"><circle cx="290" cy="50" r="64"/><circle cx="420" cy="60" r="74"/><circle cx="340" cy="150" r="70"/><circle cx="450" cy="190" r="70"/><circle cx="280" cy="240" r="62"/><circle cx="390" cy="280" r="64"/></g>`;
 
+// Stop icons on a land's trail map (shown by site/trail.js's classes): camp = done, flag = in progress or you are
+// here, signpost = a link to another pathway. Beside the lesson-count dot, never instead of the words.
+export const STOP_ICONS = {
+  camp: `<svg class="tic-camp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20z" fill="var(--wl-tree2)"/><path d="M12 11l-4.5 10h9z" fill="var(--wl-tile)"/><path d="M12 3l1.6-2" stroke="var(--wl-wood)" stroke-width="2"/></svg>`,
+  flag: `<svg class="tic-flag" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v21" stroke="var(--wl-wood)" stroke-width="2.5" stroke-linecap="round"/><path d="M6 3h13l-3.5 4.5L19 12H6z" fill="var(--accent)"/></svg>`,
+  sign: `<svg class="tic-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6v17" stroke="var(--wl-wood)" stroke-width="2.5"/><path d="M3 4h15l4 3.5-4 3.5H3z" fill="var(--wl-wood)"/></svg>`,
+};
+
+// Small decorations for the empty cells of a land's trail map: they fill gaps, never sit under a stop.
+const DECO = {
+  tree: `<svg viewBox="-24 -52 48 72" aria-hidden="true">${tree(0, 0)}</svg>`,
+  waves: `<svg viewBox="0 -10 64 20" aria-hidden="true"><path d="M2 0q8-6 16 0t16 0 16 0" fill="none" stroke="var(--wl-sea2)" stroke-width="3" stroke-linecap="round"/></svg>`,
+};
+export function landDeco(land, i) {
+  const kinds = { coast: ['tree', 'waves'], forest: ['tree', 'tree', 'waves'], harbour: ['waves', 'tree', 'waves'], isles: ['waves'] }[land.scene] || ['tree'];
+  return DECO[kinds[i % kinds.length]];
+}
+
 /** The land of a pathway, checked: { name, scene, props } or null. Throws on a scene or prop that has no drawing. */
 export function landOf(pw, where = '') {
   const l = pw && pw.land;
@@ -77,9 +95,9 @@ export function landOf(pw, where = '') {
   return { name: String(l.name), scene: l.scene, props };
 }
 
-/** The scene of a land as one SVG, with its fog layer. */
-export function landSvg(land, cls = 'wl-scene') {
-  return `<svg class="${cls}" viewBox="240 0 240 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${SCENES[land.scene](land.props)}${FOG}</svg>`;
+/** The scene of a land as one SVG, with its fog layer. A wide box (the trail card) passes a viewBox nearer the props. */
+export function landSvg(land, cls = 'wl-scene', viewBox = '240 0 240 300') {
+  return `<svg class="${cls}" viewBox="${viewBox}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${SCENES[land.scene](land.props)}${FOG}</svg>`;
 }
 
 export const LANDS_CSS = `
@@ -101,4 +119,22 @@ export const LANDS_CSS = `
 .wl-landname{display:block;font-size:13px;font-weight:600;color:var(--muted)}
 @media(max-width:640px){.wpt-lands{grid-template-columns:1fr}.wpt-land{min-height:0}.wl-scene{position:static;display:block;flex:none;width:100%;height:120px}.wl-body{max-width:none;min-height:0;padding:14px 18px 18px}}
 @media print{.wl-scene{display:none}.wl-body{max-width:none}}
+
+/* A land's trail map (pathway page): the scene in the card, decorations in empty cells, stop icons, fog. */
+.tland .tcard{position:relative;overflow:hidden;padding-right:calc(30% + 16px)}
+.tland .tct,.tland .tgo{position:relative;z-index:1}
+.wl-cardscene{position:absolute;top:0;right:0;width:30%;height:100%;pointer-events:none}
+.tland .tmap{--zf:color-mix(in srgb,var(--wl-grass) 45%,var(--bg));--ze:color-mix(in srgb,var(--wl-sea) 40%,var(--bg))}
+.wl-deco{grid-column:var(--dc);grid-row:var(--dr);align-self:center;justify-self:center;width:44px;height:44px;opacity:.75;pointer-events:none;z-index:0}
+.wl-deco svg{width:100%;height:100%}
+.tic{position:absolute;top:-14px;right:-16px;width:24px;height:24px;pointer-events:none}
+.tic svg{display:none;width:24px;height:24px}
+.is-done .tic-camp,.is-going .tic-flag,.is-here .tic-flag,.is-portal .tic-sign{display:block}
+.is-here.is-done .tic-camp{display:none}
+.tland .is-fog::before{content:'';position:absolute;z-index:-1;inset:-6px -12px;border-radius:40px;pointer-events:none;filter:blur(5px);
+background:radial-gradient(closest-side,var(--wl-fog) 70%,transparent),radial-gradient(circle at 25% 40%,var(--wl-fog) 0 34%,transparent 36%),radial-gradient(circle at 75% 55%,var(--wl-fog) 0 38%,transparent 40%);opacity:.95}
+.tland .is-fog .tdot{border-style:dashed;border-color:color-mix(in srgb,var(--muted) 75%,transparent);background:var(--wl-fog)}
+.wl-landh small{font-size:.5em;font-weight:600;color:var(--muted);margin-left:8px;white-space:nowrap}
+@media(max-width:640px){.tland .tcard{padding-right:20px}.wl-cardscene{position:static;order:-1;flex:1 0 100%;width:calc(100% + 40px);height:90px;margin:-16px -20px 0}.wl-deco{display:none}.tland .is-fog::before{inset:-4px -6px}}
+@media print{.wl-cardscene,.wl-deco,.tic{display:none}}
 `;

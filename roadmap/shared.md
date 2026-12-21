@@ -2,16 +2,18 @@
 
 Things more than one subject depends on: the build, publishing, the home and plain pages, and shared tools (`tools/*.mjs`, `tools/lesson-view.mjs`, `playground-shared/`, `playground-board/core.js`). Before changing one of these, check this file and `git log` for work in progress, and note here what you are changing.
 
-## In progress (22 Dec 2026, Matthew said go; branch `lands`, not on main): lands on the Code world view
+## Built (22 Dec 2026, Matthew said go; branch `lands`, not on main yet): lands on the Code world view and trail pages
 
-Plan: Project doc claude/world-view-and-trails-plan.md (names, both views, icons, fog rule decided by Matthew 22 Dec). Step 1 of 2 built on branch `lands`; step 2 (illustrated layer on pathway trail pages) after Matthew reviews the screenshots.
+Plan: Project doc claude/world-view-and-trails-plan.md (names, both views, icons, fog rule decided by Matthew 22 Dec). Both steps built on branch `lands`; merge to main and a whole-site publish wait for Matthew's go.
 
 - **Data:** `land: { name, scene, props }` on a pathway in a subject's index.md (Code: Python's Landing, Browser Bay, Maker's Isle drawn as twin isles, Builder's Harbour). Opt-in per pathway: pathways without it look as before (all 14 subjects have trails now).
 - **Art:** new `tools/lands.mjs`: four scenes (coast, forest, harbour, isles), props (hut, turtle, boat, microbit, controller), flat SVG coloured only by `--wl-*` variables with a dark set, `aria-hidden`; `landOf` throws on an unknown scene or prop at build.
 - **World view:** `trailheadsHtml` (`tools/trail.mjs`) draws a land tile (scene panel on the right; place name, "<real> pathway", summary, status line, trail picture, "Explore <land> →"). `site/trailheads.js` fills the status ("You are here · <course>", "Every stop done", "Not visited yet · take a look") and fogs unvisited lands, but only once the student has been somewhere (a first visit shows every land clear). Fog covers the art only, never the words, and never locks. Continue reads "Continue · <land>".
+- **Nods (22 Dec, Matthew: a subtle nod to what you build, not screenshots):** drawn props echo real projects and carry a little real code: `forward(50)` sign, an `<h1>` page in the hut, MakeCode "forever / show ♥" blocks and a heart on the micro:bit, a tracker sail ("8 of 8"). Real screenshots inside props were tried in a mockup and dropped (unreadable at that size, clash with the flat style); real project pictures may suit the trail card later.
+- **Trail pages (step 2):** `trailHtml(..., { land })` puts the scene in the card (right, a strip on phones), small decorations in some empty grid cells (`landDeco`), stop icons beside the dot (`STOP_ICONS`: camp = done, flag = in progress or here, signpost = another pathway) and tints the zones. `site/trail.js` fogs a stop when it is not started and nothing it comes after is started or done (starting points, the current stop and the next step after anything started stay clear); fog sits behind the stop, labels keep full contrast, the card says "Not explored yet · take a look" and the stop's label adds "Not explored yet". Heading: place name with "<real> pathway" in student view, real name with "Students see: <land>" in teacher view.
 - **Teacher view:** the list's pathway headings add "Students see: <land>" (`tools/build-site.mjs`).
 - **Phones:** tiles stack, the scene becomes a 120 px banner above the words.
-- Tested headless: 1280 and 390 px, light and dark, no progress and seeded progress, teacher view; no page errors; validate clean.
+- Tested headless: world view and all four trail pages at 1280 and 390 px, light and dark, no progress and seeded progress, teacher view; no page errors; validate clean; `check-blockers` clean.
 - **Whole-site publish** when merged (shared tools: W1, Matthew's go).
 
 ## Proposed (21 Dec 2026, Matthew; discussed, nothing built): a coaching log, with a growth layer (map, badges, toolkit) feeding it

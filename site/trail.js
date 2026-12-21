@@ -1,14 +1,17 @@
 // Trail map on a pathway page: marks each course (and each unit of an expandable course) with this browser's
 // progress (wp-progress via progress.js), picks "You are here", fills the card (hover or focus a waypoint to preview
 // it), opens one course at a time into its units (the current course, else the first; click another to open it),
-// draws the trail between waypoints and shows the map in student view and the list in teacher view (wp-view).
+// draws the trail between waypoints, on a land fogs stops beyond the next step (tools/lands.mjs), and shows the map in student view and the list in teacher view (wp-view).
 // Nothing is sent anywhere.
 (function () {
   var dataEl = document.getElementById('trail-data'), map = document.getElementById('tmap'), card = document.getElementById('tcard');
   if (!dataEl || !map || !card) return;
   var script = document.currentScript, root = (script && script.dataset.root) || '';
   var nodes = JSON.parse(dataEl.textContent), byId = {}, status = {}, stops = [];
-  var here = null, hereUnit = null, hereWord = '', pinned = null, openId = null;
+  var here = null, hereUnit = null, hereWord = '', pinned = null, openId = null, fogged = {};
+  // A land (tools/lands.mjs): stops beyond the next step are in the fog. Clear: anything started or done, starting
+  // points, the stop you are at, and the next step after anything you've started. Fog is a look, never a lock.
+  var isLand = !!map.closest('.tland');
   nodes.forEach(function (n) {
     byId[n.id] = n; stops.push(n);
     status[n.id] = { kind: n.portal ? 'portal' : n.soon ? 'soon' : 'todo', done: 0, total: n.lessons, next: null };
@@ -67,7 +70,8 @@
     var isHere = (here && here.id === n.id) || (hereUnit && hereUnit.id === n.id);
     if (isHere) e.classList.add('is-here');
     badge.hidden = !isHere; badge.textContent = isHere ? hereWord : '';
-    e.setAttribute('aria-label', n.title + ': ' + meta.textContent + (isHere ? '. ' + hereWord : ''));
+    e.classList.toggle('is-fog', !!fogged[n.id]);
+    e.setAttribute('aria-label', n.title + ': ' + meta.textContent + (isHere ? '. ' + hereWord : '') + (fogged[n.id] ? '. Not explored yet' : ''));
   }
   function apply(sum) {
     var last = null; try { last = JSON.parse(localStorage.getItem('wp-last-lesson')); } catch (e) { /* ignore */ }
@@ -95,6 +99,12 @@
         us.filter(function (u) { return status[u.id].kind === 'going'; })[0] ||
         us.filter(function (u) { return status[u.id].kind !== 'done'; })[0] || null;
     }
+    if (isLand) nodes.forEach(function (n) {
+      if (n.portal || n.soon) return;
+      var k = function (x) { return status[x.id].kind === 'going' || status[x.id].kind === 'done'; };
+      var ps = inner(n), clear = k(n) || n === here || !ps.length || ps.some(k);
+      fogged[n.id] = !clear;
+    });
     stops.forEach(mark);
     // Open the current course, else the first course that has units.
     var first = nodes.filter(function (n) { return n.units; })[0];
@@ -106,11 +116,11 @@
   function show(n) {
     if (!n) return;
     var s = status[n.id];
-    card.textContent = '';
+    [].slice.call(card.childNodes).forEach(function (c) { if (!(c.classList && c.classList.contains('wl-cardscene'))) card.removeChild(c); });
     var text = el('div', 'tct');
     var ps = n.parents.map(function (p) { return short(byId[p].title); });
     var isHere = (here && here.id === n.id) || (hereUnit && hereUnit.id === n.id);
-    var kicker = isHere ? hereWord : n.portal ? 'Another pathway' : n.isUnit ? byId[n.course].title : n.stage === 'foundations' ? 'Foundations' : n.stage === 'extensions' ? 'Extension' : '';
+    var kicker = isHere ? hereWord : fogged[n.id] ? 'Not explored yet · take a look' : n.portal ? 'Another pathway' : n.isUnit ? byId[n.course].title : n.stage === 'foundations' ? 'Foundations' : n.stage === 'extensions' ? 'Extension' : '';
     if (!n.portal && ps.length) kicker += (kicker ? ' · after ' : 'After ') + ps.join(' and ');
     text.append(el('span', 'tck', kicker), el('h2', null, n.title), el('p', null, n.tagline));
     if (!n.portal && !n.soon && s.total) {

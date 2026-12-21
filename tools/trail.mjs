@@ -1,4 +1,4 @@
-import { landOf, landSvg } from './lands.mjs';
+import { landOf, landSvg, landDeco, STOP_ICONS } from './lands.mjs';
 // Trail map for a pathway page (<subject>/paths/<id>/): courses as waypoints, laid out from `after:`.
 // Columns are steps along the trail (a course sits one column after its latest prerequisite); rows line a
 // course up with what it follows. A prerequisite from another pathway (Flask needs HTML & CSS) is a portal
@@ -192,6 +192,9 @@ function layoutCourses(pw, pathways, dirs, lessonCount) {
 export function trailHtml(layout, up, esc, opts = {}) {
   // opts.projects(path): how many open project briefs a course has (tools/projects.mjs), shown as a side branch on its stop.
   // opts.back: { href, label } draws a "← All <subject> pathways" link at the map's top left (and first in the phone list).
+  // opts.land: the pathway's land (tools/lands.mjs): a scene in the card, decorations in empty cells, stop icons.
+  const land = opts.land || null;
+  const icons = (n) => (land && !n.soon ? `<span class="tic" aria-hidden="true">${n.portal ? STOP_ICONS.sign : STOP_ICONS.camp + STOP_ICONS.flag}</span>` : '');
   const projects = (n) => (n.path && !n.unit && opts.projects ? opts.projects(n.path) : 0);
   const { nodes, cols, rows, fcols } = layout;
   // Stage words only when the pathway has extensions (maths and science have none: Year 9 is the next year, not an extension).
@@ -207,22 +210,29 @@ export function trailHtml(layout, up, esc, opts = {}) {
     const kind = n.portal ? 'is-portal' : n.soon ? 'is-soon' : 'is-todo';
     const inner = n.portal ? '↗' : n.soon ? '' : String(n.lessons);
     return `<${tag} class="tnode ${kind}${n.units ? ' has-units' : ''}" data-id="${esc(n.id)}"${href ? ` href="${href}"` : ' type="button"'} style="grid-column:${n.col + 1};grid-row:${n.row};--c:${n.col}">` +
-      `<span class="tdot" aria-hidden="true"><span class="tin">${esc(inner)}</span></span>` +
+      `<span class="tdot" aria-hidden="true"><span class="tin">${esc(inner)}</span>${icons(n)}</span>` +
       `<span class="tlab"><span class="there" hidden></span><b>${esc(n.title)}</b><small class="tmeta">${esc(meta)}</small>${after}<span class="tline">${esc(n.tagline)}</span>${projects(n) ? `<small class="tproj">◆ ${projects(n)} ${projects(n) === 1 ? 'project' : 'projects'}</small>` : ''}</span></${tag}>`;
   };
   // An expandable course: its area (hidden until site/trail.js opens it) follows the course's stop.
   const unitHtml = (n, u) => `<a class="tnode tunit is-todo" data-id="${esc(u.id)}" href="${esc(up + n.path)}/#unit-${esc(u.unit)}" style="grid-column:${u.acol + 1};grid-row:${u.arow + 1}">` +
-    `<span class="tdot" aria-hidden="true"><span class="tin">${u.lessons}</span></span>` +
+    `<span class="tdot" aria-hidden="true"><span class="tin">${u.lessons}</span>${icons(u)}</span>` +
     `<span class="tlab"><span class="there" hidden></span><b>${esc(u.title)}</b><small class="tmeta">${u.lessons} ${u.lessons === 1 ? 'lesson' : 'lessons'}</small><span class="tline">${esc(u.tagline)}</span></span></a>`;
   const areaHtml = (n) => (n.units ? `<section class="tarea" data-area="${esc(n.id)}" hidden style="grid-column:${n.col + 1};grid-row:${n.row};--c:${n.col};--per:${n.per}" aria-label="${esc(n.title)}">` +
     `<h3 class="tatitle">${esc(n.title)}${projects(n) ? ` <a class="tproj" href="${esc(up + n.path)}/projects/">◆ ${projects(n)} ${projects(n) === 1 ? 'project' : 'projects'}</a>` : ''}</h3><div class="tastops">${n.units.map((u) => unitHtml(n, u)).join('')}</div></section>` : '');
   const stopHtml = (n) => nodeHtml(n) + areaHtml(n);
   const data = nodes.map((n) => ({ units: n.units ? n.units.map((u) => ({ id: u.id, unit: u.unit, title: u.title, tagline: u.tagline, lessons: u.lessons })) : null, id: n.id, path: n.path, unit: n.unit || null, group: n.group || null, title: n.title, tagline: n.tagline, stage: staged ? n.stage : null, soon: !!n.soon, portal: n.portal, pathway: n.pathway || null, lessons: n.lessons || 0, parents: n.parents, projects: projects(n), projectsHref: projects(n) ? `${up + n.path}/projects/` : null }));
   const narrow = nodes.some((n) => n.unit);
-  return `<section class="trail tbreak" aria-label="Trail map">` +
-    `<div class="tcard" id="tcard" aria-live="polite"></div>` +
+  // Decorations fill some of the map's empty cells (every other one), behind the trail.
+  let deco = '';
+  if (land) {
+    const used = new Set(nodes.map((n) => `${n.col},${n.row}`));
+    let i = 0;
+    for (let r = 1; r <= rows; r++) for (let c = 0; c < cols; c++) if (!used.has(`${c},${r}`) && (c + r) % 2 === 0) deco += `<span class="wl-deco" aria-hidden="true" style="--dc:${c + 1};--dr:${r}">${landDeco(land, i++)}</span>`;
+  }
+  return `<section class="trail tbreak${land ? ' tland' : ''}" aria-label="Trail map">` +
+    `<div class="tcard" id="tcard" aria-live="polite">${land ? landSvg(land, 'wl-cardscene', '240 110 240 170') : ''}</div>` +
     `<div class="tscroll"><div class="tmap${narrow ? ' tunits' : ''}${layout.expand ? ' texp' : ''}" id="tmap" style="--cols:${cols};--rows:${rows};--per:${layout.per || 2};--fz:${(100 * fcols / cols).toFixed(2)}%">` +
-    `<svg class="tlines" aria-hidden="true"></svg>` +
+    deco + `<svg class="tlines" aria-hidden="true"></svg>` +
     (opts.back ? `<a class="wpt-tback" href="${esc(opts.back.href)}"><span aria-hidden="true">←</span> ${esc(opts.back.label)}</a>` : '') +
     (staged ? zone('tzf', 'Foundations', 0, fcols) : '') +
     nodes.filter((n) => n.col < fcols).map(stopHtml).join('') +
