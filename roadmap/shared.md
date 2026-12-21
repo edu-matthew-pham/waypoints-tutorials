@@ -31,7 +31,7 @@ Things more than one subject depends on: the build, publishing, the home and pla
 
 **Pilot feeders (21 Dec 2026, Matthew):** DigiTech through App Builder, both ways in (the tutorials' App Builder courses, and App Builder's own guided tutorials via a Check in link at a tutorial's end; App Builder shares My progress's storage, same site); Year 7 Science for the embedded box across subdomains; Maths possibly, with a colleague; robotsim possibly later.
 
-**Status (21 Dec 2026):** stage 1 built, My progress on its own, on edu-matthew-pham/waypoints-tools branch `progress-pilot` (`progress/`, unlisted; link contract in `progress/README.md` and `progress/link.js`). Plan and stop points: Project doc claude/plan-progress-check-ins.md. Next: stage 2, Check in links from tutorial lessons and App Builder's guided tutorials.
+**Status (21 Dec 2026):** stage 1 built and live at https://tools.learningwaypoints.com/progress/ (waypoints-tools `progress/`, merged to main 21 Dec with Matthew's OK; unlisted, not on the tools homepage; link contract in `progress/README.md` and `progress/link.js`). Plan and stop points: Project doc claude/plan-progress-check-ins.md. Next: stage 2, Check in links from tutorial lessons and App Builder's guided tutorials.
 
 **Later layers (21 Dec 2026, Matthew's ideas; after the pilot):**
 - **Organising:** views by unit, subject or pathway; filters (open help, practice needed, ready, my goals); search across check-ins; a timeline view and a collection view.
