@@ -18,6 +18,10 @@ const setVar = (v, value) => ({ type: 'setVar', var: v, value });
 const addTo = (v, value) => ({ type: 'addTo', var: v, value });
 const goTo = (screen) => ({ type: 'goToScreen', screen });
 
+// The student's own test (22 Dec 2026): sketched before Goal 1 (step 2), carried through the goals, runnable at the end (step 8).
+// Lesson steps: 1 try it, 2 sketch, 3 to 7 the goals, 8 test your app. sol-step-7 is the finished app with the sketch still planned.
+const withTests = (p, tests) => ({ ...clone(p), tests });
+
 function write(slug, title, regions) {
   const names = Object.keys(regions);
   const body = [`// Projects for "${title}". Made by experiments/apps-ready-projects.mjs: edit that, not this file.`,
@@ -43,7 +47,7 @@ function write(slug, title, regions) {
   const P = (variables, events) => ({ version: 2, name: 'Reading tracker', features: { level: 2 }, variables, screens: [{ id: 'main', name: 'Reading', objects: objects(), events }], device: 'web' });
   const vars = () => [{ name: 'Pages', value: 0 }, { name: 'Goal', value: 100 }];
   const add = () => ev('a', [clicked('AddButton')], [addTo('Pages', 'int(PagesInput.text)')]);
-  const tick = (bar) => ev('t', [{ type: 'everyTick' }], [setText('TotalText', '"Pages: " & Pages & " of " & Goal'), ...(bar ? [{ type: 'setSize', target: 'BarFill', prop: 'w', value: 'min(Pages / Goal * 300, 300)' }] : [])]);
+  const tick = (bar) => ev('t', [{ type: 'everyTick' }], [setText('TotalText', '"Pages: {Pages} of {Goal}"'), ...(bar ? [{ type: 'setSize', target: 'BarFill', prop: 'w', value: 'min(Pages / Goal * 300, 300)' }] : [])]);
   const reset = () => ev('r', [clicked('ResetButton')], [setVar('Pages', '0')]);
   const message = () => [ev('m', [cmpVar('Pages', '≥', 'Goal')], [setText('Message', '"Goal reached!"')]), els('me', [setText('Message', '"Keep going"')])];
   const cheer = () => ev('c', [cmpVar('Pages', '≥', 'Goal'), { type: 'triggerOnce' }], [{ type: 'playSound', target: 'Cheer' }]);
@@ -58,9 +62,12 @@ function write(slug, title, regions) {
   const s5 = P(vars(), [add(), tick(true), reset(), ...message(), cheer()]);
   const done = P([...vars(), { name: 'Dark', value: false }], [add(), tick(true), reset(), ...message(), cheer(), theme()]);
   // Another route to Build 2: the total shown by the Add event itself (no Every tick), with Reset setting it too.
-  const s3b = P(vars(), [ev('a', [clicked('AddButton')], [addTo('Pages', 'int(PagesInput.text)'), setText('TotalText', '"Pages: " & Pages & " of 100"')]),
+  const s3b = P(vars(), [ev('a', [clicked('AddButton')], [addTo('Pages', 'int(PagesInput.text)'), setText('TotalText', '"Pages: {Pages} of 100"')]),
     ev('r', [clicked('ResetButton')], [setVar('Pages', '0'), setText('TotalText', '"Pages: 0 of 100"')])]);
-  write('reading-tracker', 'A reading tracker', { start, done, 'sol-step-2': s2, 'sol-step-3': s3, 'other-step-3': s3b, 'sol-step-4': s4, 'sol-step-5': s5, 'sol-step-6': done });
+  const sketch = 'Test: Reset clears the pages\nI read some pages, then press Reset. It should go back to 0.';
+  const test = `${sketch}\n- Type "30" in PagesInput\n- Click AddButton\n- Click ResetButton\nExpect:\n- Pages == 0\n- TotalText shows "Pages: 0 of 100"`;
+  const k = (p) => withTests(p, sketch);
+  write('reading-tracker', 'A reading tracker', { start, done, 'sol-step-2': k(start), 'sol-step-3': k(s2), 'sol-step-4': k(s3), 'other-step-4': k(s3b), 'sol-step-5': k(s4), 'sol-step-6': k(s5), 'sol-step-7': k(done), 'sol-step-8': withTests(done, test) });
 }
 
 // ---------- 13. Team cards (level 4): screens, copies, a function that gives back a value, All screens ----------
@@ -89,7 +96,7 @@ function write(slug, title, regions) {
   const P = (variables, screens, extra = {}) => ({ version: 2, name: 'Team cards', features: { level: 4 }, variables, screens, device: 'web', ...extra });
   const carry = () => [{ name: 'Name', value: '' }, { name: 'Goals', value: 0 }, { name: 'Assists', value: 0 }];
   const pick = () => ev('k', [clicked('Player')], [setVar('Name', 'Player.name'), setVar('Goals', 'Player.goals'), setVar('Assists', 'Player.assists'), goTo('details')]);
-  const show = (rating) => ev('s', [onStart()], [setText('NameText', 'Name'), setText('StatsText', '"Goals: " & Goals & "   Assists: " & Assists'), ...(rating ? [setText('RatingText', '"Rating: " & Rating(Goals, Assists)')] : [])]);
+  const show = (rating) => ev('s', [onStart()], [setText('NameText', 'Name'), setText('StatsText', '"Goals: {Goals}   Assists: {Assists}"'), ...(rating ? [setText('RatingText', '"Rating: {Rating(Goals, Assists)}"')] : [])]);
   const ratingFn = () => [{ id: 'fr', name: 'Rating', params: ['goals', 'assists'], events: [ev('fr1', [], [{ type: 'setReturn', value: 'goals * 2 + assists' }])] }];
   const build = (n) => {
     const h = home(n >= 2), d = details(n), t = team(n);
@@ -108,5 +115,8 @@ function write(slug, title, regions) {
   };
   // the starter: three screens, three copies of Player with no values yet, nothing on Details or Team
   const start = build(1);
-  write('team-cards', 'Team cards', { start, done: build(6), 'sol-step-2': build(2), 'sol-step-3': build(3), 'sol-step-4': build(4), 'sol-step-5': build(5), 'sol-step-6': build(6) });
+  const sketch = "Test: Bea's card opens\nI click Bea. It should open Bea's card.";
+  const test = `${sketch}\n- Click Player copy 1\nExpect:\n- The screen is Details\n- NameText shows "Bea"`;
+  const k = (n) => withTests(build(n), sketch);
+  write('team-cards', 'Team cards', { start, done: build(6), 'sol-step-2': k(1), 'sol-step-3': k(2), 'sol-step-4': k(3), 'sol-step-5': k(4), 'sol-step-6': k(5), 'sol-step-7': k(6), 'sol-step-8': withTests(build(6), test) });
 }

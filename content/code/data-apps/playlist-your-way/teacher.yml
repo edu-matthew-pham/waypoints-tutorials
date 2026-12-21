@@ -1,9 +1,10 @@
 summary: "The \"On your own\" lesson before the Data apps challenge. Students add five features to the finished Search, filter and sort playlist with no videos: a count of songs over 4 minutes, a filter by a typed artist, the total minutes and longest song of what was found, and a remembered last artist with a first-visit greeting. The new buttons and texts are placed and named; students write every event. Every algorithm was taught earlier in the course. Checks read the finished sheet, so any route that works passes."
 time: 60
-timing: "Try 5 min · Goals 1–2 20 min · Goals 3–4 20 min · Goal 5 10 min · Look back 5 min"
+timing: "Try and sketch 8 min · Goals 1–2 17 min · Goals 3–4 17 min · Goal 5 8 min · Test 6 min · Look back 4 min"
 goals:
   - I can add features to a data app from goals alone, using algorithms I've learned.
   - I can choose a starting value for a best so far that works when nothing is found.
+  - I can write a test for something I want my app to get right.
   - I can tell which help I needed, and try with less next time.
 struggle: "No video can feel like being dropped. Say at the start that every goal is an algorithm they've already built, that hints are there and fine to use, and that the aim is one more step on their own than last time."
 before: |
@@ -16,6 +17,10 @@ before: |
   Hints link back to the earlier lesson's step, which still has its video. Help never goes away, it just comes later.
 
   Lengths in the playlist: Blue Sky (Kai) 3, Arc (Mo) 5, Cove (Lu) 4, Nova (Kai) 2, Tidal (Rae) 7, Lanterns (Mo) 3. Over 4 minutes: 2. Mo: 2 songs, 8 min, longest Arc. Kai: 2 songs, 5 min, longest Blue Sky.
+
+  Two short steps are about the student's own test. Before Goal 1 they sketch one thing the app should get right; after the last goal they record or type it. They choose what to test and what to call it. The sketch step ticks for any test, and the last one ticks when at least one test passes and none fail, so leftover sketches don't matter. The checks can't tell a good test from an easy one: ask why they picked it.
+
+  New to the Tests tab? It's taught in App Builder apps › Test your water tracker, not in this course. If your class hasn't done that lesson, do it first or record one test together on the board. "Close and reopen the app" can't be recorded; students type it as a step.
 running:
   - "Start: read the first line on the page aloud together. Ask who'd like to try Goal 1 with no hints at all."
   - "Goal 4: before anyone builds it, ask: what if nobody by that artist is in the playlist?"

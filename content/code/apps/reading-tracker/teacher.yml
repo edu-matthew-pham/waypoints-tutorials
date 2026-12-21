@@ -1,9 +1,10 @@
 summary: "The first of two \"On your own\" lessons before the challenge. Students build a reading tracker from a ready-made screen, with no videos: add typed pages to a variable, show the total (Every tick or in each event), a progress bar and a goal message, a cheer that plays once, and a dark mode switch. Every move was taught in Apps that respond and Keep track. The checks read the finished event sheet, so any route that works passes. Each goal has three hints: the idea, a link to the lesson step where they built it (with its video), then part of the answer."
 time: 60
-timing: "Try 5 min · Goals 1–2 15 min · Goal 3 15 min · Goals 4–5 20 min · Look back 5 min"
+timing: "Try and sketch 8 min · Goals 1–2 13 min · Goal 3 13 min · Goals 4–5 16 min · Test 6 min · Look back 4 min"
 goals:
   - I can build a small app from goals alone, using moves I've learned.
   - I can choose ≥ instead of = when a number can jump past the goal.
+  - I can write a test for something I want my app to get right.
   - I can tell which help I needed, and try with less next time.
 struggle: "No video can feel like being dropped. Say at the start that every goal is something they've already built, that hints are there and fine to use, and that the aim is one more step on their own than last time, not zero help."
 before: |
@@ -16,6 +17,8 @@ before: |
   Hints link back to the earlier lesson's step, which still has its video. That's the last rung on purpose: help never goes away, it just comes later.
 
   If reading doesn't suit your class, any counting goal works (laps, minutes outside, questions practised). The app is about counting towards a goal.
+
+  Two short steps are about the student's own test. Before Goal 1 they sketch one thing the app should get right; after the last goal they record or type it. They choose what to test and what to call it. The sketch step ticks for any test, and the last one ticks when at least one test passes and none fail, so leftover sketches don't matter. The checks can't tell a good test from an easy one: ask why they picked it.
 running:
   - "Start: read the first line on the page aloud together. Ask who'd like to try Goal 1 with no hints at all."
   - "Goal 3: before anyone builds the message, ask: 90 pages, then 25. Is Pages = 100 ever true?"

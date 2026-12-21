@@ -263,7 +263,11 @@ let searchBuilt; // the finished app, which "The playlist, your way" starts from
     e.children.push(ev('a1d', [], [setText('SummaryText', '"{count(Results)} songs, {minutes} min"')]));
     ev0(p).push(e);
   });
-  write('playlist-your-way', 'On your own: the playlist, your way', { start: build(1), done: build(6), 'sol-step-2': build(2), 'sol-step-3': build(3), 'sol-step-4': build(4), 'other-step-4': oneLoop, 'sol-step-5': build(5), 'sol-step-6': build(6) });
+  // The student's own test (22 Dec 2026): sketched before Goal 1 (step 2), carried through the goals (steps 3 to 7), runnable in step 8.
+  const sketch = "Test: Only the new artist's songs\nI search for Mo, then Kai. It should only show Kai's songs.";
+  const test = `${sketch}\n- Type "Mo" in SearchInput\n- Click ArtistButton\n- Type "Kai" in SearchInput\n- Click ArtistButton\nExpect:\n- count(Results) == 2\n- count(filter(Results, "artist", "Kai")) == 2`;
+  const k = (p, tests = sketch) => ({ ...clone(p), tests });
+  write('playlist-your-way', 'On your own: the playlist, your way', { start: build(1), done: build(6), 'sol-step-2': k(build(1)), 'sol-step-3': k(build(2)), 'sol-step-4': k(build(3)), 'sol-step-5': k(build(4)), 'other-step-5': k(oneLoop), 'sol-step-6': k(build(5)), 'sol-step-7': k(build(6)), 'sol-step-8': k(build(6), test) });
 }
 
 // ---------- 6. Challenge: your own data app (level 4) ----------

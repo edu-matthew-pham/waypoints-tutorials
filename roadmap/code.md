@@ -609,6 +609,13 @@ student AI access is harder to keep on the right side. App Builder's AI plan sta
   of the found songs with a best-so-far that survives an empty result, a remembered last artist). Challenges moved to 14 and
   8 (linked tables 9, simulation 10). Projects: `experiments/apps-ready-projects.mjs` (new) and
   `experiments/data-apps-projects.mjs` (section 5b); each lesson keeps an `other-step-N` region for a second route that also passes.
+- **The student's own test** (22 Dec 2026, planned with Matthew, on branch `tests-on-your-own`; Project doc `handoff-students-own-tests`):
+  two short steps in all three lessons. Step 2 sketches a test before Goal 1; step 8 makes it runnable after the goals (goals are
+  now steps 3 to 7). The student picks what to test and its name; ideas sit in the hints. Step 2 needs a renamed sketch, because the
+  untouched **+ Sketch** template would tick it. Step 8 needs one passing test and none failing; leftover sketches are fine.
+  Test: `node experiments/own-tests-smoke.mjs` (after a build). Parked: a testing lesson in Data apps. Open: the page's words for
+  these checks (*Has (passes)*, *Take this out: (fails)*) come from `lesson-core`/`lesson-view` and read badly to students.
+  `experiments/apps-smoke.mjs` already failed at practice tracker Build 1 before this (it doesn't set the texts the check now asks for).
 - **Help ladder:** three hints per goal (idea, link to the earlier lesson's step with its video, part of the answer), a
   `smaller:` question on the hard goal (≥ vs =, what Details can read, the empty-result start), a release line at the top, a
   Look back reflect (which goals were all theirs, which hint was enough). The "4 of 5 on your own" tally waits for a class trial (needs `lesson-view.mjs`).

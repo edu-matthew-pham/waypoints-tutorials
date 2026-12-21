@@ -26,12 +26,38 @@ check: { type: reflect, text: "I clicked each player, saw their stats and rating
 
 This is the app you'll build. Click a player, read their card, add them to your team, then go **Home** and try another.
 
+## Before you build: pick something to test
+
+```step
+stage: run
+insight: "Choosing one thing the app should get right, and saying it in their own words before building, gives students their own target beside the lesson's goals."
+try: { playground: appbuilder, starter: "app.json#start", keep: build, tab: tests, level: 4, height: 640 }
+guide: open
+check:
+  type: code
+  text: "A sketch on the Tests tab, with a name of your own: what you'd do, and what you'd expect to see."
+  rules: { contains: ["test:"], lacks: ["test: What the user does (planned)"] }
+hint:
+  - "Need an idea? You look at Ari, go Home, then click Cy. Whose card should you see now?"
+  - "Another one: you add the same player to your team twice. Should your app let you? You decide, and you might need to change your app to match."
+  - "Not sure how to write it? Start with *I click…* or *I type…*, then finish with *It should…*."
+```
+
+Choose one thing you want your app to get right.
+
+1. On the **Tests** tab, press **+ Sketch**.
+2. Give it a name, then write what you'd do and what you'd expect to see.
+
+*Like this: I click Bea. It should open Bea's card.*
+
+It doesn't have to be neat. You'll run it once your app's built.
+
 ## Goal 1: each player's own values
 
 ```step
 stage: run
 insight: "Object variables give each copy its own values: the first move from Creature stats, used without a lead."
-try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 640 }
+try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }
 guide: open
 check:
   type: code
@@ -57,7 +83,7 @@ Give **Player** three object variables: *name*, *goals* and *assists*. Then give
 appPicture: [{ click: Player }]
 stage: run
 insight: "The Details screen can't see which copy was clicked, so the click event copies its values into variables first: picking from Creature stats plus carrying between screens from the values journal."
-try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }
+try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 640 }
 guide: open
 check:
   type: code
@@ -102,7 +128,7 @@ Expect:
 appPicture: [{ click: Player }]
 stage: run
 insight: "A function that gives back a value keeps the rating's sum in one place: the move from Creature scores, now chosen and named by the student."
-try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 640 }
+try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, level: 4, height: 640 }
 guide: open
 check:
   type: code
@@ -141,7 +167,7 @@ Expect:
 appPicture: [{ click: Player }, { click: AddButton }]
 stage: run
 insight: "Adding to a list and showing it on another screen is the values journal's move; here the student decides where each event goes."
-try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, level: 4, height: 640 }
+try: { playground: appbuilder, starter: "app.json#sol-step-5", keep: build, level: 4, height: 640 }
 guide: open
 check:
   type: code
@@ -176,7 +202,7 @@ Expect:
 appPicture: [{ click: Player }]
 stage: run
 insight: "One All screens event, matched by object name, replaces a copy on each screen: the tidy-up move, built straight in rather than refactored."
-try: { playground: appbuilder, starter: "app.json#sol-step-5", keep: build, level: 4, height: 640 }
+try: { playground: appbuilder, starter: "app.json#sol-step-6", keep: build, level: 4, height: 640 }
 guide: open
 check:
   type: code
@@ -204,6 +230,30 @@ Test: Home from my team
 Expect:
 - The screen is Home
 ```
+
+## Now test your app
+
+```step
+stage: run
+insight: "Making their own sketch runnable, and deciding whether the app or the test is wrong when it fails, puts the student in charge of what correct means."
+try: { playground: appbuilder, starter: "app.json#sol-step-7", keep: build, tab: tests, level: 4, height: 640 }
+guide: open
+check:
+  type: code
+  text: "At least one test of your own runs and passes, and none of your tests fail."
+  rules: { contains: ["(passes)"], lacks: ["(fails)"] }
+hint:
+  - "Read your sketch again. What do you do first? What should you see at the end?"
+  - "You've done this before, in [Test your water tracker](../test-water-tracker/#step-2). Have a look back at how you recorded that one."
+  - "Press **● Record a test** and use your app the way your sketch says. Press **■ Stop**, pick your sketch, tick what should be true, then press **Add this test**."
+```
+
+Your app's ready for the test you sketched.
+
+1. Record it or type it.
+2. Tick what *should* happen.
+
+Did it fail? Good, your test found something! Check your app first, then your test.
 
 ## Hand it in, and look back
 
