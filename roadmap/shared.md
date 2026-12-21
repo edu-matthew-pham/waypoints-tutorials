@@ -32,7 +32,7 @@ Matthew's idea, raised while planning the Maths lands: is a subtle link from a t
 
 ## Built (22 Dec 2026, Matthew said go; branch `tests-on-your-own`): plain words for checks on a student's own tests
 
-`ownTestWords` in `tools/lesson-core.mjs`, used by `evalRules` (labels) and `appMissing` (Check my work) and put in the lesson page by `lesson-view.mjs`. Only App Builder rules about `test:` lines change words; nothing changes about what passes. Whole-site publish (every lesson page inlines it). Test: `node experiments/own-tests-smoke.mjs`.
+`ownTestWords` in `tools/lesson-core.mjs`, used by `evalRules` (labels) and `appMissing` (Check my work) and put in the lesson page by `lesson-view.mjs`. Only App Builder rules about `test:` lines change words; nothing changes about what passes. Whole-site publish (every lesson page inlines it). Test: `node experiments/own-tests-smoke.mjs`. Also: Build steps with no clip no longer say "Watch the short clip", and App Builder checks say "This ticks by itself when your app does what's asked", not "Run your program".
 
 ## Proposed (21 Dec 2026, Matthew; discussed, nothing built): a coaching log, with a growth layer (map, badges, toolkit) feeding it
 

@@ -287,7 +287,7 @@ check:
   rules: { contains: ["(passes)"], lacks: ["(fails)"] }
 hint:
   - "Read your sketch again. What do you do first? What should you see at the end?"
-  - "You've done this before, in [Test your water tracker](../../apps/test-water-tracker/#step-2). Have a look back at how you recorded that one."
+  - "[Test your water tracker](../../apps/test-water-tracker/#step-2) shows you how to record a test."
   - "Press **● Record a test** and use your app the way your sketch says. Press **■ Stop**, pick your sketch, tick what should be true, then press **Add this test**. Closing the app is a step you type: `- Close and reopen the app`."
 ```
 

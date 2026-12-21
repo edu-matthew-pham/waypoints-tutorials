@@ -67,6 +67,9 @@ export const STAGE_INFO_BUILD = {
   make: ['Make it yours', 'Change your app on purpose, then try it on someone.'],
   info: ['See it', 'Try the finished thing first, so you know what you are building.'],
 };
+// A Build step with no clip (the On your own lessons, for one) doesn't promise one (22 Dec 2026).
+const BUILD_NO_CLIP = ['Build', 'Do the steps in your app. It carries on from the step before.'];
+const hasClip = (s) => [s.config.clip, ...s.tasks.map((t) => t.config.clip)].some((c) => (Array.isArray(c) ? c.length : c));
 /** Primers (shape: primer, 18 Oct 2026): one idea for any subject, text-light (English, HASS and other non-coding concepts).
  * Same stages: predict = Think first, investigate = The idea (and its worked example), practise = Check, make = Apply. */
 export const STAGE_INFO_PRIMER = {
@@ -671,7 +674,7 @@ export function checkHtml(lesson, step, names = {}, snippet = null, task = null,
     const tt = kind === 'appbuilder' && !lead ? (task ? task.config.tests : step.config.tests) : '';
     const tnames = tt ? [...String(tt).matchAll(/^\s*(?:#\s*)?Test:?\s+(.+)$/gim)].map((m) => m[1].trim()) : [];
     const testAttrs = tnames.length ? ` data-testid="${esc(task ? task.id : step.id)}" data-tests="${esc(JSON.stringify(tnames))}"${k.how ? ` data-how="${esc(JSON.stringify(k.how))}"` : ''}` : '';
-    return `<div class="check" ${base}${testAttrs} data-rules="${esc(JSON.stringify(k.rules))}"><p class="check-q">${esc(k.text)}</p><ul class="rules" aria-label="What your code needs"${mk ? ' hidden' : ''}></ul><p class="msg" aria-live="polite">${kind === 'html' ? 'This ticks when your page has all of the above.' : mk ? 'This ticks by itself when your blocks do what is asked.' : 'Run your program. This ticks when your code does all of the above.'}</p></div>`;
+    return `<div class="check" ${base}${testAttrs} data-rules="${esc(JSON.stringify(k.rules))}"><p class="check-q">${esc(k.text)}</p><ul class="rules" aria-label="What your code needs"${mk ? ' hidden' : ''}></ul><p class="msg" aria-live="polite">${kind === 'html' ? 'This ticks when your page has all of the above.' : mk ? 'This ticks by itself when your blocks do what is asked.' : kind === 'appbuilder' ? (!tt && [...(k.rules?.contains || []), ...(k.rules?.lacks || [])].some((f) => ownTestWords(f, false, '') || ownTestWords(f, true, '')) ? 'This ticks by itself when your app and tests do what\'s asked.' : 'This ticks by itself when your app does what\'s asked.') : 'Run your program. This ticks when your code does all of the above.'}</p></div>`;
   }
   if (k.type === 'answer') {
     const data = (k.equation ? `data-equation="${esc(JSON.stringify(k.equation))}"` : `data-answer="${esc(String(k.answer))}"`) + (k.form !== undefined ? ` data-form="${esc(String(k.form))}"` : '');
@@ -845,7 +848,7 @@ export function lessonPageHtml(lesson, deps) {
   // the tier names. Width stays a teacher planning idea (rules T9, T10).
   const widthBar = !tiered ? '' : `<div class="widthbar" aria-label="Extra examples"><div><b>Extra examples</b><span class="wnote">Your teacher may tell you which.</span></div><div class="wseg" role="group" aria-label="How many extra examples">${TIERS_UI.map((t) => `<button type="button" data-w="${t}" aria-pressed="false">${TIER_WORDS[t]}<span class="wpt-t-only"> (${t})</span></button>`).join('')}</div></div>`;
   const legendKeys = stagesUsed.filter((k, i) => SI[k] && stagesUsed.findIndex((j) => SI[j]?.[0] === SI[k][0]) === i);
-  const legend = legendKeys.map((k) => `<li style="--c:var(--${k})"><b>${SI[k][0]}</b>: ${esc(SI[k][1])}</li>`).join('');
+  const legend = legendKeys.map((k) => `<li style="--c:var(--${k})"><b>${SI[k][0]}</b>: ${esc((SI === STAGE_INFO_BUILD && k === 'run' && !lesson.steps.some((s) => s.config.stage === 'run' && hasClip(s)) ? BUILD_NO_CLIP : SI[k])[1])}</li>`).join('');
   // Folded by default: the same list is on every lesson, and the step pills already name the stages.
   const legendBox = legend ? `<details class="legendbox${legendKeys.some((k) => FIVE_E.has(SI[k][0])) ? ' wpt-t-only' : ''}"><summary>How this lesson works: ${legendKeys.map((k) => esc(SI[k][0])).join(', ')}</summary><ul class="legend">${legend}</ul></details>` : '';
 
@@ -894,7 +897,7 @@ export function lessonPageHtml(lesson, deps) {
   };
   const steps = lesson.steps.map((s) => {
     const c = s.config;
-    const [label, hint] = SI[c.stage] || SI.info;
+    const [label, hint] = (SI === STAGE_INFO_BUILD && c.stage === 'run' && !hasClip(s) && BUILD_NO_CLIP) || SI[c.stage] || SI.info;
     const showCode = c.code ? codeOf(c.code) : '';
     const clip = clipHtml(s);
     const shown = c.picture ? pictureHtml(c.picture, s.id) : '';
