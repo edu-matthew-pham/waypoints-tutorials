@@ -42,7 +42,7 @@ Add a second page, change the site's colours once, and see what updates.
 
 1. Press **New**, then **Start with an example**.
 2. Press **+ Page**. In **Page name** on the right, rename it to `About`, then add a **Hero**.
-3. Press **Style** and choose a different colour palette.
+3. Press **Style**, scroll down to **Colours**, and choose a different palette.
 4. Read the message at the bottom, then switch between **Home** and **About**.
 
 ## Behind the look
@@ -59,7 +59,7 @@ Each file has its own job. Watch `css/style.css` update live when you change the
 
 1. Open **Code**, then click **css/style.css**.
 2. Find `--primary:` near the top.
-3. Press **Style** and pick another colour palette. Watch `--primary:` change in **Code**.
+3. Press **Style**, scroll down to **Colours**, and pick another palette. Watch `--primary:` change in **Code**.
 
 | File | Its job |
 |---|---|
