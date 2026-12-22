@@ -754,5 +754,7 @@
   "wait-pauses-all": {"home": "code/construct-games/dodge-and-catch", "text": "In Construct, Wait is thought to pause the whole game; it delays only the actions after it in that event, while the rest of the sheet keeps running every tick."},
   "ramp-without-limit": {"home": "code/construct-games/endless-runner", "text": "A value that a game changes over time (speed, time between enemies) is thought to stay sensible by itself; without a cap or floor (min, max) it keeps going until the game breaks or becomes impossible."},
   "const-reassign": {"home": "code/dom/js-values", "text": "A name made with const can be changed later like any variable; in fact const makes a name that can never change, so a value that changes needs let."},
-  "note-is-frequency": {"home": "code/dom/synth-note", "text": "A note number can go straight into an oscillator as its frequency; in fact note 60 is 262 hertz, so the number goes through noteToFreq first, or note 60 plays a 60-hertz rumble."}
+  "note-is-frequency": {"home": "code/dom/synth-note", "text": "A note number can go straight into an oscillator as its frequency; in fact note 60 is 262 hertz, so the number goes through noteToFreq first, or note 60 plays a 60-hertz rumble."},
+  "every-line-a-thing": {"home": "code/site-builder/same-page-two-ways", "text": "Every line of HTML is a separate thing on the page, so list items sit beside the list; in fact they are inside it, between <ul> and </ul>."},
+  "line-ends-tag": {"home": "code/site-builder/same-page-two-ways", "text": "A tag stops at the end of its line, so a missing closing tag changes nothing below it; in fact it stays open and takes in what follows."}
 }

@@ -1,0 +1,60 @@
+summary: Students type a small web page, build the same page from parts in Site Builder, and see that both have one structure.
+time: 50
+timing: "A rough guide for all seven steps; it hasn't been timed with a class. Building the page (step 4) is probably the longest. Steps 1 to 5 are the main idea; steps 6 and 7 are extras, in either order."
+goals:
+  - I can say what is inside what in a short piece of HTML.
+  - I can find the same thing in the outline, on the page and in the code.
+  - I can explain what a missing closing tag does.
+before: |
+  **Not yet tried with students (22 Dec 2026).** The steps were checked in Site Builder 0.8.2 by a script in Chrome on a laptop-sized screen. Tablets, trackpads, Safari and Firefox haven't been tried, and the timing is a guess. Site Builder itself is a prototype.
+
+  Do the lesson once yourself. Students need paper and a computer that can open [Site Builder](https://tools.learningwaypoints.com/site-builder/). There's no sign-in, and their work stays in their own browser unless they save it.
+
+  **The idea:** most people who make websites use builders, but builders make HTML, and some problems can only be fixed by seeing the structure. Students don't need to remember the tags here. For more on tags, see [Tags label text](/code/html/first-page/) and [Tags inside tags](/code/html/html-nesting/).
+
+  **Make it fit your class.** The steps in order: 1 Count the things, 2 Make it yours, 3 Sketch it, 4 Build it, 5 Behind the outline, 6 Lose a closing tag, 7 Move the list.
+
+  | If you want | Try |
+  |---|---|
+  | A short version | Do steps 1 and 3 together on the board and skip step 2. Students build that page in step 4 and compare it with the code in step 1 |
+  | Two lessons | Stop after step 3 or step 5. Students press **Save** and keep the file, then use **Open** next time |
+  | More support | Build step 4 together, one part at a time |
+  | More challenge | Students type the code instead of pasting it |
+  | Fewer computers | Work in pairs: both sketch, one types the first page and the other builds the second |
+  | Your own topic | Give students different words for step 2. Keep a list in the page, as it shows one thing inside another |
+running:
+  - "Count the things: take a class vote and don't give the answer. Ask someone who said 8 to explain."
+  - "Sketch it: this has to be done before building. Walk round and look for list items drawn beside the list rather than inside it."
+  - "Build it: when students fold the list, five rows are left under Page. That answers step 1, so stop the class for it."
+  - "Behind the outline: show this one on the board. Click List, and point out that the outline, the page and the code are all marked together."
+  - "Lose a closing tag: the page only looks wrong, and a note appears under the code. Ask what the list is inside now, not only how to fix it."
+struggle: "The hard part is seeing inside and beside as different things when the code is only a column of lines. Don't give the count at the start. Ask 'what closes it, and where?' and let the outline settle it when they build the page."
+stuck:
+  - see: "The built page's title is smaller than the typed one."
+    ask: "What level is each heading?"
+    fix: "A new heading starts at Level 2. Set the first one to Level 1."
+  - see: "Pressing Enter in the list leaves an extra item, such as Second item."
+    ask: "Which item were you in when you pressed Enter?"
+    fix: "A new item goes straight after the one they're typing in. Click the spare one in the outline and press Delete."
+  - see: "The built page shows the wrong picture."
+    ask: "Which picture is chosen on the right?"
+    fix: "Pick the same one as on the typed page, and check its description too."
+  - see: "Nothing seems to change after deleting </h2>."
+    ask: "Have you scrolled down to the list?"
+    fix: "The list is below the picture. Scroll the page to see it turn big and bold."
+  - see: "A note says a tag is never closed."
+    ask: "Which line does it name? What should end that line?"
+    fix: "Add the closing tag. If it's an <li>, the page may still look right, so ask why it's worth fixing."
+stretch: "Add a second heading and list to both pages. Sketch the new outline before building it."
+support: "Use a shorter page: a heading, a paragraph and a list. Then three things sit directly on the page, so do the count in step 4 together."
+leads: |
+  Next: what a ready-made part such as a banner is made of (coming later). For students who want to write more HTML themselves, start [Structure and style a page](/code/html/).
+
+  If you try this with a class, it would help to know which notes under the code came up, which ones students couldn't act on, and how long step 4 took.
+exit:
+  q: "In the outline, a list has four rows under it. What does that tell you about the code?"
+  a: "The four li elements are inside the ul: they come after <ul> and before </ul>."
+explain: |
+  Some elements hold others. A list holds its items: they sit between `<ul>` and `</ul>`.
+
+  The outline shows this by indenting. If a row is indented under another, its element is **inside** that one, so it moves with it.

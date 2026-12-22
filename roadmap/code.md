@@ -57,6 +57,7 @@ Lesson counts include optional lessons. "Pictures" are drawn by `render-pictures
 
 ### Web pathway
 
+- **Websites with Site Builder** (`code/site-builder`, foundations, no `after:`, as it needs no HTML; public, Matthew 22 Dec 2026): lesson 1, Same page, two ways, a plain lesson page that sends students to Site Builder in its own tab. Not yet tried with students. Written for Site Builder 0.8.2, so **publish only once 0.8.2 is live**. Lessons 2 to 4 are drafted in the Project doc `claude/site-builder-lessons-2-4.md`; the guided panel is planned in `claude/site-builder-guided-tutorials-plan.md`. The site shows a prediction's answer only when its own playground runs, so students check theirs with a question instead. The one raw `<a target="_blank">` is on purpose: it keeps the lesson open (validate warns about it).
 - **HTML & CSS**, two foundations courses: **Structure and style a page** (`code/html`, 13: tags to forms, ending with the club page challenge) and **Layout and components** (`code/css`, 12, 2 optional: which rule wins to Flexbox and cards, the club page laid out, optional Grid and Make it react). Built 9 Oct as one 12-lesson course, later split.
   - Has voice, pictures, Boxes and Box model views, and `check-html`.
   - Scope rule (still applies): only core ideas, what the DOM needs, and what the challenge page uses; everything else becomes a Reference card.

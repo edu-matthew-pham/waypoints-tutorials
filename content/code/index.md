@@ -31,10 +31,11 @@ pathways:
     summary: Build pages, then make them draw, move and react.
     fit: "Start here to build your own web pages, then make them draw, move and react."
     land: { name: Browser Bay, scene: coast, props: [hut] }
-    about: "Start with **Structure and style a page**: how a page is built from tags and given colour with CSS rules. **Layout and components** then lays the same page out with boxes, Flexbox and cards. The extensions bring in JavaScript, first drawing and animating with p5.js (the same ideas as turtle), then changing a real page when people click and type (the DOM course has a short JavaScript warm-up for students who skip p5.js, and ends with an optional unit on sound: a synth page a MIDI instrument can play). **Pages with Bootstrap** rebuilds the club page from ready-made parts (with a look at Bulma, Tailwind, daisyUI and Pico). **Apps with Vue** follows the DOM course: the page keeps up with the data by itself, ending in a to-do app and the same app in Vue, Preact and Svelte. Every route ends with **Your site, for real**: make your page work for everyone, then put it online."
+    about: "There are two ways to start. **Websites with Site Builder** needs no HTML: students make pages from ready-made parts and see the code underneath (one lesson so far). Or start with **Structure and style a page**: how a page is built from tags and given colour with CSS rules. **Layout and components** then lays the same page out with boxes, Flexbox and cards. The extensions bring in JavaScript, first drawing and animating with p5.js (the same ideas as turtle), then changing a real page when people click and type (the DOM course has a short JavaScript warm-up for students who skip p5.js, and ends with an optional unit on sound: a synth page a MIDI instrument can play). **Pages with Bootstrap** rebuilds the club page from ready-made parts (with a look at Bulma, Tailwind, daisyUI and Pico). **Apps with Vue** follows the DOM course: the page keeps up with the data by itself, ending in a to-do app and the same app in Vue, Preact and Svelte. Every route ends with **Your site, for real**: make your page work for everyone, then put it online."
     courses:
       - { path: code/html, stage: foundations }
       - { path: code/css, stage: foundations, after: [code/html] }
+      - { path: code/site-builder, stage: foundations }
       - { path: code/bootstrap, stage: extensions, after: [code/css] }
       - { path: code/p5, stage: extensions, after: [code/html] }
       - { path: code/dom, stage: extensions, after: [code/css] }
