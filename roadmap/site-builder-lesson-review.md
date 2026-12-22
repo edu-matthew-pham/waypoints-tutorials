@@ -160,8 +160,9 @@ These notes are kept up to date so any assistant can take over.
 
 ## Later: line up with App Builder
 Matthew, 23 Dec 2026: at some point, look at how consistent the two tools' lesson panels are, as some changes here might suit App Builder too. Not planned yet. *Suggested by the assistant:* do it once these changes have been tested here, and compare both ways.
-- **Could go to App Builder:** a ✓ on each numbered part, the line saying what's left (it has **Check my work**), "Done. Press Next when you're ready.", a box only where it's ticked by hand, and the box straight under the instructions.
-- **Could come from App Builder:** **Show me** (Decision 10), **Put this in** (Decision 9).
+- **Could go to App Builder:** the line that always says what's left (it waits for **Check my work**), and the box straight under the instructions.
+- **Could come from App Builder:** **Show me** (Decision 10), **Put this in** (Decision 9), and showing a guided step one part at a time.
+- **Does the same job already, but looks different:** App Builder's green "Step done! Next: …" banner, with its own **Next**, and our "Done. Press Next when you're ready."
 - **Different on purpose, so far:** App Builder can lock a step to the ringed control. Site Builder never locks.
 
 ## Open: not agreed
