@@ -1,0 +1,50 @@
+summary: Students make their first web page from parts, on a topic they choose, starting from an empty page.
+time: 30
+timing: "A guess: it hasn't been tried with a class. Make it yours can take as long as you like."
+goals:
+  - I can make a web page from an empty one.
+  - I can add a heading, a paragraph, a picture and a list, with my own words.
+  - I can look at my page as a visitor would.
+before: |
+  **Not yet tried with students (23 Dec 2026).** Site Builder itself is a prototype.
+
+  Do the lesson once yourself. Students need a computer that can open [the lesson in Site Builder](https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/your-first-page). There's no sign-in, and their work stays in their own browser unless they save it.
+
+  **What they see.** The steps are in a **lesson panel** on the right. In the first two, an orange ring shows the next thing to press or type over. Each numbered part ticks itself, and the line at the bottom says what's left. Nothing is locked, and **Guide** turns the ring off. After that the page is theirs: no ring, and they tick the step themselves.
+
+  **Ticks don't judge the writing.** They only wait until the starting words, such as "New heading", have been replaced.
+
+  **Keep the saved file.** The next lesson starts from this page. If students may change computers, have them **Save** somewhere they can reach again.
+
+  | If you want | Try |
+  |---|---|
+  | A short version | Stop after *Add a list*, and save |
+  | A shared topic | Give the class one topic, such as a book or a science topic |
+  | More support | Do *Start your page* together on the board |
+  | More challenge | Leave the guide off, or ask for a second section with its own heading |
+running:
+  - "Choose your topic: give this a minute or two before anyone opens the tool. It's hard to fill a page without one."
+  - "Start your page: remind students to keep names, addresses and phone numbers off it, and to check that a photo they upload is theirs to use."
+  - "See it as a visitor: have students look at a partner's page and say what it's about."
+struggle: "The first few minutes on a new screen are the hard part. Point out the three places they need: Add on the left, the page in the middle and the lesson on the right."
+stuck:
+  - see: "They typed the words of the instruction, or left New heading."
+    ask: "What's your page about?"
+    fix: "Double-click the words on the page and type over them."
+  - see: "They can't think of a topic."
+    ask: "What did you do last weekend?"
+    fix: "Use that, or a favourite food."
+  - see: "Pressing Enter in the list finished it instead of adding one."
+    ask: "Was the last item empty?"
+    fix: "Double-click the last item with words in it, then press Enter."
+stretch: "Add a second heading with its own paragraph and picture."
+support: "Heading, paragraph and picture are enough for a page. Add the list together."
+leads: |
+  Next: seeing this page as code, and changing it there.
+exit:
+  q: "What would a visitor learn from your page?"
+  a: "Any answer that matches the heading, the sentence or the list."
+explain: |
+  A web page is made of parts, such as headings, paragraphs, pictures and lists.
+
+  You add them one at a time, from top to bottom, and change the words to your own.
