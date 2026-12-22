@@ -35,7 +35,14 @@ Answer below first. You'll check it when you build the page. Then get your page 
 ## Make it yours
 
 ```step
-tool: { name: site-builder, starter: page.html#plant }
+tool:
+  name: site-builder
+  starter: page.html#plant
+  check:
+    page: typed
+    needs:
+      - { changed: h1, say: "Your main heading still has its first words." }
+      - { has: li, inside: ul, count: 4, say: "Your list needs one more item, with words in it." }
 stage: modify
 insight: "Changing given code gets students a page of their own without writing HTML from nothing. It's their own page they'll recognise when they build it."
 hint:
@@ -82,6 +89,18 @@ tasks:
       - "Double-click a list item to change its words. Press **Enter** after the last one to add another."
       - "Is the first heading too small? Click it, then choose **Level 1** in its settings."
     check: { type: reflect, text: "My Built page has the same parts as my Home page, in the same order." }
+    tool:
+      name: site-builder
+      done: "My Built page has the same parts as my Home page."
+      check:
+        page: built
+        needs:
+          - { has: p, say: "Something on Home isn't on Built yet. Compare the two outlines." }
+          - { has: img, say: "Something on Home isn't on Built yet. Compare the two outlines." }
+          - { has: ul, say: "Something on Home isn't on Built yet. Compare the two outlines." }
+          - { has: h1, say: "Your main heading on Built isn't Level 1 yet." }
+          - { has: h2, say: "Something on Home isn't on Built yet. Compare the two outlines." }
+          - { has: li, inside: ul, count: 4, say: "Count the items in both lists. Do they match?" }
   - tool: { name: site-builder, done: "The two outlines match." }
     check:
       type: number
@@ -129,7 +148,14 @@ The outline **is** the HTML, drawn another way.
 ## Lose a closing tag
 
 ```step
-tool: { name: site-builder, done: "I broke the heading, then fixed it." }
+tool:
+  name: site-builder
+  done: "I broke the heading, then fixed it."
+  check:
+    page: typed
+    in-order:
+      - { has: ul, inside: h2, say: "The list is still outside the heading. Look at the end of the <h2> line." }
+      - { has: ul, outside: h2, say: "The list is still inside the heading. Look at the end of the <h2> line." }
 stage: investigate
 insight: "A tag stays open until it's closed, so the list ends up inside the heading. No error stops the page; it only looks wrong."
 hint: "Scroll down the page to see the list, or open the **Outline** tab: a box shows everything caught inside the open heading."
@@ -158,7 +184,14 @@ One missing tag can change a whole page. Break yours to see how, then fix it.
 ## Move the list
 
 ```step
-tool: { name: site-builder, done: "I saw which lines moved, then pressed Undo." }
+tool:
+  name: site-builder
+  done: "I moved the list, then put it back."
+  check:
+    page: built
+    in-order:
+      - { has: ul, before: h2, say: "The list hasn't moved above its heading yet." }
+      - { has: ul, after: h2, say: "The list is above its heading. Put it back where it was." }
 stage: investigate
 insight: "Moving a thing moves everything inside it. That's what being inside means, in the outline and in the code."
 hint: "Press **Undo**, check where `<ul>` and `</ul>` sit on the **Code** tab, then move **List** up again and look back at **Code**."

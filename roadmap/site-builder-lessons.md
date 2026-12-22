@@ -65,6 +65,9 @@ One missing tag can change a whole page. Break yours to see how, then fix it.
 - **Buttons.** Bold words that are exactly what a button says, such as `**+ Page**`, `**Outline**` or `**Heading**`, look like the real button, icon included. The website shows them bold.
 - **Where to look in code.** `find="…"` after `html` marks that piece, as above. The website shows the code without the mark, so say it in words too. Indent code three spaces to keep it in its numbered part.
 - **The tick's words.** They come from the step's `reflect` check. If the check is a question, add them: `tool: { name: site-builder, done: "I broke the heading, then fixed it." }`. For a task, put that line in its entry under `tasks:`.
+- **Ticks by itself** (Site Builder 0.27.0). Give the step's `tool` a `check`, as Lesson 1 does; the words it can use are at the top of `site-builder/src/core/lesson-checks.js` in waypoints-tools. `needs` is for things that must be there. `in-order` is for something done and then put back. Without a check, students tick the step themselves, which suits looking and comparing.
+- **`say` is what Check my work shows.** Say where to look, not the answer: "Compare the two outlines", not "Add an image".
+- **Try it with `?tutorial=` before publishing.** Do the step, and check that it isn't ticked before you start. A slip in a check stops the lesson opening and names the slip.
 
 ---
 
