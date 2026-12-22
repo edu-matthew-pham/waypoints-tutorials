@@ -19,7 +19,7 @@ tool:
   name: site-builder
   level: 1
   starter: page.html#example
-  from: code/site-builder/type-your-first-page
+  from: type-your-first-page
   check:
     page: built
     needs:
