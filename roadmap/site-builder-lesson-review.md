@@ -4,7 +4,7 @@ Matthew is going through the Site Builder lessons as a learner would, starting w
 These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
-- **Settled:** 12 decisions (below).
+- **Settled:** 13 decisions (below). **Writing a lesson? Start with Guide for lessons, next.**
 - **Now:** the new Lesson 1, *Make your first page*, and its tool changes are built for Matthew to test. Nothing is merged or live.
   - Lesson: branch `site-builder-first-page` here, in `content/code/site-builder/your-first-page/`.
   - Tool: branch `site-builder-lesson-1` in waypoints-tools. Its tests pass, on their own and together with the branch `site-builder-safari-fixes`. The version number isn't set yet.
@@ -17,6 +17,17 @@ These notes are kept up to date so any assistant can take over.
 - After each thing is settled, add it here: what, why, and what was turned down. Ideas not agreed stay under Open.
 - Pull, then push this file straight to `main`. Nothing goes live without a publish. The repo is public, so keep private matters out.
 - **When the review is finished:** add the decisions to `site-builder/plans/site-builder-guided-tutorials-plan.md` in waypoints-tools and to `roadmap/site-builder-lessons.md` here, split into changes to the tool and changes to the lessons. Then write a short summary for the orchestrator chat.
+
+## Guide for lessons, so far
+A short version of the decisions below, for whoever writes the next lesson. These are defaults with reasons, not fixed rules. Numbers are the decisions they come from.
+- **Start from their own work:** an empty page and their own topic, then carry that page on. No example that does the job for them (1 to 3).
+- **Guide the first time they meet something; leave it open after that** (10, 13).
+- **Guided means explicit:** one thing at a time, with a few words saying what to do. Otherwise no ring, and other help instead (10).
+- **Keep guided and free parts in separate steps,** so the ring doesn't stop halfway through one (13).
+- **Let steps check themselves where they can,** part by part. Tick by hand for free choices and for looking (7, 8).
+- **Say where a setting is, not only what to set.** "Set the heading to Level 1" was read as "type Level 1" (11).
+- **Never judge their writing.** Only the tool's own starting words don't count (6).
+- **Check exact typing only where something else depends on it** (9).
 
 ## Decided
 
@@ -150,6 +161,13 @@ These notes are kept up to date so any assistant can take over.
 
 **This means:** a small tool change, separate from the lessons.
 
+### 13. Guide the first time, and keep guided and free parts apart (23 Dec 2026)
+**What:** learners are guided the first time they meet something, including **Style**, **Preview** and **Save**, and it's left open after that. A step is either guided or free, not both. So *Make it yours* splits into **Choose a look** (guided) and the free choice (no ring, ticked by hand), and *See it as a visitor* is guided and ticks itself. Matthew wants the rule kept for later lessons.
+
+**Why:** in Lesson 1 the guiding stopped partway through, just as new buttons came up, and he wondered if that was a mistake.
+
+**Turned down:** *leaving those steps unguided and ticked by hand,* which is how they were first built.
+
 ## Next bundle: changes to make together
 
 **Tool**
@@ -158,8 +176,8 @@ These notes are kept up to date so any assistant can take over.
 3. **A check for "chose a look"**, which can be read from the site.
 
 **Lessons**
-1. *See it as a visitor:* guided, one button at a time, and ticks itself.
-2. *Make it yours* splits in two (*suggested by the assistant*): **Choose a look**, guided and ticking itself, then the free choice, with no ring and a box to tick by hand.
+1. *See it as a visitor* (13): guided, one button at a time, and ticks itself.
+2. *Make it yours* splits in two (13): **Choose a look**, guided and ticking itself, then the free choice, with no ring and a box to tick by hand.
 - Typing HTML first would go here once it's confirmed (Open 1).
 
 ## Later: line up with App Builder
