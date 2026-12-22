@@ -6,6 +6,14 @@
 - Steps done in the tool must make sense on their own, as guided tutorials use the same words.
 - When a lesson becomes real, replace its draft here with a link to it.
 
+**Keep steps short (Matthew, 23 Dec 2026):** the first version was too wordy, with nothing to look at. The lesson panel in Site Builder shows the website lesson's own words, so write once for both. Lesson 1 is the example to follow.
+- **One line saying what they'll make or find,** then two to four numbered parts. One action each, about 15 words at most. Aim for under 60 words a step.
+- **Put a button's exact words in bold,** such as `**+ Page**`, `**Outline**` or `**Heading**`. The panel draws them like the real button, icon included. The website shows them bold.
+- **Tips go in `hint:`,** not in the step. Leave out anything the tool already shows, such as what Enter does.
+- **Say where to go, not the answer.** Write "make the same one with the **Add** buttons", not the list of parts to add.
+- **To point at a piece of code,** put it under a numbered part, indented three spaces, starting with three backticks and `html find="</h2>"`. The panel marks that piece. The website shows the code without the mark, so say it in words too.
+- **Say what the tick means** when a step's check is a question: `tool: { name: site-builder, done: "I broke the heading, then fixed it." }`. For a task, put the same line in its entry under `tasks:`.
+
 Follows Lesson 1 in `claude/site-builder-first-lesson.md`, using the plan there that Matthew agreed to. These are full drafts for Years 7–8, not assessed and with no set length. Nothing has been added to the tutorials repo. The details are Claude's suggestions, and no class has tried them.
 
 | | Lesson | The one idea | Needs |
