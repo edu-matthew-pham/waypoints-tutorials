@@ -128,3 +128,32 @@ In order of value, all suggestions:
 4. **For guided tutorials:** Lessons 2 and 4 suit ticks. In Lesson 3, only building the page does; the planning and partner steps are for students to tick.
 
 **Idea for a Lesson 5:** joining pages with links, now that sites can have several. Students could follow a "visitor task", such as finding out when the club meets, from page to page. It may be worth waiting for the navbar.
+
+---
+
+# Handoff notes (23 Dec 2026)
+
+## What's done
+- **Lessons 1 to 4 are all built, validated, and on `main`** (nothing unfinished left on a branch):
+  - Lesson 1: `content/code/site-builder/same-page-two-ways/`
+  - Lesson 2: `content/code/site-builder/whats-inside-a-component/` (tool steps marked `tool: site-builder` with `done:` lines on steps 4–6, `?lesson=` link, tested in live Site Builder's lesson panel)
+  - Lesson 3: `content/code/site-builder/your-page/` (tool steps 2, 3, 6 marked `tool: site-builder`, three planning questions included inside *Build yours*, `?lesson=` link, tested in the lesson panel)
+  - Lesson 4: `content/code/site-builder/one-change-whole-site/` (tool steps 2 and 3 marked `tool: site-builder`, Step 5 kept website-only and skippable, Step 6 uses a misspelt `css/styles.css` link instead of `heroo`, `?lesson=` link, tested in the lesson panel)
+- Course index (`content/code/site-builder/index.md`) has no remaining `planned:` items, and all new misconceptions are in `misconceptions.json`.
+
+## What's left
+- **Publish Lesson 4** (merged to `main` after the Lessons 1–3 publish was queued; nothing was published from this chat).
+- **Classroom & device testing:** none of Lessons 1–4 have been tried with real students, tablets/trackpads, Safari, Firefox, or a real text editor for Lesson 4 Step 5.
+- **Lesson 5 (later):** multi-page navigation / linking pages together (the Navbar component is already live in Site Builder).
+
+## What caught us out
+- **Windows CRLF line endings on `playground-board/shared/*`:** Git's system `core.autocrlf=true` converted the 11 pinned files in `playground-board/shared/` to CRLF, failing `tools/check-shared-components.mjs` SHA-256 verification and blocking `npm run build`. Fixed in this local clone only (uncommitted) by adding `playground-board/shared/* -text` to `.git/info/attributes` and converting those 11 files to LF.
+- **Untracked maths drafts in the working tree:** `content/maths/*` and `snippets/maths*.json` are Matthew's unfinished local drafts — leave them untouched. They cause repo-wide `npm run validate` to exit 1, so run `node tools/validate-lesson.mjs <lesson-dir>` directly and filter `npm run validate` output for the lessons you changed.
+- **Windows / PowerShell quirks:** run `npm.cmd` (PowerShell blocks `npm.ps1`). Playwright uses installed Chrome (`channel: 'chrome'`) via `waypoints-tools/site-builder/node_modules/playwright`.
+- **Site Builder lesson panel gotchas:**
+  - `code:` blocks on a step aren't shown in the lesson panel — put short snippets inline in the step body so they show once on both the website and the panel.
+  - Steps with `question` or `number` checks need their own `tool: { name: site-builder, done: "..." }` line for the panel's tick box.
+  - The lesson panel starts each lesson with its own empty site (so start from **Start with an example**, not *"the site you made"*).
+  - In **Style**, **Colours** sits below the three styles and out of view on a laptop screen — tell students to scroll down to **Colours**.
+  - In **Preview**, the button to return is **Back to editing**.
+  - In `tools/concepts-core.mjs`, `css-variable` is not a concept id; `<section>` is `semantic`, `<a href>` is `link`, and `<head>` is `page-wrapper`.
