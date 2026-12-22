@@ -13,6 +13,8 @@ import { buildValidator } from './build-validator.mjs';
 import { compactCurriculum, KIT_SUBJECTS } from './kit-nodes.mjs';
 import { loadReview } from './pointer-pages.mjs';
 import { existsSync } from 'node:fs';
+import { splitGuidance } from './prompt-guidance.mjs';
+import { PLAYGROUND_REGISTRY } from './playground-registry.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -31,8 +33,9 @@ export async function buildCreate(out = 'dist') {
   const sections = text => Object.fromEntries([...text.matchAll(/^## (\d+)\.[^\n]*\n([\s\S]*?)(?=^## \d+\.|$(?![\s\S]))/gm)].map(m => [m[1], m[0]]));
   const authoring = sections(readFileSync(join(root, 'AUTHORING.md'), 'utf8'));
   const building = sections(readFileSync(join(root, 'BUILDING.md'), 'utf8'));
+  const { common, only } = splitGuidance(['2','3','4','7','9','10'].map(k=>authoring[k]).join('\n'), PLAYGROUND_REGISTRY.map(p=>p.id));
   writeFileSync(join(dest, 'authoring-guidance.json'), JSON.stringify({
-    common: ['2','3','4','7','9','10'].map(k=>authoring[k]).join('\n'),
+    common, only,
     maths: authoring['11'].split('- **The board**')[0] + '\nBoard setup example: widget: balance; left: x + 2; right: 5. See AUTHORING.md section 11 for other widgets.\n', science: authoring['12'],
     design: ['2','3','4','5'].map(k=>building[k]).join('\n')
   }));

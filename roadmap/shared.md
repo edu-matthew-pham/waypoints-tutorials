@@ -274,6 +274,10 @@ No course on the site is recorded as tried with a class. Flagged explicitly in t
 - **Decided (27 Oct):** an optional, discussion-led intro course (4 workshops: shared trap task first, then the student's own task as transfer), framed around why it matters and how self-regulated differs from self-directed learning; its own small subject, Learning skills; Years 6–8; general and Code cards first. Built: see `roadmap/learning.md`.
 - **Open:** how deck inserts are authored (class plan field vs a shared insert library).
 
+## Built (22 Dec 2026, Matthew said go; branch `create-prompt-trim`): Create's prompt carries only what the lesson needs
+
+The Create tests had been red since 10 Nov 2026: the maths prompt passed 100,000 characters, and every test after that one was skipped. AUTHORING.md notes can now be labelled `<!-- prompt: appbuilder -->` … `<!-- /prompt -->` (only when that playground is chosen) or `none` (never); AUTHORING › 13, `tools/prompt-guidance.mjs`. A maths prompt with the balance board went from about 113,000 to 93,000 characters; the largest (a few boards with long references) are about 103,000. Two tests were out of date: the clip maker has 12 playgrounds, and the board check now sees into shadow roots and sandboxed frames. Create-only publish.
+
 ## Proposed (30 Oct 2026, Matthew; discussed, nothing built): "Make your own version" as a prompt first, Create as the checker
 
 Why: Create (the editor) is complex and overwhelming for a teacher who only wants to adapt one lesson. Most teachers already have an AI chat open, and a text box to paste into is a gentler way in.

@@ -19,8 +19,10 @@ try{
  const original=await page.locator('#text').inputValue();
  await page.selectOption('#authorSubject','maths');await page.fill('#authorTopic','Balance equations');await page.fill('#authorGoal','Explain why both sides stay equal');
  await page.click('#copyLessonPrompt');await page.waitForFunction(()=>document.querySelector('#authorStatus').textContent.startsWith('Prompt copied'));
- const prompt=await page.evaluate(()=>navigator.clipboard.readText());assert.match(prompt,/Balance equations/);assert.match(prompt,/Worked example/);assert.match(prompt,/`reasoning` check/);assert.match(prompt,/widget: balance/);assert.ok(prompt.length<100000);
+ const prompt=await page.evaluate(()=>navigator.clipboard.readText());assert.match(prompt,/Balance equations/);assert.match(prompt,/Worked example/);assert.match(prompt,/`reasoning` check/);assert.match(prompt,/widget: balance/);assert.ok(prompt.length<100000,'the prompt is '+prompt.length+' characters: label notes only some lessons need (AUTHORING › 13, Keep the prompt relevant)');assert.doesNotMatch(prompt,/App Builder guided tutorials|\*\*Open projects\.\*\*|ICT cards \(`cards|<!-- \/?prompt/,'notes for other lessons stay out');
  assert.equal(await page.locator('#text').inputValue(),original,'Prompt and selector preserve source');
+ // App Builder's notes come back when its playground is chosen.
+ await page.selectOption('#authorPlayground','appbuilder');await page.click('#showLessonPrompt');await page.waitForFunction(()=>/App Builder guided tutorials/.test(document.querySelector('#lessonPrompt').value));assert.match(await page.locator('#lessonPrompt').inputValue(),/App Builder behaviour tests/);await page.selectOption('#authorPlayground','board');
  await page.selectOption('#authorScope','course');await page.click('#showLessonPrompt');await page.waitForFunction(()=>document.querySelector('#lessonPrompt').value.includes('course plan'));assert.match(await page.locator('#lessonPrompt').inputValue(),/one complete lesson at a time/);
  await page.click('#newFromSettings');await page.waitForFunction(()=>document.querySelector('#courseLesson').options.length===2);
  await page.waitForFunction(()=>document.querySelector('#text').value.includes('language: "maths"'));
@@ -40,7 +42,7 @@ try{
  const courseDownload=page.waitForEvent('download');await page.click('#downloadCourse');const courseEntries=await readZipEntries(new Blob([await readFile(await(await courseDownload).path())]));const lessonPages=[...courseEntries].filter(([k])=>/^[^/]+\/[^/]+\/index\.html$/.test(k)).map(([,v])=>new TextDecoder().decode(v));assert.ok(lessonPages.some(html=>/href="\.\.\/_katex/.test(html)),'Course lesson pages share the maths assets');assert.ok([...courseEntries.keys()].some(k=>/^[^/]+\/_numbas\//.test(k)));
  results.push({mathsStarterPromptPreviewRecordingPackage:'pass'});
  await page.screenshot({path:dir+'/authoring-maths.png',fullPage:true});
- await page.goto(base+'clip.html');await page.waitForFunction(()=>document.querySelector('#app').options.length===11);
+ await page.goto(base+'clip.html');await page.waitForFunction(()=>document.querySelector('#app').options.length===12);
  const cases=[
   {app:'science',query:{code:'widget: heat\n'},steps:[{type:'action',value:JSON.stringify({type:{selector:'input[type=range]',text:'110'}})},{type:'action',value:JSON.stringify({expect:{selector:'#status',contains:'Steam'}})}]},
   {app:'physics',query:{code:'widget: balance\nleft: x + 2\nright: 5\n'},steps:[{type:'action',value:JSON.stringify({type:{selector:'input[type=range]',text:'3'}})},{type:'action',value:JSON.stringify({expect:{selector:'input[type=range]',value:'3'}})}]},
