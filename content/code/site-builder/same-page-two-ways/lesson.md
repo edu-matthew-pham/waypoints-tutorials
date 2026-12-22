@@ -91,7 +91,7 @@ Now press **+ Page** and name it `Built`. This time, don't type any code. Use yo
 - Pick the same picture as before, and check its description.
 - Double-click a list item to change it. Press **Enter** after the last one to add another.
 
-Now compare your **Built** outline with your sketch. What's the same?
+Now compare the two outlines, **Home** and **Built**. What's the same?
 
 ## Behind the outline
 
@@ -101,7 +101,7 @@ insight: "The outline isn't a menu beside the page. It is the HTML, drawn anothe
 check: { type: reflect, text: "I found the same thing in the outline, on the page and in the code." }
 ```
 
-Open the **Code** tab on the left. Click different things on your **Built** page and see which lines of code are marked. Then click the **Home** tab and find the same tags in the code you typed.
+Open the **Code** tab on the left. Click different things on your **Built** page and see which lines of code are marked. Now open the **Outline** tab. The same thing is picked there too. Then click the **Home** tab and find the same tags in the code you typed.
 
 | In the outline | In the code |
 |---|---|
@@ -150,6 +150,6 @@ check:
   explain: "The items are inside the list, so they go with it. Moving a row in the outline moves its whole element in the code."
 ```
 
-On your **Built** page, open the **Outline** tab and click **List**. Press **↑** to move it up one place, then open the **Code** tab to see which lines moved. Press **Undo** when you're done.
+On your **Built** page, open the **Outline** tab and click **List**. Press **↑** to move it up one place, then open the **Code** tab. The marked lines are the ones that moved. Press **Undo** when you're done.
 
 **Finished?** Press **Save** if you want to keep your site.
