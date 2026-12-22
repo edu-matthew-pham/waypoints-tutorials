@@ -116,12 +116,12 @@ misconceptions:
 |---|---|---|---|---|
 | 1 Which files change? | commit | | no | each-page-own-look |
 | 2 Change the colours | see | | yes (`tool: site-builder`) | each-page-own-look |
-| 3 Behind the look | explain | | no | move |
+| 3 Behind the look | explain | | yes (`tool: site-builder`) | move |
 | 4 Which file? | do | trace | no | move |
 | 5 Change it by hand | do | modify | no (website-only; skippable) | code-is-one-file |
 | 6 The page with no look | review | | no | move |
 
-**Tool panel & skipping Step 5:** Only Step 2 runs inside Site Builder's lesson panel (starting from **Start with an example**, since the lesson panel gives each lesson its own empty site). Step 5 needs unzipping and a text editor, so it stays website-only with no `tool:` line. Step 6 depends only on Steps 1–4, so teachers can skip Step 5 cleanly on locked-down devices.
+**Tool panel & skipping Step 5:** Steps 2 and 3 run inside Site Builder's lesson panel (starting from **Start with an example**, since the lesson panel gives each lesson its own empty site). Step 5 needs unzipping and a text editor, so it stays website-only with no `tool:` line. Step 6 depends only on Steps 1–4, so teachers can skip Step 5 cleanly on locked-down devices.
 
 ## Student page
 
@@ -148,6 +148,14 @@ Add a second page, change the site's colours once, and see what updates.
 - [ ] Both pages changed, and I know which file did it.
 
 ### 3. Behind the look
+*(In Site Builder: `tool: site-builder`)*
+
+Each file has its own job. Watch `css/style.css` update live when you change the colours.
+
+1. Open **Code**, then click **css/style.css**.
+2. Find `--primary:` near the top.
+3. Press **Style** and pick another colour palette. Watch `--primary:` change in **Code**.
+
 | File | Its job |
 |---|---|
 | `index.html`, `about.html` | What's on each page, and in what order |
@@ -160,11 +168,7 @@ Both pages have this line, so they share one look:
 <link rel="stylesheet" href="css/style.css">
 ~~~
 
-At the top of `css/style.css`, each colour has a name. Change it there and it changes everywhere it's used.
-
-~~~css
---primary: #2f5d3a;
-~~~
+- [ ] I saw `--primary:` change in `css/style.css` when I picked new colours.
 
 ### 4. Which file?
 For each change, is it the page's HTML or `style.css`?

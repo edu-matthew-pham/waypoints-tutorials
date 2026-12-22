@@ -88,9 +88,10 @@ tasks:
 
 Components can hold other components. Look inside a card row to see how it's built.
 
-1. Open **Outline** and add a **Card row**. Press **Preview** to see the cards side by side.
+1. Open **Outline** and add a **Card row**.
 2. Click the small arrow beside **Card row**.
 3. Open one **Card** with its arrow too. What is each card made of?
+4. Press **Preview** to see the cards side by side, then press **Back to editing**.
 
 ### Count what's inside
 
