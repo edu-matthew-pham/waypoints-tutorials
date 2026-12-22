@@ -105,6 +105,7 @@ These notes are kept up to date so any assistant can take over.
 3. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay.
 4. **Names.** The orchestrator suggested "Your first page" for the new lesson. That's close to "Your page", now Lesson 3.
 5. **Lessons 3 and 4** haven't been reviewed yet.
+6. **Exact typing and filling it in for them.** *Matthew asked* whether to have what App Builder has: it checks the text typed is exactly the lesson's, and can fill it in, which helps with expressions and complex text (`app-builder/src/ui/tutorial-panel.js`, waypoints-tools). *Suggested by the assistant:* yes, only where a lesson gives exact code, such as Lesson 3's hand-typed hero (numbered Lesson 2 today). Not for their own words, or for a new `<li>` in the new Lesson 2, as writing it is the point there.
 
 ## What we found
 Tried in the live tool (0.31.0, Chrome, 1366 × 650) on 23 Dec 2026. *Make it yours*, *Build your page* and *Move the list* were done; the other three steps in the panel were only read.
