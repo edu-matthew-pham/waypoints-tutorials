@@ -759,5 +759,7 @@
   "line-ends-tag": {"home": "code/site-builder/same-page-two-ways", "text": "A tag stops at the end of its line, so a missing closing tag changes nothing below it; in fact it stays open and takes in what follows."},
   "component-is-special": {"home": "code/site-builder/whats-inside-a-component", "text": "A component such as a hero is thought to be a special tag of its own; in fact it is ordinary HTML elements inside a container with a class."},
   "copy-adds-style": {"home": "code/site-builder/whats-inside-a-component", "text": "Every copied card is thought to need its own new CSS rules; in fact all cards with the same class share one set of rules in style.css."},
-  "class-is-a-label": {"home": "code/site-builder/whats-inside-a-component", "text": "A class attribute is thought to be just a note, so misspelling it changes nothing; in fact it links the element to its CSS rules, so a typo drops the style."}
+  "class-is-a-label": {"home": "code/site-builder/whats-inside-a-component", "text": "A class attribute is thought to be just a note, so misspelling it changes nothing; in fact it links the element to its CSS rules, so a typo drops the style."},
+  "any-order": {"home": "code/site-builder/your-page", "text": "Information is thought to work anywhere on a page as long as it is included; visitors scan the top first and often miss key details buried in the footer."},
+  "looks-first": {"home": "code/site-builder/your-page", "text": "Colours and pictures are chosen before deciding what the page needs to say; planning the visitor's needs and outline first makes the page useful before it is styled."}
 }
