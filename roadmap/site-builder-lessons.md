@@ -1,6 +1,6 @@
 # Site Builder: lessons 2 to 4 (22 Dec 2026)
 
-**Being reviewed (23 Dec 2026).** Matthew is going through the lessons as a learner. What's decided, why, what's open and what's next are in [`site-builder-lesson-review.md`](site-builder-lesson-review.md). The rules below are up to date with it. A new first lesson is on the branch `site-builder-first-page`, so today's Lesson 1 will become Lesson 2, and the rest move down one.
+**Being reviewed (23 Dec 2026).** Matthew is going through the lessons as a learner. What's decided, why, what's open and what's next are in [`site-builder-lesson-review.md`](site-builder-lesson-review.md). The rules below are up to date with it. **The first two lessons are changing:** Lesson 1 will be typing a first page in HTML, and Lesson 2 will build that same page with parts, replacing *Same page, two ways* (decision 14). The branch `site-builder-first-page` has an early version of the second one.
 
 **Before using these drafts:**
 - They were written for Site Builder 0.8.1, so check every step in the live tool.
@@ -22,7 +22,7 @@ The lesson panel in Site Builder shows the website lesson's own words, so write 
 
 ### Guiding, ticks and free choice (Matthew, 23 Dec 2026)
 Defaults with reasons, not fixed rules. The numbers are decisions in the review notes.
-- **Start from their own work:** an empty page and their own topic, then carry that page on. An example that's already finished leaves them nothing to do (1 to 3).
+- **Start from their own work:** an empty page and their own topic, then carry that page on. They type HTML first, then use the tool, like learning maths before using a calculator (14). An example that's already finished leaves them nothing to do (1 to 3).
 - **Guide the first time they meet something; leave it open after that** (10, 13).
 - **Guided means explicit:** one thing at a time, with a few words saying what to do. Never ring a whole group of buttons. A step that needs less help has no ring, not a vaguer one (10).
 - **Keep guided and free parts in separate steps.** If the ring stops halfway through one, it looks broken (13).
