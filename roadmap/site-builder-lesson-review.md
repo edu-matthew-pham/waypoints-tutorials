@@ -4,8 +4,8 @@ Matthew is going through the Site Builder lessons as a learner would, starting w
 These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
-- **Settled:** 4 decisions (below).
-- **Next question:** when the task is "change some words", is one change enough, and does changed text turn green? See Open 4.
+- **Settled:** 6 decisions (below).
+- **Next question:** in the new first lesson, does the ring go round the exact button a step names, such as **Heading**, or round all the Add buttons? See Open 1.
 - **Nothing has been built.** No lesson or tool file has changed because of this review.
 
 **How to carry on**
@@ -68,14 +68,33 @@ These notes are kept up to date so any assistant can take over.
 - Places are found by what they are, such as the end of the list, so they work on anyone's page. If the code is half-typed and the place isn't certain, show nothing.
 - The code box already draws marks beside lines for a missing closing tag (`drawSpots` in `site-builder/src/ui/write.js`), so there's something to build on.
 
+### 5. Green with a ✓ means "this part does what the step asked" (23 Dec 2026)
+**What**
+- For "change some words", one change is enough. That part turns green with a small ✓, and the other highlights fade. They can still be changed. Undo turns it back.
+- A later step may ask for something specific, such as putting `</h2>` back. It turns green only when that's there. The mark follows the same rule as the tick, so the two always agree.
+- Not there yet stays orange, never red.
+
+**Why**
+- The page is already in their own words from Lesson 1, so changing every part is busywork.
+- One green means one thing to learn. The ✓ means it doesn't rely on colour alone.
+
+**Turned down:** *asking for every highlighted part to be changed,* and *a second colour for "this is right",* which could make plain green look half right.
+
+### 6. Ticks wait until the tool's starting words are replaced (23 Dec 2026)
+**What:** a page that still says "New heading" or "Write something here." doesn't earn its tick. **Check my work** says which part still has them. Any words of their own count, as it never judges writing. Any picture counts, even the first one. **Next** still works. The step's words ask for it too.
+
+**Why:** otherwise someone could click four buttons, type nothing and be told they're done. Lesson 2 would then open on a page that isn't really theirs.
+
+**Turned down:** *only asking for it in the step's words.* It needs no tool work, but the tick would still say "done" on an untouched page.
+
+**This means:** a change to the tool's checks, which any later lesson can use.
+
 ## Open: not agreed
 
-1. **Ticks that accept too little** (see What we found). *Suggested by the assistant:* a tick waits until the tool's own starting words have been replaced. It never judges what was written instead. It's a change to the tool, and the lessons then ask for it. Matthew's reply moved on to guiding without objecting, so this is probably a yes: confirm it.
+1. **Guiding for the new first lesson.** *Suggested by the assistant:* ring the exact button each part names, then the words to type over on the page. No ring for the free choice at the end. The rule so far has been to ring all the Add buttons ("where to go, not the answer"), but here the step already names the button, so finding it is the only hard part.
 2. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay.
 3. **Names.** The orchestrator suggested "Your first page" for the new lesson. That's close to "Your page", now Lesson 3.
-4. **How many highlighted words must change, and showing it.** *Matthew asked* whether every highlighted part should be changed, and whether to mark it green once it is. *Suggested by the assistant:* one change is enough, as the page is already in their own words. Changed text turns green and the other highlights fade, so they don't look unfinished. Undo turns it back.
-   - Guiding for the new first lesson hasn't been discussed yet.
-5. **Lessons 3 and 4** haven't been reviewed yet.
+4. **Lessons 3 and 4** haven't been reviewed yet.
 
 ## What we found
 Tried in the live tool (0.31.0, Chrome, 1366 × 650) on 23 Dec 2026. *Make it yours*, *Build your page* and *Move the list* were done; the other three steps in the panel were only read.
