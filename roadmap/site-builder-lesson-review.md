@@ -4,7 +4,7 @@ Matthew is going through the Site Builder lessons as a learner would, starting w
 These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
-- **Settled:** 6 decisions (below).
+- **Settled:** 7 decisions (below).
 - **Next question:** in the new first lesson, does the ring go round the exact button a step names, such as **Heading**, or round all the Add buttons? See Open 1.
 - **Nothing has been built.** No lesson or tool file has changed because of this review.
 
@@ -88,6 +88,15 @@ These notes are kept up to date so any assistant can take over.
 **Turned down:** *only asking for it in the step's words.* It needs no tool work, but the tick would still say "done" on an untouched page.
 
 **This means:** a change to the tool's checks, which any later lesson can use.
+
+### 7. Steps finish by themselves: green, "Done", then Next shows it's ready (23 Dec 2026)
+**What:** Matthew's aim: where a step is checked, it turns green and says it's done without anyone pressing anything, and **Next** shows it's ready. **Next** still works before that.
+
+**Why:** learners can see they've finished and where to go, without having to judge it or ask.
+
+**What's there now:** steps with a check already turn green by themselves, and **Next** goes from an outline to solid blue. Steps without a check are ticked by hand: *Compare the outlines* and *Behind the outline* in the current Lesson 1, and every step in Lessons 2 to 4.
+
+**This means** (*suggested by the assistant*): show the word "Done", and give every step in the new Lessons 1 and 2 something the tool can check, so there are no boxes to tick by hand.
 
 ## Open: not agreed
 
