@@ -37,6 +37,7 @@ Answer the question below first. Then get your page ready:
 ## Make it yours
 
 ```step
+tool: { name: site-builder, starter: page.html#plant }
 stage: modify
 insight: "Changing given code gets students a page of their own without writing HTML from nothing. It's their own page they'll recognise when they build it."
 hint:
@@ -72,6 +73,7 @@ Now open the **Outline** tab on your **Home** page and compare it with your sket
 ## Build it
 
 ```step
+tool: site-builder
 stage: run
 insight: "Building the same page from parts produces the same outline as the typed HTML. Folding the list leaves five rows directly under Page."
 hint:
@@ -97,6 +99,7 @@ Now compare the two outlines, **Home** and **Built**. What's the same?
 ## Behind the outline
 
 ```step
+tool: site-builder
 stage: investigate
 insight: "The outline isn't a menu beside the page. It is the HTML, drawn another way."
 check: { type: reflect, text: "I found the same thing in the outline, on the page and in the code." }
@@ -116,6 +119,7 @@ The outline **is** the HTML, drawn another way.
 ## Lose a closing tag
 
 ```step
+tool: site-builder
 stage: investigate
 insight: "A tag stays open until it's closed, so the list ends up inside the heading. No error stops the page; it only looks wrong."
 hint: "Scroll down the page to see the list, or open the **Outline** tab: a box shows everything caught inside the open heading."
@@ -137,6 +141,7 @@ Try deleting `</h2>`, then scroll down the page to look. Open the **Outline** ta
 ## Move the list
 
 ```step
+tool: site-builder
 stage: investigate
 insight: "Moving a thing moves everything inside it. That's what being inside means, in the outline and in the code."
 hint: "Press **Undo**, check where `<ul>` and `</ul>` sit on the **Code** tab, then move **List** up again and look back at **Code**."
