@@ -74,16 +74,20 @@ Now open the **Outline** tab on your **Home** page and compare it with your sket
 ```step
 stage: run
 insight: "Building the same page from parts produces the same outline as the typed HTML. Folding the list leaves five rows directly under Page."
-hint:
-  - "Add things in the same order as Home's outline: heading, paragraph, image, heading, list."
-  - "A new heading starts at Level 2. The first one on the page needs to be Level 1. Change it on the right."
-check:
-  type: number
-  q: "Fold up the list with its small arrow. How many rows are directly under Page in the outline?"
-  answer: 5
-  feedback: [["9", "Is the list folded up? Its items are inside it."], ["8", "Fold up the list first, then count again."], ["6", "Don't count Page itself. Count what's under it."], ["1", "Count the rows under Page, not Page itself."]]
-  explain: "Five things sit directly on the page. The list items are inside the list, so they fold away with it."
+tasks:
+  - hint:
+      - "Add things in the same order as Home's outline: heading, paragraph, image, heading, list."
+      - "A new heading starts at Level 2. The first one on the page needs to be Level 1. Change it on the right."
+    check: { type: reflect, text: "My Built page has the same parts as my Home page, in the same order." }
+  - check:
+      type: number
+      q: "Fold up the list with its small arrow. How many rows are directly under Page in the outline?"
+      answer: 5
+      feedback: [["9", "Is the list folded up? Its items are inside it."], ["8", "Fold up the list first, then count again."], ["6", "Don't count Page itself. Count what's under it."], ["1", "Count the rows under Page, not Page itself."]]
+      explain: "Five things sit directly on the page. The list items are inside the list, so they fold away with it."
 ```
+
+### Build your page
 
 Look at the **Outline** tab on your **Home** page. Now press **+ Page** and name it `Built`. This time, don't type any code. Build the same outline with the **Add** buttons, from top to bottom.
 
@@ -91,6 +95,8 @@ Look at the **Outline** tab on your **Home** page. Now press **+ Page** and name
 - Set the first heading to **Level 1**, on the right.
 - Pick the same picture as before, and check its description.
 - Double-click a list item to change it. Press **Enter** after the last one to add another.
+
+### Compare the outlines
 
 Now compare the two outlines, **Home** and **Built**. What's the same?
 
@@ -132,7 +138,7 @@ check:
 
 On your **Home** page, open the **Code** tab and find the `<h2>` line. What happens to the list if you delete `</h2>`?
 
-Try deleting `</h2>`, then scroll down the page to look. Open the **Outline** tab to see what the browser put inside the heading. Answer the question, then put `</h2>` back.
+Try deleting `</h2>`, then scroll down the page to look. Open the **Outline** tab to see what the browser put inside the heading. Then put `</h2>` back.
 
 ## Move the list
 
