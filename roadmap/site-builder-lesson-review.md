@@ -158,6 +158,12 @@ These notes are kept up to date so any assistant can take over.
 **Lessons**
 - Nothing yet. Typing HTML first would go here once it's confirmed (Open 1).
 
+## Later: line up with App Builder
+Matthew, 23 Dec 2026: at some point, look at how consistent the two tools' lesson panels are, as some changes here might suit App Builder too. Not planned yet. *Suggested by the assistant:* do it once these changes have been tested here, and compare both ways.
+- **Could go to App Builder:** a ✓ on each numbered part, the line saying what's left (it has **Check my work**), "Done. Press Next when you're ready.", a box only where it's ticked by hand, and the box straight under the instructions.
+- **Could come from App Builder:** **Show me** (Decision 10), **Put this in** (Decision 9).
+- **Different on purpose, so far:** App Builder can lock a step to the ringed control. Site Builder never locks.
+
 ## Open: not agreed
 
 1. **Typing HTML first, or building first?** *Matthew asked* after Lesson 1 was built: the plan was to teach raw HTML first, then adding elements. **He's right, and the assistant missed it.** On 22 Dec he corrected the levels plan to say learners write the raw HTML themselves at Level 1, with a preview, and components start at Level 2 (Project doc `claude/site-builder-proposal.md`, Levels). Decision 1 says "no HTML typing", and that clash wasn't pointed out to him.
