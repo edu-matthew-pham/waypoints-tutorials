@@ -95,11 +95,11 @@ tasks:
       check:
         page: built
         needs:
-          - { has: p, say: "Something on Home isn't on Built yet. Compare the two outlines." }
-          - { has: img, say: "Something on Home isn't on Built yet. Compare the two outlines." }
-          - { has: ul, say: "Something on Home isn't on Built yet. Compare the two outlines." }
+          - { has: p, say: "Something from Home is missing. Compare the outlines." }
+          - { has: img, say: "Something from Home is missing. Compare the outlines." }
+          - { has: ul, say: "Something from Home is missing. Compare the outlines." }
           - { has: h1, say: "Your main heading on Built isn't Level 1 yet." }
-          - { has: h2, say: "Something on Home isn't on Built yet. Compare the two outlines." }
+          - { has: h2, say: "Something from Home is missing. Compare the outlines." }
           - { has: li, inside: ul, count: 4, say: "Count the items in both lists. Do they match?" }
   - tool: { name: site-builder, done: "The two outlines match." }
     check:
