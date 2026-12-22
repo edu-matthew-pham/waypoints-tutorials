@@ -5,7 +5,7 @@ These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
 - **Settled:** 1 decision (below).
-- **Next question:** in the new first lesson, does everyone build with the same four parts on their own topic, then get free choice? See Open 1.
+- **Next question:** in Lesson 2, do learners edit the page they built in the new lesson, working in its HTML? See Open 2. Open 1, the parts they build with, goes with it.
 - **Nothing has been built.** No lesson or tool file has changed because of this review.
 
 **How to carry on**
@@ -35,7 +35,10 @@ These notes are kept up to date so any assistant can take over.
    - *For:* a blank page is hard for beginners, guiding and ticks know what to look for, and Lesson 2 can rely on those parts.
    - *Against:* pages have a similar shape until the free choice.
    - *Other option:* free choice from the start, with a list of ideas. More personal, but much less can be guided or ticked.
-2. **What the current lesson becomes as Lesson 2,** and what happens to its *Build your page* step.
+2. **What the current lesson becomes as Lesson 2.** *Matthew's idea:* link it to what they build in the new lesson, so it's build from scratch, then edit your own work. *Suggested by the assistant, to make that work:*
+   - Lesson 2 opens with their own page. They find its parts in the outline and code, then edit a typed copy of it: change words, add a list item, lose a closing tag and fix it. The plant page and *Build your page* go, as they've already built it.
+   - *Needs the tool (not built):* each lesson keeps its own site, so Lesson 2 would have to pick up the new lesson's page from the same browser. A built page's code can only be read, so it also needs a way to make a typed copy.
+   - *If their page isn't there* (another computer, or they missed the lesson): open their saved file, or start from an example page.
 3. **Ticks that accept too little** (see What we found). It could be a change to the tool, the lessons or both.
 4. **Names.** The orchestrator suggested "Your first page" for the new lesson. That's close to "Your page", now Lesson 3.
 5. **Guiding for the new lesson,** and for the current lesson's other steps. Only *Build your page* has it now.
