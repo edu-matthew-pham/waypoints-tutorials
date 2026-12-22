@@ -5,7 +5,7 @@ These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
 - **Settled:** 9 decisions (below).
-- **Next question:** should the first heading on an empty page start as the main heading (Level 1)? See Open 6. Also waiting for a yes: Open 1 and Open 2.
+- **Next question:** three waiting for a yes: the ring goes round one thing and says why (Open 2), the first heading starts as Level 1 (Open 6), and **Same as page name** (Open 1).
 - **Nothing has been built.** No lesson or tool file has changed because of this review.
 
 **How to carry on**
@@ -121,7 +121,7 @@ These notes are kept up to date so any assistant can take over.
 ## Open: not agreed
 
 1. **Joining the page name and browser tab again.** *Matthew found* that after **Change** they can be made different, but there's no way back. *From the code:* they only follow each other while they're exactly the same, so typing the page name again does join them, but nothing says so. A new site's Home page starts apart ("Home" and "My site"). *Suggested by the assistant:* a **Same as page name** button beside the box, and an emptied box means the same. A small tool change (`src/ui/props.js`, waypoints-tools), separate from the lessons.
-2. **Guiding for the new first lesson.** *Suggested by the assistant:* ring the exact button each part names, then the words to type over on the page. No ring for the free choice at the end. The rule so far has been to ring all the Add buttons ("where to go, not the answer"), but here the step already names the button, so finding it is the only hard part.
+2. **Guiding for the new first lesson.** *Suggested by the assistant:* ring the exact button each part names, then the words to type over on the page. No ring for the free choice at the end. The rule so far has been to ring all the Add buttons ("where to go, not the answer"), but here the step already names the button, so finding it is the only hard part. Add a few words beside the ring saying what to do, as App Builder's bubble does (`app-builder/src/ui/tutorial-panel.js`). Matthew's test backs this up: see the ring in What we found.
 3. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay.
 4. **Names.** The orchestrator suggested "Your first page" for the new lesson. That's close to "Your page", now Lesson 3.
 5. **Lessons 3 and 4** haven't been reviewed yet.
@@ -135,3 +135,4 @@ Tried in the live tool (0.31.0, Chrome, 1366 × 650) on 23 Dec 2026. *Make it yo
 - **App Builder's first lesson isn't quite the model.** Learners try a finished app, then everyone builds that same app from an empty screen. Choosing your own topic would be new here.
 - **"Set the first heading to Level 1" can be read as "type Level 1".** Matthew did that in *Build your page*. The panel draws **Level 1** like a button, but there isn't one: the setting is a list called **Level**, and the choice is "1 (main heading)".
 - **Numbered parts don't tick by themselves today.** With part 1 done, the highlight moved to part 2 but part 1 looked no different, so it seemed not to have worked. Only the whole step gets a tick. Decision 8 covers this.
+- **The ring round all the Add buttons didn't explain itself.** In *Build your page*, with one heading added, Matthew didn't know why they were ringed. It stays there until the page has a paragraph, a picture, two headings and a list of four, but nothing on the screen says so.
