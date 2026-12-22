@@ -121,6 +121,11 @@ These notes are kept up to date so any assistant can take over.
 ### 10. Guiding is explicit, or it's off (23 Dec 2026)
 **What:** Matthew's rule: if something is highlighted, it's as explicit as in App Builder. The ring goes round one thing at a time, such as **Paragraph**, then the words to type over, with a few words beside it saying what to do. Where that isn't possible, such as the free choice at the end of Lesson 1, there's no ring. It still never locks (Decision 4).
 
+**Less guided steps use other help, not a vaguer ring** (Matthew: explicit is guiding at full force, and there are other strategies for less). *Suggested by the assistant,* from what App Builder has:
+- **Guided:** the ring leads one thing at a time, with a label.
+- **Open:** no ring. The step's words, the ✓ on each part, the line saying what's left and **Hint** do the helping. **Show me** brings the ring up for the next thing, only when asked.
+- Guide the first time something is met, then leave it open the next time. In Lesson 1, building the four parts is guided and the free choice has no ring.
+
 **Why:** the ring round all the Add buttons left him not knowing why they were ringed. Highlighting everything a bit doesn't work well.
 
 **Turned down:** *ringing a whole group of buttons,* which was the earlier rule ("where to go, not the answer") in the guided tutorials plan. A step where finding the answer is the point should have no ring.
@@ -144,7 +149,7 @@ These notes are kept up to date so any assistant can take over.
 ## Open: not agreed
 
 1. **What to build first.** *Suggested by the assistant:* build the new Lesson 1 and only the tool changes it needs, then Matthew tests it before Lesson 2 is built.
-   - *Lesson 1 needs:* the explicit ring and its label (10), a ✓ on each part and what's left (8), ticks that wait for starting words to be replaced (6), and the first heading as Level 1 (11).
+   - *Lesson 1 needs:* the explicit ring and its label (10; **Show me** can wait for Lesson 2), a ✓ on each part and what's left (8), ticks that wait for starting words to be replaced (6), and the first heading as Level 1 (11).
    - *Lesson 2 needs, later:* bringing the page across and making a typed copy (3), and marks inside the code (4 and 5).
    - *Any time:* **Same as page name** (12). *Later:* exact typing and **Put this in** (9).
 2. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay.
