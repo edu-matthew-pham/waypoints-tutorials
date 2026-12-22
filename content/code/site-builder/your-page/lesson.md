@@ -37,7 +37,10 @@ hint: "Press **New** at the top left, then click **Start with an example** in th
 check: { type: reflect, text: "I found when and where Bush Club meets on the example page." }
 ```
 
-Press **New**, then **Start with an example**. Read the Bush Club page and find out **when** and **where** the club meets. Was it all where you expected?
+Check the Bush Club page as a visitor. Was the information where you expected?
+
+1. Press **New**, then **Start with an example**.
+2. Read the page to find **when** and **where** Bush Club meets.
 
 ## Fix it
 
@@ -105,10 +108,11 @@ hint:
 check: { type: reflect, text: "My page answers my three questions." }
 ```
 
-Press **New** and build your page from your sketch.
+Build your page from your sketch, words first and colours last.
 
-- To fill a column, click it in the **Outline** tab, then add a part.
-- Finish your words first, then press **Style** to choose how your page looks.
+1. Press **New** and add the parts from your sketch.
+2. To fill a column, click it in **Outline**, then add a part.
+3. Once the words are done, press **Style** to choose how your page looks.
 
 ## Read a friend's page
 
