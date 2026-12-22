@@ -23,7 +23,7 @@ The lesson panel in Site Builder shows the website lesson's own words, so write 
 ### Guiding, ticks and free choice (Matthew, 23 Dec 2026)
 Defaults with reasons, not fixed rules. The numbers are decisions in the review notes.
 - **Start from their own work:** an empty page and their own topic, then carry that page on. They type HTML first, then use the tool, like learning maths before using a calculator (14). An example that's already finished leaves them nothing to do (1 to 3).
-- **Guide the first time they meet something; leave it open after that** (10, 13).
+- **Guide the first time they meet something; leave it open after that** (10, 13). In between, reduce the help bit by bit as things become familiar, and bring it back for something new. **Hint** has the full answer for anyone who still needs it (15).
 - **Guided means explicit:** one thing at a time, with a few words saying what to do. Never ring a whole group of buttons. A step that needs less help has no ring, not a vaguer one (10).
 - **Keep guided and free parts in separate steps.** If the ring stops halfway through one, it looks broken (13).
 - **Let a step check itself where it can,** one numbered part at a time. Ticking by hand suits free choices and looking (7, 8).
