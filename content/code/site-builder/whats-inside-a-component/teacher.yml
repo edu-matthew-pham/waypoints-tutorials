@@ -1,0 +1,50 @@
+summary: Students open up a hero and a card row in Site Builder, find ordinary HTML elements inside, and see how a class connects them to style.css.
+time: 40
+timing: "A rough guide for all six steps; it hasn't been timed with a class. Steps 1 to 4 are the main idea; steps 5 and 6 show why classes matter."
+goals:
+  - I can name what's inside a hero and a card.
+  - I can explain what a class does.
+  - I can say why a fourth card needs no new CSS.
+before: |
+  **Not yet tried with students (22 Dec 2026).** The steps were checked in Site Builder 0.21.0 by a script in Chrome on a laptop-sized screen. Tablets, trackpads, Safari and Firefox haven't been tried, and the timing is a guess. Site Builder itself is a prototype.
+
+  Do the lesson once yourself. Students need a computer that can open [Site Builder](https://tools.learningwaypoints.com/site-builder/). There's no sign-in, and their work stays in their own browser unless they save it.
+
+  **The idea:** most site builders and many websites are made from components. Knowing they're ordinary parts in a box with a class makes them easier to change and easier to fix.
+
+  **Make it fit your class.** The steps in order: 1 Guess what's inside, 2 Open it up, 3 Behind the component, 4 Read a card row, 5 One more card, 6 Spell it wrong.
+
+  | If you want | Try |
+  |---|---|
+  | A short version | Do steps 1 to 3 on the board, then step 5 as a class vote |
+  | More support | Stay with the hero and leave out the card row |
+  | More challenge | Type a card by hand with `<article class="card">`, then compare it with a built one |
+  | No typing | Leave out step 6, or show it on the board |
+running:
+  - "Guess what's inside: take a quick vote before anyone opens Site Builder. Many students expect a special `<hero>` tag."
+  - "Behind the component: show this on the board. Click Hero in Outline, then open Code and point to `<section class=\"hero\">` and the three ordinary tags inside."
+  - "One more card: the message says 'Copied. No new CSS: it shares the image and card row rules.' Ask what 'shares' means here, and click See them to show `.card` in `css/style.css`."
+  - "Spell it wrong: nothing warns students about `heroo`. Ask how they'd spot a mistake like this when there is no error message."
+  - "Extra question: delete the hero's button. Is it still a hero? Yes: it still has its `<section>` box and `class=\"hero\"`."
+struggle: "Students often think a component is a special indivisible block, or that every copy needs its own CSS. Opening the outline and watching the 'No new CSS' message when copying a card clears up both."
+stuck:
+  - see: "No code is showing."
+    ask: "Which tab is open on the left?"
+    fix: "Click the **Code** tab beside **Outline**."
+  - see: "The banner look won't come back after step 6."
+    ask: "Check the spelling and quote marks on the class."
+    fix: "It should read `class=\"hero\"`, with both quote marks and one `o`."
+  - see: "They can't find the cards inside Card row."
+    ask: "Is Card row still folded?"
+    fix: "Click the small arrow beside **Card row** in the **Outline** tab."
+stretch: "Type a card by hand on the written page using `<article class=\"card\">` with a heading and paragraph inside, then compare it with a built card."
+support: "Stay with the hero (steps 1 to 3) and leave the card row for another lesson."
+leads: |
+  Next: planning a page for a visitor and building it from scratch (Lesson 3, coming soon).
+exit:
+  q: "If you add a fifth card to a card row, does style.css get longer? Why?"
+  a: "No: all the cards share class=\"card\", so one set of rules in style.css styles every card."
+explain: |
+  A component is ordinary HTML elements inside one box element with a `class`.
+
+  The class name connects the box to its rules in `style.css` (such as `.hero` or `.card`). Every element with that class shares the same rules.
