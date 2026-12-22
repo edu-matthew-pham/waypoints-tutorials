@@ -4,8 +4,8 @@ Matthew is going through the Site Builder lessons as a learner would, starting w
 These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
-- **Settled:** 1 decision (below).
-- **Next question:** in Lesson 2, do learners edit the page they built in the new lesson, working in its HTML? See Open 2. Open 1, the parts they build with, goes with it.
+- **Settled:** 3 decisions (below).
+- **Next question:** should a tick wait until the tool's own starting words, such as "New heading", have been replaced? See Open 1.
 - **Nothing has been built.** No lesson or tool file has changed because of this review.
 
 **How to carry on**
@@ -29,19 +29,37 @@ These notes are kept up to date so any assistant can take over.
 
 **This means:** the current lesson can't just move down a place. Its *Build your page* step would have learners building from parts all over again.
 
+### 2. The new lesson: same four parts, own topic, then free choice (23 Dec 2026)
+**What:** everyone starts empty and builds a main heading, a sentence, a picture and a short list, about something they like. Then they pick a look in **Style** and add or move anything. They finish with **Preview** and **Save**. The outline and code aren't explained until Lesson 2.
+
+**Why**
+- A blank page with no direction is hard for a beginner, and four parts already make a real page.
+- Guiding and ticks know what to look for.
+- Lesson 2 can count on every page having those parts. It needs the list for "what's inside what".
+
+**Turned down:** *free choice from the start, with a list of ideas.* More personal, but much less could be guided or ticked, and Lesson 2 couldn't rely on what's on the page.
+
+### 3. Lesson 2 edits the page they built in Lesson 1, as HTML (23 Dec 2026)
+**What:** Matthew's idea: build from scratch, then edit your own work. Lesson 2 opens with their Lesson 1 page. They see it as code, then edit the HTML: change words, add a list item, lose a closing tag and fix it. Editing means the HTML "at this stage", so it can be looked at again later.
+
+**Why**
+- The page is already theirs, so there's no example to replace.
+- They don't build the same page twice.
+
+**Turned down:** *the plant page as the starting point,* and *the "Build your page" step,* which the new lesson replaces.
+
+**The tool would need** (not built; how each one works is the assistant's suggestion)
+- **Bring the page across.** Each lesson keeps its own site now. Lesson 2 would pick up the Lesson 1 page from the same browser.
+- **Make a typed copy.** A built page's code can only be read. The original stays, so the two can be compared.
+- **If their page isn't there** (another computer, or a missed lesson): open their saved file, or start from an example page.
+
 ## Open: not agreed
 
-1. **What learners make in the new lesson.** *Suggested by the assistant:* the same four parts for everyone (main heading, sentence, picture, short list) on a topic they choose; then pick a look in **Style** and add or move anything; then **Preview** and **Save**. The outline and code aren't mentioned until Lesson 2.
-   - *For:* a blank page is hard for beginners, guiding and ticks know what to look for, and Lesson 2 can rely on those parts.
-   - *Against:* pages have a similar shape until the free choice.
-   - *Other option:* free choice from the start, with a list of ideas. More personal, but much less can be guided or ticked.
-2. **What the current lesson becomes as Lesson 2.** *Matthew's idea:* link it to what they build in the new lesson, so it's build from scratch, then edit your own work. *Suggested by the assistant, to make that work:*
-   - Lesson 2 opens with their own page. They find its parts in the outline and code, then edit a typed copy of it: change words, add a list item, lose a closing tag and fix it. The plant page and *Build your page* go, as they've already built it.
-   - *Needs the tool (not built):* each lesson keeps its own site, so Lesson 2 would have to pick up the new lesson's page from the same browser. A built page's code can only be read, so it also needs a way to make a typed copy.
-   - *If their page isn't there* (another computer, or they missed the lesson): open their saved file, or start from an example page.
-3. **Ticks that accept too little** (see What we found). It could be a change to the tool, the lessons or both.
-4. **Names.** The orchestrator suggested "Your first page" for the new lesson. That's close to "Your page", now Lesson 3.
-5. **Guiding for the new lesson,** and for the current lesson's other steps. Only *Build your page* has it now.
+1. **Ticks that accept too little** (see What we found). *Suggested by the assistant:* a tick waits until the tool's own starting words have been replaced. It never judges what was written instead. It's a change to the tool, and the lessons then ask for it.
+2. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay.
+3. **Names.** The orchestrator suggested "Your first page" for the new lesson. That's close to "Your page", now Lesson 3.
+4. **Guiding,** for the new lesson and for Lesson 2.
+5. **Lessons 3 and 4** haven't been reviewed yet.
 
 ## What we found
 Tried in the live tool (0.31.0, Chrome, 1366 × 650) on 23 Dec 2026. *Make it yours*, *Build your page* and *Move the list* were done; the other three steps in the panel were only read.
