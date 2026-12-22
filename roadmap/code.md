@@ -696,3 +696,8 @@ Each course stays standalone; taken together, what students make in one becomes 
 - **Wave 2 built (17 Dec 2026):** Live charts, Synth, drums and MIDI, AI image classifier, Export, print and backup, Editable Event Text, and Code your own Embed. Each has an open build, a finished app, code checks, a question, a Make task and teacher notes. The editorial pass covered all six. The generator writes Wave 2 by default so it can be rerun without changing Wave 1 project IDs.
 - **Project details:** Use `float()` for rainfall decimals, `(remembered)` after the export table declaration, `chartType` for the chart style, and `moved` for the Slider event. The word counter uses `phrase` as its incoming message because `text` is a reserved object property. The lab log keeps its own status label after the app's built-in restore confirmation fades.
 - **Classifier dependency:** The lesson links to the practice shapes model on the Tools site. The vendored player loads the image runtime from that same site because Tutorials serves its copy of App Builder from a separate origin. Keep that base URL when re-vendoring. Wave 1 and Wave 2 still need a whole-site publish for the vendored player and course index.
+
+## Site Builder (22 Dec 2026)
+
+- **Lesson 1 (`content/code/site-builder/same-page-two-ways/`):** on `main` (updated for Site Builder 0.20.0, Outline/Code tabs, and self-contained guided-tutorial steps; not published yet).
+- **Lessons 2 to 4 drafts:** [`roadmap/site-builder-lessons.md`](site-builder-lessons.md) (now the working copy to edit; replace each draft with a link as it becomes real).
