@@ -101,6 +101,11 @@ tasks:
           - { has: h1, say: "Your main heading on Built isn't Level 1 yet." }
           - { has: h2, say: "Something from Home is missing. Compare the outlines." }
           - { has: li, inside: ul, count: 4, say: "Count the items in both lists. Do they match?" }
+      guide:
+        - { part: 1, page: built, at: + Page, until: made }
+        - { part: 1, page: built, at: [Page name, This page], until: named }
+        - { part: 2, page: built, at: Add, until: [{ has: p }, { has: img }, { has: [h1, h2], count: 2 }, { has: li, inside: ul, count: 4 }] }
+        - { part: 3, page: built, at: [Level, Outline rows], until: [{ has: h1 }] }
   - tool: { name: site-builder, done: "The two outlines match." }
     check:
       type: number
