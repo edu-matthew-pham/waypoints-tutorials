@@ -1,4 +1,4 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js @ fdaf639 (App Builder 2.8.1)
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js @ 77d3dcb (App Builder 2.8.7)
 // src/core/embed-bridge.js
 var MAX_TEXT = 1e3;
 var NAME = /^[A-Za-z][A-Za-z0-9_]{0,31}$/;
@@ -62,7 +62,7 @@ var COMPONENTS = {
   tabs: { id: "tabs", label: "Tabs", category: "Layout", hint: "Switch between views without resetting the screen.", base: "Tabs", props: { text: "", w: 380, h: 44 }, extra: { tabs: "Overview, Details, Settings", value: "Overview", index: 0, layout: "free", gap: 10, padding: 12, align: "stretch", scroll: false }, exposes: ["value", "index"] }
 };
 
-// src/core/expr.js
+// ../event-core/expr.js
 var ExprError = class extends Error {
   constructor(message) {
     super(message);
@@ -167,7 +167,6 @@ FUNCS.uppercase = FUNCS.upper;
 FUNCS.lowercase = FUNCS.lower;
 var LOOP_WORDS = ["item", "row", "index"];
 var LOOP_NAMES = [...LOOP_WORDS, "LoopIndex", "LoopItem", "ClickedIndex", "ClickedItem"];
-var FUNCTION_NAMES = () => [...Object.keys(FUNCS), "random", "sum", "today", "time", "minutesBetween", "daysAgo", "weekday", "if"];
 
 // src/core/instruments.js
 var INSTRUMENT_PRESETS = {
@@ -216,6 +215,18 @@ function colourValue(v) {
   if (KNOWN.has(name)) return name;
   throw new ExprError(`"${s}" isn\u2019t a colour App Builder knows: try a name like "black" or "light blue", or a code like "#1c2333"`);
 }
+
+// ../event-core/events.js
+var entryIn = (catalog, kind, type) => (kind === "cond" ? catalog.conditions : catalog.actions)[type];
+
+// ../event-core/shared.js
+var allScreensEvents = (project) => project?.allScreens?.events || [];
+
+// ../event-core/functions.js
+var functionsOf = (project) => project?.functions || [];
+
+// ../event-core/runtime.js
+var NOT_SYSTEM = Symbol("not a system name");
 
 // src/core/catalog.js
 var KEYS = [
@@ -481,6 +492,7 @@ var CONDITIONS = {
     label: "For each row in table {table}",
     text: "For each row in {table}",
     loop: "each",
+    gives: "row",
     params: [{ name: "table", type: "table" }],
     help: "Runs the event once for every row. Inside it, row is the row (row.title is one field) and index is its position (the first is 0)."
   },
@@ -1215,7 +1227,8 @@ function num(v) {
   if (typeof v !== "number") throw new ExprError(`Adding needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. Use int(...) to turn text into a number.`);
   return v;
 }
-var entryFor = (kind, type) => (kind === "cond" ? CONDITIONS : ACTIONS)[type];
+var CATALOG = { conditions: CONDITIONS, actions: ACTIONS };
+var entryFor = (kind, type) => entryIn(CATALOG, kind, type);
 var SORT_DIRS = [["up", "A to Z, smallest first"], ["down", "Z to A, biggest first"]];
 var NUM_OR_CALC = "A number, a variable, or a calculation like score + 1.";
 var PARAM_HELP = {
@@ -1267,101 +1280,6 @@ for (const table of [CONDITIONS, ACTIONS]) {
     for (const p of e.params) if (p.type === "expr") p.help = PARAM_HELP[`${id}.${p.name}`] || 'A value: a number, "text in quotes", a variable, or a calculation.';
   }
 }
-
-// src/core/shared.js
-var allScreensEvents = (project) => project?.allScreens?.events || [];
-
-// src/core/rename.js
-var RESERVED2 = /* @__PURE__ */ new Set([...FUNCTION_NAMES(), ...LOOP_WORDS, "Pictures", "Sounds", "Screen", "true", "false", "and", "or", "not"]);
-
-// src/core/assets.js
-var svgUrl = (body, fill) => "data:image/svg+xml," + encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g fill="${fill}" stroke="none">${body}</g></svg>`
-);
-var BUILTIN_IMAGES = {
-  star: svgUrl('<path d="M32 4l8.6 17.5 19.4 2.8-14 13.7 3.3 19.3L32 48.2 14.7 57.3 18 38 4 24.3l19.4-2.8z"/>', "#f5b301"),
-  heart: svgUrl('<path d="M32 56S6 40 6 22a13 13 0 0 1 26-4 13 13 0 0 1 26 4c0 18-26 34-26 34z"/>', "#e5484d"),
-  trophy: svgUrl('<path d="M18 6h28v14a14 14 0 0 1-28 0z"/><path d="M18 10H8v4a10 10 0 0 0 10 10zM46 10h10v4a10 10 0 0 1-10 10z" opacity=".7"/><rect x="28" y="34" width="8" height="12"/><rect x="18" y="46" width="28" height="8" rx="2"/>', "#e0a100"),
-  tick: svgUrl('<circle cx="32" cy="32" r="28"/><path d="M18 33l9 9 19-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>', "#2fa36b"),
-  cross: svgUrl('<circle cx="32" cy="32" r="28"/><path d="M22 22l20 20M42 22L22 42" stroke="#fff" stroke-width="7" stroke-linecap="round"/>', "#e5484d"),
-  water: svgUrl('<path d="M32 4C22 20 12 30 12 42a20 20 0 0 0 40 0C52 30 42 20 32 4z"/>', "#2f8fdd"),
-  music: svgUrl('<path d="M24 10l30-6v38a8 8 0 1 1-6-7.7V14l-18 3.6V48a8 8 0 1 1-6-7.7z"/>', "#7c3aed"),
-  smile: svgUrl('<circle cx="32" cy="32" r="28"/><circle cx="23" cy="26" r="4" fill="#4a3500"/><circle cx="41" cy="26" r="4" fill="#4a3500"/><path d="M20 38a14 14 0 0 0 24 0" fill="none" stroke="#4a3500" stroke-width="4" stroke-linecap="round"/>', "#f5c400")
-};
-
-// src/core/extensions.js
-var EXTENSIONS = {
-  graphs: {
-    id: "graphs",
-    name: "Interactive Graphs",
-    summary: "Plot a line and explore how its slope changes.",
-    kinds: ["lineargraph"],
-    cond: [],
-    act: [],
-    globals: []
-  },
-  charts: {
-    id: "charts",
-    name: "Charts",
-    summary: "Turn any Table into a live bar, line or pie chart.",
-    kinds: ["chart"],
-    cond: [],
-    act: [],
-    globals: []
-  },
-  synth: {
-    id: "synth",
-    name: "Synth & Drums",
-    summary: "Play musical notes (by MIDI number) and electronic drums using Web Audio.",
-    kinds: [],
-    cond: [],
-    act: ["playNote", "stopNote", "playDrum", "setSynthWave"],
-    globals: []
-  },
-  midi: {
-    id: "midi",
-    name: "Web MIDI",
-    summary: "Connect a USB MIDI keyboard or Raspberry Pi Pico instrument (Chrome or Edge).",
-    kinds: [],
-    cond: ["onMidiNote", "onMidiNoteOff", "onMidiCC"],
-    act: [],
-    globals: ["MIDI"]
-  },
-  instruments: {
-    id: "instruments",
-    name: "MIDI Instruments",
-    summary: "Play General MIDI instruments and switch between acoustic and electronic drums.",
-    kinds: [],
-    cond: [],
-    act: ["playInstrument", "playMidiDrum"],
-    globals: []
-  },
-  model: {
-    id: "model",
-    name: "Pattern Trainer (AI Model)",
-    summary: "Load a trained image or pose model (.json) from Pattern Trainer and classify photos or drawings.",
-    kinds: [],
-    cond: ["onModelReady"],
-    act: ["classifyPicture"],
-    globals: ["Model"]
-  },
-  export: {
-    id: "export",
-    name: "Export & Backup",
-    summary: "Download tables as CSV or Excel (.xlsx), print tables, and save or restore JSON backups.",
-    kinds: [],
-    cond: ["onBackupRestored"],
-    act: ["exportCsv", "exportXlsx", "exportBackup", "importBackup", "printTable"],
-    globals: []
-  }
-};
-var EXTENSION_LIST = Object.values(EXTENSIONS);
-var EXTENSION_KINDS = new Set(EXTENSION_LIST.flatMap((e) => e.kinds));
-var EXTENSION_CONDS = new Set(EXTENSION_LIST.flatMap((e) => e.cond));
-var EXTENSION_ACTS = new Set(EXTENSION_LIST.flatMap((e) => e.act));
-
-// src/core/functions.js
-var functionsOf = (project) => project?.functions || [];
 
 // src/core/sheet-text.js
 var SHOW = { showhide: { show: "Show", hide: "Hide" }, onoff: { on: "on", off: "off" }, posSize: { w: "width", h: "height", x: "x position", y: "y position" }, sortdir: Object.fromEntries(SORT_DIRS) };

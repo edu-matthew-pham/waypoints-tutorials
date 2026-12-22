@@ -1,91 +1,5 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ fdaf639 (App Builder 2.8.1): behaviour tests for App Builder steps, and checkText (sheet text + the student's own tests), run by tools/check-appbuilder.mjs
-// src/core/media.js
-var REF_RE = /^media:[0-9a-f]{8}(#t=\d+(\.\d+)?,\d+(\.\d+)?)?$/;
-var isRef = (v) => typeof v === "string" && REF_RE.test(v);
-var refFile = (ref) => ref.slice(0, 14);
-var sec = (n) => String(Math.round(n * 10) / 10);
-var withRange = (ref, start, end, length) => start > 0.05 || end < length - 0.05 ? `${refFile(ref)}#t=${sec(start)},${sec(end)}` : refFile(ref);
-var isDataUrl = (v) => typeof v === "string" && v.startsWith("data:");
-
-// src/core/assets.js
-var svgUrl = (body, fill) => "data:image/svg+xml," + encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g fill="${fill}" stroke="none">${body}</g></svg>`
-);
-var BUILTIN_IMAGES = {
-  star: svgUrl('<path d="M32 4l8.6 17.5 19.4 2.8-14 13.7 3.3 19.3L32 48.2 14.7 57.3 18 38 4 24.3l19.4-2.8z"/>', "#f5b301"),
-  heart: svgUrl('<path d="M32 56S6 40 6 22a13 13 0 0 1 26-4 13 13 0 0 1 26 4c0 18-26 34-26 34z"/>', "#e5484d"),
-  trophy: svgUrl('<path d="M18 6h28v14a14 14 0 0 1-28 0z"/><path d="M18 10H8v4a10 10 0 0 0 10 10zM46 10h10v4a10 10 0 0 1-10 10z" opacity=".7"/><rect x="28" y="34" width="8" height="12"/><rect x="18" y="46" width="28" height="8" rx="2"/>', "#e0a100"),
-  tick: svgUrl('<circle cx="32" cy="32" r="28"/><path d="M18 33l9 9 19-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>', "#2fa36b"),
-  cross: svgUrl('<circle cx="32" cy="32" r="28"/><path d="M22 22l20 20M42 22L22 42" stroke="#fff" stroke-width="7" stroke-linecap="round"/>', "#e5484d"),
-  water: svgUrl('<path d="M32 4C22 20 12 30 12 42a20 20 0 0 0 40 0C52 30 42 20 32 4z"/>', "#2f8fdd"),
-  music: svgUrl('<path d="M24 10l30-6v38a8 8 0 1 1-6-7.7V14l-18 3.6V48a8 8 0 1 1-6-7.7z"/>', "#7c3aed"),
-  smile: svgUrl('<circle cx="32" cy="32" r="28"/><circle cx="23" cy="26" r="4" fill="#4a3500"/><circle cx="41" cy="26" r="4" fill="#4a3500"/><path d="M20 38a14 14 0 0 0 24 0" fill="none" stroke="#4a3500" stroke-width="4" stroke-linecap="round"/>', "#f5c400")
-};
-var imageNames = (project) => [...Object.keys(BUILTIN_IMAGES), ...(project.assets || []).map((a) => a.name)];
-var OWN = "Made for App Builder, CC0";
-var BUILTIN_SOUNDS = {
-  chime: { title: "Chime", credit: OWN, effect: true },
-  pop: { title: "Pop", credit: OWN, effect: true },
-  win: { title: "Win jingle", credit: OWN, effect: true },
-  oops: { title: "Oops", credit: OWN, effect: true },
-  beat: { title: "Beat loop", credit: OWN },
-  calm: { title: "Calm", credit: OWN },
-  upbeat: { title: "Upbeat", credit: OWN },
-  sleepy: { title: "Music box", credit: OWN }
-};
-var soundNames = (project) => [...Object.keys(BUILTIN_SOUNDS), ...(project.sounds || []).map((a) => a.name)];
-
-// src/core/components.js
-var PLACE = { width: "w", height: "h" };
-var READABLE_PROPS = {
-  button: { ...PLACE, colour: "color" },
-  text: { ...PLACE, colour: "color" },
-  shape: { ...PLACE, colour: "color" },
-  image: { ...PLACE, picture: "image" },
-  sound: { ...PLACE, sound: "sound" },
-  video: { ...PLACE, link: "link" },
-  drawing: { ...PLACE, penColour: "color", penSize: "pen", background: "background" },
-  list: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex" },
-  table: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex" },
-  dropdown: { ...PLACE, value: "value", options: "options", shows: "source" },
-  tabs: { ...PLACE, value: "value", index: "index", tabs: "tabs" },
-  container: { ...PLACE, colour: "color" },
-  repeater: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex", shows: "source" },
-  grid: { ...PLACE, clickedItem: "clickedItem", clickedRow: "clickedRow", clickedCol: "clickedCol", shows: "source", colour: "color" },
-  chart: { ...PLACE, shows: "source" }
-};
-var storedProp = (kind, name2) => (READABLE_PROPS[kind] || PLACE)[name2] ?? name2;
-var readableProps = (kind) => Object.keys(READABLE_PROPS[kind] || PLACE);
-var tabNames = (tabs) => String(tabs ?? "").split(",").map((s) => s.trim()).filter(Boolean);
-var COMPONENTS = {
-  button: { id: "button", label: "Button", category: "Basics", hint: "Something to tap or click.", base: "Button", props: { text: "Button", w: 150, h: 46 }, extra: { color: "" } },
-  text: { id: "text", label: "Text", category: "Basics", hint: "Words on the screen. Events can change them.", base: "Text", props: { text: "Text", w: 220, h: 32 }, extra: { color: "" } },
-  input: { id: "input", label: "Text input", category: "Basics", hint: "A box where the user types.", base: "Input", props: { text: "", w: 220, h: 42 } },
-  shape: { id: "shape", label: "Box", category: "Basics", hint: "A coloured rectangle: bars, backgrounds, dividers.", base: "Box", props: { text: "", w: 200, h: 24 }, extra: { color: "#2f6fdd" } },
-  image: { id: "image", label: "Image", category: "Media", hint: "A picture: upload one or pick a built-in.", base: "Image", props: { text: "", w: 120, h: 120 }, extra: { image: "star" } },
-  sound: { id: "sound", label: "Sound", category: "Media", hint: "Music or a sound effect, with a play button.", base: "Sound", props: { text: "", w: 260, h: 52 }, extra: { sound: "calm", player: true }, exposes: ["playing"] },
-  video: { id: "video", label: "Video", category: "Media", hint: "Plays a video from a link, e.g. Wikimedia Commons.", base: "Video", props: { text: "", w: 320, h: 200 }, extra: { link: "" }, exposes: ["playing"] },
-  // made while the app runs: picture is a media reference (core/media.js), '' until there is one
-  drawing: { id: "drawing", label: "Drawing", category: "Media", hint: "A space to draw on with a finger or the mouse.", base: "Drawing", props: { text: "", w: 300, h: 300 }, extra: { color: "#222222", pen: 4, background: "" }, exposes: ["picture", "lines"] },
-  photo: { id: "photo", label: "Photo", category: "Media", hint: "The camera: take a photo of something (camera on for this app only).", base: "Photo", props: { text: "", w: 300, h: 225 }, extra: { shutter: true }, exposes: ["picture", "ready"] },
-  recorder: { id: "recorder", label: "Recorder", category: "Media", hint: "Record a short sound with the microphone (mic on for this app only).", base: "Recorder", props: { text: "", w: 300, h: 104 }, exposes: ["sound", "length", "recording"] },
-  // a web page (a simulation someone made, as one .html file) or a website, sandboxed; page: a name in project.pages or a link
-  embed: { id: "embed", label: "Embed", category: "Media", hint: "A simulation or web page: paste its HTML, upload it, or link a site like PhET.", base: "Embed", props: { text: "", w: 480, h: 320 }, extra: { page: "", sends: "", listens: "", showBox: true } },
-  list: { id: "list", label: "List", category: "Data", hint: "Shows the items of a list, one per row.", base: "List", props: { text: "", w: 342, h: 220 }, extra: { source: "" } },
-  table: { id: "table", label: "Table", category: "Data", hint: "Shows a table: a row for each record, a column for each field.", base: "Table", props: { text: "", w: 460, h: 240 }, extra: { source: "", columns: "", colourField: "" } },
-  repeater: { id: "repeater", label: "Cards", category: "Data", hint: "Shows each row of a table as a card in a scrollable grid or stack.", base: "Cards", props: { text: "", w: 460, h: 300 }, extra: { source: "", titleField: "", bodyField: "", pictureField: "", colourField: "", layout: "grid", cols: 2 } },
-  grid: { id: "grid", label: "Grid", category: "Data", hint: "Shows a 2D list as a clickable grid of cells (sequencers, keypads, board games).", base: "Grid", props: { text: "", w: 360, h: 240 }, extra: { source: "", gridStyle: "text", color: "" } },
-  lineargraph: { id: "lineargraph", label: "Linear graph", category: "Data", hint: "Explore a line y = mx + c (Interactive Graphs extension).", base: "Graph", props: { text: "", w: 360, h: 300 }, extra: { value: 1, intercept: 1 }, exposes: ["value", "intercept"] },
-  chart: { id: "chart", label: "Chart", category: "Data", hint: "A live bar, line or pie chart from a table (Charts extension).", base: "Chart", props: { text: "", w: 460, h: 260 }, extra: { source: "", chartType: "bar", xField: "", yField: "" } },
-  toggle: { id: "toggle", label: "Toggle", category: "Choices", hint: "An on/off switch with a label.", base: "Toggle", props: { text: "Switch", w: 180, h: 32 }, extra: { on: false, look: "switch" }, exposes: ["on"] },
-  // look: 'switch' or 'tick' (a tick box), the same on/off
-  slider: { id: "slider", label: "Slider", category: "Choices", hint: "Drag to pick a number.", base: "Slider", props: { text: "", w: 240, h: 32 }, extra: { min: 0, max: 100, value: 50 }, exposes: ["value", "min", "max"] },
-  dropdown: { id: "dropdown", label: "Dropdown", category: "Choices", hint: "Pick one option from a list.", base: "Dropdown", props: { text: "", w: 220, h: 42 }, extra: { options: "Option 1, Option 2, Option 3", value: "Option 1", source: "", field: "" }, exposes: ["value"] },
-  container: { id: "container", label: "Container", category: "Layout", hint: "Arranges objects in a column, row, or scrollable box.", base: "Container", props: { text: "", w: 360, h: 180 }, extra: { layout: "column", gap: 10, padding: 12, align: "stretch", justify: "start", wrap: false, scroll: false, color: "", border: true } },
-  tabs: { id: "tabs", label: "Tabs", category: "Layout", hint: "Switch between views without resetting the screen.", base: "Tabs", props: { text: "", w: 380, h: 44 }, extra: { tabs: "Overview, Details, Settings", value: "Overview", index: 0, layout: "free", gap: 10, padding: 12, align: "stretch", scroll: false }, exposes: ["value", "index"] }
-};
-
-// src/core/names.js
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ 77d3dcb (App Builder 2.8.7): behaviour tests for App Builder steps, and checkText (sheet text + the student's own tests), run by tools/check-appbuilder.mjs
+// ../event-core/names.js
 function distance(a, b) {
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
   for (let j = 1; j <= b.length; j++) d[0][j] = j;
@@ -121,7 +35,7 @@ var meant = (name2, candidates) => {
   return c ? ` Did you mean ${c}?` : "";
 };
 
-// src/core/expr.js
+// ../event-core/expr.js
 var ExprError = class extends Error {
   constructor(message) {
     super(message);
@@ -760,6 +674,1183 @@ function highlight(src) {
   return out;
 }
 
+// ../event-core/events.js
+var RETURN = "setReturn";
+var uid = (prefix = "") => prefix + Math.random().toString(36).slice(2, 8);
+var entryIn = (catalog, kind, type) => (kind === "cond" ? catalog.conditions : catalog.actions)[type];
+var triggerIn = (catalog, ev) => (ev.conds || []).find((c) => catalog.conditions[c.type]?.trigger);
+function* allEvents(events) {
+  for (const ev of events || []) {
+    yield ev;
+    yield* allEvents(ev.children);
+  }
+}
+
+// ../event-core/shared.js
+var allScreensEvents = (project) => project?.allScreens?.events || [];
+function objectNames(project) {
+  return /* @__PURE__ */ new Set([
+    ...(project.screens || []).flatMap((s) => (s.objects || []).map((o) => o.name)),
+    ...(project.groups || []).map((g) => g.name)
+  ]);
+}
+function objectsMentioned(catalog, ev, known) {
+  const { conditions: CONDITIONS2, actions: ACTIONS2 } = catalog;
+  const out = /* @__PURE__ */ new Set();
+  (function walk(e) {
+    for (const c of e.conds || []) itemObjects(c, CONDITIONS2[c.type], known, out);
+    for (const a of e.actions || []) itemObjects(a, ACTIONS2[a.type], known, out);
+    for (const ch of e.children || []) walk(ch);
+  })(ev);
+  return out;
+}
+function itemObjects(item, entry, known, out = /* @__PURE__ */ new Set()) {
+  const fromExpr = (src) => {
+    for (const [k, t] of highlight(String(src ?? ""))) {
+      if (k !== "name") continue;
+      const dot = t.indexOf(".");
+      if (dot > 0 && known.has(t.slice(0, dot))) out.add(t.slice(0, dot));
+    }
+  };
+  for (const p of entry?.params || []) {
+    if (p.type === "object" && item[p.name]) out.add(item[p.name]);
+    else if (p.type === "expr") fromExpr(item[p.name]);
+    else if (p.type === "fields" || p.type === "args") for (const v of Object.values(item[p.name] || {})) fromExpr(v);
+  }
+  return out;
+}
+function sharedEventsFor(catalog, project, screen) {
+  const events = allScreensEvents(project);
+  if (!events.length) return [];
+  const known = objectNames(project);
+  const here = new Set((screen?.objects || []).map((o) => o.name));
+  const groups = new Map((project.groups || []).map((g) => [g.name, g.members || []]));
+  const present = (n) => here.has(n) || (groups.get(n)?.some((m) => here.has(m)) ?? false);
+  return events.filter((ev) => ev.comment == null && [...objectsMentioned(catalog, ev, known)].every(present));
+}
+function allObjectsScreen(project) {
+  const byName = /* @__PURE__ */ new Map();
+  for (const s of project.screens || []) {
+    for (const o of s.objects || []) {
+      const have = byName.get(o.name);
+      if (!have) {
+        byName.set(o.name, { ...o, instanceVars: [...o.instanceVars || []] });
+        continue;
+      }
+      for (const iv of o.instanceVars || []) if (!have.instanceVars.some((x) => x.name === iv.name)) have.instanceVars.push(iv);
+    }
+  }
+  return { id: "__all", name: "All screens", objects: [...byName.values()], events: allScreensEvents(project) };
+}
+
+// ../event-core/functions.js
+var functionsOf = (project) => project?.functions || [];
+var findFunction = (project, name2) => functionsOf(project).find((f) => f.name === name2);
+var givesValue = (fn) => [...allEvents(fn?.events)].some((ev) => (ev.actions || []).some((a) => a.type === RETURN));
+
+// ../event-core/values.js
+function parseValue(s) {
+  const t = String(s).trim();
+  return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : String(s);
+}
+function fieldValue(type, v) {
+  if (type === "list") {
+    if (Array.isArray(v)) return { value: [...v] };
+    const t2 = String(v ?? "").trim();
+    if (t2 === "") return { value: [] };
+    if (t2.startsWith("[") && t2.endsWith("]")) {
+      try {
+        const arr = JSON.parse(t2);
+        if (Array.isArray(arr)) return { value: arr };
+      } catch {
+      }
+    }
+    return { value: t2.split(",").map((s) => s.trim()).filter(Boolean).map(parseValue) };
+  }
+  if (type !== "number") return { value: typeof v === "string" ? v : v == null ? "" : String(v) };
+  if (typeof v === "number") return { value: v };
+  const t = String(v ?? "").trim();
+  if (t === "") return { value: 0 };
+  const n = Number(t);
+  return Number.isFinite(n) ? { value: n } : { error: `"${v}" isn't a number` };
+}
+
+// ../event-core/runtime.js
+var MAX_DEPTH = 50;
+var NOT_SYSTEM = Symbol("not a system name");
+var normaliseKey = (k) => k === " " ? "Space" : String(k).length === 1 ? String(k).toUpperCase() : String(k);
+function checkPosition(list, i, name2, what) {
+  if (Number.isInteger(i) && i >= 0 && i < list.length) return;
+  const n = list.length, s = n === 1 ? "" : "s";
+  if (!n) throw new ExprError(`${name2} is empty, so there is no ${what} ${i}`);
+  throw new ExprError(`${name2} has ${n} ${what}${s}, so there is no ${what} ${i}. Positions start at 0: the first is ${what} 0, the last is ${what} ${n - 1}.`);
+}
+var EventRuntime = class {
+  // opts.catalog: { conditions, actions } (events.js). opts.random, opts.clock, opts.store, opts.hooks as below.
+  constructor(project, opts = {}) {
+    if (!opts.catalog?.conditions || !opts.catalog?.actions) throw new Error("EventRuntime needs a catalog: { conditions, actions }");
+    this.catalog = opts.catalog;
+    this.project = project;
+    this.random = opts.random || Math.random;
+    this.clock = opts.clock || (() => /* @__PURE__ */ new Date());
+    this.store = opts.store || null;
+    this.hooks = opts.hooks || {};
+    this.globals = /* @__PURE__ */ new Map();
+    this.errors = [];
+    this.queue = [];
+    this.busy = false;
+    this.pendingScreen = null;
+    this.screen = null;
+    this.screenId = null;
+    this.shared = [];
+    this.objects = /* @__PURE__ */ new Map();
+    this.groups = /* @__PURE__ */ new Map();
+    this.byId = /* @__PURE__ */ new Map();
+    this.version = 0;
+    this.ticks = 0;
+    this.keysDown = /* @__PURE__ */ new Set();
+    this.lastKey = "";
+    this.time = 0;
+    this.timers = [];
+    this.once = /* @__PURE__ */ new Map();
+    this.depth = 0;
+    this.mentions = /* @__PURE__ */ new WeakMap();
+  }
+  triggerOf(ev) {
+    return triggerIn(this.catalog, ev);
+  }
+  // ---------- lifecycle ----------
+  start(screenId) {
+    this.globals = new Map(this.project.variables.map((v) => [v.name, structuredClone(v.value)]));
+    this.tables = new Map(this.project.variables.filter((v) => v.table).map((v) => [v.name, v.table.fields || []]));
+    this.remembered = new Set(this.project.variables.filter((v) => v.remember).map((v) => v.name));
+    for (const name2 of this.remembered) {
+      let saved;
+      try {
+        saved = this.store?.load(name2);
+      } catch {
+        saved = void 0;
+      }
+      if (saved !== void 0 && Array.isArray(saved) === Array.isArray(this.globals.get(name2))) this.globals.set(name2, saved);
+    }
+    this.errors = [];
+    this.groups = new Map((this.project.groups || []).map((g) => [g.name, new Set(g.members || [])]));
+    this.known = objectNames(this.project);
+    this.depth = 0;
+    this.keysDown = /* @__PURE__ */ new Set();
+    this.lastKey = "";
+    this.time = 0;
+    this.queue = [{ name: "start" }];
+    this.pendingScreen = null;
+    this.#load(screenId ?? this.project.screens[0].id);
+    this.#pump();
+  }
+  // Timers run on app time, not the wall clock, so tests can say advance(1000) and get exactly one second.
+  get hasTimers() {
+    return this.timers.length > 0;
+  }
+  advance(ms) {
+    if (!this.screen || this.busy || !this.hasTimers) return;
+    this.time += ms;
+    this.clockMoved();
+    const list = this.timers;
+    for (const t of [...list]) {
+      let n = 0;
+      while (!t.done && t.due <= this.time && n++ < 20) {
+        this.fire("timer", { eventId: t.ev.id });
+        if (this.timers !== list) return;
+        if (t.kind === "after") {
+          t.done = true;
+          break;
+        }
+        const gap = this.#timerGap(t.ev);
+        if (gap === null) {
+          t.done = true;
+          break;
+        }
+        t.due += gap;
+      }
+      if (!t.done && t.due <= this.time) t.due = this.time + (this.#timerGap(t.ev) ?? 1e3);
+    }
+  }
+  // the app clock moved on (before timers run): a tool's own timed things
+  clockMoved() {
+  }
+  #timerGap(ev) {
+    const trig = this.triggerOf(ev);
+    try {
+      const secs = this.evalExpr(trig.seconds, this.#ctx());
+      if (typeof secs !== "number" || !(secs >= 0.1)) throw new ExprError("A timer needs a number of seconds of at least 0.1");
+      return secs * 1e3;
+    } catch (e) {
+      if (e instanceof ExprError) {
+        this.reportError(ev.id, e.message);
+        return null;
+      }
+      throw e;
+    }
+  }
+  #setUpTimers() {
+    this.timers = [];
+    for (const ev of this.events) {
+      const entry = this.catalog.conditions[this.triggerOf(ev)?.type];
+      if (!entry?.timer) continue;
+      const gap = this.#timerGap(ev);
+      if (gap !== null) this.timers.push({ ev, kind: entry.timer, due: this.time + gap, done: false });
+    }
+  }
+  // every event that can run on this screen: the shared ones first, then its own
+  get events() {
+    return this.screen ? [...this.shared, ...this.screen.events || []] : [];
+  }
+  get needsTick() {
+    return this.events.some((ev) => ev.comment == null && !this.triggerOf(ev));
+  }
+  tick() {
+    if (!this.screen || this.busy) return;
+    this.ticks++;
+    this.#pump(() => this.#runBoth(null));
+  }
+  // ---------- input from a renderer ----------
+  click(instanceId) {
+    const inst = this.byId.get(instanceId);
+    if (inst) this.fire("clicked", { object: inst.object, instance: inst });
+  }
+  typeInto(instanceId, text) {
+    const inst = this.byId.get(instanceId);
+    if (!inst) return;
+    inst.props.text = String(text);
+    this.fire("changed", { object: inst.object, instance: inst });
+  }
+  press(instanceId) {
+    this.#touch("pressed", instanceId);
+  }
+  release(instanceId) {
+    this.#touch("released", instanceId);
+  }
+  submit(instanceId) {
+    this.#touch("submitted", instanceId);
+  }
+  #touch(name2, instanceId) {
+    const inst = this.byId.get(instanceId);
+    if (inst) this.fire(name2, { object: inst.object, instance: inst });
+  }
+  // Keyboard: name is a browser key ("a", "Enter", " ", "ArrowUp"). Holding a key fires once, not repeatedly.
+  key(name2, down) {
+    const k = normaliseKey(name2);
+    this.lastKey = k;
+    if (down) {
+      if (this.keysDown.has(k)) return;
+      this.keysDown.add(k);
+      this.fire("keyDown", { key: k });
+    } else {
+      this.keysDown.delete(k);
+      this.fire("keyUp", { key: k });
+    }
+  }
+  releaseKeys() {
+    this.keysDown.clear();
+  }
+  fire(name2, occ = {}) {
+    this.queue.push({ name: name2, ...occ });
+    if (!this.busy) this.#pump();
+  }
+  // ---------- state access (used by catalog functions and renderers) ----------
+  get allInstances() {
+    return [...this.objects.values()].flatMap((o) => o.instances);
+  }
+  isEffectivelyVisible(inst) {
+    if (!inst || inst.props.visible === false) return false;
+    const seen = /* @__PURE__ */ new Set([inst.id]);
+    let cur = inst;
+    while (cur.props.parent) {
+      const pid = cur.props.parent;
+      if (seen.has(pid)) break;
+      seen.add(pid);
+      const p = this.byId.get(pid);
+      if (!p) break;
+      if (p.props.visible === false) return false;
+      if (!this.shownIn(p, cur)) return false;
+      cur = p;
+    }
+    return true;
+  }
+  // is this child shown inside this (visible) parent?
+  shownIn(parent, child) {
+    return true;
+  }
+  instancesOf(name2) {
+    if (this.objects.has(name2)) return this.objects.get(name2).instances;
+    const members = this.groups.get(name2);
+    if (members) return [...members].flatMap((m) => this.objects.get(m)?.instances ?? []);
+    return [];
+  }
+  // "There's no variable called "Minuts". Did you mean Minutes?"
+  #noVar(name2) {
+    return new ExprError(`There's no variable called "${name2}".${meant(name2, this.globals.keys())}`);
+  }
+  getVar(name2) {
+    if (!this.globals.has(name2)) throw this.#noVar(name2);
+    this.hooks.onRead?.(name2);
+    return this.globals.get(name2);
+  }
+  setVar(name2, value) {
+    if (!this.globals.has(name2)) throw this.#noVar(name2);
+    if (this.tables.has(name2)) throw new ExprError(`${name2} is a table: use the table actions (Add a row, Set a field ...)`);
+    if (Array.isArray(this.globals.get(name2))) throw new ExprError(`${name2} is a list: use the list actions (Add to list, Clear list ...)`);
+    if (Array.isArray(value)) throw new ExprError(`A variable can't hold a whole list or table. Use one item, like ${name2}[0]`);
+    this.hooks.onWrite?.(name2);
+    if (this.globals.get(name2) !== value) {
+      this.globals.set(name2, isRecord(value) ? { ...value } : value);
+      this.changed(name2);
+    }
+  }
+  // a list or a table (both are lists of items; a table's items are rows)
+  listOf(name2) {
+    const l = this.globals.get(name2);
+    if (!Array.isArray(l)) throw new ExprError(`There's no list or table called "${name2}".${meant(name2, [...this.globals].filter(([, v]) => Array.isArray(v)).map(([k]) => k))}`);
+    return l;
+  }
+  listChange(name2, fn) {
+    if (this.tables.has(name2)) throw new ExprError(`${name2} is a table: use the table actions (Add a row ...)`);
+    fn(this.listOf(name2));
+    this.hooks.onWrite?.(name2);
+    this.changed(name2);
+  }
+  // ---------- tables ----------
+  tableOf(name2) {
+    if (!this.tables.has(name2)) throw new ExprError(`There's no table called "${name2}".${meant(name2, this.tables.keys())}`);
+    return this.globals.get(name2);
+  }
+  fieldsOf(name2) {
+    this.tableOf(name2);
+    return this.tables.get(name2);
+  }
+  fieldType(table, field) {
+    const f = this.fieldsOf(table).find((x) => x.name === field);
+    if (!f) throw new ExprError(`${table} has no field "${field}". Its fields are ${this.fieldsOf(table).map((x) => x.name).join(", ") || "none yet"}.`);
+    return f.type;
+  }
+  // a value going into a field, in the field's type (a number field won't take "abc")
+  toField(table, field, v) {
+    const type = this.fieldType(table, field);
+    if (type === "list") return Array.isArray(v) ? [...v] : fieldValue("list", v).value;
+    if (type !== "number") return typeof v === "string" ? v : String(v ?? "");
+    if (typeof v === "number") return v;
+    const t = String(v ?? "").trim();
+    const n = t === "" ? 0 : Number(t);
+    if (!Number.isFinite(n)) throw new ExprError(`${field} is a number field, but this is text: "${v}". Use int(...) to turn text into a number.`);
+    return n;
+  }
+  tableChange(name2, fn) {
+    fn(this.tableOf(name2));
+    this.hooks.onWrite?.(name2);
+    this.changed(name2);
+  }
+  // positions count from 0: the first row is row 0, the last is row count - 1
+  checkRow(t, i, name2) {
+    checkPosition(t, i, name2, "row");
+  }
+  checkIndex(l, i, name2 = "The list") {
+    checkPosition(l, i, name2, "item");
+  }
+  instVar(inst, name2) {
+    if (!(name2 in inst.vars)) throw new ExprError(`${inst.object} has no variable called "${name2}"`);
+    return inst.vars[name2];
+  }
+  setInstVar(inst, name2, value) {
+    if (!(name2 in inst.vars)) throw new ExprError(`${inst.object} has no variable called "${name2}"`);
+    if (inst.vars[name2] !== value) {
+      inst.vars[name2] = isRecord(value) ? { ...value } : value;
+      this.changed();
+    }
+  }
+  setProp(inst, name2, value) {
+    this.hooks.onWrite?.(inst.object, name2);
+    if (inst.props[name2] !== value) {
+      inst.props[name2] = value;
+      this.changed();
+    }
+  }
+  // Make a new copy (instance) of an object at (x, y) and pick it so subsequent actions configure it.
+  createCopy(ctx, objName, x, y, withContents = false) {
+    const entry = this.objects.get(objName);
+    if (!entry) return;
+    const tpl = entry.def.instances?.[0] || {};
+    const copies = /* @__PURE__ */ new Map();
+    const clone = (object, original, extra) => {
+      const { id, vars: initial, ...props } = structuredClone(original);
+      const vars = Object.fromEntries((object.def.instanceVars || []).map((v) => [v.name, structuredClone(withContents && initial && v.name in initial ? initial[v.name] : v.value)]));
+      const inst = { id: uid("i"), object: object.def.name, kind: object.kind, props: { ...props, ...extra }, vars };
+      object.instances.push(inst);
+      this.byId.set(inst.id, inst);
+      const picks = copies.get(inst.object) || [];
+      picks.push(inst);
+      copies.set(inst.object, picks);
+      return inst;
+    };
+    const copy = clone(entry, tpl, { x, y, visible: true });
+    if (withContents && tpl.id) {
+      const children = /* @__PURE__ */ new Map();
+      for (const object of this.objects.values()) for (const original of object.def.instances || []) {
+        if (!original.parent) continue;
+        const siblings = children.get(original.parent) || [];
+        siblings.push([object, original]);
+        children.set(original.parent, siblings);
+      }
+      const parents = [[tpl.id, copy.id]];
+      for (const [originalId, copyId] of parents) {
+        for (const [object, original] of children.get(originalId) || []) {
+          parents.push([original.id, clone(object, original, { parent: copyId }).id]);
+        }
+      }
+    }
+    for (const [name2, picks] of copies) ctx.picked.set(name2, picks);
+    this.changed();
+  }
+  destroy(ctx, objName) {
+    const members = this.groups.get(objName);
+    const entry = this.objects.get(objName);
+    if (!entry && !members) return;
+    const victimIds = new Set(this.pickList(ctx, objName).map((i) => i.id));
+    if (!victimIds.size) return;
+    let added = true;
+    while (added) {
+      added = false;
+      for (const inst of this.byId.values()) {
+        if (!victimIds.has(inst.id) && inst.props.parent && victimIds.has(inst.props.parent)) {
+          victimIds.add(inst.id);
+          added = true;
+        }
+      }
+    }
+    for (const o of this.objects.values()) {
+      o.instances = o.instances.filter((i) => !victimIds.has(i.id));
+    }
+    for (const id of victimIds) {
+      this.byId.delete(id);
+      this.dropped(id);
+    }
+    ctx.picked.set(objName, []);
+    this.changed();
+  }
+  // a copy was destroyed: forget anything a tool keeps about it
+  dropped(instanceId) {
+  }
+  goTo(screenId) {
+    if (!this.project.screens.some((s) => s.id === screenId)) throw new ExprError("That screen no longer exists");
+    this.pendingScreen = screenId;
+  }
+  // picking: the copies an event is currently working on
+  pickList(ctx, objName) {
+    const known = this.objects.has(objName) || this.groups.has(objName);
+    if (!known && ctx.fn) return [];
+    if (!known) throw new ExprError(`There's no object called "${objName}" on this screen.${meant(objName, [...this.objects.keys(), ...this.groups.keys()])}`);
+    return ctx.picked.get(objName) ?? this.instancesOf(objName);
+  }
+  ctxWith(ctx, objName, inst) {
+    const picked = new Map(ctx.picked);
+    picked.set(objName, [inst]);
+    return { picked, loop: ctx.loop, clicked: ctx.clicked, fn: ctx.fn };
+  }
+  // Run fn once per picked copy; expressions see just that copy.
+  each(ctx, objName, fn) {
+    for (const inst of this.pickList(ctx, objName)) fn(inst, this.ctxWith(ctx, objName, inst));
+  }
+  evalExpr(src, ctx) {
+    return evaluate(parse(String(src ?? "")), this.exprEnv(ctx));
+  }
+  // what a formula sees (expr.js: evaluate's env)
+  exprEnv(ctx) {
+    const env = {
+      random: this.random,
+      now: () => this.clock(),
+      getVar: (n) => {
+        if (n === "ClickedIndex" || n === "ClickedItem") {
+          if (!ctx.clicked) throw new ExprError(`${n} only works in an "item in ... is clicked" event`);
+          return n === "ClickedIndex" ? ctx.clicked.index : ctx.clicked.item;
+        }
+        if ((n === "item" || n === "row" || n === "index") && !this.globals.has(n)) return this.#loopWord(n, ctx);
+        if (n === "LoopIndex" || n === "LoopItem") {
+          const l = ctx.loop?.[ctx.loop.length - 1];
+          if (!l) throw new ExprError(`${n} only works inside a "For each" or "Repeat" event`);
+          return n === "LoopIndex" ? l.index : l.item;
+        }
+        if (ctx.fn?.args.has(n)) return ctx.fn.args.get(n);
+        return this.getVar(n);
+      },
+      owns: (n) => this.globals.has(n) || this.objects.has(n) || this.groups.has(n) || !!ctx.fn?.args.has(n),
+      getProp: (o, p) => this.readProp(o, p, ctx, env),
+      call: (name2, values) => this.callFunction(name2, values, ctx, true)
+      // Total(price, qty)
+    };
+    return env;
+  }
+  // Name.prop in a formula
+  readProp(o, p, ctx, env) {
+    if (!this.objects.has(o) && (this.globals.has(o) || ctx.fn?.args.has(o) || /^(Loop|Clicked)(Item|Index)$/.test(o) || o === "item" || o === "row")) {
+      return fieldOf(evaluate({ k: "var", name: o }, env), p, o);
+    }
+    if (!this.objects.has(o)) {
+      const v = this.readSystem(o, p);
+      if (v !== NOT_SYSTEM) return v;
+    }
+    const list = this.pickList(ctx, o);
+    const inst = list[0];
+    const kind = inst?.kind ?? this.objects.get(o)?.kind;
+    this.hooks.onRead?.(o, p);
+    return this.readObject(o, p, inst, kind, ctx);
+  }
+  // a name that isn't an object here (the engine's: Key.last)
+  readSystem(o, p) {
+    if (o === "Key") {
+      if (p !== "last") throw new ExprError("Key has one property a formula can read: Key.last");
+      return this.lastKey;
+    }
+    return NOT_SYSTEM;
+  }
+  // Object.prop, once picked (inst: the first picked copy, or none)
+  readObject(o, p, inst, kind, ctx) {
+    if (!inst) throw new ExprError(`There's no ${o} to read "${p}" from`);
+    if (p in inst.vars) return inst.vars[p];
+    if (p in inst.props) return inst.props[p];
+    throw new ExprError(`${o} has no property "${p}".${meant(p, [...Object.keys(inst.props), ...Object.keys(inst.vars)])}`);
+  }
+  // item / row: the nearest loop going through a list / a table; index: the nearest loop's position (from 0)
+  #loopWord(n, ctx) {
+    const loops = ctx.loop || [];
+    if (n === "index") {
+      if (!loops.length) throw new ExprError('index only works inside a "For each" or "Repeat" event');
+      return loops[loops.length - 1].index;
+    }
+    const l = [...loops].reverse().find((x) => x.kind === n);
+    if (l) return l.item;
+    const near = loops[loops.length - 1];
+    if (near?.kind === "item") throw new ExprError('This loop goes through a list: use item (row is for "For each row" in a table)');
+    if (near?.kind === "row") throw new ExprError('This loop goes through a table: use row, like row.title (item is for "For each item" in a list)');
+    if (near) throw new ExprError(`Repeat counts with index (0, 1, 2 ...); ${n} is for "For each ${n}"`);
+    throw new ExprError(`${n} only works inside a "For each ${n}" event`);
+  }
+  // ---------- functions ----------
+  // the values a call gives, in the order of the function's parameters (args = { param: expression })
+  argValues(name2, args, ctx) {
+    const f = findFunction(this.project, name2);
+    if (!f) throw new ExprError(name2 ? `There's no function called "${name2}".${meant(name2, functionsOf(this.project).map((x) => x.name))}` : "Choose a function to call");
+    return f.params.map((p) => {
+      const src = args?.[p];
+      if (src == null || String(src).trim() === "") throw new ExprError(`${name2} needs a value for ${p}`);
+      return this.evalExpr(src, ctx);
+    });
+  }
+  // Run a function now. asValue: it was used in a value box, so it must set a return value.
+  callFunction(name2, values, ctx, asValue = false) {
+    const f = findFunction(this.project, name2);
+    if (!f) throw new ExprError(`There's no function called "${name2}".${meant(name2, functionsOf(this.project).map((x) => x.name))}`);
+    if (values.length !== f.params.length) throw new ExprError(`${name2}() needs ${f.params.length} value${f.params.length === 1 ? "" : "s"}`);
+    if (this.depth >= MAX_DEPTH) throw new ExprError(`${name2} was called inside itself more than ${MAX_DEPTH} times, so it was stopped. Does it call itself without a way to stop?`);
+    const frame = { fn: f, args: new Map(f.params.map((p, i) => [p, values[i]])), ret: void 0, returned: false };
+    const fctx = f.copyPicked ? { picked: new Map(ctx.picked), loop: [], clicked: ctx.clicked, fn: frame } : { picked: /* @__PURE__ */ new Map(), loop: [], clicked: null, fn: frame };
+    this.depth++;
+    try {
+      this.#runChain(f.events || [], fctx, false, null);
+    } finally {
+      this.depth--;
+    }
+    if (asValue && !frame.returned) throw new ExprError(`${name2} doesn't give a value back yet. Add "Set return value" inside it.`);
+    return frame.ret;
+  }
+  setReturn(ctx, value) {
+    if (!ctx.fn) throw new ExprError("Set return value only works inside a function");
+    ctx.fn.ret = isRecord(value) ? { ...value } : value;
+    ctx.fn.returned = true;
+  }
+  // in a function: does this condition or action mention an object this screen doesn't have?
+  #absent(item, entry) {
+    let names = this.mentions.get(item);
+    if (!names) {
+      names = [...itemObjects(item, entry, this.known)];
+      this.mentions.set(item, names);
+    }
+    return names.some((n) => !this.objects.has(n) && !(this.groups.has(n) && [...this.groups.get(n)].some((m) => this.objects.has(m))));
+  }
+  #where(ctx, message) {
+    return ctx.fn ? `${ctx.fn.fn.name}: ${message}` : message;
+  }
+  watch() {
+    return { screen: this.screen?.name, tables: [...this.tables.keys()], fields: Object.fromEntries([...this.tables].map(([k, f]) => [k, f.map((x) => x.name)])), vars: Object.fromEntries([...this.globals].map(([k, v]) => [k, Array.isArray(v) ? v.map((x) => isRecord(x) ? { ...x } : x) : v])) };
+  }
+  // Forget what "Remember between visits" kept, so the next start is a first visit.
+  forget() {
+    for (const name2 of this.remembered) {
+      try {
+        this.store?.save(name2, void 0);
+      } catch {
+      }
+    }
+  }
+  // Something changed (name: the variable, list or table, if it was one): the renderer redraws.
+  changed(name2) {
+    this.version++;
+    if (name2 && this.remembered?.has(name2)) {
+      try {
+        this.store?.save(name2, this.globals.get(name2));
+      } catch {
+      }
+    }
+    this.hooks.onChange?.();
+  }
+  // A problem while the app runs, shown once with a count (the latest 50 kept)
+  reportError(eventId, message) {
+    const hit = this.errors.find((e) => e.eventId === eventId && e.message === message);
+    if (hit) {
+      hit.count++;
+      return;
+    }
+    const err = { eventId, message, count: 1 };
+    this.errors.push(err);
+    if (this.errors.length > 50) this.errors.shift();
+    this.hooks.onError?.(err);
+  }
+  // ---------- internals ----------
+  #ctx() {
+    return { picked: /* @__PURE__ */ new Map(), loop: [], clicked: null, fn: null };
+  }
+  // an object copy's starting props (a tool sets its objects' own)
+  instanceProps(od, d) {
+    const props = { x: d.x ?? 0, y: d.y ?? 0, w: d.w ?? 0, h: d.h ?? 0, text: d.text ?? "", visible: d.visible !== false };
+    if (d.parent) props.parent = d.parent;
+    return props;
+  }
+  // about to load a screen: a tool's per-screen state is cleared here
+  leavingScreen() {
+  }
+  #load(screenId) {
+    this.leavingScreen();
+    const scr = this.project.screens.find((s) => s.id === screenId) || this.project.screens[0];
+    this.screen = scr;
+    this.screenId = scr.id;
+    this.shared = sharedEventsFor(this.catalog, this.project, scr);
+    this.objects = /* @__PURE__ */ new Map();
+    this.byId = /* @__PURE__ */ new Map();
+    for (const od of scr.objects || []) {
+      const instances = (od.instances || []).map((d) => {
+        const vars = {};
+        for (const iv of od.instanceVars || []) vars[iv.name] = d.vars && iv.name in d.vars ? d.vars[iv.name] : iv.value;
+        const inst = { id: d.id, object: od.name, kind: od.kind, vars, props: this.instanceProps(od, d) };
+        this.byId.set(inst.id, inst);
+        return inst;
+      });
+      this.objects.set(od.name, { def: od, kind: od.kind, instances });
+    }
+    this.once = /* @__PURE__ */ new Map();
+    this.#setUpTimers();
+    this.hooks.onScreen?.(scr);
+    this.changed();
+  }
+  #applyPending() {
+    if (this.pendingScreen === null) return;
+    const id = this.pendingScreen;
+    this.pendingScreen = null;
+    this.#load(id);
+    this.queue = [{ name: "start" }];
+  }
+  #pump(initial) {
+    this.busy = true;
+    try {
+      initial?.();
+      this.#applyPending();
+      let guard = 0;
+      while (this.queue.length) {
+        if (++guard > 500) {
+          this.reportError(null, "Too many screen changes in a row. Is one screen sending you back and forth?");
+          this.queue = [];
+          break;
+        }
+        const occ = this.queue.shift();
+        this.#runBoth(occ);
+        this.#applyPending();
+      }
+    } finally {
+      this.busy = false;
+    }
+  }
+  // should a click that no event listens for be reported (hooks.onUnheard)?
+  reportsUnheard(occ) {
+    return false;
+  }
+  // the All screens chain, then this screen's own (skipped if a shared event is changing screen)
+  // For "why didn't it work?" (29 Nov 2026): while a click, key or other happening is handled, conditions that turn out
+  // false are reported (hooks.onCondFalse(eventId, index in conds, the condition, what happened)); a click that no event
+  // listens for is reported too, where reportsUnheard says so (hooks.onUnheard(occ)). Not for the events that run every
+  // tick: they'd report all the time.
+  #runBoth(occ) {
+    this.current = occ;
+    this.heard = false;
+    if (this.shared.length) this.#runChain(this.shared, this.#ctx(), true, occ);
+    if (this.pendingScreen === null) this.#runChain(this.screen.events || [], this.#ctx(), true, occ);
+    if (occ && !this.heard && this.reportsUnheard(occ)) this.hooks.onUnheard?.(occ);
+    this.current = null;
+  }
+  #matches(trig, occ, ctx, ev) {
+    const entry = this.catalog.conditions[trig.type];
+    if (!entry || entry.trigger !== occ.name) return false;
+    if (entry.keyed && trig.key !== "any" && trig.key !== occ.key) return false;
+    if (entry.timer && occ.eventId !== ev.id) return false;
+    if (entry.message && trig[entry.message] !== occ.message) return false;
+    if (entry.tag && fmt(this.evalExpr(trig[entry.tag], ctx)) !== occ.tag) return false;
+    if (entry.object) {
+      const target = trig[entry.object];
+      const match = target === occ.object || (this.groups.get(target)?.has(occ.object) ?? false);
+      if (!match) return false;
+      if (occ.clicked) ctx.clicked = occ.clicked;
+      ctx.picked.set(target, [occ.instance]);
+      if (target !== occ.object) ctx.picked.set(occ.object, [occ.instance]);
+    }
+    return true;
+  }
+  #runChain(events, parentCtx, top, occ) {
+    const CONDITIONS2 = this.catalog.conditions;
+    let chainRan = true;
+    for (const ev of events) {
+      if (ev.comment != null) continue;
+      if (parentCtx.fn?.returned) return;
+      const trig = this.triggerOf(ev);
+      const ctx = { picked: new Map(parentCtx.picked), loop: parentCtx.loop, clicked: parentCtx.clicked, fn: parentCtx.fn };
+      if (top) {
+        if (occ ? !trig || !this.#matches(trig, occ, ctx, ev) : !!trig) {
+          chainRan = true;
+          continue;
+        }
+        if (occ) this.heard = true;
+      }
+      if (ev.else && chainRan) continue;
+      const loopC = (ev.conds || []).find((c) => CONDITIONS2[c.type]?.loop);
+      const rounds = loopC ? this.#loopRounds(ev, loopC, ctx) : [null];
+      let ran = false;
+      for (const round of rounds) {
+        if (ctx.fn?.returned) break;
+        const rctx = round ? { picked: new Map(ctx.picked), loop: [...ctx.loop, round], clicked: ctx.clicked, fn: ctx.fn } : ctx;
+        this.hooks.onEventCheck?.(ev.id);
+        if (!this.#testConds(ev, rctx, trig)) continue;
+        ran = true;
+        this.hooks.onEventRan?.(ev.id);
+        this.#runActions(ev, rctx);
+        if (rctx.fn?.returned) break;
+        this.#runChain(ev.children || [], rctx, false, null);
+      }
+      if (ev.else) {
+        if (ran) chainRan = true;
+      } else chainRan = ran;
+    }
+  }
+  // the rounds of a For each / Repeat event: [{ index, item }]. The list is copied first, so adding to it
+  // inside the loop can't make the loop run forever.
+  #loopRounds(ev, c, ctx) {
+    const entry = this.catalog.conditions[c.type];
+    try {
+      let items;
+      if (entry.loop === "each") {
+        items = [...this.listOf(c.list ?? c.table)];
+        this.hooks.onRead?.(c.list ?? c.table);
+      } else {
+        const n = this.evalExpr(c.count, ctx);
+        if (typeof n !== "number" || n < 0) throw new ExprError("Repeat needs a number of times, like 3");
+        items = Array.from({ length: Math.floor(n) }, (_, i) => i);
+      }
+      if (items.length > 1e3) {
+        this.reportError(ev.id, "That loop would run more than 1000 times, so it was stopped.");
+        items = items.slice(0, 1e3);
+      }
+      const kind = entry.loop === "each" ? entry.gives || "item" : "index";
+      return items.map((item, i) => ({ index: i, item, kind }));
+    } catch (e) {
+      if (e instanceof ExprError) {
+        this.reportError(ev.id, this.#where(ctx, e.message));
+        return [];
+      }
+      throw e;
+    }
+  }
+  #testConds(ev, ctx, matchedTrigger) {
+    const CONDITIONS2 = this.catalog.conditions;
+    if (ev.or && (ev.conds || []).length > 0) {
+      const basePicked = new Map(ctx.picked);
+      const union = /* @__PURE__ */ new Map();
+      let anyPassed = false;
+      for (const [ci, c] of (ev.conds || []).entries()) {
+        const entry = CONDITIONS2[c.type];
+        if (!entry) {
+          this.reportError(ev.id, `Unknown condition "${c.type}"`);
+          continue;
+        }
+        if (entry.trigger) {
+          this.reportError(ev.id, "An OR event can't contain a trigger.");
+          return false;
+        }
+        if (entry.loop) {
+          this.reportError(ev.id, "An OR event can't contain a loop.");
+          return false;
+        }
+        if (entry.once) {
+          this.reportError(ev.id, "An OR event can't contain Trigger once.");
+          return false;
+        }
+        if (ctx.fn && this.#absent(c, entry)) continue;
+        const bctx = { ...ctx, picked: new Map(basePicked) };
+        try {
+          if (entry.test(this, bctx, c)) {
+            anyPassed = true;
+            for (const [k, list] of bctx.picked) {
+              if (list === basePicked.get(k)) continue;
+              let bucket = union.get(k);
+              if (!bucket) {
+                bucket = /* @__PURE__ */ new Map();
+                union.set(k, bucket);
+              }
+              for (const inst of list) bucket.set(inst.id, inst);
+            }
+          }
+        } catch (e) {
+          if (e instanceof ExprError) {
+            this.reportError(ev.id, this.#where(ctx, e.message));
+            continue;
+          }
+          throw e;
+        }
+      }
+      if (!anyPassed) {
+        if (this.current) this.hooks.onCondFalse?.(ev.id, 0, ev.conds[0], this.current);
+        return false;
+      }
+      for (const [k, bucket] of union) ctx.picked.set(k, [...bucket.values()]);
+      return true;
+    }
+    for (const [ci, c] of (ev.conds || []).entries()) {
+      if (c === matchedTrigger) continue;
+      const entry = CONDITIONS2[c.type];
+      if (!entry) {
+        this.reportError(ev.id, `Unknown condition "${c.type}"`);
+        return false;
+      }
+      if (entry.trigger) {
+        this.reportError(ev.id, "A trigger can only be the first condition of a top-level event.");
+        return false;
+      }
+      if (entry.loop) continue;
+      if (ctx.fn && this.#absent(c, entry)) return false;
+      if (entry.once) {
+        const prev = this.once.get(ev.id);
+        this.once.set(ev.id, this.ticks);
+        if (prev === this.ticks - 1 || prev === this.ticks) return false;
+        continue;
+      }
+      try {
+        if (!entry.test(this, ctx, c)) {
+          if (this.current) this.hooks.onCondFalse?.(ev.id, ci, c, this.current);
+          return false;
+        }
+      } catch (e) {
+        if (e instanceof ExprError) {
+          this.reportError(ev.id, this.#where(ctx, e.message));
+          return false;
+        }
+        throw e;
+      }
+    }
+    return true;
+  }
+  #runActions(ev, ctx) {
+    for (const a of ev.actions || []) {
+      const entry = this.catalog.actions[a.type];
+      if (!entry) {
+        this.reportError(ev.id, `Unknown action "${a.type}"`);
+        continue;
+      }
+      if (ctx.fn && this.#absent(a, entry)) continue;
+      try {
+        entry.run(this, ctx, a);
+        if (ctx.fn?.returned) return;
+      } catch (e) {
+        if (e instanceof ExprError) this.reportError(ev.id, this.#where(ctx, e.message));
+        else throw e;
+      }
+    }
+  }
+};
+
+// src/core/media.js
+var REF_RE = /^media:[0-9a-f]{8}(#t=\d+(\.\d+)?,\d+(\.\d+)?)?$/;
+var isRef = (v) => typeof v === "string" && REF_RE.test(v);
+var refFile = (ref) => ref.slice(0, 14);
+var sec = (n) => String(Math.round(n * 10) / 10);
+var withRange = (ref, start, end, length) => start > 0.05 || end < length - 0.05 ? `${refFile(ref)}#t=${sec(start)},${sec(end)}` : refFile(ref);
+var isDataUrl = (v) => typeof v === "string" && v.startsWith("data:");
+
+// src/core/assets.js
+var svgUrl = (body, fill) => "data:image/svg+xml," + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g fill="${fill}" stroke="none">${body}</g></svg>`
+);
+var BUILTIN_IMAGES = {
+  star: svgUrl('<path d="M32 4l8.6 17.5 19.4 2.8-14 13.7 3.3 19.3L32 48.2 14.7 57.3 18 38 4 24.3l19.4-2.8z"/>', "#f5b301"),
+  heart: svgUrl('<path d="M32 56S6 40 6 22a13 13 0 0 1 26-4 13 13 0 0 1 26 4c0 18-26 34-26 34z"/>', "#e5484d"),
+  trophy: svgUrl('<path d="M18 6h28v14a14 14 0 0 1-28 0z"/><path d="M18 10H8v4a10 10 0 0 0 10 10zM46 10h10v4a10 10 0 0 1-10 10z" opacity=".7"/><rect x="28" y="34" width="8" height="12"/><rect x="18" y="46" width="28" height="8" rx="2"/>', "#e0a100"),
+  tick: svgUrl('<circle cx="32" cy="32" r="28"/><path d="M18 33l9 9 19-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>', "#2fa36b"),
+  cross: svgUrl('<circle cx="32" cy="32" r="28"/><path d="M22 22l20 20M42 22L22 42" stroke="#fff" stroke-width="7" stroke-linecap="round"/>', "#e5484d"),
+  water: svgUrl('<path d="M32 4C22 20 12 30 12 42a20 20 0 0 0 40 0C52 30 42 20 32 4z"/>', "#2f8fdd"),
+  music: svgUrl('<path d="M24 10l30-6v38a8 8 0 1 1-6-7.7V14l-18 3.6V48a8 8 0 1 1-6-7.7z"/>', "#7c3aed"),
+  smile: svgUrl('<circle cx="32" cy="32" r="28"/><circle cx="23" cy="26" r="4" fill="#4a3500"/><circle cx="41" cy="26" r="4" fill="#4a3500"/><path d="M20 38a14 14 0 0 0 24 0" fill="none" stroke="#4a3500" stroke-width="4" stroke-linecap="round"/>', "#f5c400")
+};
+var imageNames = (project) => [...Object.keys(BUILTIN_IMAGES), ...(project.assets || []).map((a) => a.name)];
+var OWN = "Made for App Builder, CC0";
+var BUILTIN_SOUNDS = {
+  chime: { title: "Chime", credit: OWN, effect: true },
+  pop: { title: "Pop", credit: OWN, effect: true },
+  win: { title: "Win jingle", credit: OWN, effect: true },
+  oops: { title: "Oops", credit: OWN, effect: true },
+  beat: { title: "Beat loop", credit: OWN },
+  calm: { title: "Calm", credit: OWN },
+  upbeat: { title: "Upbeat", credit: OWN },
+  sleepy: { title: "Music box", credit: OWN }
+};
+var soundNames = (project) => [...Object.keys(BUILTIN_SOUNDS), ...(project.sounds || []).map((a) => a.name)];
+
+// ../shared/zip.js
+var CRC = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 3988292384 ^ c >>> 1 : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(bytes) {
+  let c = 4294967295;
+  for (let i = 0; i < bytes.length; i++) c = CRC[(c ^ bytes[i]) & 255] ^ c >>> 8;
+  return (c ^ 4294967295) >>> 0;
+}
+var utf8 = (s) => new TextEncoder().encode(s);
+function makeZip(files, date = /* @__PURE__ */ new Date()) {
+  const time = date.getHours() << 11 | date.getMinutes() << 5 | date.getSeconds() >> 1;
+  const day = Math.max(1980, date.getFullYear()) - 1980 << 9 | date.getMonth() + 1 << 5 | date.getDate();
+  const parts = [], central = [];
+  let offset = 0;
+  for (const f of files) {
+    const name2 = utf8(f.name), data = f.bytes, crc = crc32(data);
+    const head = new DataView(new ArrayBuffer(30));
+    head.setUint32(0, 67324752, true);
+    head.setUint16(4, 20, true);
+    head.setUint16(6, 2048, true);
+    head.setUint16(8, 0, true);
+    head.setUint16(10, time, true);
+    head.setUint16(12, day, true);
+    head.setUint32(14, crc, true);
+    head.setUint32(18, data.length, true);
+    head.setUint32(22, data.length, true);
+    head.setUint16(26, name2.length, true);
+    head.setUint16(28, 0, true);
+    const cen = new DataView(new ArrayBuffer(46));
+    cen.setUint32(0, 33639248, true);
+    cen.setUint16(4, 20, true);
+    cen.setUint16(6, 20, true);
+    cen.setUint16(8, 2048, true);
+    cen.setUint16(10, 0, true);
+    cen.setUint16(12, time, true);
+    cen.setUint16(14, day, true);
+    cen.setUint32(16, crc, true);
+    cen.setUint32(20, data.length, true);
+    cen.setUint32(24, data.length, true);
+    cen.setUint16(28, name2.length, true);
+    cen.setUint32(42, offset, true);
+    parts.push(new Uint8Array(head.buffer), name2, data);
+    central.push(new Uint8Array(cen.buffer), name2);
+    offset += 30 + name2.length + data.length;
+  }
+  const cenSize = central.reduce((n, p) => n + p.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 101010256, true);
+  end.setUint16(8, files.length, true);
+  end.setUint16(10, files.length, true);
+  end.setUint32(12, cenSize, true);
+  end.setUint32(16, offset, true);
+  const all = [...parts, ...central, new Uint8Array(end.buffer)];
+  const out = new Uint8Array(all.reduce((n, p) => n + p.length, 0));
+  let at = 0;
+  for (const p of all) {
+    out.set(p, at);
+    at += p.length;
+  }
+  return out;
+}
+
+// src/core/export.js
+var utf82 = (s) => new TextEncoder().encode(s);
+var cellStr = (v) => Array.isArray(v) ? v.join(", ") : v == null ? "" : String(v);
+function tableToCsv(fields, rows) {
+  const esc = (v) => {
+    const s = cellStr(v);
+    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const lines = [fields.map(esc).join(",")];
+  for (const r of rows || []) lines.push(fields.map((f) => esc(r && typeof r === "object" ? r[f] : "")).join(","));
+  return lines.join("\r\n") + "\r\n";
+}
+var xmlEsc = (v) => String(v ?? "").replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function colRef(idx) {
+  let s = "", n = idx + 1;
+  while (n > 0) {
+    const r = (n - 1) % 26;
+    s = String.fromCharCode(65 + r) + s;
+    n = Math.floor((n - 1) / 26);
+  }
+  return s;
+}
+function safeSheetName(name2, used) {
+  const base = String(name2 || "Sheet").replace(/[:\\/?*[\]]/g, " ").trim().slice(0, 31) || "Sheet";
+  let out = base, n = 2;
+  while (used.has(out.toLowerCase())) {
+    const suf = ` ${n++}`;
+    out = base.slice(0, 31 - suf.length) + suf;
+  }
+  used.add(out.toLowerCase());
+  return out;
+}
+function sheetXml(fields, rows) {
+  const cols = fields.length ? fields : ["Value"];
+  const allRows = [cols, ...(rows || []).map((r) => cols.map((f) => r && typeof r === "object" ? r[f] : ""))];
+  const widths = cols.map((f, j) => Math.min(42, Math.max(12, ...allRows.slice(0, 200).map((row) => cellStr(row[j]).length + 3))));
+  const rowsXml = allRows.map((row, i) => {
+    const cells2 = row.map((v, j) => {
+      const ref = `${colRef(j)}${i + 1}`;
+      if (i > 0 && typeof v === "number" && Number.isFinite(v)) return `<c r="${ref}"><v>${v}</v></c>`;
+      return `<c r="${ref}" t="inlineStr"${i === 0 ? ' s="1"' : ""}><is><t xml:space="preserve">${xmlEsc(cellStr(v))}</t></is></c>`;
+    }).join("");
+    return `<row r="${i + 1}">${cells2}</row>`;
+  }).join("");
+  const lastCol = colRef(cols.length - 1);
+  return `<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${rowsXml}</sheetData><autoFilter ref="A1:${lastCol}${allRows.length}"/></worksheet>`;
+}
+function tablesToXlsx(sheets, date = /* @__PURE__ */ new Date()) {
+  const used = /* @__PURE__ */ new Set();
+  const list = (sheets || []).map((s, idx) => ({ ...s, sheetName: safeSheetName(s.name || `Sheet${idx + 1}`, used) }));
+  const files = [
+    {
+      name: "[Content_Types].xml",
+      bytes: utf82(`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${list.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`)
+    },
+    {
+      name: "_rels/.rels",
+      bytes: utf82('<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')
+    },
+    {
+      name: "xl/workbook.xml",
+      bytes: utf82(`<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${list.map((s, i) => `<sheet name="${xmlEsc(s.sheetName)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`)
+    },
+    {
+      name: "xl/_rels/workbook.xml.rels",
+      bytes: utf82(`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${list.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${list.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`)
+    },
+    {
+      name: "xl/styles.xml",
+      bytes: utf82('<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF176149"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>')
+    },
+    ...list.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, bytes: utf82(sheetXml(s.fields, s.rows)) }))
+  ];
+  return makeZip(files, date);
+}
+function makeBackup(project, globals, now = /* @__PURE__ */ new Date()) {
+  const vars = project?.variables || [];
+  const picked = vars.some((v) => v.remember) ? vars.filter((v) => v.remember) : vars;
+  const data = {};
+  for (const v of picked) if (globals.has(v.name)) data[v.name] = structuredClone(globals.get(v.name));
+  return JSON.stringify({
+    format: "appbuilder-backup",
+    version: 1,
+    app: project?.name || "App",
+    exportedAt: now.toISOString(),
+    data
+  }, null, 2);
+}
+function parseBackup(text, project) {
+  let raw;
+  try {
+    raw = JSON.parse(String(text ?? ""));
+  } catch {
+    return { ok: false, error: "Could not read JSON backup file." };
+  }
+  if (!raw || raw.format !== "appbuilder-backup" || raw.version !== 1 || !raw.data || typeof raw.data !== "object" || Array.isArray(raw.data)) {
+    return { ok: false, error: "Not a valid App Builder v1 backup file." };
+  }
+  const byName = new Map((project?.variables || []).map((v) => [v.name, v]));
+  const data = {};
+  let count = 0;
+  for (const [k, val] of Object.entries(raw.data)) {
+    const def = byName.get(k);
+    if (!def) continue;
+    const expectArray = Array.isArray(def.value);
+    if (Array.isArray(val) !== expectArray) continue;
+    data[k] = structuredClone(val);
+    count++;
+  }
+  return { ok: true, data, count };
+}
+function tableToPrintHtml(title, fields, rows) {
+  const esc = (v) => xmlEsc(cellStr(v));
+  const head = fields.map((f) => `<th>${esc(f)}</th>`).join("");
+  const body = (rows || []).length ? rows.map((r) => `<tr>${fields.map((f) => `<td>${esc(r && typeof r === "object" ? r[f] : "")}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${Math.max(1, fields.length)}" class="empty">No rows</td></tr>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:system-ui,sans-serif;margin:24px;color:#1c2333}h1{font-size:18px;margin:0 0 12px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #d0d5dd;padding:7px 10px;text-align:left}th{background:#f2f4f7;font-weight:700}.empty{text-align:center;color:#667085}@media print{body{margin:0}}</style></head><body><h1>${esc(title)}</h1><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></body></html>`;
+}
+
+// src/core/components.js
+var PLACE = { width: "w", height: "h" };
+var READABLE_PROPS = {
+  button: { ...PLACE, colour: "color" },
+  text: { ...PLACE, colour: "color" },
+  shape: { ...PLACE, colour: "color" },
+  image: { ...PLACE, picture: "image" },
+  sound: { ...PLACE, sound: "sound" },
+  video: { ...PLACE, link: "link" },
+  drawing: { ...PLACE, penColour: "color", penSize: "pen", background: "background" },
+  list: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex" },
+  table: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex" },
+  dropdown: { ...PLACE, value: "value", options: "options", shows: "source" },
+  tabs: { ...PLACE, value: "value", index: "index", tabs: "tabs" },
+  container: { ...PLACE, colour: "color" },
+  repeater: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex", shows: "source" },
+  grid: { ...PLACE, clickedItem: "clickedItem", clickedRow: "clickedRow", clickedCol: "clickedCol", shows: "source", colour: "color" },
+  chart: { ...PLACE, shows: "source" }
+};
+var storedProp = (kind, name2) => (READABLE_PROPS[kind] || PLACE)[name2] ?? name2;
+var readableProps = (kind) => Object.keys(READABLE_PROPS[kind] || PLACE);
+var tabNames = (tabs) => String(tabs ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+var COMPONENTS = {
+  button: { id: "button", label: "Button", category: "Basics", hint: "Something to tap or click.", base: "Button", props: { text: "Button", w: 150, h: 46 }, extra: { color: "" } },
+  text: { id: "text", label: "Text", category: "Basics", hint: "Words on the screen. Events can change them.", base: "Text", props: { text: "Text", w: 220, h: 32 }, extra: { color: "" } },
+  input: { id: "input", label: "Text input", category: "Basics", hint: "A box where the user types.", base: "Input", props: { text: "", w: 220, h: 42 } },
+  shape: { id: "shape", label: "Box", category: "Basics", hint: "A coloured rectangle: bars, backgrounds, dividers.", base: "Box", props: { text: "", w: 200, h: 24 }, extra: { color: "#2f6fdd" } },
+  image: { id: "image", label: "Image", category: "Media", hint: "A picture: upload one or pick a built-in.", base: "Image", props: { text: "", w: 120, h: 120 }, extra: { image: "star" } },
+  sound: { id: "sound", label: "Sound", category: "Media", hint: "Music or a sound effect, with a play button.", base: "Sound", props: { text: "", w: 260, h: 52 }, extra: { sound: "calm", player: true }, exposes: ["playing"] },
+  video: { id: "video", label: "Video", category: "Media", hint: "Plays a video from a link, e.g. Wikimedia Commons.", base: "Video", props: { text: "", w: 320, h: 200 }, extra: { link: "" }, exposes: ["playing"] },
+  // made while the app runs: picture is a media reference (core/media.js), '' until there is one
+  drawing: { id: "drawing", label: "Drawing", category: "Media", hint: "A space to draw on with a finger or the mouse.", base: "Drawing", props: { text: "", w: 300, h: 300 }, extra: { color: "#222222", pen: 4, background: "" }, exposes: ["picture", "lines"] },
+  photo: { id: "photo", label: "Photo", category: "Media", hint: "The camera: take a photo of something (camera on for this app only).", base: "Photo", props: { text: "", w: 300, h: 225 }, extra: { shutter: true }, exposes: ["picture", "ready"] },
+  recorder: { id: "recorder", label: "Recorder", category: "Media", hint: "Record a short sound with the microphone (mic on for this app only).", base: "Recorder", props: { text: "", w: 300, h: 104 }, exposes: ["sound", "length", "recording"] },
+  // a web page (a simulation someone made, as one .html file) or a website, sandboxed; page: a name in project.pages or a link
+  embed: { id: "embed", label: "Embed", category: "Media", hint: "A simulation or web page: paste its HTML, upload it, or link a site like PhET.", base: "Embed", props: { text: "", w: 480, h: 320 }, extra: { page: "", sends: "", listens: "", showBox: true } },
+  list: { id: "list", label: "List", category: "Data", hint: "Shows the items of a list, one per row.", base: "List", props: { text: "", w: 342, h: 220 }, extra: { source: "" } },
+  table: { id: "table", label: "Table", category: "Data", hint: "Shows a table: a row for each record, a column for each field.", base: "Table", props: { text: "", w: 460, h: 240 }, extra: { source: "", columns: "", colourField: "" } },
+  repeater: { id: "repeater", label: "Cards", category: "Data", hint: "Shows each row of a table as a card in a scrollable grid or stack.", base: "Cards", props: { text: "", w: 460, h: 300 }, extra: { source: "", titleField: "", bodyField: "", pictureField: "", colourField: "", layout: "grid", cols: 2 } },
+  grid: { id: "grid", label: "Grid", category: "Data", hint: "Shows a 2D list as a clickable grid of cells (sequencers, keypads, board games).", base: "Grid", props: { text: "", w: 360, h: 240 }, extra: { source: "", gridStyle: "text", color: "" } },
+  lineargraph: { id: "lineargraph", label: "Linear graph", category: "Data", hint: "Explore a line y = mx + c (Interactive Graphs extension).", base: "Graph", props: { text: "", w: 360, h: 300 }, extra: { value: 1, intercept: 1 }, exposes: ["value", "intercept"] },
+  chart: { id: "chart", label: "Chart", category: "Data", hint: "A live bar, line or pie chart from a table (Charts extension).", base: "Chart", props: { text: "", w: 460, h: 260 }, extra: { source: "", chartType: "bar", xField: "", yField: "" } },
+  toggle: { id: "toggle", label: "Toggle", category: "Choices", hint: "An on/off switch with a label.", base: "Toggle", props: { text: "Switch", w: 180, h: 32 }, extra: { on: false, look: "switch" }, exposes: ["on"] },
+  // look: 'switch' or 'tick' (a tick box), the same on/off
+  slider: { id: "slider", label: "Slider", category: "Choices", hint: "Drag to pick a number.", base: "Slider", props: { text: "", w: 240, h: 32 }, extra: { min: 0, max: 100, value: 50 }, exposes: ["value", "min", "max"] },
+  dropdown: { id: "dropdown", label: "Dropdown", category: "Choices", hint: "Pick one option from a list.", base: "Dropdown", props: { text: "", w: 220, h: 42 }, extra: { options: "Option 1, Option 2, Option 3", value: "Option 1", source: "", field: "" }, exposes: ["value"] },
+  container: { id: "container", label: "Container", category: "Layout", hint: "Arranges objects in a column, row, or scrollable box.", base: "Container", props: { text: "", w: 360, h: 180 }, extra: { layout: "column", gap: 10, padding: 12, align: "stretch", justify: "start", wrap: false, scroll: false, color: "", border: true } },
+  tabs: { id: "tabs", label: "Tabs", category: "Layout", hint: "Switch between views without resetting the screen.", base: "Tabs", props: { text: "", w: 380, h: 44 }, extra: { tabs: "Overview, Details, Settings", value: "Overview", index: 0, layout: "free", gap: 10, padding: 12, align: "stretch", scroll: false }, exposes: ["value", "index"] }
+};
+
 // src/core/instruments.js
 var INSTRUMENT_PRESETS = {
   "Soft bells": { wave: "sine", attack: 0.01, release: 1.2, volume: 0.55 },
@@ -838,7 +1929,6 @@ var KEYS = [
   ["ArrowRight", "Right arrow"],
   ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("").map((c) => [c, c])
 ];
-var normaliseKey = (k) => k === " " ? "Space" : String(k).length === 1 ? String(k).toUpperCase() : String(k);
 var obj = (extra = {}) => ({ name: "target", type: "object", ...extra });
 var expr = (name2 = "value", def = "") => ({ name: name2, type: "expr", default: def });
 var clickedDefault = (name2, field, fallback) => ({ ...expr(name2, `LIST.clickedItem.${field}`), fallback });
@@ -1090,6 +2180,7 @@ var CONDITIONS = {
     label: "For each row in table {table}",
     text: "For each row in {table}",
     loop: "each",
+    gives: "row",
     params: [{ name: "table", type: "table" }],
     help: "Runs the event once for every row. Inside it, row is the row (row.title is one field) and index is its position (the first is 0)."
   },
@@ -1824,7 +2915,8 @@ function num(v) {
   if (typeof v !== "number") throw new ExprError(`Adding needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. Use int(...) to turn text into a number.`);
   return v;
 }
-var entryFor = (kind, type) => (kind === "cond" ? CONDITIONS : ACTIONS)[type];
+var CATALOG = { conditions: CONDITIONS, actions: ACTIONS };
+var entryFor = (kind, type) => entryIn(CATALOG, kind, type);
 var SORT_DIRS = [["up", "A to Z, smallest first"], ["down", "Z to A, biggest first"]];
 var NUM_OR_CALC = "A number, a variable, or a calculation like score + 1.";
 var PARAM_HELP = {
@@ -1877,71 +2969,558 @@ for (const table of [CONDITIONS, ACTIONS]) {
   }
 }
 
-// src/core/shared.js
-var allScreensEvents = (project) => project?.allScreens?.events || [];
-function objectNames(project) {
-  return /* @__PURE__ */ new Set([
-    ...(project.screens || []).flatMap((s) => (s.objects || []).map((o) => o.name)),
-    ...(project.groups || []).map((g) => g.name)
-  ]);
+// src/core/runtime.js
+var Runtime = class extends EventRuntime {
+  constructor(project, opts = {}) {
+    super(project, { ...opts, catalog: CATALOG });
+    this.gridHighlights = /* @__PURE__ */ new Map();
+    this.midi = { note: 0, velocity: 0, channel: 1, cc: 0, value: 0, device: "", input: "" };
+    this.model = { label: "", confidence: 0, scores: {}, classes: [], probs: [] };
+    this.dialog = { tag: "", value: "" };
+    this.lastToast = "";
+    this.pendingDialog = null;
+  }
+  // ---------- the engine's places for App Builder's objects ----------
+  get hasTimers() {
+    return super.hasTimers || this.gridHighlights.size > 0;
+  }
+  clockMoved() {
+    for (const [id, due] of this.gridHighlights) {
+      if (due > this.time) continue;
+      this.gridHighlights.delete(id);
+      const inst = this.byId.get(id);
+      if (inst?.selected != null) {
+        inst.selected = null;
+        this.changed();
+      }
+    }
+  }
+  leavingScreen() {
+    this.gridHighlights.clear();
+  }
+  dropped(instanceId) {
+    this.gridHighlights.delete(instanceId);
+  }
+  // a list, table or grid showing a variable that changed: its clicked row can't stay picked
+  changed(name2) {
+    if (name2) {
+      for (const inst of this.allInstances) if (inst.selected != null && !inst.gridRows && inst.props.source === name2) inst.selected = null;
+    }
+    super.changed(name2);
+  }
+  // only a button clicked with no event listening is worth a note ("Nothing happens when …")
+  reportsUnheard(occ) {
+    return occ.name === "clicked" && occ.instance?.kind === "button";
+  }
+  // inside Tabs, only the open tab's objects are shown
+  shownIn(p, cur) {
+    if (p.kind !== "tabs") return true;
+    const names = tabNames(p.props.tabs);
+    const active = p.props.value || names[0] || "";
+    const myTab = cur.props.tab || names[0] || "";
+    return myTab === active;
+  }
+  instanceProps(od, d) {
+    const kind = OBJECT_KINDS[od.kind] || OBJECT_KINDS.text;
+    const props = { x: d.x ?? 0, y: d.y ?? 0, w: d.w ?? kind.props.w, h: d.h ?? kind.props.h, text: d.text ?? kind.props.text, visible: d.visible !== false };
+    for (const [k, v] of Object.entries(kind.extra || {})) props[k] = d[k] ?? v;
+    if (d.filterMode) props.filterMode = d.filterMode;
+    if (d.valign) props.valign = d.valign;
+    if (d.parent) props.parent = d.parent;
+    if (d.tab) props.tab = d.tab;
+    if (d.fill) props.fill = true;
+    if (kind.exposes?.includes("playing")) props.playing = false;
+    if (od.kind === "drawing") {
+      props.lines = 0;
+      props.picture = "";
+    }
+    if (od.kind === "recorder") Object.assign(props, { file: "", length: 0, start: 0, end: 0, recording: false });
+    if (od.kind === "photo") {
+      props.ready = false;
+      props.picture = "";
+    }
+    return props;
+  }
+  exprEnv(ctx) {
+    const env = super.exprEnv(ctx);
+    env.asset = (kind, name2) => {
+      const names = kind === "picture" ? imageNames(this.project) : soundNames(this.project);
+      if (!names.includes(name2)) throw new ExprError(`There's no ${kind} called "${name2}".${meant(name2, names)}`);
+      return name2;
+    };
+    return env;
+  }
+  // Screen.background, Key.last (the engine's), Dialog, MIDI and Model
+  readSystem(o, p) {
+    if (o === "Screen") {
+      if (p !== "background") throw new ExprError("Screen has one property a formula can read: Screen.background");
+      return this.background || "";
+    }
+    const v = super.readSystem(o, p);
+    if (v !== NOT_SYSTEM) return v;
+    if (o === "Dialog") {
+      if (p !== "value" && p !== "tag") throw new ExprError("Dialog has: Dialog.value and Dialog.tag");
+      return this.dialog[p];
+    }
+    if (o === "MIDI") {
+      if (!(p in this.midi)) throw new ExprError("MIDI has: MIDI.note, MIDI.velocity, MIDI.channel, MIDI.cc, MIDI.value, MIDI.device, MIDI.input");
+      return this.midi[p];
+    }
+    if (o === "Model") {
+      if (!(p in this.model)) throw new ExprError("Model has: Model.label, Model.confidence, Model.scores, Model.classes, Model.probs");
+      return this.model[p];
+    }
+    return NOT_SYSTEM;
+  }
+  readObject(o, p, inst, kind, ctx) {
+    if ((kind === "list" || kind === "table" || kind === "repeater" || kind === "grid") && (p === "clickedItem" || p === "clickedIndex" || p === "clickedRow" || p === "clickedCol")) {
+      const clickedMatch = ctx.clicked?.object === o || this.groups.get(o)?.has(ctx.clicked?.object);
+      if (!clickedMatch) throw new ExprError(`${o}.${p} only works in a "${o} item clicked" event`);
+      if (p === "clickedRow") return ctx.clicked.row ?? ctx.clicked.index;
+      if (p === "clickedCol") return ctx.clicked.col ?? 0;
+      return p === "clickedIndex" ? ctx.clicked.index : ctx.clicked.item;
+    }
+    if (!inst) throw new ExprError(`There's no ${o} to read "${p}" from`);
+    p = storedProp(kind, p);
+    if (p in inst.vars) return inst.vars[p];
+    if (p === "picture" && (inst.kind === "drawing" || inst.kind === "photo")) return this.pictureOf(inst);
+    if (p === "sound" && inst.kind === "recorder") return isRef(inst.props.file) ? withRange(inst.props.file, inst.props.start, inst.props.end, inst.props.length) : inst.props.file || "";
+    if (p in inst.props) return inst.props[p];
+    if (inst.kind === "embed") {
+      if (inst.received && p in inst.received) return inst.received[p];
+      throw new ExprError(`${o} hasn't sent ${p} yet`);
+    }
+    throw new ExprError(`${o} has no property "${p}".${meant(p, [...Object.keys(inst.props), ...Object.keys(inst.vars)])}`);
+  }
+  // ---------- input from the stage ----------
+  // The user changed a value: text typed, toggle switched, slider moved.
+  userChange(instanceId, value) {
+    const inst = this.byId.get(instanceId);
+    if (!inst) return;
+    if (inst.kind === "input") inst.props.text = String(value);
+    else if (inst.kind === "toggle") inst.props.on = !!value;
+    else if (inst.kind === "slider" || inst.kind === "lineargraph") {
+      const n = Number(value);
+      if (!Number.isFinite(n)) return;
+      inst.props.value = inst.kind === "lineargraph" ? Math.max(-5, Math.min(5, n)) : Math.max(inst.props.min, Math.min(inst.props.max, n));
+    } else if (inst.kind === "dropdown") {
+      inst.props.value = String(value);
+    } else if (inst.kind === "tabs") {
+      const names = String(inst.props.tabs || "").split(",").map((s) => s.trim()).filter(Boolean);
+      inst.props.value = String(value);
+      const idx = names.indexOf(inst.props.value);
+      if (idx >= 0) inst.props.index = idx;
+      this.changed();
+    } else if (inst.kind === "drawing") {
+      inst.props.lines = Math.max(0, Number(value) || 0);
+      inst.drawn = true;
+    } else if (inst.kind === "recorder") {
+      if (value?.recording !== void 0) {
+        inst.props.recording = !!value.recording;
+        this.changed();
+        return;
+      }
+      if (value?.trim) {
+        const [s, e] = value.trim.map(Number);
+        inst.props.start = Math.max(0, Math.min(s, inst.props.length));
+        inst.props.end = Math.max(inst.props.start, Math.min(e, inst.props.length));
+        this.changed();
+        return;
+      }
+      if (!value?.ref) return;
+      inst.props.recording = false;
+      inst.props.file = value.ref;
+      inst.props.length = Math.round((Number(value.length) || 0) * 10) / 10;
+      inst.props.start = 0;
+      inst.props.end = inst.props.length;
+    } else if (inst.kind === "photo") {
+      if (value?.shoot) {
+        try {
+          this.takePhoto(inst);
+        } catch (e) {
+          this.reportError(null, e.message);
+          return;
+        }
+      } else if (typeof value?.chosen === "string") {
+        this.setProp(inst, "picture", this.hooks.keepPicture?.(value.chosen) || value.chosen);
+      } else {
+        inst.props.ready = !!value;
+        this.changed();
+        return;
+      }
+    } else return;
+    this.fire("changed", { object: inst.object, instance: inst });
+  }
+  itemClick(instanceId, index) {
+    const inst = this.byId.get(instanceId);
+    const items = inst && this.viewItems(inst);
+    if (!Array.isArray(items) || !Number.isInteger(index) || index < 0 || index >= items.length) return;
+    if (inst.selected !== index) {
+      inst.selected = index;
+      this.changed();
+    }
+    this.fire("itemClicked", { object: inst.object, instance: inst, clicked: { object: inst.object, index, item: items[index] } });
+  }
+  gridClick(instanceId, row, col) {
+    const inst = this.byId.get(instanceId);
+    const items = inst && this.gridRows(inst);
+    if (!Array.isArray(items) || !Number.isInteger(row) || row < 0 || row >= items.length) return;
+    const r = items[row];
+    if (!Array.isArray(r) || !Number.isInteger(col) || col < 0 || col >= r.length) return;
+    this.gridHighlights.delete(instanceId);
+    const sel = `${row}:${col}`;
+    if (inst.selected !== sel) {
+      inst.selected = sel;
+      this.changed();
+    }
+    this.fire("itemClicked", { object: inst.object, instance: inst, clicked: { object: inst.object, index: row, row, col, item: r[col] } });
+  }
+  highlightGridCell(inst, row, col, seconds) {
+    const items = this.gridRows(inst);
+    if (!Array.isArray(items)) throw new ExprError(`${inst.object} needs a list of rows`);
+    checkPosition(items, row, inst.object, "row");
+    const cells2 = items[row];
+    if (!Array.isArray(cells2)) throw new ExprError(`Row ${row} of ${inst.object} must be a list`);
+    checkPosition(cells2, col, `Row ${row} of ${inst.object}`, "column");
+    if (typeof seconds !== "number" || !Number.isFinite(seconds * 1e3) || seconds <= 0) {
+      throw new ExprError("A cell highlight needs a positive number of seconds");
+    }
+    this.gridHighlights.set(inst.id, this.time + seconds * 1e3);
+    const sel = `${row}:${col}`;
+    if (inst.selected !== sel) {
+      inst.selected = sel;
+      this.changed();
+    }
+  }
+  gridRows(inst) {
+    return inst.gridRows ?? this.globals.get(inst.props.source);
+  }
+  setGridRows(inst, rows) {
+    if (!Array.isArray(rows) || !rows.every(Array.isArray)) throw new ExprError(`${inst.object} needs a list of rows`);
+    inst.gridRows = structuredClone(rows);
+    this.gridHighlights.delete(inst.id);
+    inst.selected = null;
+    this.changed();
+  }
+  // Faceted view filter (top-level AND by default, or OR when filterMode === 'any';
+  // within a list on one field: OR for '=' / 'contains', AND for 'containsAll'; "" or [] clears that filter).
+  // Range ops (<, ≤, >, ≥) are keyed per (field, op) so lower and upper bounds stack on the same field.
+  setFilter(inst, field, op, value) {
+    const key = fmt(field).trim();
+    const NORM = { "=": "=", "==": "=", "\u2260": "\u2260", "!=": "\u2260", "<": "<", "\u2264": "\u2264", "<=": "\u2264", ">": ">", "\u2265": "\u2265", ">=": "\u2265", contains: "contains", containsAll: "containsAll" };
+    const normOp = NORM[op] || "=";
+    const isRange = normOp === "<" || normOp === "\u2264" || normOp === ">" || normOp === "\u2265";
+    if (!key) {
+      inst.filters = {};
+    } else {
+      const slot = isRange ? `${key}\0${normOp}` : key;
+      const empty = value === "" || value == null || Array.isArray(value) && value.length === 0;
+      inst.filters ||= {};
+      if (empty) delete inst.filters[slot];
+      else inst.filters[slot] = { field: key, op: normOp, value: Array.isArray(value) ? [...value] : value };
+    }
+    inst.selected = null;
+    this.changed();
+  }
+  viewItems(inst) {
+    const items = this.globals.get(inst?.props?.source);
+    if (!Array.isArray(items)) return items;
+    const entries = inst?.filters ? Object.entries(inst.filters) : [];
+    if (!entries.length) return items;
+    const matchOne = (cell, op, target) => {
+      if (Array.isArray(cell)) return cell.some((x) => matchOne(x, op, target));
+      if (op === "contains" || op === "containsAll") return fmt(cell).toLowerCase().includes(fmt(target).toLowerCase());
+      if (op === "=" || op === "\u2260") return compare(cell, op, target);
+      if (typeof cell === "number" && typeof target === "string" && target.trim() !== "" && Number.isFinite(Number(target))) {
+        return compare(cell, op, Number(target));
+      }
+      if (typeof cell === "string" && typeof target === "number") return compare(cell, op, fmt(target));
+      return compare(cell, op, target);
+    };
+    const matchEntry = (row, [slot, { field: f, op, value }]) => {
+      const field = f ?? slot;
+      const targets = Array.isArray(value) ? value : [value];
+      if (!targets.length) return true;
+      const check3 = op === "containsAll" || op === "\u2260" ? "every" : "some";
+      if (!isRecord(row)) return targets[check3]((t) => matchOne(row, op, t));
+      if (field.toLowerCase() === "any") return targets[check3]((t) => Object.values(row).some((v) => matchOne(v, op, t)));
+      return field in row && targets[check3]((t) => matchOne(row[field], op, t));
+    };
+    const combine = inst?.props?.filterMode === "any" ? "some" : "every";
+    return items.filter((row) => entries[combine]((entry) => matchEntry(row, entry)));
+  }
+  // An Embed's page sent a value (already checked: a name it lists, one plain value). Sim.period reads the latest.
+  embedMessage(instanceId, name2, value) {
+    const inst = this.byId.get(instanceId);
+    if (!inst || inst.kind !== "embed") return;
+    (inst.received ||= {})[name2] = value;
+    this.changed();
+    this.fire("embedSent", { object: inst.object, instance: inst, message: name2 });
+  }
+  sendToEmbed(inst, name2, value) {
+    this.hooks.sendToEmbed?.(inst.id, name2, value);
+  }
+  synth(cmd, data) {
+    this.hooks.synth?.(cmd, data);
+  }
+  classifyPicture(picture) {
+    this.hooks.classify?.(this.project.model, picture);
+  }
+  toast(message) {
+    this.lastToast = String(message ?? "");
+    this.hooks.toast?.(this.lastToast);
+  }
+  askConfirm(tag, message) {
+    this.pendingDialog = { kind: "confirm", tag: String(tag || ""), message: String(message ?? "") };
+    this.hooks.dialog?.(this.pendingDialog);
+  }
+  askInput(tag, message) {
+    this.pendingDialog = { kind: "input", tag: String(tag || ""), message: String(message ?? "") };
+    this.hooks.dialog?.(this.pendingDialog);
+  }
+  confirmDialog(tag, value = "") {
+    this.pendingDialog = null;
+    this.dialog = { tag: String(tag || ""), value: String(value ?? "") };
+    this.changed();
+    this.fire("confirmed", { tag: this.dialog.tag });
+  }
+  #stampDate() {
+    const d = this.clock ? this.clock() : /* @__PURE__ */ new Date();
+    const pad = (x) => String(x).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  }
+  #slug(s) {
+    return String(s || "export").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "export";
+  }
+  exportCsv(tableName) {
+    const rows = this.tableOf(tableName);
+    const fields = this.fieldsOf(tableName).map((f) => f.name);
+    const content = tableToCsv(fields, rows);
+    const filename = `${this.#slug(tableName)}-${this.#stampDate()}.csv`;
+    this.lastExport = { kind: "csv", filename, content };
+    this.hooks.download?.({ filename, mime: "text/csv;charset=utf-8", content });
+  }
+  exportXlsx(tablesExpr) {
+    const names = String(tablesExpr || "").split(",").map((s) => s.trim()).filter(Boolean);
+    if (!names.length) throw new ExprError("Give at least one table name to export to Excel");
+    const sheets = names.map((name2) => ({ name: name2, fields: this.fieldsOf(name2).map((f) => f.name), rows: this.tableOf(name2) }));
+    const bytes = tablesToXlsx(sheets, this.clock ? this.clock() : /* @__PURE__ */ new Date());
+    const filename = `${this.#slug(this.project.name)}-${this.#stampDate()}.xlsx`;
+    this.lastExport = { kind: "xlsx", filename, bytes };
+    this.hooks.download?.({ filename, mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", bytes });
+  }
+  exportBackup() {
+    const content = makeBackup(this.project, this.globals, this.clock ? this.clock() : /* @__PURE__ */ new Date());
+    const filename = `${this.#slug(this.project.name)}-backup-${this.#stampDate()}.json`;
+    this.lastExport = { kind: "backup", filename, content };
+    this.hooks.download?.({ filename, mime: "application/json", content });
+  }
+  importBackup() {
+    this.hooks.pickBackup?.();
+  }
+  restoreBackup(text) {
+    const res = parseBackup(text, this.project);
+    if (!res.ok) {
+      this.toast(res.error);
+      return res;
+    }
+    for (const [k, val] of Object.entries(res.data)) {
+      this.globals.set(k, val);
+      if (this.remembered?.has(k)) {
+        try {
+          this.store?.save(k, val);
+        } catch {
+        }
+      }
+    }
+    this.changed();
+    this.fire("backupRestored", {});
+    return res;
+  }
+  printTable(tableName) {
+    const rows = this.tableOf(tableName);
+    const fields = this.fieldsOf(tableName).map((f) => f.name);
+    const html = tableToPrintHtml(`${this.project.name || "App"} \u2014 ${tableName}`, fields, rows);
+    this.lastPrint = { table: tableName, html };
+    this.hooks.print?.(html);
+  }
+  modelResult(res) {
+    if (!res) return;
+    const scores = { ...res.scores || {} };
+    const classes = Array.isArray(res.classes) ? [...res.classes] : Object.keys(scores);
+    const probs = Array.isArray(res.probs) ? [...res.probs] : classes.map((c) => Number(scores[c]) || 0);
+    this.model = { label: String(res.label || ""), confidence: Number(res.confidence) || 0, scores, classes, probs };
+    this.changed();
+    this.fire("modelResult", {});
+  }
+  midiEvent(ev) {
+    if (!ev) return;
+    const device = String(ev.device || "MIDI");
+    const input = String(ev.input || "");
+    if (ev.kind === "noteOn") {
+      this.midi = { ...this.midi, note: Number(ev.note) || 0, velocity: Number(ev.velocity) || 100, channel: Number(ev.channel) || 1, device, input };
+      this.fire("midiNoteOn", {});
+    } else if (ev.kind === "noteOff") {
+      this.midi = { ...this.midi, note: Number(ev.note) || 0, velocity: 0, channel: Number(ev.channel) || 1, device, input };
+      this.fire("midiNoteOff", {});
+    } else if (ev.kind === "cc") {
+      this.midi = { ...this.midi, cc: Number(ev.cc) || 0, value: Number(ev.value) || 0, channel: Number(ev.channel) || 1, device, input };
+      this.fire("midiCC", {});
+    }
+  }
+  // Sound and video: the runtime keeps playing (true/false) and a counter the player watches, so "Play" twice starts
+  // from the top twice. The page plays the media; when it finishes it calls mediaEnded().
+  media(inst, op) {
+    inst.props.playing = op === "play";
+    inst.props.mediaSeq = (inst.props.mediaSeq || 0) + 1;
+    this.changed();
+  }
+  mediaEnded(instanceId) {
+    const inst = this.byId.get(instanceId);
+    if (!inst || !inst.props.playing) return;
+    inst.props.playing = false;
+    this.changed();
+    this.fire("ended", { object: inst.object, instance: inst });
+  }
+  // the user played or paused it with the player's own controls: record it (the player is already doing it)
+  mediaState(instanceId, playing) {
+    const inst = this.byId.get(instanceId);
+    if (inst && !!inst.props.playing !== !!playing) {
+      inst.props.playing = !!playing;
+      this.changed();
+    }
+  }
+  // ---------- pictures made while the app runs (Drawing, Photo) ----------
+  // The page draws and holds the pixels; hooks.snapshot(instanceId) turns them into a picture now (a media reference,
+  // or a data: URL when there is nowhere to keep files), or null. Without a page (tests) there is nothing to snapshot.
+  drawing(inst, op) {
+    if (op === "clear") {
+      inst.props.lines = 0;
+      inst.props.clearSeq = (inst.props.clearSeq || 0) + 1;
+    }
+    if (op === "undo") {
+      if (!inst.props.lines) return;
+      inst.props.lines--;
+      inst.props.undoSeq = (inst.props.undoSeq || 0) + 1;
+    }
+    inst.drawn = true;
+    this.changed();
+  }
+  // Drawing.picture: made when read (not after every line), and the same reference until the drawing changes
+  pictureOf(inst) {
+    if (inst.kind !== "drawing") return inst.props.picture ?? "";
+    if (!inst.props.lines) return inst.props.background || "";
+    if (inst.drawn || !inst.props.picture) {
+      inst.props.picture = this.hooks.snapshot?.(inst.id) || "";
+      inst.drawn = false;
+    }
+    return inst.props.picture;
+  }
+  takePhoto(inst) {
+    if (!inst.props.ready) throw new ExprError(`${inst.object}'s camera isn't on yet: the user taps ${inst.object} to start it`);
+    const ref = this.hooks.snapshot?.(inst.id);
+    if (!ref) throw new ExprError(`${inst.object} couldn't take a photo`);
+    this.setProp(inst, "picture", ref);
+  }
+  // a value used as a picture: a reference or data: URL, or the name of a built-in or uploaded picture
+  pictureValue(v) {
+    const s = fmt(v);
+    if (isRef(s) || isDataUrl(s) || imageNames(this.project).includes(s)) return s;
+    throw new ExprError(s === "" ? "There is no picture yet (nothing has been drawn or taken)" : `There is no picture called "${s}"`);
+  }
+  hasSound(name2) {
+    return isRef(name2) || name2.startsWith("data:audio/") || soundNames(this.project).includes(name2);
+  }
+  openLink(link) {
+    this.hooks.openLink?.(link);
+  }
+  // the screen background an event set (null: as designed); kept across screens until set again
+  setBackground(colour) {
+    if (this.background !== colour) {
+      this.background = colour;
+      this.changed();
+    }
+  }
+};
+
+// src/core/sheet-text.js
+var SHOW = { showhide: { show: "Show", hide: "Hide" }, onoff: { on: "on", off: "off" }, posSize: { w: "width", h: "height", x: "x position", y: "y position" }, sortdir: Object.fromEntries(SORT_DIRS) };
+var KEY_NAMES = Object.fromEntries(KEYS);
+function itemText(kind, item, screens) {
+  return labelParts(kind, item, screens).map((x) => x.text).join("").trim();
 }
-function objectsMentioned(ev, known) {
-  const out = /* @__PURE__ */ new Set();
-  (function walk(e) {
-    for (const c of e.conds || []) itemObjects(c, CONDITIONS[c.type], known, out);
-    for (const a of e.actions || []) itemObjects(a, ACTIONS[a.type], known, out);
-    for (const ch of e.children || []) walk(ch);
-  })(ev);
+function labelParts(kind, item, screens) {
+  const entry = entryFor(kind, item.type);
+  if (!entry) return [{ text: `(unknown ${item.type})` }];
+  const out = [];
+  let at = 0;
+  for (const m of entry.label.matchAll(/\{(\w+)\}/g)) {
+    if (m.index > at) out.push({ text: entry.label.slice(at, m.index) });
+    at = m.index + m[0].length;
+    const name2 = m[1];
+    const prm = entry.params.find((p) => p.name === name2);
+    if (!prm) {
+      out.push({ text: m[0] });
+      continue;
+    }
+    out.push({ text: paramWords(prm, item[name2] ?? "", screens), value: name2 });
+  }
+  if (at < entry.label.length) out.push({ text: entry.label.slice(at) });
   return out;
 }
-function itemObjects(item, entry, known, out = /* @__PURE__ */ new Set()) {
-  const fromExpr = (src) => {
-    for (const [k, t] of highlight(String(src ?? ""))) {
-      if (k !== "name") continue;
-      const dot = t.indexOf(".");
-      if (dot > 0 && known.has(t.slice(0, dot))) out.add(t.slice(0, dot));
+function paramWords(prm, v, screens) {
+  if (prm.type === "screen") return screens.find((s) => s.id === v)?.name ?? v;
+  if (prm.type === "key") return KEY_NAMES[v] ?? v;
+  if (prm.type === "fields") return Object.entries(v || {}).filter(([, x]) => String(x).trim() !== "").map(([f, x]) => `${f} = ${x}`).join(", ");
+  if (prm.type === "args") {
+    const set = Object.entries(v || {}).filter(([, x]) => String(x).trim() !== "");
+    return set.length ? "with " + set.map(([a, x]) => `${a} = ${x}`).join(", ") : "";
+  }
+  if (SHOW[prm.type]) return SHOW[prm.type][v] ?? v;
+  return String(v);
+}
+function sheetText(project) {
+  const out = [];
+  const val = (v) => JSON.stringify(v);
+  if (project.theme && project.theme !== "light") out.push(`theme ${project.theme}`);
+  for (const ext of project.extensions || []) out.push(`extension ${ext}`);
+  for (const g of project.groups || []) out.push(`group ${g.name} = [${(g.members || []).join(", ")}]`);
+  for (const v of project.variables || []) {
+    const line = v.table ? `table ${v.name} = [${(v.table.fields || []).map((f) => f.type === "link" ? `${f.name} (links to ${f.to})` : f.name).join(", ")}] ${v.value.length} row${v.value.length === 1 ? "" : "s"}` : Array.isArray(v.value) ? `list ${v.name} = ${val(v.value)}` : `variable ${v.name} = ${val(v.value)}`;
+    out.push(line + (v.remember ? " (remembered)" : ""));
+  }
+  const walk = (events, path) => {
+    for (const ev of events || []) {
+      if (ev.comment != null) continue;
+      const conds = (ev.conds || []).map((c) => "when " + itemText("cond", c, project.screens));
+      const condPart = conds.join(ev.or ? " or " : " and ");
+      const here = [...ev.else ? ["else"] : [], ...condPart ? [condPart] : []].join(" and ") || "always";
+      const full = [...path, here];
+      const acts = (ev.actions || []).map((a) => itemText("act", a, project.screens)).join("; ");
+      out.push(`event: ${full.join(" > ")} | do: ${acts}`);
+      walk(ev.children, full);
     }
   };
-  for (const p of entry?.params || []) {
-    if (p.type === "object" && item[p.name]) out.add(item[p.name]);
-    else if (p.type === "expr") fromExpr(item[p.name]);
-    else if (p.type === "fields" || p.type === "args") for (const v of Object.values(item[p.name] || {})) fromExpr(v);
+  if (allScreensEvents(project).some((ev) => ev.comment == null)) {
+    out.push("all screens");
+    walk(allScreensEvents(project), []);
   }
-  return out;
-}
-function sharedEventsFor(project, screen) {
-  const events = allScreensEvents(project);
-  if (!events.length) return [];
-  const known = objectNames(project);
-  const here = new Set((screen?.objects || []).map((o) => o.name));
-  const groups = new Map((project.groups || []).map((g) => [g.name, g.members || []]));
-  const present = (n) => here.has(n) || (groups.get(n)?.some((m) => here.has(m)) ?? false);
-  return events.filter((ev) => ev.comment == null && [...objectsMentioned(ev, known)].every(present));
-}
-function allObjectsScreen(project) {
-  const byName = /* @__PURE__ */ new Map();
+  for (const f of functionsOf(project)) {
+    out.push(`function ${f.name}(${f.params.join(", ")})${f.copyPicked ? " (only the picked ones)" : ""}`);
+    walk(f.events, []);
+  }
   for (const s of project.screens || []) {
+    out.push(`screen ${s.name}`);
     for (const o of s.objects || []) {
-      const have = byName.get(o.name);
-      if (!have) {
-        byName.set(o.name, { ...o, instanceVars: [...o.instanceVars || []] });
-        continue;
-      }
-      for (const iv of o.instanceVars || []) if (!have.instanceVars.some((x) => x.name === iv.name)) have.instanceVars.push(iv);
+      const i = o.instances[0] || {};
+      const parentObj = i.parent ? (s.objects || []).find((x) => x.instances.some((inst) => inst.id === i.parent)) : null;
+      const inNote = parentObj ? ` in ${parentObj.name}${i.tab ? ` tab ${val(i.tab)}` : ""}` : "";
+      out.push(`object ${o.name} (${COMPONENTS[o.kind]?.label.toLowerCase() ?? o.kind}) text ${val(i.text ?? "")}${(o.kind === "list" || o.kind === "table" || o.kind === "dropdown" || o.kind === "repeater" || o.kind === "grid" || o.kind === "chart") && i.source ? ` shows ${i.source}` : ""}${o.kind === "container" && i.layout ? ` layout ${i.layout}` : ""}${o.kind === "tabs" && i.tabs ? ` tabs ${val(i.tabs)}` : ""}${o.kind === "chart" && i.chartType ? ` chart ${i.chartType}` : ""}${o.kind === "sound" ? ` sound ${i.sound ?? ""}${i.player === false ? " (no player)" : ""}` : ""}${o.kind === "toggle" && i.look === "tick" ? " (tick box)" : ""}${o.kind === "video" && i.link ? ` link ${val(i.link)}` : ""}${o.kind === "embed" && i.page ? ` page ${val(i.page)}` : ""}${o.kind === "embed" && i.showBox === false ? " (no box)" : ""}${o.kind === "embed" && messageNames(i.sends).length ? ` sends ${messageNames(i.sends).join(", ")}` : ""}${o.kind === "embed" && messageNames(i.listens).length ? ` listens ${messageNames(i.listens).join(", ")}` : ""}${inNote}${o.instances.length > 1 ? ` copies ${o.instances.length}` : ""}`);
+      for (const iv of o.instanceVars || []) out.push(`object variable ${o.name}.${iv.name} = ${val(iv.value)}`);
     }
+    walk(s.events, []);
   }
-  return { id: "__all", name: "All screens", objects: [...byName.values()], events: allScreensEvents(project) };
-}
-
-// src/core/functions.js
-var functionsOf = (project) => project?.functions || [];
-var findFunction = (project, name2) => functionsOf(project).find((f) => f.name === name2);
-var givesValue = (fn) => [...allEvents(fn?.events)].some((ev) => (ev.actions || []).some((a) => a.type === "setReturn"));
-function* allEvents(events) {
-  for (const ev of events || []) {
-    yield ev;
-    yield* allEvents(ev.children);
-  }
+  return out.join("\n");
 }
 
 // src/core/rename.js
@@ -2026,31 +3605,9 @@ function hasExtension(project, id) {
 
 // src/core/project.js
 var PROP_NAMES = ["text", "x", "y", "w", "h", "visible"];
-var uid = (prefix = "") => prefix + Math.random().toString(36).slice(2, 8);
 var isTable = (v) => !!v?.table;
 var isList = (v) => Array.isArray(v?.value) && !v.table;
 var tableFields = (v) => (v?.table?.fields || []).map((f) => f.name);
-function fieldValue(type, v) {
-  if (type === "list") {
-    if (Array.isArray(v)) return { value: [...v] };
-    const t2 = String(v ?? "").trim();
-    if (t2 === "") return { value: [] };
-    if (t2.startsWith("[") && t2.endsWith("]")) {
-      try {
-        const arr = JSON.parse(t2);
-        if (Array.isArray(arr)) return { value: arr };
-      } catch {
-      }
-    }
-    return { value: t2.split(",").map((s) => s.trim()).filter(Boolean).map(parseValue) };
-  }
-  if (type !== "number") return { value: typeof v === "string" ? v : v == null ? "" : String(v) };
-  if (typeof v === "number") return { value: v };
-  const t = String(v ?? "").trim();
-  if (t === "") return { value: 0 };
-  const n = Number(t);
-  return Number.isFinite(n) ? { value: n } : { error: `"${v}" isn't a number` };
-}
 function groupsOf(project) {
   return project?.groups || [];
 }
@@ -2145,1453 +3702,62 @@ function exprScopeFor(project, screen, fn) {
     ])
   };
 }
-function parseValue(s) {
-  const t = String(s).trim();
-  return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : String(s);
-}
 
-// src/core/zip.js
-var CRC = (() => {
-  const t = new Uint32Array(256);
-  for (let n = 0; n < 256; n++) {
-    let c = n;
-    for (let k = 0; k < 8; k++) c = c & 1 ? 3988292384 ^ c >>> 1 : c >>> 1;
-    t[n] = c >>> 0;
-  }
-  return t;
-})();
-function crc32(bytes) {
-  let c = 4294967295;
-  for (let i = 0; i < bytes.length; i++) c = CRC[(c ^ bytes[i]) & 255] ^ c >>> 8;
-  return (c ^ 4294967295) >>> 0;
-}
-var utf8 = (s) => new TextEncoder().encode(s);
-function makeZip(files, date = /* @__PURE__ */ new Date()) {
-  const time = date.getHours() << 11 | date.getMinutes() << 5 | date.getSeconds() >> 1;
-  const day = Math.max(1980, date.getFullYear()) - 1980 << 9 | date.getMonth() + 1 << 5 | date.getDate();
-  const parts = [], central = [];
-  let offset = 0;
-  for (const f of files) {
-    const name2 = utf8(f.name), data = f.bytes, crc = crc32(data);
-    const head = new DataView(new ArrayBuffer(30));
-    head.setUint32(0, 67324752, true);
-    head.setUint16(4, 20, true);
-    head.setUint16(6, 2048, true);
-    head.setUint16(8, 0, true);
-    head.setUint16(10, time, true);
-    head.setUint16(12, day, true);
-    head.setUint32(14, crc, true);
-    head.setUint32(18, data.length, true);
-    head.setUint32(22, data.length, true);
-    head.setUint16(26, name2.length, true);
-    head.setUint16(28, 0, true);
-    const cen = new DataView(new ArrayBuffer(46));
-    cen.setUint32(0, 33639248, true);
-    cen.setUint16(4, 20, true);
-    cen.setUint16(6, 20, true);
-    cen.setUint16(8, 2048, true);
-    cen.setUint16(10, 0, true);
-    cen.setUint16(12, time, true);
-    cen.setUint16(14, day, true);
-    cen.setUint32(16, crc, true);
-    cen.setUint32(20, data.length, true);
-    cen.setUint32(24, data.length, true);
-    cen.setUint16(28, name2.length, true);
-    cen.setUint32(42, offset, true);
-    parts.push(new Uint8Array(head.buffer), name2, data);
-    central.push(new Uint8Array(cen.buffer), name2);
-    offset += 30 + name2.length + data.length;
-  }
-  const cenSize = central.reduce((n, p) => n + p.length, 0);
-  const end = new DataView(new ArrayBuffer(22));
-  end.setUint32(0, 101010256, true);
-  end.setUint16(8, files.length, true);
-  end.setUint16(10, files.length, true);
-  end.setUint32(12, cenSize, true);
-  end.setUint32(16, offset, true);
-  const all = [...parts, ...central, new Uint8Array(end.buffer)];
-  const out = new Uint8Array(all.reduce((n, p) => n + p.length, 0));
+// ../event-core/event-text.js
+function compile(template) {
+  const parts = [];
   let at = 0;
-  for (const p of all) {
-    out.set(p, at);
-    at += p.length;
-  }
-  return out;
-}
-
-// src/core/export.js
-var utf82 = (s) => new TextEncoder().encode(s);
-var cellStr = (v) => Array.isArray(v) ? v.join(", ") : v == null ? "" : String(v);
-function tableToCsv(fields, rows) {
-  const esc = (v) => {
-    const s = cellStr(v);
-    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  const src = template.trim();
+  const add = (lit, before, after) => {
+    if (!lit) return;
+    let re = "";
+    for (const m of lit.matchAll(/(\s+)|([^\s]+)/g)) {
+      if (m[1]) {
+        const i = m.index;
+        const prev = i === 0 ? before : lit[i - 1];
+        const next = i + m[1].length >= lit.length ? after : lit[i + m[1].length];
+        re += /\w/.test(prev) && /\w/.test(next) ? "\\s+" : "\\s*";
+      } else re += m[2].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+    parts.push({ lit, re: new RegExp(re, "iy"), size: lit.replace(/\s/g, "").length });
   };
-  const lines = [fields.map(esc).join(",")];
-  for (const r of rows || []) lines.push(fields.map((f) => esc(r && typeof r === "object" ? r[f] : "")).join(","));
-  return lines.join("\r\n") + "\r\n";
+  for (const m of src.matchAll(/\{(\w+)\}/g)) {
+    add(src.slice(at, m.index), "a", "a");
+    parts.push({ hole: m[1] });
+    at = m.index + m[0].length;
+  }
+  add(src.slice(at), "a", "a");
+  return parts;
 }
-var xmlEsc = (v) => String(v ?? "").replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-function colRef(idx) {
-  let s = "", n = idx + 1;
-  while (n > 0) {
-    const r = (n - 1) % 26;
-    s = String.fromCharCode(65 + r) + s;
-    n = Math.floor((n - 1) / 26);
-  }
-  return s;
-}
-function safeSheetName(name2, used) {
-  const base = String(name2 || "Sheet").replace(/[:\\/?*[\]]/g, " ").trim().slice(0, 31) || "Sheet";
-  let out = base, n = 2;
-  while (used.has(out.toLowerCase())) {
-    const suf = ` ${n++}`;
-    out = base.slice(0, 31 - suf.length) + suf;
-  }
-  used.add(out.toLowerCase());
-  return out;
-}
-function sheetXml(fields, rows) {
-  const cols = fields.length ? fields : ["Value"];
-  const allRows = [cols, ...(rows || []).map((r) => cols.map((f) => r && typeof r === "object" ? r[f] : ""))];
-  const widths = cols.map((f, j) => Math.min(42, Math.max(12, ...allRows.slice(0, 200).map((row) => cellStr(row[j]).length + 3))));
-  const rowsXml = allRows.map((row, i) => {
-    const cells2 = row.map((v, j) => {
-      const ref = `${colRef(j)}${i + 1}`;
-      if (i > 0 && typeof v === "number" && Number.isFinite(v)) return `<c r="${ref}"><v>${v}</v></c>`;
-      return `<c r="${ref}" t="inlineStr"${i === 0 ? ' s="1"' : ""}><is><t xml:space="preserve">${xmlEsc(cellStr(v))}</t></is></c>`;
-    }).join("");
-    return `<row r="${i + 1}">${cells2}</row>`;
-  }).join("");
-  const lastCol = colRef(cols.length - 1);
-  return `<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${rowsXml}</sheetData><autoFilter ref="A1:${lastCol}${allRows.length}"/></worksheet>`;
-}
-function tablesToXlsx(sheets, date = /* @__PURE__ */ new Date()) {
-  const used = /* @__PURE__ */ new Set();
-  const list = (sheets || []).map((s, idx) => ({ ...s, sheetName: safeSheetName(s.name || `Sheet${idx + 1}`, used) }));
-  const files = [
-    {
-      name: "[Content_Types].xml",
-      bytes: utf82(`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${list.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`)
-    },
-    {
-      name: "_rels/.rels",
-      bytes: utf82('<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')
-    },
-    {
-      name: "xl/workbook.xml",
-      bytes: utf82(`<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${list.map((s, i) => `<sheet name="${xmlEsc(s.sheetName)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`)
-    },
-    {
-      name: "xl/_rels/workbook.xml.rels",
-      bytes: utf82(`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${list.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${list.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`)
-    },
-    {
-      name: "xl/styles.xml",
-      bytes: utf82('<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF176149"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>')
-    },
-    ...list.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, bytes: utf82(sheetXml(s.fields, s.rows)) }))
-  ];
-  return makeZip(files, date);
-}
-function makeBackup(project, globals, now = /* @__PURE__ */ new Date()) {
-  const vars = project?.variables || [];
-  const picked = vars.some((v) => v.remember) ? vars.filter((v) => v.remember) : vars;
-  const data = {};
-  for (const v of picked) if (globals.has(v.name)) data[v.name] = structuredClone(globals.get(v.name));
-  return JSON.stringify({
-    format: "appbuilder-backup",
-    version: 1,
-    app: project?.name || "App",
-    exportedAt: now.toISOString(),
-    data
-  }, null, 2);
-}
-function parseBackup(text, project) {
-  let raw;
-  try {
-    raw = JSON.parse(String(text ?? ""));
-  } catch {
-    return { ok: false, error: "Could not read JSON backup file." };
-  }
-  if (!raw || raw.format !== "appbuilder-backup" || raw.version !== 1 || !raw.data || typeof raw.data !== "object" || Array.isArray(raw.data)) {
-    return { ok: false, error: "Not a valid App Builder v1 backup file." };
-  }
-  const byName = new Map((project?.variables || []).map((v) => [v.name, v]));
-  const data = {};
-  let count = 0;
-  for (const [k, val] of Object.entries(raw.data)) {
-    const def = byName.get(k);
-    if (!def) continue;
-    const expectArray = Array.isArray(def.value);
-    if (Array.isArray(val) !== expectArray) continue;
-    data[k] = structuredClone(val);
-    count++;
-  }
-  return { ok: true, data, count };
-}
-function tableToPrintHtml(title, fields, rows) {
-  const esc = (v) => xmlEsc(cellStr(v));
-  const head = fields.map((f) => `<th>${esc(f)}</th>`).join("");
-  const body = (rows || []).length ? rows.map((r) => `<tr>${fields.map((f) => `<td>${esc(r && typeof r === "object" ? r[f] : "")}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${Math.max(1, fields.length)}" class="empty">No rows</td></tr>`;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:system-ui,sans-serif;margin:24px;color:#1c2333}h1{font-size:18px;margin:0 0 12px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #d0d5dd;padding:7px 10px;text-align:left}th{background:#f2f4f7;font-weight:700}.empty{text-align:center;color:#667085}@media print{body{margin:0}}</style></head><body><h1>${esc(title)}</h1><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></body></html>`;
-}
-
-// src/core/runtime.js
-var MAX_DEPTH = 50;
-var triggerOf = (ev) => (ev.conds || []).find((c) => CONDITIONS[c.type]?.trigger);
-function checkPosition(list, i, name2, what) {
-  if (Number.isInteger(i) && i >= 0 && i < list.length) return;
-  const n = list.length, s = n === 1 ? "" : "s";
-  if (!n) throw new ExprError(`${name2} is empty, so there is no ${what} ${i}`);
-  throw new ExprError(`${name2} has ${n} ${what}${s}, so there is no ${what} ${i}. Positions start at 0: the first is ${what} 0, the last is ${what} ${n - 1}.`);
-}
-var Runtime = class {
-  constructor(project, opts = {}) {
-    this.project = project;
-    this.random = opts.random || Math.random;
-    this.clock = opts.clock || (() => /* @__PURE__ */ new Date());
-    this.store = opts.store || null;
-    this.hooks = opts.hooks || {};
-    this.globals = /* @__PURE__ */ new Map();
-    this.errors = [];
-    this.queue = [];
-    this.busy = false;
-    this.pendingScreen = null;
-    this.screen = null;
-    this.screenId = null;
-    this.shared = [];
-    this.objects = /* @__PURE__ */ new Map();
-    this.groups = /* @__PURE__ */ new Map();
-    this.byId = /* @__PURE__ */ new Map();
-    this.version = 0;
-    this.ticks = 0;
-    this.keysDown = /* @__PURE__ */ new Set();
-    this.lastKey = "";
-    this.time = 0;
-    this.timers = [];
-    this.gridHighlights = /* @__PURE__ */ new Map();
-    this.once = /* @__PURE__ */ new Map();
-    this.depth = 0;
-    this.mentions = /* @__PURE__ */ new WeakMap();
-    this.midi = { note: 0, velocity: 0, channel: 1, cc: 0, value: 0, device: "", input: "" };
-    this.model = { label: "", confidence: 0, scores: {}, classes: [], probs: [] };
-    this.dialog = { tag: "", value: "" };
-    this.lastToast = "";
-    this.pendingDialog = null;
-  }
-  // ---------- lifecycle ----------
-  start(screenId) {
-    this.globals = new Map(this.project.variables.map((v) => [v.name, structuredClone(v.value)]));
-    this.tables = new Map(this.project.variables.filter((v) => v.table).map((v) => [v.name, v.table.fields || []]));
-    this.remembered = new Set(this.project.variables.filter((v) => v.remember).map((v) => v.name));
-    for (const name2 of this.remembered) {
-      let saved;
-      try {
-        saved = this.store?.load(name2);
-      } catch {
-        saved = void 0;
+function fits(parts, line, shapeOk) {
+  const out = [], seen = /* @__PURE__ */ new Set();
+  const go = (pi, pos, acc) => {
+    if (pi === parts.length) {
+      if (line.slice(pos).trim() !== "") return;
+      const key = JSON.stringify(acc);
+      if (!seen.has(key)) {
+        seen.add(key);
+        out.push({ ...acc });
       }
-      if (saved !== void 0 && Array.isArray(saved) === Array.isArray(this.globals.get(name2))) this.globals.set(name2, saved);
-    }
-    this.errors = [];
-    this.groups = new Map((this.project.groups || []).map((g) => [g.name, new Set(g.members || [])]));
-    this.known = objectNames(this.project);
-    this.depth = 0;
-    this.keysDown = /* @__PURE__ */ new Set();
-    this.lastKey = "";
-    this.time = 0;
-    this.queue = [{ name: "start" }];
-    this.pendingScreen = null;
-    this.#load(screenId ?? this.project.screens[0].id);
-    this.#pump();
-  }
-  // Timers run on app time, not the wall clock, so tests can say advance(1000) and get exactly one second.
-  get hasTimers() {
-    return this.timers.length > 0 || this.gridHighlights.size > 0;
-  }
-  advance(ms) {
-    if (!this.screen || this.busy || !this.hasTimers) return;
-    this.time += ms;
-    for (const [id, due] of this.gridHighlights) {
-      if (due > this.time) continue;
-      this.gridHighlights.delete(id);
-      const inst = this.byId.get(id);
-      if (inst?.selected != null) {
-        inst.selected = null;
-        this.#changed();
-      }
-    }
-    const list = this.timers;
-    for (const t of [...list]) {
-      let n = 0;
-      while (!t.done && t.due <= this.time && n++ < 20) {
-        this.fire("timer", { eventId: t.ev.id });
-        if (this.timers !== list) return;
-        if (t.kind === "after") {
-          t.done = true;
-          break;
-        }
-        const gap = this.#timerGap(t.ev);
-        if (gap === null) {
-          t.done = true;
-          break;
-        }
-        t.due += gap;
-      }
-      if (!t.done && t.due <= this.time) t.due = this.time + (this.#timerGap(t.ev) ?? 1e3);
-    }
-  }
-  #timerGap(ev) {
-    const trig = triggerOf(ev);
-    try {
-      const secs = this.evalExpr(trig.seconds, this.#ctx());
-      if (typeof secs !== "number" || !(secs >= 0.1)) throw new ExprError("A timer needs a number of seconds of at least 0.1");
-      return secs * 1e3;
-    } catch (e) {
-      if (e instanceof ExprError) {
-        this.#error(ev.id, e.message);
-        return null;
-      }
-      throw e;
-    }
-  }
-  #setUpTimers() {
-    this.timers = [];
-    for (const ev of this.events) {
-      const entry = CONDITIONS[triggerOf(ev)?.type];
-      if (!entry?.timer) continue;
-      const gap = this.#timerGap(ev);
-      if (gap !== null) this.timers.push({ ev, kind: entry.timer, due: this.time + gap, done: false });
-    }
-  }
-  // every event that can run on this screen: the shared ones first, then its own
-  get events() {
-    return this.screen ? [...this.shared, ...this.screen.events || []] : [];
-  }
-  get needsTick() {
-    return this.events.some((ev) => ev.comment == null && !triggerOf(ev));
-  }
-  tick() {
-    if (!this.screen || this.busy) return;
-    this.ticks++;
-    this.#pump(() => this.#runBoth(null));
-  }
-  // ---------- input from a renderer ----------
-  click(instanceId) {
-    const inst = this.byId.get(instanceId);
-    if (inst) this.fire("clicked", { object: inst.object, instance: inst });
-  }
-  typeInto(instanceId, text) {
-    const inst = this.byId.get(instanceId);
-    if (!inst) return;
-    inst.props.text = String(text);
-    this.fire("changed", { object: inst.object, instance: inst });
-  }
-  // The user changed a value: text typed, toggle switched, slider moved.
-  userChange(instanceId, value) {
-    const inst = this.byId.get(instanceId);
-    if (!inst) return;
-    if (inst.kind === "input") inst.props.text = String(value);
-    else if (inst.kind === "toggle") inst.props.on = !!value;
-    else if (inst.kind === "slider" || inst.kind === "lineargraph") {
-      const n = Number(value);
-      if (!Number.isFinite(n)) return;
-      inst.props.value = inst.kind === "lineargraph" ? Math.max(-5, Math.min(5, n)) : Math.max(inst.props.min, Math.min(inst.props.max, n));
-    } else if (inst.kind === "dropdown") {
-      inst.props.value = String(value);
-    } else if (inst.kind === "tabs") {
-      const names = String(inst.props.tabs || "").split(",").map((s) => s.trim()).filter(Boolean);
-      inst.props.value = String(value);
-      const idx = names.indexOf(inst.props.value);
-      if (idx >= 0) inst.props.index = idx;
-      this.#changed();
-    } else if (inst.kind === "drawing") {
-      inst.props.lines = Math.max(0, Number(value) || 0);
-      inst.drawn = true;
-    } else if (inst.kind === "recorder") {
-      if (value?.recording !== void 0) {
-        inst.props.recording = !!value.recording;
-        this.#changed();
-        return;
-      }
-      if (value?.trim) {
-        const [s, e] = value.trim.map(Number);
-        inst.props.start = Math.max(0, Math.min(s, inst.props.length));
-        inst.props.end = Math.max(inst.props.start, Math.min(e, inst.props.length));
-        this.#changed();
-        return;
-      }
-      if (!value?.ref) return;
-      inst.props.recording = false;
-      inst.props.file = value.ref;
-      inst.props.length = Math.round((Number(value.length) || 0) * 10) / 10;
-      inst.props.start = 0;
-      inst.props.end = inst.props.length;
-    } else if (inst.kind === "photo") {
-      if (value?.shoot) {
-        try {
-          this.takePhoto(inst);
-        } catch (e) {
-          this.#error(null, e.message);
-          return;
-        }
-      } else if (typeof value?.chosen === "string") {
-        this.setProp(inst, "picture", this.hooks.keepPicture?.(value.chosen) || value.chosen);
-      } else {
-        inst.props.ready = !!value;
-        this.#changed();
-        return;
-      }
-    } else return;
-    this.fire("changed", { object: inst.object, instance: inst });
-  }
-  itemClick(instanceId, index) {
-    const inst = this.byId.get(instanceId);
-    const items = inst && this.viewItems(inst);
-    if (!Array.isArray(items) || !Number.isInteger(index) || index < 0 || index >= items.length) return;
-    if (inst.selected !== index) {
-      inst.selected = index;
-      this.#changed();
-    }
-    this.fire("itemClicked", { object: inst.object, instance: inst, clicked: { object: inst.object, index, item: items[index] } });
-  }
-  gridClick(instanceId, row, col) {
-    const inst = this.byId.get(instanceId);
-    const items = inst && this.gridRows(inst);
-    if (!Array.isArray(items) || !Number.isInteger(row) || row < 0 || row >= items.length) return;
-    const r = items[row];
-    if (!Array.isArray(r) || !Number.isInteger(col) || col < 0 || col >= r.length) return;
-    this.gridHighlights.delete(instanceId);
-    const sel = `${row}:${col}`;
-    if (inst.selected !== sel) {
-      inst.selected = sel;
-      this.#changed();
-    }
-    this.fire("itemClicked", { object: inst.object, instance: inst, clicked: { object: inst.object, index: row, row, col, item: r[col] } });
-  }
-  highlightGridCell(inst, row, col, seconds) {
-    const items = this.gridRows(inst);
-    if (!Array.isArray(items)) throw new ExprError(`${inst.object} needs a list of rows`);
-    checkPosition(items, row, inst.object, "row");
-    const cells2 = items[row];
-    if (!Array.isArray(cells2)) throw new ExprError(`Row ${row} of ${inst.object} must be a list`);
-    checkPosition(cells2, col, `Row ${row} of ${inst.object}`, "column");
-    if (typeof seconds !== "number" || !Number.isFinite(seconds * 1e3) || seconds <= 0) {
-      throw new ExprError("A cell highlight needs a positive number of seconds");
-    }
-    this.gridHighlights.set(inst.id, this.time + seconds * 1e3);
-    const sel = `${row}:${col}`;
-    if (inst.selected !== sel) {
-      inst.selected = sel;
-      this.#changed();
-    }
-  }
-  gridRows(inst) {
-    return inst.gridRows ?? this.globals.get(inst.props.source);
-  }
-  setGridRows(inst, rows) {
-    if (!Array.isArray(rows) || !rows.every(Array.isArray)) throw new ExprError(`${inst.object} needs a list of rows`);
-    inst.gridRows = structuredClone(rows);
-    this.gridHighlights.delete(inst.id);
-    inst.selected = null;
-    this.#changed();
-  }
-  // Faceted view filter (top-level AND by default, or OR when filterMode === 'any';
-  // within a list on one field: OR for '=' / 'contains', AND for 'containsAll'; "" or [] clears that filter).
-  // Range ops (<, ≤, >, ≥) are keyed per (field, op) so lower and upper bounds stack on the same field.
-  setFilter(inst, field, op, value) {
-    const key = fmt(field).trim();
-    const NORM = { "=": "=", "==": "=", "\u2260": "\u2260", "!=": "\u2260", "<": "<", "\u2264": "\u2264", "<=": "\u2264", ">": ">", "\u2265": "\u2265", ">=": "\u2265", contains: "contains", containsAll: "containsAll" };
-    const normOp = NORM[op] || "=";
-    const isRange = normOp === "<" || normOp === "\u2264" || normOp === ">" || normOp === "\u2265";
-    if (!key) {
-      inst.filters = {};
-    } else {
-      const slot = isRange ? `${key}\0${normOp}` : key;
-      const empty = value === "" || value == null || Array.isArray(value) && value.length === 0;
-      inst.filters ||= {};
-      if (empty) delete inst.filters[slot];
-      else inst.filters[slot] = { field: key, op: normOp, value: Array.isArray(value) ? [...value] : value };
-    }
-    inst.selected = null;
-    this.#changed();
-  }
-  viewItems(inst) {
-    const items = this.globals.get(inst?.props?.source);
-    if (!Array.isArray(items)) return items;
-    const entries = inst?.filters ? Object.entries(inst.filters) : [];
-    if (!entries.length) return items;
-    const matchOne = (cell, op, target) => {
-      if (Array.isArray(cell)) return cell.some((x) => matchOne(x, op, target));
-      if (op === "contains" || op === "containsAll") return fmt(cell).toLowerCase().includes(fmt(target).toLowerCase());
-      if (op === "=" || op === "\u2260") return compare(cell, op, target);
-      if (typeof cell === "number" && typeof target === "string" && target.trim() !== "" && Number.isFinite(Number(target))) {
-        return compare(cell, op, Number(target));
-      }
-      if (typeof cell === "string" && typeof target === "number") return compare(cell, op, fmt(target));
-      return compare(cell, op, target);
-    };
-    const matchEntry = (row, [slot, { field: f, op, value }]) => {
-      const field = f ?? slot;
-      const targets = Array.isArray(value) ? value : [value];
-      if (!targets.length) return true;
-      const check3 = op === "containsAll" || op === "\u2260" ? "every" : "some";
-      if (!isRecord(row)) return targets[check3]((t) => matchOne(row, op, t));
-      if (field.toLowerCase() === "any") return targets[check3]((t) => Object.values(row).some((v) => matchOne(v, op, t)));
-      return field in row && targets[check3]((t) => matchOne(row[field], op, t));
-    };
-    const combine = inst?.props?.filterMode === "any" ? "some" : "every";
-    return items.filter((row) => entries[combine]((entry) => matchEntry(row, entry)));
-  }
-  // An Embed's page sent a value (already checked: a name it lists, one plain value). Sim.period reads the latest.
-  embedMessage(instanceId, name2, value) {
-    const inst = this.byId.get(instanceId);
-    if (!inst || inst.kind !== "embed") return;
-    (inst.received ||= {})[name2] = value;
-    this.#changed();
-    this.fire("embedSent", { object: inst.object, instance: inst, message: name2 });
-  }
-  sendToEmbed(inst, name2, value) {
-    this.hooks.sendToEmbed?.(inst.id, name2, value);
-  }
-  synth(cmd, data) {
-    this.hooks.synth?.(cmd, data);
-  }
-  classifyPicture(picture) {
-    this.hooks.classify?.(this.project.model, picture);
-  }
-  toast(message) {
-    this.lastToast = String(message ?? "");
-    this.hooks.toast?.(this.lastToast);
-  }
-  askConfirm(tag, message) {
-    this.pendingDialog = { kind: "confirm", tag: String(tag || ""), message: String(message ?? "") };
-    this.hooks.dialog?.(this.pendingDialog);
-  }
-  askInput(tag, message) {
-    this.pendingDialog = { kind: "input", tag: String(tag || ""), message: String(message ?? "") };
-    this.hooks.dialog?.(this.pendingDialog);
-  }
-  confirmDialog(tag, value = "") {
-    this.pendingDialog = null;
-    this.dialog = { tag: String(tag || ""), value: String(value ?? "") };
-    this.#changed();
-    this.fire("confirmed", { tag: this.dialog.tag });
-  }
-  #stampDate() {
-    const d = this.clock ? this.clock() : /* @__PURE__ */ new Date();
-    const pad = (x) => String(x).padStart(2, "0");
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  }
-  #slug(s) {
-    return String(s || "export").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "export";
-  }
-  exportCsv(tableName) {
-    const rows = this.tableOf(tableName);
-    const fields = this.fieldsOf(tableName).map((f) => f.name);
-    const content = tableToCsv(fields, rows);
-    const filename = `${this.#slug(tableName)}-${this.#stampDate()}.csv`;
-    this.lastExport = { kind: "csv", filename, content };
-    this.hooks.download?.({ filename, mime: "text/csv;charset=utf-8", content });
-  }
-  exportXlsx(tablesExpr) {
-    const names = String(tablesExpr || "").split(",").map((s) => s.trim()).filter(Boolean);
-    if (!names.length) throw new ExprError("Give at least one table name to export to Excel");
-    const sheets = names.map((name2) => ({ name: name2, fields: this.fieldsOf(name2).map((f) => f.name), rows: this.tableOf(name2) }));
-    const bytes = tablesToXlsx(sheets, this.clock ? this.clock() : /* @__PURE__ */ new Date());
-    const filename = `${this.#slug(this.project.name)}-${this.#stampDate()}.xlsx`;
-    this.lastExport = { kind: "xlsx", filename, bytes };
-    this.hooks.download?.({ filename, mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", bytes });
-  }
-  exportBackup() {
-    const content = makeBackup(this.project, this.globals, this.clock ? this.clock() : /* @__PURE__ */ new Date());
-    const filename = `${this.#slug(this.project.name)}-backup-${this.#stampDate()}.json`;
-    this.lastExport = { kind: "backup", filename, content };
-    this.hooks.download?.({ filename, mime: "application/json", content });
-  }
-  importBackup() {
-    this.hooks.pickBackup?.();
-  }
-  restoreBackup(text) {
-    const res = parseBackup(text, this.project);
-    if (!res.ok) {
-      this.toast(res.error);
-      return res;
-    }
-    for (const [k, val] of Object.entries(res.data)) {
-      this.globals.set(k, val);
-      if (this.remembered?.has(k)) {
-        try {
-          this.store?.save(k, val);
-        } catch {
-        }
-      }
-    }
-    this.#changed();
-    this.fire("backupRestored", {});
-    return res;
-  }
-  printTable(tableName) {
-    const rows = this.tableOf(tableName);
-    const fields = this.fieldsOf(tableName).map((f) => f.name);
-    const html = tableToPrintHtml(`${this.project.name || "App"} \u2014 ${tableName}`, fields, rows);
-    this.lastPrint = { table: tableName, html };
-    this.hooks.print?.(html);
-  }
-  modelResult(res) {
-    if (!res) return;
-    const scores = { ...res.scores || {} };
-    const classes = Array.isArray(res.classes) ? [...res.classes] : Object.keys(scores);
-    const probs = Array.isArray(res.probs) ? [...res.probs] : classes.map((c) => Number(scores[c]) || 0);
-    this.model = { label: String(res.label || ""), confidence: Number(res.confidence) || 0, scores, classes, probs };
-    this.#changed();
-    this.fire("modelResult", {});
-  }
-  midiEvent(ev) {
-    if (!ev) return;
-    const device = String(ev.device || "MIDI");
-    const input = String(ev.input || "");
-    if (ev.kind === "noteOn") {
-      this.midi = { ...this.midi, note: Number(ev.note) || 0, velocity: Number(ev.velocity) || 100, channel: Number(ev.channel) || 1, device, input };
-      this.fire("midiNoteOn", {});
-    } else if (ev.kind === "noteOff") {
-      this.midi = { ...this.midi, note: Number(ev.note) || 0, velocity: 0, channel: Number(ev.channel) || 1, device, input };
-      this.fire("midiNoteOff", {});
-    } else if (ev.kind === "cc") {
-      this.midi = { ...this.midi, cc: Number(ev.cc) || 0, value: Number(ev.value) || 0, channel: Number(ev.channel) || 1, device, input };
-      this.fire("midiCC", {});
-    }
-  }
-  press(instanceId) {
-    this.#touch("pressed", instanceId);
-  }
-  release(instanceId) {
-    this.#touch("released", instanceId);
-  }
-  submit(instanceId) {
-    this.#touch("submitted", instanceId);
-  }
-  #touch(name2, instanceId) {
-    const inst = this.byId.get(instanceId);
-    if (inst) this.fire(name2, { object: inst.object, instance: inst });
-  }
-  // Keyboard: name is a browser key ("a", "Enter", " ", "ArrowUp"). Holding a key fires once, not repeatedly.
-  key(name2, down) {
-    const k = normaliseKey(name2);
-    this.lastKey = k;
-    if (down) {
-      if (this.keysDown.has(k)) return;
-      this.keysDown.add(k);
-      this.fire("keyDown", { key: k });
-    } else {
-      this.keysDown.delete(k);
-      this.fire("keyUp", { key: k });
-    }
-  }
-  releaseKeys() {
-    this.keysDown.clear();
-  }
-  fire(name2, occ = {}) {
-    this.queue.push({ name: name2, ...occ });
-    if (!this.busy) this.#pump();
-  }
-  // ---------- state access (used by catalog functions and renderers) ----------
-  get allInstances() {
-    return [...this.objects.values()].flatMap((o) => o.instances);
-  }
-  isEffectivelyVisible(inst) {
-    if (!inst || inst.props.visible === false) return false;
-    const seen = /* @__PURE__ */ new Set([inst.id]);
-    let cur = inst;
-    while (cur.props.parent) {
-      const pid = cur.props.parent;
-      if (seen.has(pid)) break;
-      seen.add(pid);
-      const p = this.byId.get(pid);
-      if (!p) break;
-      if (p.props.visible === false) return false;
-      if (p.kind === "tabs") {
-        const names = tabNames(p.props.tabs);
-        const active = p.props.value || names[0] || "";
-        const myTab = cur.props.tab || names[0] || "";
-        if (myTab !== active) return false;
-      }
-      cur = p;
-    }
-    return true;
-  }
-  instancesOf(name2) {
-    if (this.objects.has(name2)) return this.objects.get(name2).instances;
-    const members = this.groups.get(name2);
-    if (members) return [...members].flatMap((m) => this.objects.get(m)?.instances ?? []);
-    return [];
-  }
-  // "There's no variable called "Minuts". Did you mean Minutes?"
-  #noVar(name2) {
-    return new ExprError(`There's no variable called "${name2}".${meant(name2, this.globals.keys())}`);
-  }
-  getVar(name2) {
-    if (!this.globals.has(name2)) throw this.#noVar(name2);
-    this.hooks.onRead?.(name2);
-    return this.globals.get(name2);
-  }
-  setVar(name2, value) {
-    if (!this.globals.has(name2)) throw this.#noVar(name2);
-    if (this.tables.has(name2)) throw new ExprError(`${name2} is a table: use the table actions (Add a row, Set a field ...)`);
-    if (Array.isArray(this.globals.get(name2))) throw new ExprError(`${name2} is a list: use the list actions (Add to list, Clear list ...)`);
-    if (Array.isArray(value)) throw new ExprError(`A variable can't hold a whole list or table. Use one item, like ${name2}[0]`);
-    this.hooks.onWrite?.(name2);
-    if (this.globals.get(name2) !== value) {
-      this.globals.set(name2, isRecord(value) ? { ...value } : value);
-      this.#changed(name2);
-    }
-  }
-  // a list or a table (both are lists of items; a table's items are rows)
-  listOf(name2) {
-    const l = this.globals.get(name2);
-    if (!Array.isArray(l)) throw new ExprError(`There's no list or table called "${name2}".${meant(name2, [...this.globals].filter(([, v]) => Array.isArray(v)).map(([k]) => k))}`);
-    return l;
-  }
-  listChange(name2, fn) {
-    if (this.tables.has(name2)) throw new ExprError(`${name2} is a table: use the table actions (Add a row ...)`);
-    fn(this.listOf(name2));
-    this.hooks.onWrite?.(name2);
-    this.#changed(name2);
-  }
-  // ---------- tables ----------
-  tableOf(name2) {
-    if (!this.tables.has(name2)) throw new ExprError(`There's no table called "${name2}".${meant(name2, this.tables.keys())}`);
-    return this.globals.get(name2);
-  }
-  fieldsOf(name2) {
-    this.tableOf(name2);
-    return this.tables.get(name2);
-  }
-  fieldType(table, field) {
-    const f = this.fieldsOf(table).find((x) => x.name === field);
-    if (!f) throw new ExprError(`${table} has no field "${field}". Its fields are ${this.fieldsOf(table).map((x) => x.name).join(", ") || "none yet"}.`);
-    return f.type;
-  }
-  // a value going into a field, in the field's type (a number field won't take "abc")
-  toField(table, field, v) {
-    const type = this.fieldType(table, field);
-    if (type === "list") return Array.isArray(v) ? [...v] : fieldValue("list", v).value;
-    if (type !== "number") return typeof v === "string" ? v : String(v ?? "");
-    if (typeof v === "number") return v;
-    const t = String(v ?? "").trim();
-    const n = t === "" ? 0 : Number(t);
-    if (!Number.isFinite(n)) throw new ExprError(`${field} is a number field, but this is text: "${v}". Use int(...) to turn text into a number.`);
-    return n;
-  }
-  tableChange(name2, fn) {
-    fn(this.tableOf(name2));
-    this.hooks.onWrite?.(name2);
-    this.#changed(name2);
-  }
-  // positions count from 0: the first row is row 0, the last is row count - 1
-  checkRow(t, i, name2) {
-    checkPosition(t, i, name2, "row");
-  }
-  checkIndex(l, i, name2 = "The list") {
-    checkPosition(l, i, name2, "item");
-  }
-  instVar(inst, name2) {
-    if (!(name2 in inst.vars)) throw new ExprError(`${inst.object} has no variable called "${name2}"`);
-    return inst.vars[name2];
-  }
-  setInstVar(inst, name2, value) {
-    if (!(name2 in inst.vars)) throw new ExprError(`${inst.object} has no variable called "${name2}"`);
-    if (inst.vars[name2] !== value) {
-      inst.vars[name2] = isRecord(value) ? { ...value } : value;
-      this.#changed();
-    }
-  }
-  // Sound and video: the runtime keeps playing (true/false) and a counter the player watches, so "Play" twice starts
-  // from the top twice. The page plays the media; when it finishes it calls mediaEnded().
-  media(inst, op) {
-    inst.props.playing = op === "play";
-    inst.props.mediaSeq = (inst.props.mediaSeq || 0) + 1;
-    this.#changed();
-  }
-  mediaEnded(instanceId) {
-    const inst = this.byId.get(instanceId);
-    if (!inst || !inst.props.playing) return;
-    inst.props.playing = false;
-    this.#changed();
-    this.fire("ended", { object: inst.object, instance: inst });
-  }
-  // the user played or paused it with the player's own controls: record it (the player is already doing it)
-  mediaState(instanceId, playing) {
-    const inst = this.byId.get(instanceId);
-    if (inst && !!inst.props.playing !== !!playing) {
-      inst.props.playing = !!playing;
-      this.#changed();
-    }
-  }
-  // ---------- pictures made while the app runs (Drawing, Photo) ----------
-  // The page draws and holds the pixels; hooks.snapshot(instanceId) turns them into a picture now (a media reference,
-  // or a data: URL when there is nowhere to keep files), or null. Without a page (tests) there is nothing to snapshot.
-  drawing(inst, op) {
-    if (op === "clear") {
-      inst.props.lines = 0;
-      inst.props.clearSeq = (inst.props.clearSeq || 0) + 1;
-    }
-    if (op === "undo") {
-      if (!inst.props.lines) return;
-      inst.props.lines--;
-      inst.props.undoSeq = (inst.props.undoSeq || 0) + 1;
-    }
-    inst.drawn = true;
-    this.#changed();
-  }
-  // Drawing.picture: made when read (not after every line), and the same reference until the drawing changes
-  pictureOf(inst) {
-    if (inst.kind !== "drawing") return inst.props.picture ?? "";
-    if (!inst.props.lines) return inst.props.background || "";
-    if (inst.drawn || !inst.props.picture) {
-      inst.props.picture = this.hooks.snapshot?.(inst.id) || "";
-      inst.drawn = false;
-    }
-    return inst.props.picture;
-  }
-  takePhoto(inst) {
-    if (!inst.props.ready) throw new ExprError(`${inst.object}'s camera isn't on yet: the user taps ${inst.object} to start it`);
-    const ref = this.hooks.snapshot?.(inst.id);
-    if (!ref) throw new ExprError(`${inst.object} couldn't take a photo`);
-    this.setProp(inst, "picture", ref);
-  }
-  // a value used as a picture: a reference or data: URL, or the name of a built-in or uploaded picture
-  pictureValue(v) {
-    const s = fmt(v);
-    if (isRef(s) || isDataUrl(s) || imageNames(this.project).includes(s)) return s;
-    throw new ExprError(s === "" ? "There is no picture yet (nothing has been drawn or taken)" : `There is no picture called "${s}"`);
-  }
-  hasSound(name2) {
-    return isRef(name2) || name2.startsWith("data:audio/") || soundNames(this.project).includes(name2);
-  }
-  openLink(link) {
-    this.hooks.openLink?.(link);
-  }
-  setProp(inst, name2, value) {
-    this.hooks.onWrite?.(inst.object, name2);
-    if (inst.props[name2] !== value) {
-      inst.props[name2] = value;
-      this.#changed();
-    }
-  }
-  // Make a new copy (instance) of an object at (x, y) and pick it so subsequent actions configure it.
-  createCopy(ctx, objName, x, y, withContents = false) {
-    const entry = this.objects.get(objName);
-    if (!entry) return;
-    const tpl = entry.def.instances?.[0] || {};
-    const copies = /* @__PURE__ */ new Map();
-    const clone = (object, original, extra) => {
-      const { id, vars: initial, ...props } = structuredClone(original);
-      const vars = Object.fromEntries((object.def.instanceVars || []).map((v) => [v.name, structuredClone(withContents && initial && v.name in initial ? initial[v.name] : v.value)]));
-      const inst = { id: uid("i"), object: object.def.name, kind: object.kind, props: { ...props, ...extra }, vars };
-      object.instances.push(inst);
-      this.byId.set(inst.id, inst);
-      const picks = copies.get(inst.object) || [];
-      picks.push(inst);
-      copies.set(inst.object, picks);
-      return inst;
-    };
-    const copy = clone(entry, tpl, { x, y, visible: true });
-    if (withContents && tpl.id) {
-      const children = /* @__PURE__ */ new Map();
-      for (const object of this.objects.values()) for (const original of object.def.instances || []) {
-        if (!original.parent) continue;
-        const siblings = children.get(original.parent) || [];
-        siblings.push([object, original]);
-        children.set(original.parent, siblings);
-      }
-      const parents = [[tpl.id, copy.id]];
-      for (const [originalId, copyId] of parents) {
-        for (const [object, original] of children.get(originalId) || []) {
-          parents.push([original.id, clone(object, original, { parent: copyId }).id]);
-        }
-      }
-    }
-    for (const [name2, picks] of copies) ctx.picked.set(name2, picks);
-    this.#changed();
-  }
-  destroy(ctx, objName) {
-    const members = this.groups.get(objName);
-    const entry = this.objects.get(objName);
-    if (!entry && !members) return;
-    const victimIds = new Set(this.pickList(ctx, objName).map((i) => i.id));
-    if (!victimIds.size) return;
-    let added = true;
-    while (added) {
-      added = false;
-      for (const inst of this.byId.values()) {
-        if (!victimIds.has(inst.id) && inst.props.parent && victimIds.has(inst.props.parent)) {
-          victimIds.add(inst.id);
-          added = true;
-        }
-      }
-    }
-    for (const o of this.objects.values()) {
-      o.instances = o.instances.filter((i) => !victimIds.has(i.id));
-    }
-    for (const id of victimIds) {
-      this.byId.delete(id);
-      this.gridHighlights.delete(id);
-    }
-    ctx.picked.set(objName, []);
-    this.#changed();
-  }
-  // the screen background an event set (null: as designed); kept across screens until set again
-  setBackground(colour) {
-    if (this.background !== colour) {
-      this.background = colour;
-      this.#changed();
-    }
-  }
-  goTo(screenId) {
-    if (!this.project.screens.some((s) => s.id === screenId)) throw new ExprError("That screen no longer exists");
-    this.pendingScreen = screenId;
-  }
-  // picking: the copies an event is currently working on
-  pickList(ctx, objName) {
-    const known = this.objects.has(objName) || this.groups.has(objName);
-    if (!known && ctx.fn) return [];
-    if (!known) throw new ExprError(`There's no object called "${objName}" on this screen.${meant(objName, [...this.objects.keys(), ...this.groups.keys()])}`);
-    return ctx.picked.get(objName) ?? this.instancesOf(objName);
-  }
-  ctxWith(ctx, objName, inst) {
-    const picked = new Map(ctx.picked);
-    picked.set(objName, [inst]);
-    return { picked, loop: ctx.loop, clicked: ctx.clicked, fn: ctx.fn };
-  }
-  // Run fn once per picked copy; expressions see just that copy.
-  each(ctx, objName, fn) {
-    for (const inst of this.pickList(ctx, objName)) fn(inst, this.ctxWith(ctx, objName, inst));
-  }
-  evalExpr(src, ctx) {
-    const env = {
-      random: this.random,
-      now: () => this.clock(),
-      getVar: (n) => {
-        if (n === "ClickedIndex" || n === "ClickedItem") {
-          if (!ctx.clicked) throw new ExprError(`${n} only works in an "item in ... is clicked" event`);
-          return n === "ClickedIndex" ? ctx.clicked.index : ctx.clicked.item;
-        }
-        if ((n === "item" || n === "row" || n === "index") && !this.globals.has(n)) return this.#loopWord(n, ctx);
-        if (n === "LoopIndex" || n === "LoopItem") {
-          const l = ctx.loop?.[ctx.loop.length - 1];
-          if (!l) throw new ExprError(`${n} only works inside a "For each" or "Repeat" event`);
-          return n === "LoopIndex" ? l.index : l.item;
-        }
-        if (ctx.fn?.args.has(n)) return ctx.fn.args.get(n);
-        return this.getVar(n);
-      },
-      owns: (n) => this.globals.has(n) || this.objects.has(n) || this.groups.has(n) || !!ctx.fn?.args.has(n),
-      asset: (kind, name2) => {
-        const names = kind === "picture" ? imageNames(this.project) : soundNames(this.project);
-        if (!names.includes(name2)) throw new ExprError(`There's no ${kind} called "${name2}".${meant(name2, names)}`);
-        return name2;
-      },
-      getProp: (o, p) => {
-        if (!this.objects.has(o) && (this.globals.has(o) || ctx.fn?.args.has(o) || /^(Loop|Clicked)(Item|Index)$/.test(o) || o === "item" || o === "row")) {
-          return fieldOf(evaluate({ k: "var", name: o }, env), p, o);
-        }
-        if (o === "Screen" && !this.objects.has(o)) {
-          if (p !== "background") throw new ExprError("Screen has one property a formula can read: Screen.background");
-          return this.background || "";
-        }
-        if (o === "Key" && !this.objects.has(o)) {
-          if (p !== "last") throw new ExprError("Key has one property a formula can read: Key.last");
-          return this.lastKey;
-        }
-        if (o === "Dialog" && !this.objects.has(o)) {
-          if (p !== "value" && p !== "tag") throw new ExprError("Dialog has: Dialog.value and Dialog.tag");
-          return this.dialog[p];
-        }
-        if (o === "MIDI" && !this.objects.has(o)) {
-          if (!(p in this.midi)) throw new ExprError("MIDI has: MIDI.note, MIDI.velocity, MIDI.channel, MIDI.cc, MIDI.value, MIDI.device, MIDI.input");
-          return this.midi[p];
-        }
-        if (o === "Model" && !this.objects.has(o)) {
-          if (!(p in this.model)) throw new ExprError("Model has: Model.label, Model.confidence, Model.scores, Model.classes, Model.probs");
-          return this.model[p];
-        }
-        const list = this.pickList(ctx, o);
-        const inst = list[0];
-        const kind = inst?.kind ?? this.objects.get(o)?.kind;
-        this.hooks.onRead?.(o, p);
-        if ((kind === "list" || kind === "table" || kind === "repeater" || kind === "grid") && (p === "clickedItem" || p === "clickedIndex" || p === "clickedRow" || p === "clickedCol")) {
-          const clickedMatch = ctx.clicked?.object === o || this.groups.get(o)?.has(ctx.clicked?.object);
-          if (!clickedMatch) throw new ExprError(`${o}.${p} only works in a "${o} item clicked" event`);
-          if (p === "clickedRow") return ctx.clicked.row ?? ctx.clicked.index;
-          if (p === "clickedCol") return ctx.clicked.col ?? 0;
-          return p === "clickedIndex" ? ctx.clicked.index : ctx.clicked.item;
-        }
-        if (!inst) throw new ExprError(`There's no ${o} to read "${p}" from`);
-        p = storedProp(kind, p);
-        if (p in inst.vars) return inst.vars[p];
-        if (p === "picture" && (inst.kind === "drawing" || inst.kind === "photo")) return this.pictureOf(inst);
-        if (p === "sound" && inst.kind === "recorder") return isRef(inst.props.file) ? withRange(inst.props.file, inst.props.start, inst.props.end, inst.props.length) : inst.props.file || "";
-        if (p in inst.props) return inst.props[p];
-        if (inst.kind === "embed") {
-          if (inst.received && p in inst.received) return inst.received[p];
-          throw new ExprError(`${o} hasn't sent ${p} yet`);
-        }
-        throw new ExprError(`${o} has no property "${p}".${meant(p, [...Object.keys(inst.props), ...Object.keys(inst.vars)])}`);
-      },
-      call: (name2, values) => this.callFunction(name2, values, ctx, true)
-      // Total(price, qty)
-    };
-    return evaluate(parse(String(src ?? "")), env);
-  }
-  // item / row: the nearest loop going through a list / a table; index: the nearest loop's position (from 0)
-  #loopWord(n, ctx) {
-    const loops = ctx.loop || [];
-    if (n === "index") {
-      if (!loops.length) throw new ExprError('index only works inside a "For each" or "Repeat" event');
-      return loops[loops.length - 1].index;
-    }
-    const l = [...loops].reverse().find((x) => x.kind === n);
-    if (l) return l.item;
-    const near = loops[loops.length - 1];
-    if (near?.kind === "item") throw new ExprError('This loop goes through a list: use item (row is for "For each row" in a table)');
-    if (near?.kind === "row") throw new ExprError('This loop goes through a table: use row, like row.title (item is for "For each item" in a list)');
-    if (near) throw new ExprError(`Repeat counts with index (0, 1, 2 ...); ${n} is for "For each ${n}"`);
-    throw new ExprError(`${n} only works inside a "For each ${n}" event`);
-  }
-  // ---------- functions ----------
-  // the values a call gives, in the order of the function's parameters (args = { param: expression })
-  argValues(name2, args, ctx) {
-    const f = findFunction(this.project, name2);
-    if (!f) throw new ExprError(name2 ? `There's no function called "${name2}".${meant(name2, functionsOf(this.project).map((x) => x.name))}` : "Choose a function to call");
-    return f.params.map((p) => {
-      const src = args?.[p];
-      if (src == null || String(src).trim() === "") throw new ExprError(`${name2} needs a value for ${p}`);
-      return this.evalExpr(src, ctx);
-    });
-  }
-  // Run a function now. asValue: it was used in a value box, so it must set a return value.
-  callFunction(name2, values, ctx, asValue = false) {
-    const f = findFunction(this.project, name2);
-    if (!f) throw new ExprError(`There's no function called "${name2}".${meant(name2, functionsOf(this.project).map((x) => x.name))}`);
-    if (values.length !== f.params.length) throw new ExprError(`${name2}() needs ${f.params.length} value${f.params.length === 1 ? "" : "s"}`);
-    if (this.depth >= MAX_DEPTH) throw new ExprError(`${name2} was called inside itself more than ${MAX_DEPTH} times, so it was stopped. Does it call itself without a way to stop?`);
-    const frame = { fn: f, args: new Map(f.params.map((p, i) => [p, values[i]])), ret: void 0, returned: false };
-    const fctx = f.copyPicked ? { picked: new Map(ctx.picked), loop: [], clicked: ctx.clicked, fn: frame } : { picked: /* @__PURE__ */ new Map(), loop: [], clicked: null, fn: frame };
-    this.depth++;
-    try {
-      this.#runChain(f.events || [], fctx, false, null);
-    } finally {
-      this.depth--;
-    }
-    if (asValue && !frame.returned) throw new ExprError(`${name2} doesn't give a value back yet. Add "Set return value" inside it.`);
-    return frame.ret;
-  }
-  setReturn(ctx, value) {
-    if (!ctx.fn) throw new ExprError("Set return value only works inside a function");
-    ctx.fn.ret = isRecord(value) ? { ...value } : value;
-    ctx.fn.returned = true;
-  }
-  // in a function: does this condition or action mention an object this screen doesn't have?
-  #absent(item, entry) {
-    let names = this.mentions.get(item);
-    if (!names) {
-      names = [...itemObjects(item, entry, this.known)];
-      this.mentions.set(item, names);
-    }
-    return names.some((n) => !this.objects.has(n) && !(this.groups.has(n) && [...this.groups.get(n)].some((m) => this.objects.has(m))));
-  }
-  #where(ctx, message) {
-    return ctx.fn ? `${ctx.fn.fn.name}: ${message}` : message;
-  }
-  watch() {
-    return { screen: this.screen?.name, tables: [...this.tables.keys()], fields: Object.fromEntries([...this.tables].map(([k, f]) => [k, f.map((x) => x.name)])), vars: Object.fromEntries([...this.globals].map(([k, v]) => [k, Array.isArray(v) ? v.map((x) => isRecord(x) ? { ...x } : x) : v])) };
-  }
-  // Forget what "Remember between visits" kept, so the next start is a first visit.
-  forget() {
-    for (const name2 of this.remembered) {
-      try {
-        this.store?.save(name2, void 0);
-      } catch {
-      }
-    }
-  }
-  // ---------- internals ----------
-  #ctx() {
-    return { picked: /* @__PURE__ */ new Map(), loop: [], clicked: null, fn: null };
-  }
-  #changed(name2) {
-    this.version++;
-    if (name2) {
-      for (const inst of this.allInstances) if (inst.selected != null && !inst.gridRows && inst.props.source === name2) inst.selected = null;
-    }
-    if (name2 && this.remembered?.has(name2)) {
-      try {
-        this.store?.save(name2, this.globals.get(name2));
-      } catch {
-      }
-    }
-    this.hooks.onChange?.();
-  }
-  #error(eventId, message) {
-    const hit = this.errors.find((e) => e.eventId === eventId && e.message === message);
-    if (hit) {
-      hit.count++;
       return;
     }
-    const err = { eventId, message, count: 1 };
-    this.errors.push(err);
-    if (this.errors.length > 50) this.errors.shift();
-    this.hooks.onError?.(err);
-  }
-  #load(screenId) {
-    this.gridHighlights.clear();
-    const scr = this.project.screens.find((s) => s.id === screenId) || this.project.screens[0];
-    this.screen = scr;
-    this.screenId = scr.id;
-    this.shared = sharedEventsFor(this.project, scr);
-    this.objects = /* @__PURE__ */ new Map();
-    this.byId = /* @__PURE__ */ new Map();
-    for (const od of scr.objects || []) {
-      const kind = OBJECT_KINDS[od.kind] || OBJECT_KINDS.text;
-      const instances = (od.instances || []).map((d) => {
-        const vars = {};
-        for (const iv of od.instanceVars || []) vars[iv.name] = d.vars && iv.name in d.vars ? d.vars[iv.name] : iv.value;
-        const inst = {
-          id: d.id,
-          object: od.name,
-          kind: od.kind,
-          vars,
-          props: { x: d.x ?? 0, y: d.y ?? 0, w: d.w ?? kind.props.w, h: d.h ?? kind.props.h, text: d.text ?? kind.props.text, visible: d.visible !== false }
-        };
-        for (const [k, v] of Object.entries(kind.extra || {})) inst.props[k] = d[k] ?? v;
-        if (d.filterMode) inst.props.filterMode = d.filterMode;
-        if (d.valign) inst.props.valign = d.valign;
-        if (d.parent) inst.props.parent = d.parent;
-        if (d.tab) inst.props.tab = d.tab;
-        if (d.fill) inst.props.fill = true;
-        if (kind.exposes?.includes("playing")) inst.props.playing = false;
-        if (od.kind === "drawing") {
-          inst.props.lines = 0;
-          inst.props.picture = "";
-        }
-        if (od.kind === "recorder") Object.assign(inst.props, { file: "", length: 0, start: 0, end: 0, recording: false });
-        if (od.kind === "photo") {
-          inst.props.ready = false;
-          inst.props.picture = "";
-        }
-        this.byId.set(inst.id, inst);
-        return inst;
-      });
-      this.objects.set(od.name, { def: od, kind: od.kind, instances });
+    const p = parts[pi];
+    if (p.lit) {
+      p.re.lastIndex = pos;
+      const m = p.re.exec(line);
+      if (m) go(pi + 1, pos + m[0].length, acc);
+      return;
     }
-    this.once = /* @__PURE__ */ new Map();
-    this.#setUpTimers();
-    this.hooks.onScreen?.(scr);
-    this.#changed();
-  }
-  #applyPending() {
-    if (this.pendingScreen === null) return;
-    const id = this.pendingScreen;
-    this.pendingScreen = null;
-    this.#load(id);
-    this.queue = [{ name: "start" }];
-  }
-  #pump(initial) {
-    this.busy = true;
-    try {
-      initial?.();
-      this.#applyPending();
-      let guard = 0;
-      while (this.queue.length) {
-        if (++guard > 500) {
-          this.#error(null, "Too many screen changes in a row. Is one screen sending you back and forth?");
-          this.queue = [];
-          break;
-        }
-        const occ = this.queue.shift();
-        this.#runBoth(occ);
-        this.#applyPending();
-      }
-    } finally {
-      this.busy = false;
-    }
-  }
-  // the All screens chain, then this screen's own (skipped if a shared event is changing screen)
-  // For "why didn't it work?" (29 Nov 2026): while a click, key or other happening is handled, conditions that turn out
-  // false are reported (hooks.onCondFalse(eventId, index in conds, the condition, what happened)); a button clicked that no event listens for is
-  // reported too (hooks.onUnheard(occ)). Not for the events that run every tick: they'd report all the time.
-  #runBoth(occ) {
-    this.current = occ;
-    this.heard = false;
-    if (this.shared.length) this.#runChain(this.shared, this.#ctx(), true, occ);
-    if (this.pendingScreen === null) this.#runChain(this.screen.events || [], this.#ctx(), true, occ);
-    if (occ && !this.heard && occ.name === "clicked" && occ.instance?.kind === "button") this.hooks.onUnheard?.(occ);
-    this.current = null;
-  }
-  #matches(trig, occ, ctx, ev) {
-    const entry = CONDITIONS[trig.type];
-    if (!entry || entry.trigger !== occ.name) return false;
-    if (entry.keyed && trig.key !== "any" && trig.key !== occ.key) return false;
-    if (entry.timer && occ.eventId !== ev.id) return false;
-    if (entry.message && trig[entry.message] !== occ.message) return false;
-    if (entry.tag && fmt(this.evalExpr(trig[entry.tag], ctx)) !== occ.tag) return false;
-    if (entry.object) {
-      const target = trig[entry.object];
-      const match = target === occ.object || (this.groups.get(target)?.has(occ.object) ?? false);
-      if (!match) return false;
-      if (occ.clicked) ctx.clicked = occ.clicked;
-      ctx.picked.set(target, [occ.instance]);
-      if (target !== occ.object) ctx.picked.set(occ.object, [occ.instance]);
-    }
-    return true;
-  }
-  #runChain(events, parentCtx, top, occ) {
-    let chainRan = true;
-    for (const ev of events) {
-      if (ev.comment != null) continue;
-      if (parentCtx.fn?.returned) return;
-      const trig = triggerOf(ev);
-      const ctx = { picked: new Map(parentCtx.picked), loop: parentCtx.loop, clicked: parentCtx.clicked, fn: parentCtx.fn };
-      if (top) {
-        if (occ ? !trig || !this.#matches(trig, occ, ctx, ev) : !!trig) {
-          chainRan = true;
-          continue;
-        }
-        if (occ) this.heard = true;
-      }
-      if (ev.else && chainRan) continue;
-      const loopC = (ev.conds || []).find((c) => CONDITIONS[c.type]?.loop);
-      const rounds = loopC ? this.#loopRounds(ev, loopC, ctx) : [null];
-      let ran = false;
-      for (const round of rounds) {
-        if (ctx.fn?.returned) break;
-        const rctx = round ? { picked: new Map(ctx.picked), loop: [...ctx.loop, round], clicked: ctx.clicked, fn: ctx.fn } : ctx;
-        this.hooks.onEventCheck?.(ev.id);
-        if (!this.#testConds(ev, rctx, trig)) continue;
-        ran = true;
-        this.hooks.onEventRan?.(ev.id);
-        this.#runActions(ev, rctx);
-        if (rctx.fn?.returned) break;
-        this.#runChain(ev.children || [], rctx, false, null);
-      }
-      if (ev.else) {
-        if (ran) chainRan = true;
-      } else chainRan = ran;
-    }
-  }
-  // the rounds of a For each / Repeat event: [{ index, item }]. The list is copied first, so adding to it
-  // inside the loop can't make the loop run forever.
-  #loopRounds(ev, c, ctx) {
-    try {
-      let items;
-      if (CONDITIONS[c.type].loop === "each") {
-        items = [...this.listOf(c.list ?? c.table)];
-        this.hooks.onRead?.(c.list ?? c.table);
-      } else {
-        const n = this.evalExpr(c.count, ctx);
-        if (typeof n !== "number" || n < 0) throw new ExprError("Repeat needs a number of times, like 3");
-        items = Array.from({ length: Math.floor(n) }, (_, i) => i);
-      }
-      if (items.length > 1e3) {
-        this.#error(ev.id, "That loop would run more than 1000 times, so it was stopped.");
-        items = items.slice(0, 1e3);
-      }
-      const kind = c.type === "forEachRow" ? "row" : CONDITIONS[c.type].loop === "each" ? "item" : "index";
-      return items.map((item, i) => ({ index: i, item, kind }));
-    } catch (e) {
-      if (e instanceof ExprError) {
-        this.#error(ev.id, this.#where(ctx, e.message));
-        return [];
-      }
-      throw e;
-    }
-  }
-  #testConds(ev, ctx, matchedTrigger) {
-    if (ev.or && (ev.conds || []).length > 0) {
-      const basePicked = new Map(ctx.picked);
-      const union = /* @__PURE__ */ new Map();
-      let anyPassed = false;
-      for (const [ci, c] of (ev.conds || []).entries()) {
-        const entry = CONDITIONS[c.type];
-        if (!entry) {
-          this.#error(ev.id, `Unknown condition "${c.type}"`);
-          continue;
-        }
-        if (entry.trigger) {
-          this.#error(ev.id, "An OR event can't contain a trigger.");
-          return false;
-        }
-        if (entry.loop) {
-          this.#error(ev.id, "An OR event can't contain a loop.");
-          return false;
-        }
-        if (entry.once) {
-          this.#error(ev.id, "An OR event can't contain Trigger once.");
-          return false;
-        }
-        if (ctx.fn && this.#absent(c, entry)) continue;
-        const bctx = { ...ctx, picked: new Map(basePicked) };
-        try {
-          if (entry.test(this, bctx, c)) {
-            anyPassed = true;
-            for (const [k, list] of bctx.picked) {
-              if (list === basePicked.get(k)) continue;
-              let bucket = union.get(k);
-              if (!bucket) {
-                bucket = /* @__PURE__ */ new Map();
-                union.set(k, bucket);
-              }
-              for (const inst of list) bucket.set(inst.id, inst);
-            }
-          }
-        } catch (e) {
-          if (e instanceof ExprError) {
-            this.#error(ev.id, this.#where(ctx, e.message));
-            continue;
-          }
-          throw e;
-        }
-      }
-      if (!anyPassed) {
-        if (this.current) this.hooks.onCondFalse?.(ev.id, 0, ev.conds[0], this.current);
-        return false;
-      }
-      for (const [k, bucket] of union) ctx.picked.set(k, [...bucket.values()]);
-      return true;
-    }
-    for (const [ci, c] of (ev.conds || []).entries()) {
-      if (c === matchedTrigger) continue;
-      const entry = CONDITIONS[c.type];
-      if (!entry) {
-        this.#error(ev.id, `Unknown condition "${c.type}"`);
-        return false;
-      }
-      if (entry.trigger) {
-        this.#error(ev.id, "A trigger can only be the first condition of a top-level event.");
-        return false;
-      }
-      if (entry.loop) continue;
-      if (ctx.fn && this.#absent(c, entry)) return false;
-      if (entry.once) {
-        const prev = this.once.get(ev.id);
-        this.once.set(ev.id, this.ticks);
-        if (prev === this.ticks - 1 || prev === this.ticks) return false;
-        continue;
-      }
-      try {
-        if (!entry.test(this, ctx, c)) {
-          if (this.current) this.hooks.onCondFalse?.(ev.id, ci, c, this.current);
-          return false;
-        }
-      } catch (e) {
-        if (e instanceof ExprError) {
-          this.#error(ev.id, this.#where(ctx, e.message));
-          return false;
-        }
-        throw e;
-      }
-    }
-    return true;
-  }
-  #runActions(ev, ctx) {
-    for (const a of ev.actions || []) {
-      const entry = ACTIONS[a.type];
-      if (!entry) {
-        this.#error(ev.id, `Unknown action "${a.type}"`);
-        continue;
-      }
-      if (ctx.fn && this.#absent(a, entry)) continue;
-      try {
-        entry.run(this, ctx, a);
-        if (ctx.fn?.returned) return;
-      } catch (e) {
-        if (e instanceof ExprError) this.#error(ev.id, this.#where(ctx, e.message));
-        else throw e;
-      }
-    }
-  }
-};
-
-// src/core/sheet-text.js
-var SHOW = { showhide: { show: "Show", hide: "Hide" }, onoff: { on: "on", off: "off" }, posSize: { w: "width", h: "height", x: "x position", y: "y position" }, sortdir: Object.fromEntries(SORT_DIRS) };
-var KEY_NAMES = Object.fromEntries(KEYS);
-function itemText(kind, item, screens) {
-  return labelParts(kind, item, screens).map((x) => x.text).join("").trim();
-}
-function labelParts(kind, item, screens) {
-  const entry = entryFor(kind, item.type);
-  if (!entry) return [{ text: `(unknown ${item.type})` }];
-  const out = [];
-  let at = 0;
-  for (const m of entry.label.matchAll(/\{(\w+)\}/g)) {
-    if (m.index > at) out.push({ text: entry.label.slice(at, m.index) });
-    at = m.index + m[0].length;
-    const name2 = m[1];
-    const prm = entry.params.find((p) => p.name === name2);
-    if (!prm) {
-      out.push({ text: m[0] });
-      continue;
-    }
-    out.push({ text: paramWords(prm, item[name2] ?? "", screens), value: name2 });
-  }
-  if (at < entry.label.length) out.push({ text: entry.label.slice(at) });
-  return out;
-}
-function paramWords(prm, v, screens) {
-  if (prm.type === "screen") return screens.find((s) => s.id === v)?.name ?? v;
-  if (prm.type === "key") return KEY_NAMES[v] ?? v;
-  if (prm.type === "fields") return Object.entries(v || {}).filter(([, x]) => String(x).trim() !== "").map(([f, x]) => `${f} = ${x}`).join(", ");
-  if (prm.type === "args") {
-    const set = Object.entries(v || {}).filter(([, x]) => String(x).trim() !== "");
-    return set.length ? "with " + set.map(([a, x]) => `${a} = ${x}`).join(", ") : "";
-  }
-  if (SHOW[prm.type]) return SHOW[prm.type][v] ?? v;
-  return String(v);
-}
-function sheetText(project) {
-  const out = [];
-  const val = (v) => JSON.stringify(v);
-  if (project.theme && project.theme !== "light") out.push(`theme ${project.theme}`);
-  for (const ext of project.extensions || []) out.push(`extension ${ext}`);
-  for (const g of project.groups || []) out.push(`group ${g.name} = [${(g.members || []).join(", ")}]`);
-  for (const v of project.variables || []) {
-    const line = v.table ? `table ${v.name} = [${(v.table.fields || []).map((f) => f.type === "link" ? `${f.name} (links to ${f.to})` : f.name).join(", ")}] ${v.value.length} row${v.value.length === 1 ? "" : "s"}` : Array.isArray(v.value) ? `list ${v.name} = ${val(v.value)}` : `variable ${v.name} = ${val(v.value)}`;
-    out.push(line + (v.remember ? " (remembered)" : ""));
-  }
-  const walk = (events, path) => {
-    for (const ev of events || []) {
-      if (ev.comment != null) continue;
-      const conds = (ev.conds || []).map((c) => "when " + itemText("cond", c, project.screens));
-      const condPart = conds.join(ev.or ? " or " : " and ");
-      const here = [...ev.else ? ["else"] : [], ...condPart ? [condPart] : []].join(" and ") || "always";
-      const full = [...path, here];
-      const acts = (ev.actions || []).map((a) => itemText("act", a, project.screens)).join("; ");
-      out.push(`event: ${full.join(" > ")} | do: ${acts}`);
-      walk(ev.children, full);
+    for (let end = line.length; end >= pos; end--) {
+      const piece = line.slice(pos, end).trim();
+      if (!shapeOk(p.hole, piece)) continue;
+      acc[p.hole] = piece;
+      go(pi + 1, end, acc);
+      delete acc[p.hole];
     }
   };
-  if (allScreensEvents(project).some((ev) => ev.comment == null)) {
-    out.push("all screens");
-    walk(allScreensEvents(project), []);
-  }
-  for (const f of functionsOf(project)) {
-    out.push(`function ${f.name}(${f.params.join(", ")})${f.copyPicked ? " (only the picked ones)" : ""}`);
-    walk(f.events, []);
-  }
-  for (const s of project.screens || []) {
-    out.push(`screen ${s.name}`);
-    for (const o of s.objects || []) {
-      const i = o.instances[0] || {};
-      const parentObj = i.parent ? (s.objects || []).find((x) => x.instances.some((inst) => inst.id === i.parent)) : null;
-      const inNote = parentObj ? ` in ${parentObj.name}${i.tab ? ` tab ${val(i.tab)}` : ""}` : "";
-      out.push(`object ${o.name} (${COMPONENTS[o.kind]?.label.toLowerCase() ?? o.kind}) text ${val(i.text ?? "")}${(o.kind === "list" || o.kind === "table" || o.kind === "dropdown" || o.kind === "repeater" || o.kind === "grid" || o.kind === "chart") && i.source ? ` shows ${i.source}` : ""}${o.kind === "container" && i.layout ? ` layout ${i.layout}` : ""}${o.kind === "tabs" && i.tabs ? ` tabs ${val(i.tabs)}` : ""}${o.kind === "chart" && i.chartType ? ` chart ${i.chartType}` : ""}${o.kind === "sound" ? ` sound ${i.sound ?? ""}${i.player === false ? " (no player)" : ""}` : ""}${o.kind === "toggle" && i.look === "tick" ? " (tick box)" : ""}${o.kind === "video" && i.link ? ` link ${val(i.link)}` : ""}${o.kind === "embed" && i.page ? ` page ${val(i.page)}` : ""}${o.kind === "embed" && i.showBox === false ? " (no box)" : ""}${o.kind === "embed" && messageNames(i.sends).length ? ` sends ${messageNames(i.sends).join(", ")}` : ""}${o.kind === "embed" && messageNames(i.listens).length ? ` listens ${messageNames(i.listens).join(", ")}` : ""}${inNote}${o.instances.length > 1 ? ` copies ${o.instances.length}` : ""}`);
-      for (const iv of o.instanceVars || []) out.push(`object variable ${o.name}.${iv.name} = ${val(iv.value)}`);
-    }
-    walk(s.events, []);
-  }
-  return out.join("\n");
+  go(0, 0, {});
+  return out;
 }
 
 // src/core/event-text.js
@@ -3669,61 +3835,6 @@ function collectionName(set, s) {
     }
   }
   return null;
-}
-function compile(template) {
-  const parts = [];
-  let at = 0;
-  const src = template.trim();
-  const add = (lit, before, after) => {
-    if (!lit) return;
-    let re = "";
-    for (const m of lit.matchAll(/(\s+)|([^\s]+)/g)) {
-      if (m[1]) {
-        const i = m.index;
-        const prev = i === 0 ? before : lit[i - 1];
-        const next = i + m[1].length >= lit.length ? after : lit[i + m[1].length];
-        re += /\w/.test(prev) && /\w/.test(next) ? "\\s+" : "\\s*";
-      } else re += m[2].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    }
-    parts.push({ lit, re: new RegExp(re, "iy"), size: lit.replace(/\s/g, "").length });
-  };
-  for (const m of src.matchAll(/\{(\w+)\}/g)) {
-    add(src.slice(at, m.index), "a", "a");
-    parts.push({ hole: m[1] });
-    at = m.index + m[0].length;
-  }
-  add(src.slice(at), "a", "a");
-  return parts;
-}
-function fits(parts, line, shapeOk) {
-  const out = [], seen = /* @__PURE__ */ new Set();
-  const go = (pi, pos, acc) => {
-    if (pi === parts.length) {
-      if (line.slice(pos).trim() !== "") return;
-      const key = JSON.stringify(acc);
-      if (!seen.has(key)) {
-        seen.add(key);
-        out.push({ ...acc });
-      }
-      return;
-    }
-    const p = parts[pi];
-    if (p.lit) {
-      p.re.lastIndex = pos;
-      const m = p.re.exec(line);
-      if (m) go(pi + 1, pos + m[0].length, acc);
-      return;
-    }
-    for (let end = line.length; end >= pos; end--) {
-      const piece = line.slice(pos, end).trim();
-      if (!shapeOk(p.hole, piece)) continue;
-      acc[p.hole] = piece;
-      go(pi + 1, end, acc);
-      delete acc[p.hole];
-    }
-  };
-  go(0, 0, {});
-  return out;
 }
 var OPS = { "==": "=", "!=": "\u2260", "<=": "\u2264", ">=": "\u2265", "<": "<", ">": ">", "=": "=", "\u2260": "\u2260", "\u2264": "\u2264", "\u2265": "\u2265" };
 var OLD_OPS = /* @__PURE__ */ new Set(["=", "\u2260", "\u2264", "\u2265"]);
