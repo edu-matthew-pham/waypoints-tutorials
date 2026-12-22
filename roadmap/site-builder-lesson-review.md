@@ -4,13 +4,13 @@ Matthew is going through the Site Builder lessons as a learner would, starting w
 These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
-- **Settled:** 15 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
+- **Settled:** 16 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
 - **Now:** the new Lesson 1, *Make your first page*, and its tool changes are built for Matthew to test. Nothing is merged or live.
   - Lesson: branch `site-builder-first-page` here, in `content/code/site-builder/your-first-page/`.
   - Tool: branch `site-builder-lesson-1` in waypoints-tools. Its tests pass, on their own and together with the branch `site-builder-safari-fixes`. The version number isn't set yet.
   - He has a test copy of Site Builder that opens the lesson from its branch.
 - **Now:** Matthew is testing Lesson 1 and giving feedback. Track it in Next bundle below and don't build until he says. Changes are made together, so the tests run once.
-- **Next question:** does losing a closing tag go in Lesson 1, where they type, or in Lesson 2? See Open 2.
+- **Next question:** is the step list for the new Lesson 1 right, and can the bundle be built? See Open 1.
 - **Don't merge Lesson 1 as built.** It starts with the **Add** buttons, so it becomes most of Lesson 2 (14).
 
 **How to carry on**
@@ -206,6 +206,13 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 
 **Turned down:** *the full line for the sentence too,* with a second paragraph written alone. It's gentler, so it's the first thing to try if learners get stuck there.
 
+### 16. "Lose a closing tag" goes at the end of Lesson 1 (23 Dec 2026)
+**What:** everyone does it, on their own page: delete the `</h1>`, see what changes, then put it back.
+
+**Why:** they've just been typing closing tags, so it answers "why do I need these?" They'll do it by accident anyway, so it's worth seeing once on purpose. In Lesson 2 the tool writes the tags, so the question doesn't come up.
+
+**Turned down:** *keeping it in Lesson 2,* and *making it an extra for early finishers.*
+
 ## Next bundle: changes to make together
 
 **Tool**
@@ -217,7 +224,7 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 **Lessons**
 1. *See it as a visitor* (13): guided, one button at a time, and ticks itself.
 2. *Make it yours* splits in two (13): **Choose a look**, guided and ticking itself, then the free choice, with no ring and a box to tick by hand.
-3. **New Lesson 1, typing HTML** (14), with less given as it goes (15).
+3. **New Lesson 1, typing HTML** (14), with less given as it goes (15), ending with losing a closing tag (16).
 4. **What's built now becomes Lesson 2** (14), with changes 1 and 2 above.
 
 ## Later: line up with App Builder
@@ -229,10 +236,19 @@ Matthew, 23 Dec 2026: at some point, look at how consistent the two tools' lesso
 
 ## Open: not agreed
 
-1. **Tool work after Lesson 1:** bringing the typed page across to Lesson 2 (14) and **Show me** (10). Any time: **Same as page name** (12). Later: exact typing and **Put this in** (9), unless Lesson 1 needs it.
-2. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay, and whether losing a closing tag goes in Lesson 1 or 2.
-3. **Names.** The new lesson is called "Make your first page" for now. The orchestrator suggested "Your first page". That's close to "Your page", which becomes Lesson 4.
-4. **Lessons 3 and 4 today** (*Your page* and *One change, whole site*) and *What's inside a component?* haven't been reviewed yet.
+1. **The steps of the new Lesson 1.** *Suggested by the assistant:*
+   1. Type a heading
+   2. Add a sentence
+   3. Add a picture
+   4. Add a list
+   5. Lose a closing tag, then fix it
+   6. See it as a visitor, and save
+
+   **Choose a look** and the free choice wait for Lesson 2, where adding things is quick. That keeps Lesson 1 to one idea: HTML.
+2. **Tool work after Lesson 1:** bringing the typed page across to Lesson 2 (14) and **Show me** (10). Any time: **Same as page name** (12). Later: exact typing and **Put this in** (9), unless Lesson 1 needs it.
+3. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay.
+4. **Names.** The new lesson is called "Make your first page" for now. The orchestrator suggested "Your first page". That's close to "Your page", which becomes Lesson 4.
+5. **Lessons 3 and 4 today** (*Your page* and *One change, whole site*) and *What's inside a component?* haven't been reviewed yet.
 
 ## What we found
 Tried in the live tool (0.31.0, Chrome, 1366 × 650) on 23 Dec 2026. *Make it yours*, *Build your page* and *Move the list* were done; the other three steps in the panel were only read.
