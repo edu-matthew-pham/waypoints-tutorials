@@ -43,6 +43,9 @@ tool:
     needs:
       - { changed: h1, say: "Your main heading still has its first words." }
       - { has: li, inside: ul, count: 4, say: "Your list needs one more item, with words in it." }
+  guide:
+    - { page: typed, at: Your HTML, until: [{ changed: h1 }] }
+    - { page: typed, at: Your HTML, until: [{ has: li, inside: ul, count: 4 }] }
 stage: modify
 insight: "Changing given code gets students a page of their own without writing HTML from nothing. It's their own page they'll recognise when they build it."
 hint:
@@ -101,6 +104,10 @@ tasks:
           - { has: h1, say: "Your main heading on Built isn't Level 1 yet." }
           - { has: h2, say: "Something from Home is missing. Compare the outlines." }
           - { has: li, inside: ul, count: 4, say: "Count the items in both lists. Do they match?" }
+      guide:
+        - { page: built, at: + Page }
+        - { page: built, at: Add, until: [{ has: p }, { has: img }, { has: [h1, h2], count: 2 }, { has: li, inside: ul, count: 4 }] }
+        - { page: built, at: Level, until: [{ has: h1 }] }
   - tool: { name: site-builder, done: "The two outlines match." }
     check:
       type: number
@@ -125,7 +132,12 @@ You've made one page two ways. Keep **Outline** open and switch between **Home**
 ## Behind the outline
 
 ```step
-tool: site-builder
+tool:
+  name: site-builder
+  guide:
+    - { page: built, at: Code }
+    - { page: built, at: Outline }
+    - { page: typed, at: Code }
 stage: investigate
 insight: "The outline isn't a menu beside the page. It is the HTML, drawn another way."
 check: { type: reflect, text: "I found the same thing in the outline, on the page and in the code." }
@@ -156,6 +168,10 @@ tool:
     in-order:
       - { has: ul, inside: h2, say: "The list is still outside the heading. Look at the end of the <h2> line." }
       - { has: ul, outside: h2, say: "The list is still inside the heading. Look at the end of the <h2> line." }
+  guide:
+    - { page: typed, at: Your HTML, until: [{ has: ul, inside: h2 }] }
+    - { page: typed, at: Outline }
+    - { page: typed, at: Your HTML }
 stage: investigate
 insight: "A tag stays open until it's closed, so the list ends up inside the heading. No error stops the page; it only looks wrong."
 hint: "Scroll down the page to see the list, or open the **Outline** tab: a box shows everything caught inside the open heading."
@@ -192,6 +208,11 @@ tool:
     in-order:
       - { has: ul, before: h2, say: "The list hasn't moved above its heading yet." }
       - { has: ul, after: h2, say: "The list is above its heading. Put it back where it was." }
+  guide:
+    - { page: built, at: List }
+    - { page: built, at: ↑, until: [{ has: ul, before: h2 }] }
+    - { page: built, at: Code }
+    - { page: built, at: Undo }
 stage: investigate
 insight: "Moving a thing moves everything inside it. That's what being inside means, in the outline and in the code."
 hint: "Press **Undo**, check where `<ul>` and `</ul>` sit on the **Code** tab, then move **List** up again and look back at **Code**."

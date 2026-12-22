@@ -67,6 +67,7 @@ One missing tag can change a whole page. Break yours to see how, then fix it.
 - **The tick's words.** They come from the step's `reflect` check. If the check is a question, add them: `tool: { name: site-builder, done: "I broke the heading, then fixed it." }`. For a task, put that line in its entry under `tasks:`.
 - **Ticks by itself** (Site Builder 0.28.0). Give the step's `tool` a `check`, as Lesson 1 does; the words it can use are at the top of `site-builder/src/core/lesson-checks.js` in waypoints-tools. `needs` is for things that must be there. `in-order` is for something done and then put back. Without a check, students tick the step themselves, which suits looking and comparing.
 - **`say` is what Check my work shows.** Say where to look, not the answer: "Compare the two outlines", not "Add an image".
+- **Guiding** (Site Builder 0.29.0). Give the step's `tool` a `guide` with one line for each numbered part, as Lesson 1 does. The places it can point to are in `site-builder/src/core/lesson-guide.js`. Point to where to go, not the answer: all the Add buttons, not the one that comes next. A step with no numbered parts doesn't need one.
 - **Try it with `?tutorial=` before publishing.** Do the step, and check that it isn't ticked before you start. A slip in a check stops the lesson opening and names the slip.
 
 ---
