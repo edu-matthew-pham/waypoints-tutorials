@@ -88,6 +88,7 @@ One missing tag can change a whole page. Break yours to see how, then fix it.
   - `did: preview` notices what the site can't show: `preview`, `back`, `save`, `code`, `outline` and `style`, while that step is open.
   - `ask: 2` puts the step's own question in part 2, once the parts before it are done.
   - `starter: typed` opens an empty page to type on. `from:` names the lesson before, to open with their page from it.
+  - While a step on a typed page isn't done, a mistake in the code takes the place of `say`, and the ring moves to it. `in-order` steps and steps with `ask` are left alone, so use one of those to have learners break something.
   - In a `guide`, `label` is the words beside the mark, `until: done` lasts until that part's check is met, and places can be in the code (`Under the heading in the code`). The list is in `src/core/lesson-guide.js`.
 
 ---

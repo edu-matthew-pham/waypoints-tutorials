@@ -4,10 +4,10 @@ Matthew is going through the Site Builder lessons as a learner would, starting w
 These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
-- **Settled:** 17 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
+- **Settled:** 18 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
 - **Built, not merged (23 Dec 2026):** Lessons 1 and 2, with their tool changes. Matthew is trying a copy.
   - Lessons: branch `site-builder-first-page` here. *Type your first page* is new. *Same page, two ways* is rebuilt as Lesson 2 and keeps its address, as an earlier version of it is published.
-  - Tool: branch `site-builder-lesson-1` in waypoints-tools, 0.33.0, with 0.32.0 (levels) in it. 166 core and 137 browser tests pass in Chrome. Not tried: Safari, an iPad, a screen reader, or learners.
+  - Tool: branch `site-builder-lesson-1` in waypoints-tools, 0.33.0, with 0.32.0 (levels) in it. 169 core and 138 browser tests pass in Chrome. Not tried: Safari, an iPad, a screen reader, or learners.
 - **Next:** what Matthew finds. When he says yes, merge the tool first, as the new lessons won't open in an older one. Then the lessons, then a publish.
 
 **How to carry on**
@@ -218,6 +218,25 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 - *Move the list* is left out, to keep the lesson to one idea.
 - *Choose a look* points to **Editorial** and **Night**. Some styles, such as **Playful**, barely change a page with no banner or cards.
 
+### 18. When they mistype, say what the slip is (23 Dec 2026)
+**What:** all of this is in 0.33.0.
+- **The lesson panel says the real mistake,** such as "This starts as `<h1>` but ends with `</h2>`", in place of "Now close your heading". The ring moves to it. Something that may be half typed waits about three seconds.
+- **Hint is the "I'm stuck" button.** While there's a mistake, it explains that first. **Show me** puts their line beside the line put right. They make the change.
+- **Tags in pairs:** with the cursor in a tag, the one that goes with it lights up. One with nothing to go with turns red.
+- **Only real tags are blue.** `<hl>` is red.
+- **New messages:** words with no tag round them, a paragraph or list inside a heading, and a missed `<`. A sentence typed inside the heading no longer ticks its step.
+- Steps that ask them to break something, or with a question about it, keep their own words.
+
+**Why:** Matthew saw that it works if you type it right, but gives little help with a typo. The code checker knew most slips; the panel didn't use it.
+
+**Turned down**
+- *Closing tags automatically in Lesson 1:* typing them is the practice. It could come in later lessons.
+- *A separate "I'm stuck" button:* it would compete with **Hint**.
+- *An HTML checking plugin (html-validate, HTMLHint, parse5):* tried on 12 small mistakes. Their messages are for developers, and none caught words with no tag. html-validate would also more than double the tool's size.
+- *CodeMirror, a code editor plugin, for now:* about 560 KB, and the guide and picture tools would need rebuilding round it. Look again if learners write much longer pages.
+
+**Later, if they can edit the whole page:** content after `</body>` or `</html>`, and loose words in the `<head>`. For now, only a whole pasted page can have these, and one message covers that.
+
 ## Next bundle: changes to make together
 Nothing yet. Add what comes up while Matthew tries 0.33.0.
 
@@ -230,7 +249,7 @@ Matthew, 23 Dec 2026: at some point, look at how consistent the two tools' lesso
 
 ## Open: not agreed
 
-1. **Tool work still to do:** **Show me** on open steps (10), **Same as page name** (12), exact typing with **Put this in** (9). Highlighting all the words between tags (4) wasn't built, as no step uses it now.
+1. **Tool work still to do:** **Show me** on open steps (10; 18 has it for mistakes only), **Same as page name** (12), exact typing with **Put this in** (9). Highlighting all the words between tags (4) wasn't built, as no step uses it now.
 2. **Names.** *Type your first page* is the assistant's suggestion.
 3. **The three lessons after these** (*What's inside a component?*, *Your page*, *One change, whole site*) haven't been reviewed. They have no checks, guide or level yet.
 
