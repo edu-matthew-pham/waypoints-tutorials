@@ -82,14 +82,16 @@ check:
   explain: "Five things sit directly on the page. The list items are inside the list, so they fold away with it."
 ```
 
-Press **+ Page** and name it `Built`. This time, don't type any code. Use your sketch and the **Add** buttons, from top to bottom.
+First, on your **Home** page, open the **Outline** tab on the left and compare it with your sketch. The outline shows what the browser made of the HTML you typed.
+
+Now press **+ Page** and name it `Built`. This time, don't type any code. Use your sketch and the **Add** buttons, from top to bottom.
 
 - After you add a heading or paragraph, type its words straight away.
 - Set the first heading to **Level 1**, on the right.
 - Pick the same picture as before, and check its description.
 - Double-click a list item to change it. Press **Enter** after the last one to add another.
 
-Now compare the **Page outline** with your sketch. What's the same?
+Now compare your **Built** outline with your sketch. What's the same?
 
 ## Behind the outline
 
@@ -99,7 +101,7 @@ insight: "The outline isn't a menu beside the page. It is the HTML, drawn anothe
 check: { type: reflect, text: "I found the same thing in the outline, on the page and in the code." }
 ```
 
-Click things in the outline and watch the code on the right. Then click the **Home** tab and find the same tags in the code you typed.
+Open the **Code** tab on the left. Click different things on your **Built** page and see which lines of code are marked. Then click the **Home** tab and find the same tags in the code you typed.
 
 | In the outline | In the code |
 |---|---|
@@ -115,7 +117,7 @@ The outline **is** the HTML, drawn another way.
 ```step
 stage: investigate
 insight: "A tag stays open until it's closed, so the list ends up inside the heading. No error stops the page; it only looks wrong."
-hint: "Scroll the page down to see the list. Then look for the tag that was opened just before it and never closed."
+hint: "Scroll down the page to see the list, or open the **Outline** tab: a box shows everything caught inside the open heading."
 check:
   type: question
   q: "You deleted </h2>. What is the list inside now?"
@@ -127,29 +129,27 @@ check:
   explain: "The heading is never closed, so everything after it is inside it, list and all. A tag ends at its closing tag, not at the end of the line."
 ```
 
-On your **Home** page, find the `<h2>` line. What do you think will happen to the list if you delete `</h2>`? Decide first.
+On your **Home** page, open the **Code** tab and find the `<h2>` line. What do you think will happen to the list if you delete `</h2>`? Decide first.
 
-Delete it, then scroll down the page to look. Answer the question, then put `</h2>` back.
+Delete it, then scroll down the page to look. Open the **Outline** tab to see what the browser put inside the heading. Answer the question, then put `</h2>` back.
 
 ## Move the list
 
 ```step
 stage: investigate
 insight: "Moving a thing moves everything inside it. That's what being inside means, in the outline and in the code."
-hint: "Click **List** in the outline before and after you move it, and compare which lines are marked."
+hint: "Press **Undo**, check where `<ul>` and `</ul>` sit on the **Code** tab, then move **List** up again and look back at **Code**."
 check:
   type: question
   q: "You moved the list up one place. Which lines of code moved?"
   options: ["Every line from <ul> to </ul>", "Only the line with <ul> on it", "Only the lines with <li> on them", "None: only the page changed"]
   answer: 0
-  feedback: [null, "Then what would the items be inside? Look at the marked lines again.", "Where are <ul> and </ul> now?", "Press Undo, watch the code, and move it again."]
+  feedback: [null, "Then what would the items be inside? Look at the marked lines again.", "Where are <ul> and </ul> now?", "Press Undo, check the Code tab, move it again, and open Code to compare."]
   fault: logic
   misconception: every-line-a-thing
   explain: "The items are inside the list, so they go with it. Moving a row in the outline moves its whole element in the code."
 ```
 
-On your **Built** page, click **List** in the outline. If you move it up one place, which lines of code will move? Decide first.
-
-Press **↑** and look at the code. Then press **Undo**.
+On your **Built** page, open the **Outline** tab and click **List**. Press **↑** to move it up one place, then open the **Code** tab to see which lines moved. Press **Undo** when you're done.
 
 **Finished?** Press **Save** if you want to keep your site.

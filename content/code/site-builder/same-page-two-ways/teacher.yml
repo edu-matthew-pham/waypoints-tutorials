@@ -6,7 +6,7 @@ goals:
   - I can find the same thing in the outline, on the page and in the code.
   - I can explain what a missing closing tag does.
 before: |
-  **Not yet tried with students (22 Dec 2026).** The steps were checked in Site Builder 0.8.2 by a script in Chrome on a laptop-sized screen. Tablets, trackpads, Safari and Firefox haven't been tried, and the timing is a guess. Site Builder itself is a prototype.
+  **Not yet tried with students (22 Dec 2026).** The steps were checked in Site Builder 0.19.0 by a script in Chrome on a laptop-sized screen (steps 2 and 4 will be rechecked once Site Builder 0.20.0 changes sentence editing). Tablets, trackpads, Safari and Firefox haven't been tried, and the timing is a guess. Site Builder itself is a prototype.
 
   Do the lesson once yourself. Students need paper and a computer that can open [Site Builder](https://tools.learningwaypoints.com/site-builder/). There's no sign-in, and their work stays in their own browser unless they save it.
 
@@ -25,9 +25,9 @@ before: |
 running:
   - "Count the things: take a class vote and don't give the answer. Ask someone who said 8 to explain."
   - "Sketch it: this has to be done before building. Walk round and look for list items drawn beside the list rather than inside it."
-  - "Build it: when students fold the list, five rows are left under Page. That answers step 1, so stop the class for it."
-  - "Behind the outline: show this one on the board. Click List, and point out that the outline, the page and the code are all marked together."
-  - "Lose a closing tag: the page only looks wrong, and a note appears under the code. Ask what the list is inside now, not only how to fix it."
+  - "Build it: have students check their sketch against Home's Outline tab first. Then on Built, when they fold the list, five rows are left under Page. That answers step 1, so stop the class for it."
+  - "Behind the outline: show this one on the board. Open the Code tab, click the list on the page, and point out the marked lines from `<ul>` to `</ul>` — the same thing they just saw in the Outline tab."
+  - "Lose a closing tag: the page only looks wrong, a note appears under the code, and a small mark appears on the Outline tab. Have students open Outline to see the list boxed inside the heading, and ask what it's inside now, not only how to fix it."
 struggle: "The hard part is seeing inside and beside as different things when the code is only a column of lines. Don't give the count at the start. Ask 'what closes it, and where?' and let the outline settle it when they build the page."
 stuck:
   - see: "The built page's title is smaller than the typed one."
