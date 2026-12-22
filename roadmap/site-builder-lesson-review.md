@@ -154,9 +154,13 @@ These notes are kept up to date so any assistant can take over.
 
 **Tool**
 1. **The tick box and "what's left" sit straight under the instructions** (Matthew, 23 Dec 2026). In *Make it yours*, "I'm happy with my page" is at the bottom of the panel, a long way from the words, so it's easy to miss. They move down to the bottom only when the instructions need the room. Then the instructions scroll, and the box, **Back** and **Next** stay in view. *Suggested by the assistant:* **Start the lesson again** and **Leave the lesson** move to a line just above **Back** and **Next**, so they don't come between the instructions and the box.
+2. **Preview, Back to editing and Save can be guided and tick themselves** (Matthew asked, 23 Dec 2026). The assistant had left *See it as a visitor* without a ring and ticked by hand, because checks read the site and never the screen. But these buttons are new to learners there, so Decision 10 says to guide them. It needs a new kind of check for something done: opened Preview, came back, saved. Cancelling the save box mustn't count.
+3. **A check for "chose a look"**, which can be read from the site.
 
 **Lessons**
-- Nothing yet. Typing HTML first would go here once it's confirmed (Open 1).
+1. *See it as a visitor:* guided, one button at a time, and ticks itself.
+2. *Make it yours* splits in two (*suggested by the assistant*): **Choose a look**, guided and ticking itself, then the free choice, with no ring and a box to tick by hand.
+- Typing HTML first would go here once it's confirmed (Open 1).
 
 ## Later: line up with App Builder
 Matthew, 23 Dec 2026: at some point, look at how consistent the two tools' lesson panels are, as some changes here might suit App Builder too. Not planned yet. *Suggested by the assistant:* do it once these changes have been tested here, and compare both ways.
