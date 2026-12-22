@@ -25,7 +25,7 @@ check:
 
 You're new at school. You want to know **when and where** Bush Club meets. Where on their page would you look first?
 
-Answer the question below first. Then open <a href="https://tools.learningwaypoints.com/site-builder/" target="_blank" rel="noopener">Site Builder</a> (it opens in a new tab).
+Answer the question below first. Then open <a href="https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/your-page" target="_blank" rel="noopener">Site Builder</a> (it opens in a new tab).
 
 ## Try it
 
@@ -108,11 +108,12 @@ hint:
 check: { type: reflect, text: "My page answers my three questions." }
 ```
 
-Build your page from your sketch, words first and colours last.
+Build your page for a real visitor, words first and colours last.
 
-1. Press **New** and add the parts from your sketch.
-2. To fill a column, click it in **Outline**, then add a part.
-3. Once the words are done, press **Style** to choose how your page looks.
+1. Answer three questions before you start: **Who is it for?**, **What do they need to know?**, and **What should they do next?** Put the most important answer near the top.
+2. Press **New** and add the parts from your sketch.
+3. To fill a column, click it in **Outline**, then add a part.
+4. Once the words are done, press **Style** to choose how your page looks.
 
 ## Read a friend's page
 

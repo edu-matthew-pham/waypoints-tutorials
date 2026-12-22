@@ -27,7 +27,7 @@ check:
 
 A **hero** is the big banner at the top of a page. What do you think it's made of?
 
-Answer the question below first. Then open <a href="https://tools.learningwaypoints.com/site-builder/" target="_blank" rel="noopener">Site Builder</a> (it opens in a new tab).
+Answer the question below first. Then open <a href="https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/whats-inside-a-component" target="_blank" rel="noopener">Site Builder</a> (it opens in a new tab).
 
 ## Open it up
 
@@ -55,25 +55,16 @@ check: { type: reflect, text: "I found the hero's box, class and ordinary elemen
 
 A component isn't a special tag. Look at the hero's code to see its three parts.
 
-1. In **Outline**, click **Hero**.
-2. Open **Code** on the left and find these lines:
-
-```html
-<!-- Component: Hero -->
-<section class="hero">
-  <h1>Say what your site is about</h1>
-  <p>One or two sentences that make someone want to keep reading.</p>
-  <a class="button" href="https://example.com">Find out more</a>
-</section>
-```
+1. In **Outline**, click **Hero**, then open **Code**.
+2. Match what you see to this table:
 
 | Code | What it does |
 |---|---|
 | `<section>` … `</section>` | The box that holds everything |
 | `class="hero"` | The name that gives the box its look |
-| `<h1>`, `<p>`, `<a>` | Ordinary elements, like the ones you know |
+| `<h1>`, `<p>`, `<a>` | Ordinary elements you already know |
 
-The look itself lives in `css/style.css`, under `.hero`. Click the **css/style.css** tab in **Code** if you want to see it.
+3. Click **css/style.css** in **Code** to see the `.hero` rules that give it its look.
 
 ## Read a card row
 
@@ -84,7 +75,8 @@ insight: "A card row holds three cards, and each card holds an image, a heading 
 tasks:
   - hint: "Open the **Outline** tab, add a **Card row**, then click its small arrow. Click a card's arrow too to see what's inside it."
     check: { type: reflect, text: "I opened a card row and looked inside one of its cards." }
-  - check:
+  - tool: { name: site-builder, done: "I counted three cards inside the card row." }
+    check:
       type: number
       q: "How many things sit directly inside the card row?"
       answer: 3
@@ -96,7 +88,7 @@ tasks:
 
 Components can hold other components. Look inside a card row to see how it's built.
 
-1. Open **Outline** and add a **Card row**.
+1. Open **Outline** and add a **Card row**. Press **Preview** to see the cards side by side.
 2. Click the small arrow beside **Card row**.
 3. Open one **Card** with its arrow too. What is each card made of?
 
@@ -107,7 +99,7 @@ Fold the card back up so only the cards show under **Card row**, then count how 
 ## One more card
 
 ```step
-tool: site-builder
+tool: { name: site-builder, done: "I copied a card and read the CSS message." }
 stage: modify
 insight: "Every card shares the class card, so adding another card adds no new CSS rules. That's the point of a class."
 hint: "Click one **Card** in the **Outline** tab, press **Copy**, and read the message at the bottom of the screen."
@@ -131,7 +123,7 @@ Add a fourth card and see what happens to the CSS.
 ## Spell it wrong
 
 ```step
-tool: site-builder
+tool: { name: site-builder, done: "I spelt hero wrong, saw the look go, then fixed it." }
 stage: investigate
 insight: "A class connects an element to its rules in style.css. If the class is spelt wrong, the HTML still works but the look disappears — and no error stops the page."
 hint: "Change `class=\"hero\"` to `class=\"heroo\"` and look at the page in the middle. Then fix the spelling back to `hero`."

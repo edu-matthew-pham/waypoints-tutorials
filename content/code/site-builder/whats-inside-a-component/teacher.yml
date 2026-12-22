@@ -8,7 +8,7 @@ goals:
 before: |
   **Not yet tried with students (22 Dec 2026).** The steps were checked in Site Builder 0.21.0 by a script in Chrome on a laptop-sized screen. Tablets, trackpads, Safari and Firefox haven't been tried, and the timing is a guess. Site Builder itself is a prototype.
 
-  Do the lesson once yourself. Students need a computer that can open [Site Builder](https://tools.learningwaypoints.com/site-builder/). There's no sign-in, and their work stays in their own browser unless they save it.
+  Do the lesson once yourself. Students need a computer that can open [Site Builder](https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/whats-inside-a-component). That link opens Site Builder with a lesson panel showing the in-tool steps alongside the page (questions stay on this page). There's no sign-in, and their work stays in their own browser unless they save it.
 
   **The idea:** most site builders and many websites are made from components. Knowing they're ordinary parts in a box with a class makes them easier to change and easier to fix.
 
