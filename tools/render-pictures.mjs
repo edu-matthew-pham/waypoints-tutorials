@@ -157,7 +157,7 @@ async function showPage(page, html) {
   await page.goto(url, { waitUntil: 'load' });
   await page.waitForTimeout(100);
 }
-const examples = (file, wrap) => JSON.parse(readFileSync(file, 'utf8')).groups.flatMap((g) => g.items.filter((i) => i.example).map((i) => ({ id: snippetId(i.label), code: wrap(strip(i.example)) })));
+const examples = (file, wrap) => JSON.parse(readFileSync(file, 'utf8')).groups.flatMap((g) => g.items.filter((i) => i.example).map((i) => ({ id: snippetId(i.label), code: i.answers ? `${strip(i.example)}\n# answers: ${JSON.stringify(i.answers)}` : wrap(strip(i.example)), ...(i.answers ? { src: strip(i.example), answers: i.answers } : {}) })));
 const hashDir = (...parts) => {
   const h = createHash('sha1');
   const walk = (d) => { for (const f of readdirSync(d).sort()) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else h.update(p).update(readFileSync(p)); } };
@@ -171,11 +171,33 @@ const hashDir = (...parts) => {
 const LEGACY = { "turtle": "a824e0c062da79992b1d4431300e7f2d5b409a20", "html": "3b8d6f746eb35df476b1fc900e32c86505705118", "expected": "74855c794bba4d543a6fd7c07532e3a9bae43ed5", "shown": "a51285e8096deadcc27a923ee90b012caac8d8e0", "maths": "530d38ab199bb6c523956dfb6517e901d676a050", "board": "88d33d3baaf51f846e3c6dba82b2d40ecb42ff2c", "makecode": "df634266c95e2188f29077f7547a92d357a705d6" };
 
 // ---- turtle: run the example in the playground, crop to what was drawn.
+// Console examples with `answers` run with ?console=1 and screenshot the transcript.
 await pictures({
   name: 'turtle', dir: DIR, viewport: { width: 900, height: 700 },
-  base: hashDir('playground', 'v2'), legacy: [LEGACY.turtle],
+  base: hashDir('playground', 'v2'), legacy: [LEGACY.turtle, '7a108a4375e7389a589f2b9e56b96b1ec2c8e380'],
   jobs: examples('snippets/turtle.json', (c) => `from turtle import *\n\n${c}`),
   async draw(page, j) {
+    if (j.answers) {
+      await page.goto(`http://localhost:${port}/_playground/?console=1&speed=10&autorun=1&code=${encodeURIComponent(j.src)}`);
+      const answers = [...j.answers];
+      for (let n = 0; n < 40; n++) {
+        await page.waitForFunction(() => document.querySelector('.con-in') || ['done', 'error', 'stopped'].includes(window.__playground?.status), null, { timeout: 4000 }).catch(() => {});
+        const field = await page.$('.con-in');
+        if (!field) break;
+        if (!answers.length) throw new Error(`${j.id}: the example asks for more answers than its answers list gives`);
+        await field.fill(answers.shift()); await field.press('Enter');
+      }
+      const st = await page.evaluate(() => window.__playground);
+      if (st?.status === 'error') throw new Error(`${j.id}: the example failed: ${st.error}`);
+      const out = await page.$('#output');
+      const box = out && await out.boundingBox();
+      if (!box) return null;
+      const lines = await page.evaluate(() => document.getElementById('output').innerText.split('\n').length);
+      const height = Math.min(Math.ceil(box.height), Math.max(90, lines * 24 + 28));
+      const width = Math.min(box.width, 420);
+      const buf = await page.screenshot({ clip: { x: box.x, y: box.y, width, height } });
+      return { data: `data:image/png;base64,${buf.toString('base64')}`, w: Math.round(width * 2), h: height * 2, div: 3 };
+    }
     await page.goto(`http://localhost:${port}/_playground/?view=output&speed=10&autorun=1&shape=classic&code=${encodeURIComponent(j.code)}`);
     await page.waitForFunction(() => ['done', 'error', 'stopped'].includes(window.__playground?.status), null, { timeout: 20000 });
     const st = await page.evaluate(() => window.__playground);
