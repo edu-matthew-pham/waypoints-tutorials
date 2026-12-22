@@ -24,8 +24,8 @@ before: |
   | Your own topic | Give students different words for step 2. Keep a list in the page, as it shows one thing inside another |
 running:
   - "Count the things: take a class vote and don't give the answer. Ask someone who said 8 to explain."
-  - "Sketch it: this has to be done before building. Walk round and look for list items drawn beside the list rather than inside it."
-  - "Build it: have students check their sketch against Home's Outline tab first. Then on Built, when they fold the list, five rows are left under Page. That answers step 1, so stop the class for it."
+  - "Sketch it: this has to be done before opening Outline. Walk round and look for list items drawn beside the list rather than inside it, then have students open Home's Outline tab to check their sketch."
+  - "Build it: students follow Home's outline to build Built from parts. When they fold the list, five rows are left under Page. That answers step 1, so stop the class for it."
   - "Behind the outline: show this one on the board. Open the Code tab, click the list on the page, and point out the marked lines from `<ul>` to `</ul>` — the same thing they just saw in the Outline tab."
   - "Lose a closing tag: the page only looks wrong, a note appears under the code, and a small mark appears on the Outline tab. Have students open Outline to see the list boxed inside the heading, and ask what it's inside now, not only how to fix it."
 struggle: "The hard part is seeing inside and beside as different things when the code is only a column of lines. Don't give the count at the start. Ask 'what closes it, and where?' and let the outline settle it when they build the page."

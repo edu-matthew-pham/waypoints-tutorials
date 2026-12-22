@@ -29,11 +29,13 @@ This is the code for a small page about a plant. How many things sit **directly 
 
 You'll check your answer when you build the page.
 
+1. Open <a href="https://tools.learningwaypoints.com/site-builder/" target="_blank" rel="noopener">Site Builder</a> (it opens in a new tab) and choose **Write the HTML**.
+2. Press **Copy** on the code below. In Site Builder, select what's there and paste over it.
+
 ## Make it yours
 
 ```step
 stage: modify
-code: page.html#plant
 insight: "Changing given code gets students a page of their own without writing HTML from nothing. It's their own page they'll recognise when they build it."
 hint:
   - "Change only the words between the tags. Leave the tags as they are."
@@ -41,10 +43,7 @@ hint:
 check: { type: reflect, text: "My page has my own words and four things in the list." }
 ```
 
-1. Open <a href="https://tools.learningwaypoints.com/site-builder/" target="_blank" rel="noopener">Site Builder</a> (it opens in a new tab) and choose **Write the HTML**.
-2. Press **Copy** on the code below. In Site Builder, select what's there and paste over it.
-3. Change the words so it's about a plant, pet or hobby you know. Keep them short.
-4. Add one more `<li>` to the list.
+Change the words so it's about a plant, pet or hobby you know. Keep them short. Then add one more `<li>` to the list.
 
 For a different picture, change `plant` to `river`, `forest`, `desk`, `tools`, `bowl`, `book` or `planet`. Then change the words after `alt=` to say what it shows.
 
@@ -52,7 +51,7 @@ For a different picture, change `plant` to `river`, `forest`, `desk`, `tools`, `
 
 ```step
 stage: investigate
-insight: "The sketch is the prediction for the outline, so it has to come before building. It shows at a glance who has put the list items beside the list."
+insight: "The sketch is the prediction for the outline, so it has to come before opening Outline. It shows at a glance who has put the list items beside the list."
 hint: "Look for a closing tag further down, like `</ul>`. Everything before it is inside."
 check: { type: reflect, text: "I've sketched my page, with anything inside something else indented." }
 ```
@@ -66,13 +65,15 @@ Page
     …
 ```
 
+Now open the **Outline** tab on your **Home** page and compare it with your sketch. The outline shows what the browser made of the HTML you typed.
+
 ## Build it
 
 ```step
 stage: run
-insight: "The outline students get from building matches the sketch they made from their code. Folding the list leaves five rows, which answers step 1."
+insight: "Building the same page from parts produces the same outline as the typed HTML. Folding the list leaves five rows directly under Page."
 hint:
-  - "Add things in the same order as your sketch: heading, paragraph, image, heading, list."
+  - "Add things in the same order as Home's outline: heading, paragraph, image, heading, list."
   - "A new heading starts at Level 2. The first one on the page needs to be Level 1. Change it on the right."
 check:
   type: number
@@ -82,9 +83,7 @@ check:
   explain: "Five things sit directly on the page. The list items are inside the list, so they fold away with it."
 ```
 
-First, on your **Home** page, open the **Outline** tab on the left and compare it with your sketch. The outline shows what the browser made of the HTML you typed.
-
-Now press **+ Page** and name it `Built`. This time, don't type any code. Use your sketch and the **Add** buttons, from top to bottom.
+Look at the **Outline** tab on your **Home** page. Now press **+ Page** and name it `Built`. This time, don't type any code. Build the same outline with the **Add** buttons, from top to bottom.
 
 - After you add a heading or paragraph, type its words straight away.
 - Set the first heading to **Level 1**, on the right.
@@ -129,9 +128,9 @@ check:
   explain: "The heading is never closed, so everything after it is inside it, list and all. A tag ends at its closing tag, not at the end of the line."
 ```
 
-On your **Home** page, open the **Code** tab and find the `<h2>` line. What do you think will happen to the list if you delete `</h2>`? Decide first.
+On your **Home** page, open the **Code** tab and find the `<h2>` line. What happens to the list if you delete `</h2>`?
 
-Delete it, then scroll down the page to look. Open the **Outline** tab to see what the browser put inside the heading. Answer the question, then put `</h2>` back.
+Try deleting `</h2>`, then scroll down the page to look. Open the **Outline** tab to see what the browser put inside the heading. Answer the question, then put `</h2>` back.
 
 ## Move the list
 
