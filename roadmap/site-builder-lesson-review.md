@@ -9,7 +9,8 @@ These notes are kept up to date so any assistant can take over.
   - Lesson: branch `site-builder-first-page` here, in `content/code/site-builder/your-first-page/`.
   - Tool: branch `site-builder-lesson-1` in waypoints-tools. Its tests pass, on their own and together with the branch `site-builder-safari-fixes`. The version number isn't set yet.
   - He has a test copy of Site Builder that opens the lesson from its branch.
-- **Next question:** which comes first, typing HTML or building from parts? See Open 1. It could change decisions 1 to 3, so don't merge Lesson 1 or start Lesson 2 until it's settled.
+- **Now:** Matthew is testing Lesson 1 and giving feedback. Track it in Next bundle below and don't build until he says. Changes are made together, so the tests run once.
+- **To confirm before that build:** typing HTML first (Open 1). It could change decisions 1 to 3, so don't merge Lesson 1 yet.
 
 **How to carry on**
 - One question at a time, talked through with Matthew. Matthew said yes to building Lesson 1 only, so ask before building anything else.
@@ -148,6 +149,14 @@ These notes are kept up to date so any assistant can take over.
 **Why:** after **Change** there's no clear way back. They follow each other only while they're exactly the same (`src/ui/props.js`, waypoints-tools), and nothing says so.
 
 **This means:** a small tool change, separate from the lessons.
+
+## Next bundle: changes to make together
+
+**Tool**
+1. **The tick box and "what's left" sit straight under the instructions** (Matthew, 23 Dec 2026). In *Make it yours*, "I'm happy with my page" is at the bottom of the panel, a long way from the words, so it's easy to miss. They move down to the bottom only when the instructions need the room. Then the instructions scroll, and the box, **Back** and **Next** stay in view. *Suggested by the assistant:* **Start the lesson again** and **Leave the lesson** move to a line just above **Back** and **Next**, so they don't come between the instructions and the box.
+
+**Lessons**
+- Nothing yet. Typing HTML first would go here once it's confirmed (Open 1).
 
 ## Open: not agreed
 
