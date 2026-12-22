@@ -1,0 +1,60 @@
+summary: Students type their first web page in HTML, on a topic they choose, starting from an empty page.
+time: 45
+timing: "A guess: it hasn't been tried with a class. Typing the list (step 5) and losing a closing tag (step 6) are probably the longest."
+goals:
+  - I can type a web page in HTML, starting from an empty one.
+  - I can use a tag to say what each thing on a page is.
+  - I can explain what a closing tag does.
+before: |
+  **Not yet tried with students (23 Dec 2026).** Site Builder itself is a prototype.
+
+  Do the lesson once yourself. Students need a computer with a keyboard that can open [the lesson in Site Builder](https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/type-your-first-page). There's no sign-in, and their work stays in their own browser unless they save it.
+
+  **The idea:** students meet HTML before a tool writes it for them, much as they learn to add before they use a calculator. In the next lesson they make the same page with buttons, and know what the buttons are doing.
+
+  **What they see.** The steps are in a **lesson panel** on the right. An orange mark shows where to type or press, and **Guide** turns it off. Each step ticks itself, and the line under the instructions says what's left. Nothing is locked, and nobody's writing is judged.
+
+  **Help fades, then comes back.** The heading is given in full. The sentence gives only the tag's name, as the pattern is the same. The picture is given in full again, because it's a new kind of tag. For the list, they see one item and write the rest. **Hint** has the full line for anyone who needs it.
+
+  **Keep the saved file.** The next lesson carries on from this page. It finds the page by itself in the same browser. On another computer, students press **Open** and choose their file.
+
+  | If you want | Try |
+  |---|---|
+  | A short version | Stop after *Add a picture*, and save |
+  | A shared topic | Give the class one topic, such as a book or a science topic |
+  | More support | Type the heading together on the board, then the sentence |
+  | More challenge | Turn **Guide** off, or add a second heading with `h2` and a paragraph under it |
+running:
+  - "Choose your topic: give this a minute or two before anyone opens the tool. It's hard to fill a page without one."
+  - "Type a heading: show where the angle brackets and the slash are on your students' keyboards."
+  - "Add a sentence: let them try before anyone opens the hint. Working out the second tag from the first is the point."
+  - "Lose a closing tag: the message under the code waits until they've said what changed. Ask why the list went big too."
+struggle: "Typing the symbols is slow at first, and one missing bracket can hide a whole line. Ask students to look at the page after every line, so they know which one to check."
+stuck:
+  - see: "The heading doesn't show, or shows with a stray bracket."
+    ask: "Which bracket opens the tag, and which one closes it?"
+    fix: "Check for `<` and `>` round each tag, and the slash in `</h1>`."
+  - see: "Everything after one line looks big and bold."
+    ask: "Which tag was never closed?"
+    fix: "Add the end tag. This is what step 6 does on purpose."
+  - see: "The picture doesn't show."
+    ask: "Does each quote mark have a partner?"
+    fix: "Check the quote marks, and that the file name is one from the list."
+  - see: "A list item has no bullet, or sits outside the list."
+    ask: "Is it above or below `</ul>`?"
+    fix: "Move it above `</ul>`."
+stretch: "Add a second heading with `h2`, and a paragraph under it."
+support: "A heading, a sentence and a picture are enough for a page. Type the list together."
+leads: |
+  Next: [Same page, two ways](/code/site-builder/same-page-two-ways/), where students make this page again with buttons.
+
+  For students who want more HTML, start [Structure and style a page](/code/html/).
+exit:
+  q: "A page's heading is `<h1>Netball<h1>`. What's wrong, and what would you see?"
+  a: "The end tag has no slash, so the heading is never closed. Everything after it is big and bold."
+explain: |
+  HTML uses **tags** to say what each thing on a page is. Most come in pairs: `<h1>` starts a heading and `</h1>` ends it.
+
+  The browser doesn't show the tags. It uses them to decide how to show your words.
+
+  A tag stays open until it's closed. If you leave out `</h1>`, everything after it is part of the heading.

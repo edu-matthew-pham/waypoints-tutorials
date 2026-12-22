@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 4
 unit: structure
 moveId: plan-for-a-visitor
 title: Your page
@@ -119,7 +119,7 @@ Build your page for a real visitor, words first and colours last.
 
 ```step
 stage: investigate
-insight: "Testing a page on someone who didn't make it shows immediately what's clear and what's hidden, and naming a component's elements reinforces Lesson 2."
+insight: "Testing a page on someone who didn't make it shows immediately what's clear and what's hidden, and naming a component's elements reinforces the lesson on components."
 hint: "To see what a component is made of, click it on the page and open its small arrow in the **Outline** tab."
 check: { type: reflect, text: "I checked a friend's page, used their feedback to improve mine, and saved." }
 ```

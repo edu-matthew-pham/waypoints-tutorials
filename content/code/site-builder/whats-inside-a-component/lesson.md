@@ -1,5 +1,5 @@
 ---
-order: 2
+order: 3
 unit: structure
 moveId: component-is-elements
 introduces: [class]

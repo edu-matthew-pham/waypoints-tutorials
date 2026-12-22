@@ -46,7 +46,7 @@ stuck:
 stretch: "Add a second page with **+ Page** and link to it from the hero's button, or start a multi-page site from **Templates**."
 support: "Give everyone the same three-part outline (Hero, Card row, Footer) to fill with their own words, or start from **Templates** and adapt it."
 leads: |
-  Next: changing a whole site's look in one place in `style.css` (Lesson 4, coming soon).
+  Next: changing a whole site's look in one place in `style.css` ([One change, whole site](/code/site-builder/one-change-whole-site/)).
 exit:
   q: "Why do we answer the three visitor questions before picking colours and fonts?"
   a: "Because colours only style what's already there — if the important information is missing or buried at the bottom, visitors still won't find what they need."
