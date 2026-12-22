@@ -8,7 +8,7 @@ goals:
 before: |
   **Not yet tried with students (22 Dec 2026).** The tool steps were checked in live Site Builder (0.21.0) by a script in Chrome on a laptop-sized screen. Tablets, trackpads, Safari, Firefox, and the paper and partner steps haven't been tried, and the timing is a guess. Site Builder itself is a prototype.
 
-  Do the lesson once yourself. Students need paper and a computer that can open [Site Builder](https://tools.learningwaypoints.com/site-builder/). There's no sign-in, and work stays in their browser unless they save it.
+  Do the lesson once yourself. Students need paper and a computer that can open [Site Builder](https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/your-page). That link opens Site Builder with a lesson panel showing the in-tool steps alongside the page (the opening question, paper planning and partner check stay on this page). There's no sign-in, and work stays in their browser unless they save it.
 
   **The idea:** builders make it easy to add things, so the harder part is deciding what belongs and in what order. That's true for apps, posters and reports too.
 
