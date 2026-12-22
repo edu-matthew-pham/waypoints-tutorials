@@ -64,6 +64,8 @@ jobs:
         run: node experiments/pointer-pages-smoke.mjs
       - name: Teachers menu and the Make a lesson course
         run: node experiments/teacher-course-smoke.mjs
+      - name: Length of the prompt Create copies
+        run: node experiments/prompt-size-test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

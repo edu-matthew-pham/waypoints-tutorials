@@ -2060,7 +2060,8 @@ A subject is an authoring preference, not a new lesson metadata field.
 with each feature documented there. Wrap notes that only some lessons need in `<!-- prompt: appbuilder -->` … `<!-- /prompt -->` (playground
 ids from `tools/playground-registry.mjs`, several with spaces: they go in only when that playground is chosen), or `<!-- prompt: none -->`
 for whole-site features a lesson's author doesn't need. Each marker is a line of its own; the build stops on an unknown id or an
-unclosed marker. `experiments/authoring-smoke.mjs` holds a maths prompt under 100,000 characters: label or shorten before raising that.
+unclosed marker. `experiments/prompt-size-test.mjs` (after a build) holds the shared
+guide under 65,000 characters and each lesson's own part (subject notes, board, starter) under 50,000, for every board and playground.
 Course mode includes the visible course title, summary and ordered lesson titles, and asks for a plan before writing
 one complete lesson at a time. Review generated content, upload its files (or paste its `lesson.md`), and fix the
 validation messages. A prompt cannot generate videos: preview and record each clip in Create afterwards.
