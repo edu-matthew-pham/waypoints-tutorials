@@ -5,11 +5,14 @@ These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
 - **Settled:** 12 decisions (below).
-- **Next question:** is Matthew happy to pause the review here, hand the new Lesson 1 over to be built, and test that before Lesson 2 is built?
-- **Nothing has been built.** No lesson or tool file has changed because of this review.
+- **Now:** the new Lesson 1, *Make your first page*, and its tool changes are built for Matthew to test. Nothing is merged or live.
+  - Lesson: branch `site-builder-first-page` here, in `content/code/site-builder/your-first-page/`.
+  - Tool: branch `site-builder-lesson-1` in waypoints-tools. Its tests pass, on their own and together with the branch `site-builder-safari-fixes`. The version number isn't set yet.
+  - He has a test copy of Site Builder that opens the lesson from its branch.
+- **Next:** what he finds when he tests it. Then Lesson 2.
 
 **How to carry on**
-- One question at a time, talked through with Matthew. Don't build yet.
+- One question at a time, talked through with Matthew. Matthew said yes to building Lesson 1 only, so ask before building anything else.
 - After each thing is settled, add it here: what, why, and what was turned down. Ideas not agreed stay under Open.
 - Pull, then push this file straight to `main`. Nothing goes live without a publish. The repo is public, so keep private matters out.
 - **When the review is finished:** add the decisions to `site-builder/plans/site-builder-guided-tutorials-plan.md` in waypoints-tools and to `roadmap/site-builder-lessons.md` here, split into changes to the tool and changes to the lessons. Then write a short summary for the orchestrator chat.
@@ -133,7 +136,7 @@ These notes are kept up to date so any assistant can take over.
 **Check when testing:** Decision 4 highlights all the words between tags for "change some words". With a label such as "Change any of these words" it may be explicit enough. If not, highlight one place.
 
 ### 11. The first heading on an empty page starts as Level 1 (23 Dec 2026)
-**What:** a new heading is the main heading if the page doesn't have one, and Level 2 otherwise. It can still be changed. Where a lesson asks for a level, it says where: click the heading, then choose **1 (main heading)** under **Level** on the right.
+**What:** the first heading on a page with no headings is Level 1. After that they start at Level 2, as before. It can still be changed. Where a lesson asks for a level, it says where: click the heading, then choose **1 (main heading)** under **Level** on the right.
 
 **Why:** nearly every page needs one main heading, and the new Lesson 1 needn't mention levels. "Set the first heading to Level 1" was read as "type Level 1".
 
@@ -148,12 +151,9 @@ These notes are kept up to date so any assistant can take over.
 
 ## Open: not agreed
 
-1. **What to build first.** *Suggested by the assistant:* build the new Lesson 1 and only the tool changes it needs, then Matthew tests it before Lesson 2 is built.
-   - *Lesson 1 needs:* the explicit ring and its label (10; **Show me** can wait for Lesson 2), a ✓ on each part and what's left (8), ticks that wait for starting words to be replaced (6), and the first heading as Level 1 (11).
-   - *Lesson 2 needs, later:* bringing the page across and making a typed copy (3), and marks inside the code (4 and 5).
-   - *Any time:* **Same as page name** (12). *Later:* exact typing and **Put this in** (9).
+1. **Lesson 2's tool work,** after Lesson 1 is tested: bringing the page across and making a typed copy (3), marks inside the code (4 and 5), and **Show me** (10). Any time: **Same as page name** (12). Later: exact typing and **Put this in** (9).
 2. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay.
-3. **Names.** The orchestrator suggested "Your first page" for the new lesson. That's close to "Your page", which becomes Lesson 4.
+3. **Names.** The new lesson is called "Make your first page" for now. The orchestrator suggested "Your first page". That's close to "Your page", which becomes Lesson 4.
 4. **Lessons 3 and 4 today** (*Your page* and *One change, whole site*) and *What's inside a component?* haven't been reviewed yet.
 
 ## What we found
