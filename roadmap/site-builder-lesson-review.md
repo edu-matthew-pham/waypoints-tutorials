@@ -4,8 +4,8 @@ Matthew is going through the Site Builder lessons as a learner would, starting w
 These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
-- **Settled:** 9 decisions (below).
-- **Next question:** three waiting for a yes: the ring goes round one thing and says why (Open 2), the first heading starts as Level 1 (Open 6), and **Same as page name** (Open 1).
+- **Settled:** 12 decisions (below).
+- **Next question:** is Matthew happy to pause the review here, hand the new Lesson 1 over to be built, and test that before Lesson 2 is built?
 - **Nothing has been built.** No lesson or tool file has changed because of this review.
 
 **How to carry on**
@@ -118,14 +118,38 @@ These notes are kept up to date so any assistant can take over.
 
 **Turned down:** *checking every character everywhere,* as App Builder does for its expressions.
 
+### 10. Guiding is explicit, or it's off (23 Dec 2026)
+**What:** Matthew's rule: if something is highlighted, it's as explicit as in App Builder. The ring goes round one thing at a time, such as **Paragraph**, then the words to type over, with a few words beside it saying what to do. Where that isn't possible, such as the free choice at the end of Lesson 1, there's no ring. It still never locks (Decision 4).
+
+**Why:** the ring round all the Add buttons left him not knowing why they were ringed. Highlighting everything a bit doesn't work well.
+
+**Turned down:** *ringing a whole group of buttons,* which was the earlier rule ("where to go, not the answer") in the guided tutorials plan. A step where finding the answer is the point should have no ring.
+
+**Check when testing:** Decision 4 highlights all the words between tags for "change some words". With a label such as "Change any of these words" it may be explicit enough. If not, highlight one place.
+
+### 11. The first heading on an empty page starts as Level 1 (23 Dec 2026)
+**What:** a new heading is the main heading if the page doesn't have one, and Level 2 otherwise. It can still be changed. Where a lesson asks for a level, it says where: click the heading, then choose **1 (main heading)** under **Level** on the right.
+
+**Why:** nearly every page needs one main heading, and the new Lesson 1 needn't mention levels. "Set the first heading to Level 1" was read as "type Level 1".
+
+**Turned down:** *only rewording the step,* which would bring in levels in a beginner's first few minutes.
+
+### 12. A way back for the browser tab (23 Dec 2026)
+**What:** a **Same as page name** button beside the browser tab box. An emptied box means the same. A new site's Home page keeps "My site" as its tab.
+
+**Why:** after **Change** there's no clear way back. They follow each other only while they're exactly the same (`src/ui/props.js`, waypoints-tools), and nothing says so.
+
+**This means:** a small tool change, separate from the lessons.
+
 ## Open: not agreed
 
-1. **Joining the page name and browser tab again.** *Matthew found* that after **Change** they can be made different, but there's no way back. *From the code:* they only follow each other while they're exactly the same, so typing the page name again does join them, but nothing says so. A new site's Home page starts apart ("Home" and "My site"). *Suggested by the assistant:* a **Same as page name** button beside the box, and an emptied box means the same. A small tool change (`src/ui/props.js`, waypoints-tools), separate from the lessons.
-2. **Guiding for the new first lesson.** *Suggested by the assistant:* ring the exact button each part names, then the words to type over on the page. No ring for the free choice at the end. The rule so far has been to ring all the Add buttons ("where to go, not the answer"), but here the step already names the button, so finding it is the only hard part. Add a few words beside the ring saying what to do, as App Builder's bubble does (`app-builder/src/ui/tutorial-panel.js`). Matthew's test backs this up: see the ring in What we found.
-3. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay.
-4. **Names.** The orchestrator suggested "Your first page" for the new lesson. That's close to "Your page", now Lesson 3.
-5. **Lessons 3 and 4** haven't been reviewed yet.
-6. **The first heading's level.** *Suggested by the assistant,* after Matthew typed "Level 1" as the heading's words (see What we found): the first heading on a page with no main heading starts as Level 1, so the new first lesson needn't mention levels. Every new heading starts at Level 2 now. Where a lesson does ask for a level, say where: click the heading, then choose **1 (main heading)** under **Level** on the right.
+1. **What to build first.** *Suggested by the assistant:* build the new Lesson 1 and only the tool changes it needs, then Matthew tests it before Lesson 2 is built.
+   - *Lesson 1 needs:* the explicit ring and its label (10), a ✓ on each part and what's left (8), ticks that wait for starting words to be replaced (6), and the first heading as Level 1 (11).
+   - *Lesson 2 needs, later:* bringing the page across and making a typed copy (3), and marks inside the code (4 and 5).
+   - *Any time:* **Same as page name** (12). *Later:* exact typing and **Put this in** (9).
+2. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay.
+3. **Names.** The orchestrator suggested "Your first page" for the new lesson. That's close to "Your page", which becomes Lesson 4.
+4. **Lessons 3 and 4 today** (*Your page* and *One change, whole site*) and *What's inside a component?* haven't been reviewed yet.
 
 ## What we found
 Tried in the live tool (0.31.0, Chrome, 1366 × 650) on 23 Dec 2026. *Make it yours*, *Build your page* and *Move the list* were done; the other three steps in the panel were only read.
