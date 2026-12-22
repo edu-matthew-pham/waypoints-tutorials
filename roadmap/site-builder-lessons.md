@@ -112,14 +112,16 @@ misconceptions:
 ~~~
 **Predict-first:** students can reason about one site with two pages.
 
-| Step | job | form | targets |
-|---|---|---|---|
-| 1 Which files change? | commit | | each-page-own-look |
-| 2 Change the colours | see | | each-page-own-look |
-| 3 Behind the look | explain | | move |
-| 4 Which file? | do | trace | move |
-| 5 Change it by hand | do | modify | code-is-one-file |
-| 6 The banner that lost its look | review | | review |
+| Step | job | form | tool panel? | targets |
+|---|---|---|---|---|
+| 1 Which files change? | commit | | no | each-page-own-look |
+| 2 Change the colours | see | | yes (`tool: site-builder`) | each-page-own-look |
+| 3 Behind the look | explain | | no | move |
+| 4 Which file? | do | trace | no | move |
+| 5 Change it by hand | do | modify | no (website-only; skippable) | code-is-one-file |
+| 6 The page with no look | review | | no | move |
+
+**Tool panel & skipping Step 5:** Only Step 2 runs inside Site Builder's lesson panel (starting from **Start with an example**, since the lesson panel gives each lesson its own empty site). Step 5 needs unzipping and a text editor, so it stays website-only with no `tool:` line. Step 6 depends only on Steps 1–4, so teachers can skip Step 5 cleanly on locked-down devices.
 
 ## Student page
 
@@ -134,10 +136,14 @@ A site has two pages, `index.html` and `about.html`, and one `style.css`. You ch
 - All three
 
 ### 2. Change the colours
-1. Open the site you made, or press **New** and **Start with an example**.
-2. Press **+ Page**, name it `About`, and add a **Hero**.
-3. Press **Style** and choose different colours.
-4. Read the message, then look at both pages.
+*(In Site Builder: `tool: site-builder`)*
+
+Add a second page, change the site's colours once, and see what updates.
+
+1. Press **New**, then **Start with an example**.
+2. Press **+ Page**. In **Page name** on the right, rename it to `About`, then add a **Hero**.
+3. Press **Style** and choose a different colour palette.
+4. Read the message at the bottom, then switch between **Home** and **About**.
 
 - [ ] Both pages changed, and I know which file did it.
 
@@ -145,7 +151,7 @@ A site has two pages, `index.html` and `about.html`, and one `style.css`. You ch
 | File | Its job |
 |---|---|
 | `index.html`, `about.html` | What's on each page, and in what order |
-| `style.css` | How everything looks |
+| `css/style.css` | How everything looks |
 | `images/` | The pictures |
 
 Both pages have this line, so they share one look:
@@ -154,7 +160,7 @@ Both pages have this line, so they share one look:
 <link rel="stylesheet" href="css/style.css">
 ~~~
 
-At the top of `style.css`, each colour has a name. Change it there and it changes everywhere it's used.
+At the top of `css/style.css`, each colour has a name. Change it there and it changes everywhere it's used.
 
 ~~~css
 --primary: #2f5d3a;
@@ -169,31 +175,35 @@ For each change, is it the page's HTML or `style.css`?
 4. Make every button orange
 
 ### 5. Change it by hand
-Now do it without Site Builder.
+*(Website-only, no `tool:` line — optional if devices can't unzip or edit files.)*
 
-1. Press **Export website** and unzip the file.
-2. Open `index.html`. It opens in your browser.
+See the same colour change work outside Site Builder, in the real files.
+
+1. Press **Export website** and unzip the folder.
+2. Open `index.html` in your browser.
 3. Open `css/style.css` in a text editor.
-4. Find `--primary:` near the top. Change its colour to `purple`, keeping the `;` at the end. Save it.
-5. Go back to the browser and refresh.
+4. Find `--primary:` near the top, change its colour to `purple` (keeping the `;` at the end), and save.
+5. Go back to your browser and refresh `index.html`, then open `about.html`.
 
-Which things changed? Check the About page too, by opening `about.html`.
+Which things changed on both pages?
 
-### 6. The banner that lost its look
-Sam's home page is fine, but the banner on the About page has no style.
+### 6. The page with no look
+Sam's home page (`index.html`) looks right, with colours and styled cards. The About page (`about.html`) shows plain black words on a white page, with no style at all.
+
+Here is the top of `about.html`:
 
 ~~~html
-<section class="heroo">
-  <h1>About us</h1>
-  <p>We started in 2024.</p>
-</section>
+<head>
+  <title>About us</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
 ~~~
 
-Which file does Sam need to fix, and what's wrong?
+Which file does Sam need to fix, and why?
 
-- `about.html`: the class is spelt wrong ✓
-- `style.css`: the hero's colours are missing
-- Both files
+- `about.html`: the link to `style.css` is spelt wrong ✓
+- `style.css`: the colours for `about.html` are missing
+- `index.html`: it needs to pass its colours to `about.html`
 
 ### Answers and feedback
 | Step | Answer | Feedback |
@@ -201,33 +211,33 @@ Which file does Sam need to fix, and what's wrong?
 | 1 | `style.css` only | The look is kept in one place and both pages use it. |
 | 4 | HTML, CSS, HTML, CSS | Ask: is it about what's there, or how it looks? |
 | 5 | The buttons, on both pages | Other things may change too, depending on the style chosen. |
-| 6 | `about.html` | The home page's banner works, so `style.css` must be fine. The class should be `hero`. |
+| 6 | `about.html` | The home page looks right, so `style.css` is fine. The link says `styles.css` with an extra `s`, so `about.html` can't find `css/style.css`. |
 
 ## Teacher notes
-**In short:** students change a whole site's look in one place, then do it by hand in the files they downloaded.
+**In short:** students change a whole site's look in one place, then (if devices allow) do it by hand in the exported files.
 
 **I can:**
 - say what the HTML and `style.css` are each for
 - choose the right file for a change
-- change a colour in a real CSS file
+- change a colour in a real CSS file (when Step 5 is included)
 
 **Why it matters.** Keeping one thing in one place is how people manage big sites, and most software. It's also what lets a site get a new look without rewriting its pages.
 
-**Make it fit your class.** Steps 1 to 4 are the main idea.
+**Make it fit your class.** Steps 1 to 4 and 6 are the main idea and work without downloads.
 
 | If you want | Try |
 |---|---|
-| A short version | Steps 1 to 4 only |
-| No downloads | Show step 5 on the board. Students read `style.css` in Site Builder instead |
+| A short version or no downloads | Do steps 1 to 4 and 6, and show step 5 on the board (or read `css/style.css` in Site Builder's **Code** tab) |
 | More support | Do step 4 as a stand-up, sit-down vote |
-| More challenge | Change `--radius` or `--background` as well, and guess what will change before refreshing |
+| More challenge | In step 5, change `--radius` or `--background` as well, and guess what will change before refreshing |
 
 **Before class**
-- **Try step 5 on a student device.** It needs a way to unzip a file and a plain text editor, which some school devices don't have. If not, show it on the board.
+- **Try step 5 on a student device.** It needs a way to unzip a file and a plain text editor, which some school devices don't have. If not, skip it or show it on the board — step 6 still works without it.
 - Unzip fully first. Opening the page from inside the zip may show it with no style.
 
 **Running it**
-- **Step 5:** the buttons turn purple, so the site needs at least one button on each page. The hero has one.
+- **Step 2:** picking a colour palette shows `"Only the top of style.css changed. The HTML is the same."` Ask students to switch between **Home** and **About** to see both update.
+- **Step 5:** the buttons turn purple, so each page needs a button (the **Hero** has one).
 - **If a colour does nothing:** check for a missing `;`, and that the file was saved.
 - **Good to say:** changes made by hand don't go back into Site Builder. The download is theirs to carry on with.
 
