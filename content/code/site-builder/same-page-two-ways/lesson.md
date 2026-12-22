@@ -29,8 +29,10 @@ This is the code for a small page about a plant. How many things sit **directly 
 
 You'll check your answer when you build the page.
 
+Answer the question below first. Then get your page ready:
+
 1. Open <a href="https://tools.learningwaypoints.com/site-builder/" target="_blank" rel="noopener">Site Builder</a> (it opens in a new tab) and choose **Write the HTML**.
-2. Press **Copy** on the code below. In Site Builder, select what's there and paste over it.
+2. Press **Copy** on the code above. In Site Builder, select what's there and paste over it.
 
 ## Make it yours
 
