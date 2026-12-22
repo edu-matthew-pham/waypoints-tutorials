@@ -4,17 +4,14 @@ Matthew is going through the Site Builder lessons as a learner would, starting w
 These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
-- **Settled:** 16 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
-- **Now:** the new Lesson 1, *Make your first page*, and its tool changes are built for Matthew to test. Nothing is merged or live.
-  - Lesson: branch `site-builder-first-page` here, in `content/code/site-builder/your-first-page/`.
-  - Tool: branch `site-builder-lesson-1` in waypoints-tools. Its tests pass, on their own and together with the branch `site-builder-safari-fixes`. The version number isn't set yet.
-  - He has a test copy of Site Builder that opens the lesson from its branch.
-- **Now:** Matthew is testing Lesson 1 and giving feedback. Track it in Next bundle below and don't build until he says. Changes are made together, so the tests run once.
-- **Next question:** is the step list for the new Lesson 1 right, and can the bundle be built? See Open 1.
-- **Don't merge Lesson 1 as built.** It starts with the **Add** buttons, so it becomes most of Lesson 2 (14).
+- **Settled:** 17 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
+- **Built, not merged (23 Dec 2026):** Lessons 1 and 2, with their tool changes. Matthew is trying a copy.
+  - Lessons: branch `site-builder-first-page` here. *Type your first page* is new. *Same page, two ways* is rebuilt as Lesson 2 and keeps its address, as an earlier version of it is published.
+  - Tool: branch `site-builder-lesson-1` in waypoints-tools, 0.33.0, with 0.32.0 (levels) in it. 166 core and 137 browser tests pass in Chrome. Not tried: Safari, an iPad, a screen reader, or learners.
+- **Next:** what Matthew finds. When he says yes, merge the tool first, as the new lessons won't open in an older one. Then the lessons, then a publish.
 
 **How to carry on**
-- One question at a time, talked through with Matthew. Matthew said yes to building Lesson 1 only, so ask before building anything else.
+- One question at a time, talked through with Matthew. Ask before building anything new.
 - After each thing is settled, add it here: what, why, and what was turned down. Ideas not agreed stay under Open.
 - Pull, then push this file straight to `main`. Nothing goes live without a publish. The repo is public, so keep private matters out.
 - **When the review is finished:** add the decisions to `site-builder/plans/site-builder-guided-tutorials-plan.md` in waypoints-tools and to `roadmap/site-builder-lessons.md` here, split into changes to the tool and changes to the lessons. Then write a short summary for the orchestrator chat.
@@ -213,19 +210,16 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 
 **Turned down:** *keeping it in Lesson 2,* and *making it an extra for early finishers.*
 
+### 17. The steps of Lessons 1 and 2 (23 Dec 2026)
+**Lesson 1, agreed by Matthew:** type a heading, add a sentence, add a picture, add a list, lose a closing tag, see it as a visitor. **Choose a look** waits for Lesson 2. In *Lose a closing tag* they say what changed on the page first, and the message about their code waits until they have. Then they use it to find the fix.
+
+**Lesson 2, chosen by the assistant while building, for Matthew to check:** start a new page, add the first three parts, add the list, look underneath, read the outline, choose a look, make it yours.
+- *Behind the outline* became *Look underneath* and *Read the outline*. The next lesson needs learners to read the outline.
+- *Move the list* is left out, to keep the lesson to one idea.
+- *Choose a look* points to **Editorial** and **Night**. Some styles, such as **Playful**, barely change a page with no banner or cards.
+
 ## Next bundle: changes to make together
-
-**Tool**
-- **Marks inside the code,** for the new Lesson 1 (4, 5 and 14).
-1. **The tick box and "what's left" sit straight under the instructions** (Matthew, 23 Dec 2026). In *Make it yours*, "I'm happy with my page" is at the bottom of the panel, a long way from the words, so it's easy to miss. They move down to the bottom only when the instructions need the room. Then the instructions scroll, and the box, **Back** and **Next** stay in view. *Suggested by the assistant:* **Start the lesson again** and **Leave the lesson** move to a line just above **Back** and **Next**, so they don't come between the instructions and the box.
-2. **Preview, Back to editing and Save can be guided and tick themselves** (Matthew asked, 23 Dec 2026). The assistant had left *See it as a visitor* without a ring and ticked by hand, because checks read the site and never the screen. But these buttons are new to learners there, so Decision 10 says to guide them. It needs a new kind of check for something done: opened Preview, came back, saved. Cancelling the save box mustn't count.
-3. **A check for "chose a look"**, which can be read from the site.
-
-**Lessons**
-1. *See it as a visitor* (13): guided, one button at a time, and ticks itself.
-2. *Make it yours* splits in two (13): **Choose a look**, guided and ticking itself, then the free choice, with no ring and a box to tick by hand.
-3. **New Lesson 1, typing HTML** (14), with less given as it goes (15), ending with losing a closing tag (16).
-4. **What's built now becomes Lesson 2** (14), with changes 1 and 2 above.
+Nothing yet. Add what comes up while Matthew tries 0.33.0.
 
 ## Later: line up with App Builder
 Matthew, 23 Dec 2026: at some point, look at how consistent the two tools' lesson panels are, as some changes here might suit App Builder too. Not planned yet. *Suggested by the assistant:* do it once these changes have been tested here, and compare both ways.
@@ -236,19 +230,9 @@ Matthew, 23 Dec 2026: at some point, look at how consistent the two tools' lesso
 
 ## Open: not agreed
 
-1. **The steps of the new Lesson 1.** *Suggested by the assistant:*
-   1. Type a heading
-   2. Add a sentence
-   3. Add a picture
-   4. Add a list
-   5. Lose a closing tag, then fix it
-   6. See it as a visitor, and save
-
-   **Choose a look** and the free choice wait for Lesson 2, where adding things is quick. That keeps Lesson 1 to one idea: HTML.
-2. **Tool work after Lesson 1:** bringing the typed page across to Lesson 2 (14) and **Show me** (10). Any time: **Same as page name** (12). Later: exact typing and **Put this in** (9), unless Lesson 1 needs it.
-3. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay.
-4. **Names.** The new lesson is called "Make your first page" for now. The orchestrator suggested "Your first page". That's close to "Your page", which becomes Lesson 4.
-5. **Lessons 3 and 4 today** (*Your page* and *One change, whole site*) and *What's inside a component?* haven't been reviewed yet.
+1. **Tool work still to do:** **Show me** on open steps (10), **Same as page name** (12), exact typing with **Put this in** (9). Highlighting all the words between tags (4) wasn't built, as no step uses it now.
+2. **Names.** *Type your first page* is the assistant's suggestion.
+3. **The three lessons after these** (*What's inside a component?*, *Your page*, *One change, whole site*) haven't been reviewed. They have no checks, guide or level yet.
 
 ## What we found
 Tried in the live tool (0.31.0, Chrome, 1366 × 650) on 23 Dec 2026. *Make it yours*, *Build your page* and *Move the list* were done; the other three steps in the panel were only read.
