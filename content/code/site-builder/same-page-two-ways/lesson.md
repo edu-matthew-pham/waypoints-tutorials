@@ -166,10 +166,10 @@ tool:
     page: built
     needs:
       - { part: 1, did: style, say: "Press Style, above your page." }
-      - { part: 2, changed: look, say: "Choose a different look, on the right." }
+      - { part: 2, changed: look, say: "Choose a different style, on the right." }
   guide:
     - { part: 1, page: built, at: Style, label: "Press Style", until: done }
-    - { part: 2, page: built, at: Looks, label: "Try a few of these", until: done }
+    - { part: 2, page: built, at: Looks, label: "Try Editorial", until: done }
 stage: modify
 insight: "One choice changes both pages, because the look isn't in either page's HTML. A later lesson explains why."
 check: { type: reflect, text: "I chose a different look for my site." }
@@ -178,7 +178,9 @@ check: { type: reflect, text: "I chose a different look for my site." }
 So far your pages look plain. That's quick to change.
 
 1. Press **Style**.
-2. Choose a look on the right. Click **Home** too. Did it change as well?
+2. Under **Style** on the right, choose **Editorial**. What happens to your heading?
+
+Now scroll down to **Colours** and try **Night**. Keep the ones you like, then click **Home**. Did it change as well?
 
 ## Make it yours
 
