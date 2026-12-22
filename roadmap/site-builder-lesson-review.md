@@ -5,7 +5,7 @@ These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
 - **Settled:** 7 decisions (below).
-- **Next question:** in the new first lesson, does the ring go round the exact button a step names, such as **Heading**, or round all the Add buttons? See Open 1.
+- **Next question:** how does the panel show what's left in a step that checks itself, so it isn't mistaken for a box to tick? A mock-up has been shown to Matthew. See Open 1.
 - **Nothing has been built.** No lesson or tool file has changed because of this review.
 
 **How to carry on**
@@ -96,14 +96,15 @@ These notes are kept up to date so any assistant can take over.
 
 **What's there now:** steps with a check already turn green by themselves, and **Next** goes from an outline to solid blue. Steps without a check are ticked by hand: *Compare the outlines* and *Behind the outline* in the current Lesson 1, and every step in Lessons 2 to 4.
 
-**This means** (*suggested by the assistant*): show the word "Done", and give every step in the new Lessons 1 and 2 something the tool can check, so there are no boxes to tick by hand.
+**Ticking by hand is fine where it's needed** (Matthew), such as a step that's only looking. It's pressed before moving on, so there's still something to complete. *Suggested by the assistant:* also show the word "Done", which only screen readers get now.
 
 ## Open: not agreed
 
-1. **Guiding for the new first lesson.** *Suggested by the assistant:* ring the exact button each part names, then the words to type over on the page. No ring for the free choice at the end. The rule so far has been to ring all the Add buttons ("where to go, not the answer"), but here the step already names the button, so finding it is the only hard part.
-2. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay.
-3. **Names.** The orchestrator suggested "Your first page" for the new lesson. That's close to "Your page", now Lesson 3.
-4. **Lessons 3 and 4** haven't been reviewed yet.
+1. **Showing what's left in a step that checks itself.** *Matthew found* in *Make it yours* that he thought he'd finished when he hadn't. The line at the bottom looked like a box to tick himself, so he tried to click it, then realised he didn't have four items. *Suggested by the assistant:* tick each numbered part where it's written, say what's left at the bottom ("Your list has 3 items. Add one more."), and use a box to tick only for steps done by hand.
+2. **Guiding for the new first lesson.** *Suggested by the assistant:* ring the exact button each part names, then the words to type over on the page. No ring for the free choice at the end. The rule so far has been to ring all the Add buttons ("where to go, not the answer"), but here the step already names the button, so finding it is the only hard part.
+3. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay.
+4. **Names.** The orchestrator suggested "Your first page" for the new lesson. That's close to "Your page", now Lesson 3.
+5. **Lessons 3 and 4** haven't been reviewed yet.
 
 ## What we found
 Tried in the live tool (0.31.0, Chrome, 1366 × 650) on 23 Dec 2026. *Make it yours*, *Build your page* and *Move the list* were done; the other three steps in the panel were only read.
