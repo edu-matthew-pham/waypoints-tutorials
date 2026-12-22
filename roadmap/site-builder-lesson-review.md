@@ -9,7 +9,7 @@ These notes are kept up to date so any assistant can take over.
   - Lesson: branch `site-builder-first-page` here, in `content/code/site-builder/your-first-page/`.
   - Tool: branch `site-builder-lesson-1` in waypoints-tools. Its tests pass, on their own and together with the branch `site-builder-safari-fixes`. The version number isn't set yet.
   - He has a test copy of Site Builder that opens the lesson from its branch.
-- **Next:** what he finds when he tests it. Then Lesson 2.
+- **Next question:** which comes first, typing HTML or building from parts? See Open 1. It could change decisions 1 to 3, so don't merge Lesson 1 or start Lesson 2 until it's settled.
 
 **How to carry on**
 - One question at a time, talked through with Matthew. Matthew said yes to building Lesson 1 only, so ask before building anything else.
@@ -151,10 +151,16 @@ These notes are kept up to date so any assistant can take over.
 
 ## Open: not agreed
 
-1. **Lesson 2's tool work,** after Lesson 1 is tested: bringing the page across and making a typed copy (3), marks inside the code (4 and 5), and **Show me** (10). Any time: **Same as page name** (12). Later: exact typing and **Put this in** (9).
-2. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay.
-3. **Names.** The new lesson is called "Make your first page" for now. The orchestrator suggested "Your first page". That's close to "Your page", which becomes Lesson 4.
-4. **Lessons 3 and 4 today** (*Your page* and *One change, whole site*) and *What's inside a component?* haven't been reviewed yet.
+1. **Typing HTML first, or building first?** *Matthew asked* after Lesson 1 was built: the plan was to teach raw HTML first, then adding elements. **He's right, and the assistant missed it.** On 22 Dec he corrected the levels plan to say learners write the raw HTML themselves at Level 1, with a preview, and components start at Level 2 (Project doc `claude/site-builder-proposal.md`, Levels). Decision 1 says "no HTML typing", and that clash wasn't pointed out to him.
+   - *Suggested by the assistant:* type first. Lesson 1 starts from an empty page and types the four parts, one line at a time, on their own topic. Lesson 2 makes the same page with the **Add** buttons and sees that both have the same code.
+   - *Why:* the buttons then save work they understand. The other way round, typing tags feels like a step backwards.
+   - *Cost:* the first few minutes are harder, and marks inside the code are needed for Lesson 1, not Lesson 2.
+   - *What carries over:* the page built for Lesson 1 becomes most of Lesson 2. The ticks on each part, what's left, own words and labels work for both.
+   - *Other option:* keep building first, edit it as HTML, then write a page from scratch as Lesson 3.
+2. **Lesson 2's tool work,** after Lesson 1 is tested: bringing the page across and making a typed copy (3), marks inside the code (4 and 5), and **Show me** (10). Any time: **Same as page name** (12). Later: exact typing and **Put this in** (9).
+3. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay.
+4. **Names.** The new lesson is called "Make your first page" for now. The orchestrator suggested "Your first page". That's close to "Your page", which becomes Lesson 4.
+5. **Lessons 3 and 4 today** (*Your page* and *One change, whole site*) and *What's inside a component?* haven't been reviewed yet.
 
 ## What we found
 Tried in the live tool (0.31.0, Chrome, 1366 × 650) on 23 Dec 2026. *Make it yours*, *Build your page* and *Move the list* were done; the other three steps in the panel were only read.
