@@ -8,7 +8,9 @@ goals:
 before: |
   **Not yet tried with students (22 Dec 2026).** The steps were checked in Site Builder 0.20.0 by a script in Chrome on a laptop-sized screen. Tablets, trackpads, Safari and Firefox haven't been tried, and the timing is a guess. Site Builder itself is a prototype.
 
-  Do the lesson once yourself. Students need paper and a computer that can open [Site Builder](https://tools.learningwaypoints.com/site-builder/). There's no sign-in, and their work stays in their own browser unless they save it.
+  Do the lesson once yourself. Students need paper and a computer that can open [the lesson in Site Builder](https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/same-page-two-ways). There's no sign-in, and their work stays in their own browser unless they save it.
+
+  **Two tabs.** That link opens Site Builder with the starting code in place and the steps in a **lesson panel** on the right. Most steps tick themselves, and **Check my work** says where to look. An orange ring shows where to go; students can turn it off with **Guide**. The panel leaves out steps 1 and 3 and the questions, which stay on the website, so its step numbers differ.
 
   **The idea:** most people who make websites use builders, but builders make HTML, and some problems can only be fixed by seeing the structure. Students don't need to remember the tags here. For more on tags, see [Tags label text](/code/html/first-page/) and [Tags inside tags](/code/html/html-nesting/).
 
@@ -16,10 +18,10 @@ before: |
 
   | If you want | Try |
   |---|---|
-  | A short version | Do steps 1 and 3 together on the board. Students still paste the code, skip the word changes in step 2, then build the page in step 4 |
-  | Two lessons | Stop after step 3 or step 5. Students press **Save** and keep the file, then use **Open** next time |
+  | A short version | Do steps 1 and 3 together on the board. Students skip the word changes in step 2, then build the page in step 4 |
+  | Two lessons | Stop after step 3 or step 5. Students press **Save** and keep the file. Next time they open the lesson's link, then the file with **Open**; their ticks come back too |
   | More support | Build step 4 together, one part at a time |
-  | More challenge | Students type the code instead of pasting it |
+  | More challenge | Students clear the code box and type the code themselves |
   | Fewer computers | Work in pairs: both sketch, one types the first page and the other builds the second |
   | Your own topic | Give students different words for step 2. Keep a list in the page, as it shows one thing inside another |
 running:

@@ -27,10 +27,11 @@ check:
 
 Here's the code for a small page. How many things sit **directly on the page**, not inside something else?
 
-Answer below first. You'll check it when you build the page. Then get your page ready:
+Answer below first. You'll check it when you build the page. Then get started:
 
-1. Open <a href="https://tools.learningwaypoints.com/site-builder/" target="_blank" rel="noopener">Site Builder</a> (it opens in a new tab) and choose **Write the HTML**.
-2. Press **Copy** on the code above, then paste it over what's in Site Builder.
+1. Open <a href="https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/same-page-two-ways" target="_blank" rel="noopener">this lesson in Site Builder</a> (it opens in a new tab). The code is already there.
+2. Follow the steps in its lesson panel, on the right. They tick as you go.
+3. Come back here after **Make it yours** to sketch your page, and to answer the questions.
 
 ## Make it yours
 
@@ -195,6 +196,7 @@ tool:
   check:
     page: built
     in-order:
+      - { has: h1, say: "Your main heading needs to be Level 1 first." }
       - { has: ul, before: h2, say: "The list hasn't moved above its heading yet." }
       - { has: ul, after: h2, say: "The list is above its heading. Put it back where it was." }
 stage: investigate
