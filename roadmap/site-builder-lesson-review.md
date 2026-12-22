@@ -19,6 +19,7 @@ These notes are kept up to date so any assistant can take over.
 - **When the review is finished:** add the decisions to `site-builder/plans/site-builder-guided-tutorials-plan.md` in waypoints-tools and to `roadmap/site-builder-lessons.md` here, split into changes to the tool and changes to the lessons. Then write a short summary for the orchestrator chat.
 
 ## Guide for lessons, so far
+Also in `roadmap/site-builder-lessons.md`, with how to write a step. Update both when a rule changes.
 A short version of the decisions below, for whoever writes the next lesson. These are defaults with reasons, not fixed rules. Numbers are the decisions they come from.
 - **Start from their own work:** an empty page and their own topic, then carry that page on. No example that does the job for them (1 to 3).
 - **Guide the first time they meet something; leave it open after that** (10, 13).
