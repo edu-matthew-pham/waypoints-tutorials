@@ -5,7 +5,7 @@ These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
 - **Settled:** 9 decisions (below).
-- **Next question:** a way back to "browser tab says the same as the page name". See Open 1. After that, the ring in the new first lesson (Open 2).
+- **Next question:** should the first heading on an empty page start as the main heading (Level 1)? See Open 6. Also waiting for a yes: Open 1 and Open 2.
 - **Nothing has been built.** No lesson or tool file has changed because of this review.
 
 **How to carry on**
@@ -125,6 +125,7 @@ These notes are kept up to date so any assistant can take over.
 3. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay.
 4. **Names.** The orchestrator suggested "Your first page" for the new lesson. That's close to "Your page", now Lesson 3.
 5. **Lessons 3 and 4** haven't been reviewed yet.
+6. **The first heading's level.** *Suggested by the assistant,* after Matthew typed "Level 1" as the heading's words (see What we found): the first heading on a page with no main heading starts as Level 1, so the new first lesson needn't mention levels. Every new heading starts at Level 2 now. Where a lesson does ask for a level, say where: click the heading, then choose **1 (main heading)** under **Level** on the right.
 
 ## What we found
 Tried in the live tool (0.31.0, Chrome, 1366 × 650) on 23 Dec 2026. *Make it yours*, *Build your page* and *Move the list* were done; the other three steps in the panel were only read.
@@ -132,3 +133,5 @@ Tried in the live tool (0.31.0, Chrome, 1366 × 650) on 23 Dec 2026. *Make it yo
 - **Build your page** ticked with "New heading" and "Write something here." never changed.
 - **From the code, not tried:** a `changed` check compares with the words the lesson started with. In a lesson that starts empty there are none, so "New heading" would count as changed (`met` in `site-builder/src/core/lesson-checks.js`, waypoints-tools). This matters for the new lesson.
 - **App Builder's first lesson isn't quite the model.** Learners try a finished app, then everyone builds that same app from an empty screen. Choosing your own topic would be new here.
+- **"Set the first heading to Level 1" can be read as "type Level 1".** Matthew did that in *Build your page*. The panel draws **Level 1** like a button, but there isn't one: the setting is a list called **Level**, and the choice is "1 (main heading)".
+- **Numbered parts don't tick by themselves today.** With part 1 done, the highlight moved to part 2 but part 1 looked no different, so it seemed not to have worked. Only the whole step gets a tick. Decision 8 covers this.
