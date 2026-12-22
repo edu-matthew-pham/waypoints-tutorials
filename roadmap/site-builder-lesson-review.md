@@ -4,8 +4,8 @@ Matthew is going through the Site Builder lessons as a learner would, starting w
 These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
-- **Settled:** 3 decisions (below).
-- **Next question:** in Lesson 2, does the guide mark places inside the code, such as the words between tags? A mock-up has been shown to Matthew. See Open 4.
+- **Settled:** 4 decisions (below).
+- **Next question:** when the task is "change some words", is one change enough, and does changed text turn green? See Open 4.
 - **Nothing has been built.** No lesson or tool file has changed because of this review.
 
 **How to carry on**
@@ -53,14 +53,27 @@ These notes are kept up to date so any assistant can take over.
 - **Make a typed copy.** A built page's code can only be read. The original stays, so the two can be compared.
 - **If their page isn't there** (another computer, or a missed lesson): open their saved file, or start from an example page.
 
+### 4. The guide marks places inside the code (23 Dec 2026)
+**What:** in Lesson 2 the guide highlights the words between tags, or the tag to change, and shows where a new `<li>` could go. It highlights as App Builder does, but never locks. For "change some words", it highlights all the words between tags, not one place at a time.
+
+**Why**
+- Most of Lesson 2 happens in the code, and the ring can only go round fixed places on the screen (`src/core/lesson-guide.js`).
+- Highlighting all the words shows the pattern, and learners choose what to change.
+
+**Turned down:** *one place at a time.* It's easier to follow, but it turns into filling in blanks.
+
+**Suggested details** (the assistant's, shown in a mock-up; not built)
+- A dashed line between rows, saying "New item here", for where something could go. Learners still write the `<li>`.
+- **Guide** turns the marks off. They move with the code, and go once that part is done.
+- Places are found by what they are, such as the end of the list, so they work on anyone's page. If the code is half-typed and the place isn't certain, show nothing.
+- The code box already draws marks beside lines for a missing closing tag (`drawSpots` in `site-builder/src/ui/write.js`), so there's something to build on.
+
 ## Open: not agreed
 
 1. **Ticks that accept too little** (see What we found). *Suggested by the assistant:* a tick waits until the tool's own starting words have been replaced. It never judges what was written instead. It's a change to the tool, and the lessons then ask for it. Matthew's reply moved on to guiding without objecting, so this is probably a yes: confirm it.
 2. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay.
 3. **Names.** The orchestrator suggested "Your first page" for the new lesson. That's close to "Your page", now Lesson 3.
-4. **Guiding inside the code, for Lesson 2.** *Matthew's idea:* the guide can't do everything the lessons need yet. Highlight which tags to edit between, and where an `<li>` might be added. It would highlight as App Builder does, but not lock.
-   - *Suggested by the assistant:* two kinds of mark in the code box: a highlight on the words or tag to change, and a line between rows for where something new could go. The same **Guide** button turns them off, and they go once that part is done.
-   - *What helps:* the code box already draws marks beside lines, for where a missing closing tag could go (`drawSpots` in `site-builder/src/ui/write.js`). Now the ring can only go round fixed places on the screen, listed in `src/core/lesson-guide.js`.
+4. **How many highlighted words must change, and showing it.** *Matthew asked* whether every highlighted part should be changed, and whether to mark it green once it is. *Suggested by the assistant:* one change is enough, as the page is already in their own words. Changed text turns green and the other highlights fade, so they don't look unfinished. Undo turns it back.
    - Guiding for the new first lesson hasn't been discussed yet.
 5. **Lessons 3 and 4** haven't been reviewed yet.
 
