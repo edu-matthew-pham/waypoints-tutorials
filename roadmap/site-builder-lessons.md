@@ -1,5 +1,10 @@
 # Site Builder: lessons 2 to 4 (22 Dec 2026)
 
+## Live publish check (23 Dec 2026, run 51181664366)
+- **Site Builder Lessons 1–4:** all four are live on `tutorials.learningwaypoints.com/code/site-builder/` (HTTP 200), and each lesson's link opens the right lesson panel in `tools.learningwaypoints.com/site-builder/` with 0 page errors (*Make it yours*, *Open it up*, *Try it*, *Change the colours*).
+- **App Builder Properties:** checked live on `tools.learningwaypoints.com/app-builder/` across the initial view, all 5 starter objects, and newly added Text input, Slider, Dropdown, Image and Table objects — no `"null"` appears in Properties text or inputs.
+- **Run 51181664366 clips and pictures:** all 8 `record` jobs succeeded (0 failed clips). Two pictures could not be drawn and were skipped: `turtle running-total` (`draw (0)`) and `turtle menu-loop` (`draw (1)`).
+
 **Before using these drafts:**
 - They were written for Site Builder 0.8.1, so check every step in the live tool.
 - Keep one prediction at most in each lesson (Matthew: too much predicting gets stale). Turn the others into things to do, look at or fix.
