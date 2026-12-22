@@ -4,8 +4,8 @@ Matthew is going through the Site Builder lessons as a learner would, starting w
 These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
-- **Settled:** 7 decisions (below).
-- **Next question:** how does the panel show what's left in a step that checks itself, so it isn't mistaken for a box to tick? A mock-up has been shown to Matthew. See Open 1.
+- **Settled:** 9 decisions (below).
+- **Next question:** a way back to "browser tab says the same as the page name". See Open 1. After that, the ring in the new first lesson (Open 2).
 - **Nothing has been built.** No lesson or tool file has changed because of this review.
 
 **How to carry on**
@@ -98,14 +98,33 @@ These notes are kept up to date so any assistant can take over.
 
 **Ticking by hand is fine where it's needed** (Matthew), such as a step that's only looking. It's pressed before moving on, so there's still something to complete. *Suggested by the assistant:* also show the word "Done", which only screen readers get now.
 
+### 8. The panel shows what's left in a step that checks itself (23 Dec 2026)
+**What:** each numbered part gets its own ✓ when it's done. The line at the bottom says what's left, such as "Your list has 3 items. Add one more.", then "Done. Press Next when you're ready." Only steps done by hand have a box to tick. **Check my work** goes from steps that check themselves, as the bottom line already says it.
+
+**Why:** in *Make it yours*, Matthew thought he'd finished when he hadn't. The line at the bottom looked like a box to tick, so he tried to click it, then realised he didn't have four items.
+
+**Turned down:** *leaving one line for the whole step,* which doesn't say which part is missing.
+
+### 9. Check exact typing only where it has to be exact (23 Dec 2026)
+**What**
+- **Exact:** names that something else refers to, such as an id, a class, a file name or a link. One wrong letter breaks the connection.
+- **Otherwise, what the code means:** spaces, indenting and line breaks don't matter in other code the lesson gives.
+- **Their own words are never compared.**
+- Where a lesson gives code to type, a **Put this in** button is offered once they've tried, as in App Builder (`app-builder/src/ui/tutorial-panel.js`). It isn't offered for a new `<li>` in Lesson 2, as writing it is the point there.
+
+**Why:** "Not quite" should mean something would really go wrong. Copying long code isn't the skill being taught.
+
+**This means:** the new Lessons 1 and 2 don't need it, so it can be built after the marks and ticks. *What's inside a component?* has the first use: a hero typed by hand.
+
+**Turned down:** *checking every character everywhere,* as App Builder does for its expressions.
+
 ## Open: not agreed
 
-1. **Showing what's left in a step that checks itself.** *Matthew found* in *Make it yours* that he thought he'd finished when he hadn't. The line at the bottom looked like a box to tick himself, so he tried to click it, then realised he didn't have four items. *Suggested by the assistant:* tick each numbered part where it's written, say what's left at the bottom ("Your list has 3 items. Add one more."), and use a box to tick only for steps done by hand.
+1. **Joining the page name and browser tab again.** *Matthew found* that after **Change** they can be made different, but there's no way back. *From the code:* they only follow each other while they're exactly the same, so typing the page name again does join them, but nothing says so. A new site's Home page starts apart ("Home" and "My site"). *Suggested by the assistant:* a **Same as page name** button beside the box, and an emptied box means the same. A small tool change (`src/ui/props.js`, waypoints-tools), separate from the lessons.
 2. **Guiding for the new first lesson.** *Suggested by the assistant:* ring the exact button each part names, then the words to type over on the page. No ring for the free choice at the end. The rule so far has been to ring all the Add buttons ("where to go, not the answer"), but here the step already names the button, so finding it is the only hard part.
 3. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay.
 4. **Names.** The orchestrator suggested "Your first page" for the new lesson. That's close to "Your page", now Lesson 3.
 5. **Lessons 3 and 4** haven't been reviewed yet.
-6. **Exact typing and filling it in for them.** *Matthew asked* whether to have what App Builder has: it checks the text typed is exactly the lesson's, and can fill it in, which helps with expressions and complex text (`app-builder/src/ui/tutorial-panel.js`, waypoints-tools). *Suggested by the assistant:* yes, only where a lesson gives exact code, such as Lesson 3's hand-typed hero (numbered Lesson 2 today). Not for their own words, or for a new `<li>` in the new Lesson 2, as writing it is the point there.
 
 ## What we found
 Tried in the live tool (0.31.0, Chrome, 1366 × 650) on 23 Dec 2026. *Make it yours*, *Build your page* and *Move the list* were done; the other three steps in the panel were only read.
