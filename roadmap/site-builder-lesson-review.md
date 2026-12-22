@@ -4,15 +4,32 @@ Matthew is going through the Site Builder lessons as a learner would, starting w
 These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
-- **Settled:** 12 decisions (below).
-- **Next question:** is Matthew happy to pause the review here, hand the new Lesson 1 over to be built, and test that before Lesson 2 is built?
-- **Nothing has been built.** No lesson or tool file has changed because of this review.
+- **Settled:** 16 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
+- **Now:** the new Lesson 1, *Make your first page*, and its tool changes are built for Matthew to test. Nothing is merged or live.
+  - Lesson: branch `site-builder-first-page` here, in `content/code/site-builder/your-first-page/`.
+  - Tool: branch `site-builder-lesson-1` in waypoints-tools. Its tests pass, on their own and together with the branch `site-builder-safari-fixes`. The version number isn't set yet.
+  - He has a test copy of Site Builder that opens the lesson from its branch.
+- **Now:** Matthew is testing Lesson 1 and giving feedback. Track it in Next bundle below and don't build until he says. Changes are made together, so the tests run once.
+- **Next question:** is the step list for the new Lesson 1 right, and can the bundle be built? See Open 1.
+- **Don't merge Lesson 1 as built.** It starts with the **Add** buttons, so it becomes most of Lesson 2 (14).
 
 **How to carry on**
-- One question at a time, talked through with Matthew. Don't build yet.
+- One question at a time, talked through with Matthew. Matthew said yes to building Lesson 1 only, so ask before building anything else.
 - After each thing is settled, add it here: what, why, and what was turned down. Ideas not agreed stay under Open.
 - Pull, then push this file straight to `main`. Nothing goes live without a publish. The repo is public, so keep private matters out.
 - **When the review is finished:** add the decisions to `site-builder/plans/site-builder-guided-tutorials-plan.md` in waypoints-tools and to `roadmap/site-builder-lessons.md` here, split into changes to the tool and changes to the lessons. Then write a short summary for the orchestrator chat.
+
+## Guide for lessons, so far
+Also in `roadmap/site-builder-lessons.md`, with how to write a step. Update both when a rule changes.
+A short version of the decisions below, for whoever writes the next lesson. These are defaults with reasons, not fixed rules. Numbers are the decisions they come from.
+- **Start from their own work:** an empty page and their own topic, then carry that page on. Type it first, then use the tool (14). No example that does the job for them (1 to 3, 14).
+- **Guide the first time they meet something; leave it open after that** (10, 13). In between, reduce the help bit by bit, and bring it back for something new. **Hint** has the full answer (15).
+- **Guided means explicit:** one thing at a time, with a few words saying what to do. Otherwise no ring, and other help instead (10).
+- **Keep guided and free parts in separate steps,** so the ring doesn't stop halfway through one (13).
+- **Let steps check themselves where they can,** part by part. Tick by hand for free choices and for looking (7, 8).
+- **Say where a setting is, not only what to set.** "Set the heading to Level 1" was read as "type Level 1" (11).
+- **Never judge their writing.** Only the tool's own starting words don't count (6).
+- **Check exact typing only where something else depends on it** (9).
 
 ## Decided
 
@@ -29,6 +46,8 @@ These notes are kept up to date so any assistant can take over.
 
 **This means:** the current lesson can't just move down a place. Its *Build your page* step would have learners building from parts all over again.
 
+**Changed by 14:** they do type HTML, from the start.
+
 ### 2. The new lesson: same four parts, own topic, then free choice (23 Dec 2026)
 **What:** everyone starts empty and builds a main heading, a sentence, a picture and a short list, about something they like. Then they pick a look in **Style** and add or move anything. They finish with **Preview** and **Save**. The outline and code aren't explained until Lesson 2.
 
@@ -40,6 +59,8 @@ These notes are kept up to date so any assistant can take over.
 **Turned down:** *free choice from the start, with a list of ideas.* More personal, but much less could be guided or ticked, and Lesson 2 couldn't rely on what's on the page.
 
 ### 3. Lesson 2 edits the page they built in Lesson 1, as HTML (23 Dec 2026)
+**Changed by 14:** Lesson 2 still carries on from their own page, but builds it with parts. They've already typed the HTML in Lesson 1.
+
 **What:** Matthew's idea: build from scratch, then edit your own work. Lesson 2 opens with their Lesson 1 page. They see it as code, then edit the HTML: change words, add a list item, lose a closing tag and fix it. Editing means the HTML "at this stage", so it can be looked at again later.
 
 **Why**
@@ -133,7 +154,7 @@ These notes are kept up to date so any assistant can take over.
 **Check when testing:** Decision 4 highlights all the words between tags for "change some words". With a label such as "Change any of these words" it may be explicit enough. If not, highlight one place.
 
 ### 11. The first heading on an empty page starts as Level 1 (23 Dec 2026)
-**What:** a new heading is the main heading if the page doesn't have one, and Level 2 otherwise. It can still be changed. Where a lesson asks for a level, it says where: click the heading, then choose **1 (main heading)** under **Level** on the right.
+**What:** the first heading on a page with no headings is Level 1. After that they start at Level 2, as before. It can still be changed. Where a lesson asks for a level, it says where: click the heading, then choose **1 (main heading)** under **Level** on the right.
 
 **Why:** nearly every page needs one main heading, and the new Lesson 1 needn't mention levels. "Set the first heading to Level 1" was read as "type Level 1".
 
@@ -146,15 +167,88 @@ These notes are kept up to date so any assistant can take over.
 
 **This means:** a small tool change, separate from the lessons.
 
+### 13. Guide the first time, and keep guided and free parts apart (23 Dec 2026)
+**What:** learners are guided the first time they meet something, including **Style**, **Preview** and **Save**, and it's left open after that. A step is either guided or free, not both. So *Make it yours* splits into **Choose a look** (guided) and the free choice (no ring, ticked by hand), and *See it as a visitor* is guided and ticks itself. Matthew wants the rule kept for later lessons.
+
+**Why:** in Lesson 1 the guiding stopped partway through, just as new buttons came up, and he wondered if that was a mistake.
+
+**Turned down:** *leaving those steps unguided and ticked by hand,* which is how they were first built.
+
+### 14. Type HTML first, then use the tool (23 Dec 2026)
+**What:** Lesson 1 is typing. Learners start empty and type the same four parts, on their own topic, with the page showing beside the code. Lesson 2 makes that page again with the **Add** buttons, and they see that both have the same HTML.
+
+**Why:** Matthew's comparison is learning maths before using a calculator: they discover HTML before a tool writes it for them. The buttons then save work they understand. It also matches the levels plan of 22 Dec.
+
+**Turned down**
+- *Building first, as Lesson 1 was built:* once a button makes a heading, typing the tags feels like a step backwards.
+- *Building, then editing, then writing a page from scratch in Lesson 3:* a gentler start, but the same problem.
+
+**Still stands from 1 to 3:** empty page, own topic, the same four parts, then free choice, and one page carried from lesson to lesson.
+
+**This means**
+- The page built for Lesson 1 becomes most of Lesson 2.
+- Marks inside the code (4 and 5) are needed for Lesson 1.
+- Lesson 2 needs their typed page brought across. It no longer needs a typed copy of a built page.
+
+### 15. Less guidance as things become familiar (23 Dec 2026)
+**What:** guidance is gradually reduced on things learners have been introduced to and hopefully know. It comes back when something is new. In Lesson 1:
+
+| They make | They're given | Because |
+|---|---|---|
+| Heading | The whole line, with their own words inside | The idea of a tag is new |
+| Sentence | Only the tag's name, `p` | The same pattern again |
+| Picture | The whole line | A new kind: no closing tag, and a file name |
+| List | One `<li>` inside a `<ul>` | A familiar pattern, with one new idea: things inside things |
+
+**Hint** shows the full line, so anyone who isn't ready still has it.
+
+**Why:** Matthew's aim is the zone of proximal development: work they can do with some help, moving towards doing it alone. If they copied every line, there'd be little to discover.
+
+**Turned down:** *the full line for the sentence too,* with a second paragraph written alone. It's gentler, so it's the first thing to try if learners get stuck there.
+
+### 16. "Lose a closing tag" goes at the end of Lesson 1 (23 Dec 2026)
+**What:** everyone does it, on their own page: delete the `</h1>`, see what changes, then put it back.
+
+**Why:** they've just been typing closing tags, so it answers "why do I need these?" They'll do it by accident anyway, so it's worth seeing once on purpose. In Lesson 2 the tool writes the tags, so the question doesn't come up.
+
+**Turned down:** *keeping it in Lesson 2,* and *making it an extra for early finishers.*
+
+## Next bundle: changes to make together
+
+**Tool**
+- **Marks inside the code,** for the new Lesson 1 (4, 5 and 14).
+1. **The tick box and "what's left" sit straight under the instructions** (Matthew, 23 Dec 2026). In *Make it yours*, "I'm happy with my page" is at the bottom of the panel, a long way from the words, so it's easy to miss. They move down to the bottom only when the instructions need the room. Then the instructions scroll, and the box, **Back** and **Next** stay in view. *Suggested by the assistant:* **Start the lesson again** and **Leave the lesson** move to a line just above **Back** and **Next**, so they don't come between the instructions and the box.
+2. **Preview, Back to editing and Save can be guided and tick themselves** (Matthew asked, 23 Dec 2026). The assistant had left *See it as a visitor* without a ring and ticked by hand, because checks read the site and never the screen. But these buttons are new to learners there, so Decision 10 says to guide them. It needs a new kind of check for something done: opened Preview, came back, saved. Cancelling the save box mustn't count.
+3. **A check for "chose a look"**, which can be read from the site.
+
+**Lessons**
+1. *See it as a visitor* (13): guided, one button at a time, and ticks itself.
+2. *Make it yours* splits in two (13): **Choose a look**, guided and ticking itself, then the free choice, with no ring and a box to tick by hand.
+3. **New Lesson 1, typing HTML** (14), with less given as it goes (15), ending with losing a closing tag (16).
+4. **What's built now becomes Lesson 2** (14), with changes 1 and 2 above.
+
+## Later: line up with App Builder
+Matthew, 23 Dec 2026: at some point, look at how consistent the two tools' lesson panels are, as some changes here might suit App Builder too. Not planned yet. *Suggested by the assistant:* do it once these changes have been tested here, and compare both ways.
+- **Could go to App Builder:** the line that always says what's left (it waits for **Check my work**), and the box straight under the instructions.
+- **Could come from App Builder:** **Show me** (Decision 10), **Put this in** (Decision 9), and showing a guided step one part at a time.
+- **Does the same job already, but looks different:** App Builder's green "Step done! Next: …" banner, with its own **Next**, and our "Done. Press Next when you're ready."
+- **Different on purpose, so far:** App Builder can lock a step to the ringed control. Site Builder never locks.
+
 ## Open: not agreed
 
-1. **What to build first.** *Suggested by the assistant:* build the new Lesson 1 and only the tool changes it needs, then Matthew tests it before Lesson 2 is built.
-   - *Lesson 1 needs:* the explicit ring and its label (10; **Show me** can wait for Lesson 2), a ✓ on each part and what's left (8), ticks that wait for starting words to be replaced (6), and the first heading as Level 1 (11).
-   - *Lesson 2 needs, later:* bringing the page across and making a typed copy (3), and marks inside the code (4 and 5).
-   - *Any time:* **Same as page name** (12). *Later:* exact typing and **Put this in** (9).
-2. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay.
-3. **Names.** The orchestrator suggested "Your first page" for the new lesson. That's close to "Your page", which becomes Lesson 4.
-4. **Lessons 3 and 4 today** (*Your page* and *One change, whole site*) and *What's inside a component?* haven't been reviewed yet.
+1. **The steps of the new Lesson 1.** *Suggested by the assistant:*
+   1. Type a heading
+   2. Add a sentence
+   3. Add a picture
+   4. Add a list
+   5. Lose a closing tag, then fix it
+   6. See it as a visitor, and save
+
+   **Choose a look** and the free choice wait for Lesson 2, where adding things is quick. That keeps Lesson 1 to one idea: HTML.
+2. **Tool work after Lesson 1:** bringing the typed page across to Lesson 2 (14) and **Show me** (10). Any time: **Same as page name** (12). Later: exact typing and **Put this in** (9), unless Lesson 1 needs it.
+3. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay.
+4. **Names.** The new lesson is called "Make your first page" for now. The orchestrator suggested "Your first page". That's close to "Your page", which becomes Lesson 4.
+5. **Lessons 3 and 4 today** (*Your page* and *One change, whole site*) and *What's inside a component?* haven't been reviewed yet.
 
 ## What we found
 Tried in the live tool (0.31.0, Chrome, 1366 × 650) on 23 Dec 2026. *Make it yours*, *Build your page* and *Move the list* were done; the other three steps in the panel were only read.

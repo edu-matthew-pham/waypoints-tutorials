@@ -1,5 +1,7 @@
 # Site Builder: lessons 2 to 4 (22 Dec 2026)
 
+**Being reviewed (23 Dec 2026).** Matthew is going through the lessons as a learner. What's decided, why, what's open and what's next are in [`site-builder-lesson-review.md`](site-builder-lesson-review.md). The rules below are up to date with it. **The first two lessons are changing:** Lesson 1 will be typing a first page in HTML, and Lesson 2 will build that same page with parts, replacing *Same page, two ways* (decision 14). The branch `site-builder-first-page` has an early version of the second one.
+
 **Before using these drafts:**
 - They were written for Site Builder 0.8.1, so check every step in the live tool.
 - Keep one prediction at most in each lesson (Matthew: too much predicting gets stale). Turn the others into things to do, look at or fix.
@@ -15,7 +17,18 @@ The lesson panel in Site Builder shows the website lesson's own words, so write 
 - A line or two of context first: what they're doing and why.
 - Then the actions as short numbered parts, so students can do one, look back and find their place.
 - Tips that only some students need go in `hint:`. Leave out what the tool already shows.
-- Say where to go, not the answer. The thinking stays with students.
+- When they're guided, say exactly what to do. When the thinking is the point, leave the guide off and say where to look, not the answer.
+- Say where a setting is, not only what to set. "Set the first heading to **Level 1**" was read as "type Level 1".
+
+### Guiding, ticks and free choice (Matthew, 23 Dec 2026)
+Defaults with reasons, not fixed rules. The numbers are decisions in the review notes.
+- **Start from their own work:** an empty page and their own topic, then carry that page on. They type HTML first, then use the tool, like learning maths before using a calculator (14). An example that's already finished leaves them nothing to do (1 to 3).
+- **Guide the first time they meet something; leave it open after that** (10, 13). In between, reduce the help bit by bit as things become familiar, and bring it back for something new. **Hint** has the full answer for anyone who still needs it (15).
+- **Guided means explicit:** one thing at a time, with a few words saying what to do. Never ring a whole group of buttons. A step that needs less help has no ring, not a vaguer one (10).
+- **Keep guided and free parts in separate steps.** If the ring stops halfway through one, it looks broken (13).
+- **Let a step check itself where it can,** one numbered part at a time. Ticking by hand suits free choices and looking (7, 8).
+- **Never judge their writing.** Only the tool's own starting words, such as "New heading", don't count (6).
+- **Check exact typing only where something else depends on it,** such as an id, a class, a file name or a link (9).
 
 ### Example 1: several actions hidden in a paragraph
 **Before**
@@ -34,6 +47,8 @@ The lesson panel in Site Builder shows the website lesson's own words, so write 
 > 1. Press **+ Page** and name it `Built`.
 > 2. Look at Home's **Outline**. Make the same one on Built with the **Add** buttons, starting with **Heading**.
 > 3. Set the first heading to **Level 1**.
+
+**Since then:** part 3 confused Matthew, who typed "Level 1" as the heading. Say where it is: click the heading, then choose **1 (main heading)** under **Level** on the right.
 
 **Why it's better:** the first line says what it's for and gives them something to find out. There are three things to do, in order. The list item tip moved to a hint, and a new heading already opens ready to type in. It names the first part only, so students still work out the rest from Home's outline.
 
@@ -66,7 +81,12 @@ One missing tag can change a whole page. Break yours to see how, then fix it.
 - **Where to look in code.** `find="…"` after `html` marks that piece, as above. The website shows the code without the mark, so say it in words too. Indent code three spaces to keep it in its numbered part.
 - **The tick's words.** They come from the step's `reflect` check. If the check is a question, add them: `tool: { name: site-builder, done: "I broke the heading, then fixed it." }`. For a task, put that line in its entry under `tasks:`.
 - **Ticks by itself** (Site Builder 0.28.0). Give the step's `tool` a `check`, as Lesson 1 does; the words it can use are at the top of `site-builder/src/core/lesson-checks.js` in waypoints-tools. `needs` is for things that must be there. `in-order` is for something done and then put back. Without a check, students tick the step themselves, which suits looking and comparing.
-- **`say` is what Check my work shows.** Say where to look, not the answer: "Compare the two outlines", not "Add an image".
+- **`say` is what the panel shows while something isn't done.** In the live tool that's after they press **Check my work**. Once the review's tool changes merge, it always shows, as "what's left". Write it to work both ways. In a step with no ring, say where to look, not the answer: "Compare the two outlines", not "Add an image".
+- **Not live yet** (branch `site-builder-lesson-1` in waypoints-tools). A lesson that uses these won't open in the live tool until it merges:
+  - `part: 2` on a check gives that numbered part its own ✓.
+  - `own: true` leaves out the words a new thing comes with.
+  - `{count}` in `say` is how many there are so far.
+  - In a `guide`, `label` is the words beside the ring, and there are new places such as `Add Heading` and `Heading on the page`. The list is in `src/core/lesson-guide.js`, and *Make your first page* is the example.
 - **Try it with `?tutorial=` before publishing.** Do the step, and check that it isn't ticked before you start. A slip in a check stops the lesson opening and names the slip.
 
 ---
