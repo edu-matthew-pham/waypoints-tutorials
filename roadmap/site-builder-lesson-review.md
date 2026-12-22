@@ -5,7 +5,7 @@ These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
 - **Settled:** 3 decisions (below).
-- **Next question:** should a tick wait until the tool's own starting words, such as "New heading", have been replaced? See Open 1.
+- **Next question:** in Lesson 2, does the guide mark places inside the code, such as the words between tags? A mock-up has been shown to Matthew. See Open 4.
 - **Nothing has been built.** No lesson or tool file has changed because of this review.
 
 **How to carry on**
@@ -55,10 +55,13 @@ These notes are kept up to date so any assistant can take over.
 
 ## Open: not agreed
 
-1. **Ticks that accept too little** (see What we found). *Suggested by the assistant:* a tick waits until the tool's own starting words have been replaced. It never judges what was written instead. It's a change to the tool, and the lessons then ask for it.
+1. **Ticks that accept too little** (see What we found). *Suggested by the assistant:* a tick waits until the tool's own starting words have been replaced. It never judges what was written instead. It's a change to the tool, and the lessons then ask for it. Matthew's reply moved on to guiding without objecting, so this is probably a yes: confirm it.
 2. **Lesson 2's steps in detail,** including whether *Behind the outline* and *Move the list* stay.
 3. **Names.** The orchestrator suggested "Your first page" for the new lesson. That's close to "Your page", now Lesson 3.
-4. **Guiding,** for the new lesson and for Lesson 2.
+4. **Guiding inside the code, for Lesson 2.** *Matthew's idea:* the guide can't do everything the lessons need yet. Highlight which tags to edit between, and where an `<li>` might be added. It would highlight as App Builder does, but not lock.
+   - *Suggested by the assistant:* two kinds of mark in the code box: a highlight on the words or tag to change, and a line between rows for where something new could go. The same **Guide** button turns them off, and they go once that part is done.
+   - *What helps:* the code box already draws marks beside lines, for where a missing closing tag could go (`drawSpots` in `site-builder/src/ui/write.js`). Now the ring can only go round fixed places on the screen, listed in `src/core/lesson-guide.js`.
+   - Guiding for the new first lesson hasn't been discussed yet.
 5. **Lessons 3 and 4** haven't been reviewed yet.
 
 ## What we found
