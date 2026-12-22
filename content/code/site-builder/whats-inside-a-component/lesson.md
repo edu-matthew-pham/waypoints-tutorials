@@ -130,17 +130,9 @@ Add a fourth card and see what happens to the CSS.
 
 ## Spell it wrong
 
-```code hero.html#hero
-<section class="hero">
-  <h1>Hello</h1>
-  <p>I typed this one.</p>
-</section>
-```
-
 ```step
 tool: site-builder
 stage: investigate
-code: hero.html#hero
 insight: "A class connects an element to its rules in style.css. If the class is spelt wrong, the HTML still works but the look disappears — and no error stops the page."
 hint: "Change `class=\"hero\"` to `class=\"heroo\"` and look at the page in the middle. Then fix the spelling back to `hero`."
 check:
@@ -157,7 +149,15 @@ check:
 Make a hero by hand, then misspell its class to see what breaks.
 
 1. Press **+ Page**, then choose **Write the HTML**.
-2. Press **Copy** on the code above. Select what's in the code box and paste over it.
+2. Copy this code, select what's in the code box, and paste over it:
+
+   ```html
+   <section class="hero">
+     <h1>Hello</h1>
+     <p>I typed this one.</p>
+   </section>
+   ```
+
 3. You've made a hero by hand. Now change `hero` to `heroo` and look at the page.
 4. Change `heroo` back to `hero` to bring the banner look back.
 
