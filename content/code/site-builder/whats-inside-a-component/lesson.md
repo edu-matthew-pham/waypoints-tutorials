@@ -32,7 +32,15 @@ Answer the question below first. Then open <a href="https://tools.learningwaypoi
 ## Open it up
 
 ```step
-tool: site-builder
+tool:
+  name: site-builder
+  done: "I added a hero."
+  check:
+    page: built
+    needs:
+      - { has: h1, inside: section, say: "There isn't a Hero on your page yet. Look in the Add menu." }
+      - { has: p, inside: section, say: "Your Hero is missing a part. Check the Outline tab." }
+      - { has: a, inside: section, say: "Your Hero is missing a part. Check the Outline tab." }
 stage: run
 insight: "Opening the hero in the outline shows three ordinary elements inside it: a heading, a paragraph and a button."
 hint: "Click the small arrow beside **Hero** in the **Outline** tab to open it."
@@ -75,6 +83,13 @@ insight: "A card row holds three cards, and each card holds an image, a heading 
 tasks:
   - hint: "Open the **Outline** tab, add a **Card row**, then click its small arrow. Click a card's arrow too to see what's inside it."
     check: { type: reflect, text: "I opened a card row and looked inside one of its cards." }
+    tool:
+      name: site-builder
+      done: "I added a card row."
+      check:
+        page: built
+        needs:
+          - { has: article, inside: div, count: 3, say: "There isn't a Card row on your page yet. Look in the Add menu." }
   - tool: { name: site-builder, done: "I counted three cards inside the card row." }
     check:
       type: number
@@ -100,7 +115,13 @@ Fold the card back up so only the cards show under **Card row**, then count how 
 ## One more card
 
 ```step
-tool: { name: site-builder, done: "I copied a card and read the CSS message." }
+tool:
+  name: site-builder
+  done: "I added a fourth card."
+  check:
+    page: built
+    needs:
+      - { has: article, inside: div, count: 4, say: "Your card row doesn't have a fourth card yet. Look for a Card in Outline." }
 stage: modify
 insight: "Every card shares the class card, so adding another card adds no new CSS rules. That's the point of a class."
 hint: "Click one **Card** in the **Outline** tab, press **Copy**, and read the message at the bottom of the screen."
