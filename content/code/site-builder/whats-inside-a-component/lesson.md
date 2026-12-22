@@ -32,23 +32,31 @@ Answer the question below first. Then open <a href="https://tools.learningwaypoi
 ## Open it up
 
 ```step
+tool: site-builder
 stage: run
 insight: "Opening the hero in the outline shows three ordinary elements inside it: a heading, a paragraph and a button."
 hint: "Click the small arrow beside **Hero** in the **Outline** tab to open it."
 check: { type: reflect, text: "I can name the three things inside a hero." }
 ```
 
-Press **New** if your page isn't empty, then add a **Hero**. In the **Outline** tab, open it with its small arrow and look at what's inside.
+See what a hero is actually made of.
+
+1. Press **New** if your page isn't empty, then add a **Hero**.
+2. Open **Outline** and click the small arrow beside **Hero**. What's inside?
 
 ## Behind the component
 
 ```step
+tool: site-builder
 stage: investigate
 insight: "A component isn't a new kind of HTML tag. It's a container element, ordinary elements inside it, and a class that connects it to style.css."
 check: { type: reflect, text: "I found the hero's box, class and ordinary elements in the Code tab." }
 ```
 
-Click **Hero** in the **Outline** tab, then open the **Code** tab on the left.
+A component isn't a special tag. Look at the hero's code to see its three parts.
+
+1. In **Outline**, click **Hero**.
+2. Open **Code** on the left and find these lines:
 
 ```html
 <!-- Component: Hero -->
@@ -70,6 +78,7 @@ The look itself lives in `css/style.css`, under `.hero`. Click the **css/style.c
 ## Read a card row
 
 ```step
+tool: site-builder
 stage: investigate
 insight: "A card row holds three cards, and each card holds an image, a heading and a paragraph. Components can hold other components."
 tasks:
@@ -85,7 +94,11 @@ tasks:
 
 ### Open the card row
 
-Open the **Outline** tab and add a **Card row**. Open it with its small arrow, then open one of the cards inside it too. What is each card made of?
+Components can hold other components. Look inside a card row to see how it's built.
+
+1. Open **Outline** and add a **Card row**.
+2. Click the small arrow beside **Card row**.
+3. Open one **Card** with its arrow too. What is each card made of?
 
 ### Count what's inside
 
@@ -94,6 +107,7 @@ Fold the card back up so only the cards show under **Card row**, then count how 
 ## One more card
 
 ```step
+tool: site-builder
 stage: modify
 insight: "Every card shares the class card, so adding another card adds no new CSS rules. That's the point of a class."
 hint: "Click one **Card** in the **Outline** tab, press **Copy**, and read the message at the bottom of the screen."
@@ -108,20 +122,17 @@ check:
   explain: "Nothing changes in style.css. All four cards have class=\"card\", so they share the same rules."
 ```
 
-Click one **Card** in the **Outline** tab and press **Copy**. Read the message at the bottom of the screen (you can press **See them** to jump to `css/style.css`).
+Add a fourth card and see what happens to the CSS.
+
+1. In **Outline**, click one **Card** and press **Copy**.
+2. Read the message at the bottom of the screen.
+3. Press **See them** if you want to jump to `css/style.css`.
 
 ## Spell it wrong
 
-```code hero.html#hero
-<section class="hero">
-  <h1>Hello</h1>
-  <p>I typed this one.</p>
-</section>
-```
-
 ```step
+tool: site-builder
 stage: investigate
-code: hero.html#hero
 insight: "A class connects an element to its rules in style.css. If the class is spelt wrong, the HTML still works but the look disappears — and no error stops the page."
 hint: "Change `class=\"hero\"` to `class=\"heroo\"` and look at the page in the middle. Then fix the spelling back to `hero`."
 check:
@@ -135,8 +146,18 @@ check:
   explain: "No rule in style.css is called .heroo, so the box loses its banner look. The HTML inside is still valid, so the words stay."
 ```
 
+Make a hero by hand, then misspell its class to see what breaks.
+
 1. Press **+ Page**, then choose **Write the HTML**.
-2. Press **Copy** on the code above. Select what's in the code box and paste over it.
+2. Copy this code, select what's in the code box, and paste over it:
+
+   ```html
+   <section class="hero">
+     <h1>Hello</h1>
+     <p>I typed this one.</p>
+   </section>
+   ```
+
 3. You've made a hero by hand. Now change `hero` to `heroo` and look at the page.
 4. Change `heroo` back to `hero` to bring the banner look back.
 

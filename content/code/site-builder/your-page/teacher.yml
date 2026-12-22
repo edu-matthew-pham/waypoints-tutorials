@@ -1,0 +1,56 @@
+summary: Students spot a layout problem in an example page, learn three planning questions, then plan, build and test a page of their own.
+time: 50
+timing: "A rough guide for all seven steps; it hasn't been timed with a class. Steps 4 to 6 (planning and building) are the main idea and easily stretch across two lessons."
+goals:
+  - I can say who my page is for and what they need.
+  - I can plan an outline before I build.
+  - I can use what a friend noticed to improve my page.
+before: |
+  **Not yet tried with students (22 Dec 2026).** The tool steps were checked in live Site Builder (0.21.0) by a script in Chrome on a laptop-sized screen. Tablets, trackpads, Safari, Firefox, and the paper and partner steps haven't been tried, and the timing is a guess. Site Builder itself is a prototype.
+
+  Do the lesson once yourself. Students need paper and a computer that can open [Site Builder](https://tools.learningwaypoints.com/site-builder/). There's no sign-in, and work stays in their browser unless they save it.
+
+  **The idea:** builders make it easy to add things, so the harder part is deciding what belongs and in what order. That's true for apps, posters and reports too.
+
+  **Make it fit your class.** The steps in order: 1 Where would you look?, 2 Try it, 3 Fix it, 4 Three questions, 5 Plan yours, 6 Build yours, 7 Read a friend's page.
+
+  | If you want | Try |
+  |---|---|
+  | A short version | Skip steps 1 to 3, and build a hero and one other section |
+  | Several lessons | Stop after step 5, or part way through step 6. Students **Save**, then **Open** next time |
+  | More support | Give everyone the same outline to fill with their own words, or start from **Templates** or the example and change it |
+  | More challenge | Add a second page, and use the hero's button to link to it |
+  | A link to another subject | Explain a topic from science, history or a book |
+  | To follow App Builder | Make a page about their app: what it does, how to use it and how it was made (they can embed it with **App**, or link to it from a button) |
+
+  If your class already uses a planning method, use that in place of the three questions.
+running:
+  - "Try it: some students will say finding the place was easy. Ask how long a real visitor would look before giving up."
+  - "Plan yours: pages without a plan tend to grow by adding parts. Ask 'which question does that part answer?'"
+  - "Build yours: students can use the built-in pictures or upload their own (uploaded pictures stay in their browser and in their saved file). Remind them to keep out full names, addresses and phone numbers."
+  - "Read a friend's page: remind partners to read the page before asking questions — if the author has to explain it, the page isn't doing its job yet."
+struggle: "Students often jump straight into colours and pictures, or pile parts onto the page in whatever order they think of them. Holding off on Style until the words are done and testing on a partner both make the visitor's view real."
+stuck:
+  - see: "New things land inside a column when they wanted a new section."
+    ask: "Is a column still selected in the outline?"
+    fix: "Click **Page** in the **Outline** tab, then add the new part."
+  - see: "'I don't know what to write.'"
+    ask: "What's your answer to question 2?"
+    fix: "Go back to what the visitor needs to know first, and write one sentence for it."
+  - see: "All style, no words."
+    ask: "Does the page answer your three questions yet?"
+    fix: "Ask them to finish the words before opening **Style** again."
+  - see: "Their page has gone."
+    ask: "Did the tab reload or close?"
+    fix: "Check **Recent** in the top bar."
+stretch: "Add a second page with **+ Page** and link to it from the hero's button, or start a multi-page site from **Templates**."
+support: "Give everyone the same three-part outline (Hero, Card row, Footer) to fill with their own words, or start from **Templates** and adapt it."
+leads: |
+  Next: changing a whole site's look in one place in `style.css` (Lesson 4, coming soon).
+exit:
+  q: "Why do we answer the three visitor questions before picking colours and fonts?"
+  a: "Because colours only style what's already there — if the important information is missing or buried at the bottom, visitors still won't find what they need."
+explain: |
+  A good web page starts with its visitor: who they are, what they need to know, and what they should do next.
+
+  Planning the outline first puts the most important answers near the top. Styling comes last, once the page already does its job.
