@@ -6,13 +6,67 @@
 - Steps done in the tool must make sense on their own, as guided tutorials use the same words.
 - When a lesson becomes real, replace its draft here with a link to it.
 
-**Keep steps short (Matthew, 23 Dec 2026):** the first version was too wordy, with nothing to look at. The lesson panel in Site Builder shows the website lesson's own words, so write once for both. Lesson 1 is the example to follow.
-- **One line saying what they'll make or find,** then two to four numbered parts. One action each, about 15 words at most. Aim for under 60 words a step.
-- **Put a button's exact words in bold,** such as `**+ Page**`, `**Outline**` or `**Heading**`. The panel draws them like the real button, icon included. The website shows them bold.
-- **Tips go in `hint:`,** not in the step. Leave out anything the tool already shows, such as what Enter does.
-- **Say where to go, not the answer.** Write "make the same one with the **Add** buttons", not the list of parts to add.
-- **To point at a piece of code,** put it under a numbered part, indented three spaces, starting with three backticks and `html find="</h2>"`. The panel marks that piece. The website shows the code without the mark, so say it in words too.
-- **Say what the tick means** when a step's check is a question: `tool: { name: site-builder, done: "I broke the heading, then fixed it." }`. For a task, put the same line in its entry under `tasks:`.
+## How a step should read (Matthew, 23 Dec 2026)
+**The intent: be concise and show what to do visually, with some context around it. Students shouldn't have to read a lot to unpack a series of steps.** Judge each step by that. There's no word limit.
+
+The lesson panel in Site Builder shows the website lesson's own words, so write once and make it read well in both.
+
+**What usually helps**
+- A line or two of context first: what they're doing and why.
+- Then the actions as short numbered parts, so students can do one, look back and find their place.
+- Tips that only some students need go in `hint:`. Leave out what the tool already shows.
+- Say where to go, not the answer. The thinking stays with students.
+
+### Example 1: several actions hidden in a paragraph
+**Before**
+
+> Look at the **Outline** tab on your **Home** page. Now press **+ Page** and name it `Built`. This time, don't type any code. Build the same outline with the **Add** buttons, from top to bottom.
+>
+> - After you add a heading or paragraph, type its words straight away.
+> - Set the first heading to **Level 1**, on the right.
+> - Pick the same picture as before, and check its description.
+> - Double-click a list item to change it. Press **Enter** after the last one to add another.
+
+**After**
+
+> Now make your **Home** page again from ready-made parts, without typing any code. Will the two match?
+>
+> 1. Press **+ Page** and name it `Built`.
+> 2. Look at Home's **Outline**. Make the same one on Built with the **Add** buttons, starting with **Heading**.
+> 3. Set the first heading to **Level 1**.
+
+**Why it's better:** the first line says what it's for and gives them something to find out. There are three things to do, in order. The list item tip moved to a hint, and a new heading already opens ready to type in. It names the first part only, so students still work out the rest from Home's outline.
+
+### Example 2: describing a place in the code instead of showing it
+**Before**
+
+> On your **Home** page, open the **Code** tab and find the `<h2>` line. What happens to the list if you delete `</h2>`?
+>
+> Try deleting `</h2>`, then scroll down the page to look. Open the **Outline** tab to see what the browser put inside the heading. Then put `</h2>` back.
+
+**After**
+
+~~~markdown
+One missing tag can change a whole page. Break yours to see how, then fix it.
+
+1. On **Home**, open **Code** and find the `<h2>` line. Delete the `</h2>` at its end:
+
+   ```html find="</h2>"
+   <h2>Your words</h2>
+   ```
+
+2. Scroll down the page to see the list, then open **Outline**. Where has the list gone?
+3. Put `</h2>` back.
+~~~
+
+**Why it's better:** students see the piece to delete. The old words told them the answer ("what the browser put inside the heading"); now they find it.
+
+### What the panel draws for you
+- **Buttons.** Bold words that are exactly what a button says, such as `**+ Page**`, `**Outline**` or `**Heading**`, look like the real button, icon included. The website shows them bold.
+- **Where to look in code.** `find="…"` after `html` marks that piece, as above. The website shows the code without the mark, so say it in words too. Indent code three spaces to keep it in its numbered part.
+- **The tick's words.** They come from the step's `reflect` check. If the check is a question, add them: `tool: { name: site-builder, done: "I broke the heading, then fixed it." }`. For a task, put that line in its entry under `tasks:`.
+
+---
 
 Follows Lesson 1 in `claude/site-builder-first-lesson.md`, using the plan there that Matthew agreed to. These are full drafts for Years 7–8, not assessed and with no set length. Nothing has been added to the tutorials repo. The details are Claude's suggestions, and no class has tried them.
 

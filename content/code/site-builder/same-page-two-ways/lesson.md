@@ -44,7 +44,7 @@ hint:
 check: { type: reflect, text: "My page has my own words and four things in the list." }
 ```
 
-Make the page about a plant, pet or hobby you know.
+Make this page about a plant, pet or hobby you know. You'll build the same page again later.
 
 1. Change the words between the tags. Keep them short.
 2. Add one more `<li>` to the list.
@@ -93,7 +93,7 @@ tasks:
 
 ### Build your page
 
-Make your **Home** page again, without typing any code.
+Now make your **Home** page again from ready-made parts, without typing any code. Will the two match?
 
 1. Press **+ Page** and name it `Built`.
 2. Look at Home's **Outline**. Make the same one on Built with the **Add** buttons, starting with **Heading**.
@@ -101,7 +101,7 @@ Make your **Home** page again, without typing any code.
 
 ### Compare the outlines
 
-Keep **Outline** open. Switch between **Home** and **Built**. What's the same?
+You've made one page two ways. Keep **Outline** open and switch between **Home** and **Built**. What's the same?
 
 ## Behind the outline
 
@@ -111,6 +111,8 @@ stage: investigate
 insight: "The outline isn't a menu beside the page. It is the HTML, drawn another way."
 check: { type: reflect, text: "I found the same thing in the outline, on the page and in the code." }
 ```
+
+The outline and the code are two views of the same page. See how they match up.
 
 1. On **Built**, open **Code**. Click things on the page. Which lines are marked?
 2. Open **Outline**. The same thing is picked there.
@@ -142,6 +144,8 @@ check:
   explain: "The heading is never closed, so everything after it is inside it, list and all. A tag ends at its closing tag, not at the end of the line."
 ```
 
+One missing tag can change a whole page. Break yours to see how, then fix it.
+
 1. On **Home**, open **Code** and find the `<h2>` line. Delete the `</h2>` at its end:
 
    ```html find="</h2>"
@@ -168,6 +172,8 @@ check:
   misconception: every-line-a-thing
   explain: "The items are inside the list, so they go with it. Moving a row in the outline moves its whole element in the code."
 ```
+
+When you move something, what moves with it?
 
 1. On **Built**, open **Outline** and click **List**.
 2. Press **↑** to move it up one place.
