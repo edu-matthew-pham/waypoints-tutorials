@@ -41,7 +41,7 @@ check: { type: reflect, text: "I can name the three things inside a hero." }
 
 See what a hero is actually made of.
 
-1. Press **New** if your page isn't empty, then add a **Hero**.
+1. Press **File**, then **New** if your page isn't empty, then add a **Hero**.
 2. Open **Outline** and click the small arrow beside **Hero**. What's inside?
 
 ## Behind the component

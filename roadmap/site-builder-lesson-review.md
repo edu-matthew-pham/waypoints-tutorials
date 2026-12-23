@@ -4,9 +4,10 @@ Matthew is going through the Site Builder lessons as a learner would, starting w
 These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
-- **Settled:** 19 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
+- **Settled:** 21 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
 - **Merged, not published (23 Dec 2026):** Lessons 1 and 2, with their tool changes. The tool (0.33.0) is live. The lessons are on `main` here. *Type your first page* is new. *Same page, two ways* is rebuilt and keeps its address, so learners still see its earlier version until the publish. That version still works in 0.33.0.
   - 170 core and 139 browser tests pass in Chrome. Not tried: Safari, an iPad, a screen reader, or learners.
+- **Built, not merged:** decision 20, as 0.34.1, with the top bar (0.34.0) in it. The branch is `site-builder-any-order` in both repos. Matthew is trying a copy. 171 core and 144 browser tests pass in Chrome. Merge the tool first, then the lessons.
 - **Next:** small things, as Matthew finds them. Then the three later lessons.
 - **Before the publish** (one, after the top bar, 0.34.0, says Matthew): the top bar puts **New**, **Open** and **Recent** in a **File** menu. The teacher notes for Lessons 1 and 2 already say **File**, then **Open**. Still to change with it: the tool's own "Press Open" note, when a page from the last lesson isn't there (`src/ui/lesson-card.js`), and **New**, **Open** and **Recent** in the three later lessons.
 
@@ -27,6 +28,10 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 - **Say where a setting is, not only what to set.** "Set the heading to Level 1" was read as "type Level 1" (11).
 - **Never judge their writing.** Only the tool's own starting words don't count (6).
 - **Check exact typing only where something else depends on it** (9).
+- **Steps work in any order** (20). Check only what the step is about, not something from another step.
+- **If a step needs earlier work, say so, with a way back** (20). Give it `uses`. Never lock **Next**.
+- **Hold a message only while its question is showing** (20). The tool does this for `ask`.
+- **Done means correct** (20). Check that end tags are there with `closed: true`, even where a browser forgives it.
 
 ## Decided
 
@@ -246,8 +251,43 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 
 **The cost:** settings are now furthest from the instructions. The ring and its label help there.
 
+### 20. Steps in any order, and Done means correct (23 Dec 2026)
+**What happened:** Matthew pressed **Next** before finishing the list. *Lose a closing tag* checked for the list inside the heading, so it could never pass. The message was held for a question that never showed, so he was stuck. A list with no `</li>` also said "Done".
+
+**What:** the first four are rules for every lesson.
+1. **Check only what the step is about.** *Lose a closing tag* now looks for the heading's missing end tag, whatever else is on the page.
+2. **Warn only when it matters, and never lock.** A step that works on something they skipped says so, with a button back to that step. Skipped steps stay unticked.
+3. **Hold a message only while its question is showing.**
+4. **Done means correct.** Every `<li>` needs its `</li>`. If something breaks after a tick, the tick stays and the panel adds "Line 14 needs fixing."
+5. **Where could it go?** is beside the message under the code, in place of **See in outline**. The fix is in the code, so the help is too. The Outline tab keeps its mark and shows what got caught.
+
+**Turned down:** *ticks worked out again after every change, as in App Builder.* Undoing work removes them there, and *Lose a closing tag* breaks the page on purpose. *Locking Next,* or a warning every time: learners may have a good reason to skip.
+
+### 21. Closing tags automatically, but only later (23 Dec 2026)
+**Agreed for later, not built.**
+- **Lesson 1:** no autocomplete. Typing `</h1>` is the skill, and *Lose a closing tag* depends on it.
+- **Later lessons:** type `<p>` and `</p>` appears after the cursor. A lesson turns it on once learners can close tags themselves (14, 15).
+- **Outside lessons:** an option, off to begin with.
+- **Choose image…** shows beside the code in the normal view, not only in **Full screen**. File names have to be exact, and guessing them teaches nothing.
+
+**Turned down:** *pop-up suggestions, as in VS Code.* They cover the code, learners can pick one without reading it, and beginners need only about ten tags.
+
 ## Next bundle: changes to make together
-Nothing yet. Add what comes up while Matthew tries 0.33.0.
+Logged 23 Dec 2026, from Matthew trying 0.34.1. **Not built.** He's still testing, so add to this list. The fixes are the assistant's suggestions, for him to agree.
+
+1. **"Done" comes too early, then contradicts itself.** Matthew typed the picture's line, and it said Done part way through. When he clicked away it said "Done. Line 12 needs fixing."
+   - No tick while there's a mistake in the code, including on the line being typed.
+   - The tick stays live until they move on: break it and Done goes, fix it and Done comes back.
+   - Once they press **Next** it's kept. If they go back and something is broken: "You finished this step, but line 12 needs fixing now."
+   - *Lose a closing tag* keeps its own rules.
+2. **The picture step ticks for any `<img>`,** even an empty one. It should need a real picture's file name and some words in `alt`.
+3. **Picture name typos:** for `images/rivr.svg`, say "Did you mean images/river.svg?", not all 14 names. The same for `river.svg` with no folder: Matthew typed that, and the message got him there, but only at the end of a long list. If they switch pictures but leave "A plant in a pot", remind them, without holding up the step.
+4. **Choose image…** beside the code (agreed, 21).
+5. **Closing tags automatically, sooner than 21 says.** Matthew doesn't see much harm in it, as *Lose a closing tag* shows why they matter. Suggested: they close the heading and the sentence themselves, then the tool does it from the list onwards. Typing the end tag anyway goes over the one that's there, and a deleted one never comes back.
+6. **An extra `<` or `>` goes unnoticed,** as in `<h1>>Netball</h1>`. It shows on the page, but there's no message and the step ticks. Found by the script below.
+7. **Pressing Next twice by accident skips a step** (Matthew). A double-click goes from step 1 to step 3, as the next step's button is in the same place. Suggested: count a double-click as one press, and ignore **Next** for about half a second after the step changes. The same for **Back**. No "Are you sure?" box.
+
+**Finding these without a person:** a script made every one-character slip in the tags of Lesson 1's first four steps (missing, doubled, swapped, or the key beside it) and read what the checks said. Of 355 slips, 206 got a message and no tick, 113 ticked although there was a message (109 in the picture step), 22 were an extra `<` or `>` that ticked with nothing said, 10 were spacing or a stray quote mark that mostly does no harm, and 4 (`<.p>` for `</p>`) got only "needs its end tag". It isn't in the tests yet; suggested. It can't tell what's confusing, badly placed or too much to read.
 
 ## Later: line up with App Builder
 Matthew, 23 Dec 2026: at some point, look at how consistent the two tools' lesson panels are, as some changes here might suit App Builder too. Not planned yet. *Suggested by the assistant:* do it once these changes have been tested here, and compare both ways.

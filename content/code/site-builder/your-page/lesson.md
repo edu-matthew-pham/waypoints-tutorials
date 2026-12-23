@@ -33,13 +33,13 @@ Answer the question below first. Then open <a href="https://tools.learningwaypoi
 tool: site-builder
 stage: run
 insight: "Reading the example page as a real visitor shows that having information on the page isn't enough if it's hidden at the bottom."
-hint: "Press **New** at the top left, then click **Start with an example** in the middle of the page."
+hint: "Press **File** at the top left, then **New**. Then click **Start with an example** in the middle of the page."
 check: { type: reflect, text: "I found when and where Bush Club meets on the example page." }
 ```
 
 Check the Bush Club page as a visitor. Was the information where you expected?
 
-1. Press **New**, then **Start with an example**.
+1. Press **File**, then **New**, then **Start with an example**.
 2. Read the page to find **when** and **where** Bush Club meets.
 
 ## Fix it
@@ -111,7 +111,7 @@ check: { type: reflect, text: "My page answers my three questions." }
 Build your page for a real visitor, words first and colours last.
 
 1. Answer three questions before you start: **Who is it for?**, **What do they need to know?**, and **What should they do next?** Put the most important answer near the top.
-2. Press **New** and add the parts from your sketch.
+2. Press **File**, then **New** and add the parts from your sketch.
 3. To fill a column, click it in **Outline**, then add a part.
 4. Once the words are done, press **Style** to choose how your page looks.
 

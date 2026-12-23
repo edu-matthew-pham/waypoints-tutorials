@@ -40,7 +40,7 @@ check: { type: reflect, text: "Both pages changed, and I know which file did it.
 
 Add a second page, change the site's colours once, and see what updates.
 
-1. Press **New**, then **Start with an example**.
+1. Press **File**, then **New**, then **Start with an example**.
 2. Press **+ Page**. In **Page name** on the right, rename it to `About`, then add a **Hero**.
 3. Press **Style**, scroll down to **Colours**, and choose a different palette.
 4. Read the message at the bottom, then switch between **Home** and **About**.
