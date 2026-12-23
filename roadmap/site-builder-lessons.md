@@ -1,6 +1,15 @@
 # Site Builder: lessons 2 to 4 (22 Dec 2026)
 
-**Being reviewed (23 Dec 2026).** Matthew is going through the lessons as a learner. What's decided, why, what's open and what's next are in [`site-builder-lesson-review.md`](site-builder-lesson-review.md). The rules below are up to date with it. **The first two lessons are rebuilt** (on `main`, not published yet): *Type your first page*, in HTML, then *Same page, two ways*, which makes that page again from parts (decision 14).
+**Live check (23 Dec 2026, about 2:30 pm Sydney): passed.** After the full publish (run 51225398470, from `c364145c`; every job succeeded, finished 1:48 pm):
+- The course page lists the five lessons in order, with *Type your first page* first, and its Start button opens it.
+- All five lesson pages open, and each links to its own lesson in Site Builder.
+- All five open in the live tool (0.36.2) with their steps showing and no "couldn't be opened" message. On *Type your first page*, typing a heading showed it on the page and ticked the step.
+- **Errors:** none seen on screen. The live browser hides the text of console messages, so the same tool and lesson files were also opened in a local browser: no errors or warnings on any of the five.
+- **One leftover:** the *Same page, two ways* page says to press **Open** to bring back a saved page. It's now **File**, then **Open** (the tool's own panel has it right). Fixed on the branch `site-builder-lesson-3`, for the next publish.
+- **Not checked:** working through every step on the live site, Safari, iPads.
+- Lessons 3 to 5 are live as they were before today's rebuild.
+
+**Being reviewed (23 Dec 2026).** Matthew is going through the lessons as a learner. What's decided, why, what's open and what's next are in [`site-builder-lesson-review.md`](site-builder-lesson-review.md). The rules below are up to date with it. **The first two lessons are rebuilt** (live since 23 Dec 2026): *Type your first page*, in HTML, then *Same page, two ways*, which makes that page again from parts (decision 14).
 
 **Before using these drafts:**
 - They were written for Site Builder 0.8.1, so check every step in the live tool.

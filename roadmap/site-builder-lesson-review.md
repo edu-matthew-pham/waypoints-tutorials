@@ -5,11 +5,11 @@ These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
 - **Settled:** 22 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
-- **Merged, not published (23 Dec 2026):** Lessons 1 and 2, up to decision 22. The tool (0.36.2) is live and the lessons are on `main` here. Learners see the earlier *Same page, two ways* until the publish. It still works in 0.36.2.
+- **Live (23 Dec 2026):** Lessons 1 and 2, up to decision 22, with the tool at 0.36.2. Published by run 51225398470 and checked; the result is at the top of [`site-builder-lessons.md`](site-builder-lessons.md).
   - 189 core and 155 browser tests pass in Chrome. Not tried: Safari, an iPad, a screen reader, or learners. Matthew tried it and found it smooth.
 - **Built, not merged:** *What's inside a component?*, with a small tool change as 0.36.3. The branch is `site-builder-lesson-3` in both repos. Matthew tries it next. What the assistant chose is under Open.
 - **After that:** *Your page*, then *One change, whole site*. They have no checks, guide or level yet.
-- **The publish** is one full publish, when Matthew says so. The **File** menu words are done in all five lessons.
+- **The next publish** is when Matthew says so. The **File** menu words are done in all five lessons.
 
 **How to carry on**
 - One question at a time, talked through with Matthew. Ask before building anything new.
