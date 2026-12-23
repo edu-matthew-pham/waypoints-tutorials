@@ -1,6 +1,17 @@
 # Site Builder: lessons 2 to 4 (22 Dec 2026)
 
-**Being reviewed (23 Dec 2026).** Matthew is going through the lessons as a learner. What's decided, why, what's open and what's next are in [`site-builder-lesson-review.md`](site-builder-lesson-review.md). The rules below are up to date with it. **The first two lessons are rebuilt** (on `main`, not published yet): *Type your first page*, in HTML, then *Same page, two ways*, which makes that page again from parts (decision 14).
+**Live check (23 Dec 2026, about 2:30 pm Sydney): passed.** After the full publish (run 51225398470, from `c364145c`; every job succeeded, finished 1:48 pm):
+- The course page lists the five lessons in order, with *Type your first page* first, and its Start button opens it.
+- All five lesson pages open, and each links to its own lesson in Site Builder.
+- All five open in the live tool (0.36.2) with their steps showing and no "couldn't be opened" message. On *Type your first page*, typing a heading showed it on the page and ticked the step.
+- **Errors:** none seen on screen. The live browser hides the text of console messages, so the same tool and lesson files were also opened in a local browser: no errors or warnings on any of the five.
+- **One leftover:** the *Same page, two ways* page says to press **Open** to bring back a saved page. It's now **File**, then **Open** (the tool's own panel has it right). Fixed on the branch `site-builder-lesson-3`, for the next publish.
+- **Not checked:** working through every step on the live site, Safari, iPads.
+- Lessons 3 to 5 are live as they were before today's rebuild.
+
+**Being reviewed (23 Dec 2026).** Matthew is going through the lessons as a learner. What's decided, why, what's open and what's next are in [`site-builder-lesson-review.md`](site-builder-lesson-review.md). The rules below are up to date with it. **The first two lessons are rebuilt** (live since 23 Dec 2026): *Type your first page*, in HTML, then *Same page, two ways*, which makes that page again from parts (decision 14).
+
+**Written a lesson? Check it** with [*Before Matthew sees a lesson*](site-builder-lesson-review.md#before-matthew-sees-a-lesson).
 
 **Before using these drafts:**
 - They were written for Site Builder 0.8.1, so check every step in the live tool.
@@ -33,6 +44,11 @@ Defaults with reasons, not fixed rules. The numbers are decisions in the review 
 - **If a step needs earlier work, say so, with a way back** (20). Give it `uses`. Never lock **Next**.
 - **Hold a message only while its question is showing** (20). The tool does this for `ask`.
 - **Done means correct** (20). Check that end tags are there with `closed: true`, even where a browser forgives it.
+- **An example first for a new idea, then their own** (28). Practising something they know can start from their own work.
+- **One question at a time, with somewhere to answer it** (27).
+- **Lessons in the tool are for building** (29, and T27 in `rules.md`). Introduce planning with a finished example, then leave it for paper or class.
+- **One idea in each lesson** (26). If a part brings in several new things at once, move it to where it's needed (23).
+- **Show an example picture where words aren't enough** (25). In the step for something new, in the hint for "what happened?" or for making it their own. Use another topic, and show the page, not the code.
 
 ### Example 1: several actions hidden in a paragraph
 **Before**
@@ -90,7 +106,11 @@ One missing tag can change a whole page. Break yours to see how, then fix it.
   - `part: 2` on a check gives that numbered part its own ✓. `{count}` in `say` is how many there are so far.
   - `own: true` leaves out the words a new thing comes with. `closed: true` needs every one of them to have its end tag. `open: h1` is the opposite, for a step that takes an end tag away (0.36.2).
   - `described: true`, with `has: img`, needs words in `alt`. `end-tags: typed`, beside `check`, has learners type their own end tags in that step; otherwise the tool adds them (0.36.2).
-  - `class: hero`, with `has: section`, needs that class exactly; `not-class` is the opposite. `made: new page` is one more page than the lesson started with (0.36.3, not merged yet).
+  - `class: hero`, with `has: section`, needs that class exactly; `not-class` is the opposite. `made: new page` is one more page than the lesson started with (0.39.0, not merged yet).
+  - `with: { has: section, class: hero }`, beside `page`, looks only at a page with that on it. `ask` with no `check` makes a step that's just its question. `example: example.html#hero` draws that part of the file as a small page in the hint, and `shows` puts it in the step (0.39.0, not merged yet).
+  - `plan`, on the first step, is a finished plan to work from: a row for each `{ ask, answer, goes }`. `from-plan: [2, 3]` shows those rows in a step, with the rest there to open. There's nothing to fill in (0.39.0, not merged yet).
+  - `starter: bush-club` opens the example site. `stand-in: Bush Club`, beside `from`, is whose page the starter is, for when theirs isn't there (0.39.0, not merged yet).
+  - `with: new page` looks only at pages added since the lesson began, and `with: last page` at the one at the end of the tabs. `finished: page` needs nothing to still have the words it came with. `linked: true`, with `has: a`, needs a button that goes somewhere (0.39.0, not merged yet).
   - `uses`, beside `check`, is what the step works on from an earlier one: `- { has: p, step: Add a sentence, say: "This step needs a sentence under your heading." }`. While it isn't there, the panel says so, with a button to that step (0.36.2).
   - `did: preview` notices what the site can't show: `preview`, `back`, `save`, `code`, `outline` and `style`, while that step is open.
   - `ask: 2` puts the step's own question in part 2, once the parts before it are done.
@@ -120,7 +140,7 @@ Built in [`content/code/site-builder/whats-inside-a-component/`](../content/code
 
 # Lesson 3: Your page
 
-Built in [`content/code/site-builder/your-page/`](../content/code/site-builder/your-page/) (checked in Site Builder 0.21.0).
+Built as `your-page` (checked in Site Builder 0.21.0). *Improve a page* replaces it (decision 29 in the review notes), not merged yet.
 
 ---
 
