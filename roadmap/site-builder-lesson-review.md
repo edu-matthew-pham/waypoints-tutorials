@@ -4,9 +4,10 @@ Matthew is going through the Site Builder lessons as a learner would, starting w
 These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
-- **Settled:** 19 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
+- **Settled:** 20 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
 - **Merged, not published (23 Dec 2026):** Lessons 1 and 2, with their tool changes. The tool (0.33.0) is live. The lessons are on `main` here. *Type your first page* is new. *Same page, two ways* is rebuilt and keeps its address, so learners still see its earlier version until the publish. That version still works in 0.33.0.
   - 170 core and 139 browser tests pass in Chrome. Not tried: Safari, an iPad, a screen reader, or learners.
+- **Built, not merged:** decision 20, as 0.34.1, with the top bar (0.34.0) in it. The branch is `site-builder-any-order` in both repos. Matthew is trying a copy. 171 core and 144 browser tests pass in Chrome. Merge the tool first, then the lessons.
 - **Next:** small things, as Matthew finds them. Then the three later lessons.
 - **Before the publish** (one, after the top bar, 0.34.0, says Matthew): the top bar puts **New**, **Open** and **Recent** in a **File** menu. The teacher notes for Lessons 1 and 2 already say **File**, then **Open**. Still to change with it: the tool's own "Press Open" note, when a page from the last lesson isn't there (`src/ui/lesson-card.js`), and **New**, **Open** and **Recent** in the three later lessons.
 
@@ -27,6 +28,10 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 - **Say where a setting is, not only what to set.** "Set the heading to Level 1" was read as "type Level 1" (11).
 - **Never judge their writing.** Only the tool's own starting words don't count (6).
 - **Check exact typing only where something else depends on it** (9).
+- **Steps work in any order** (20). Check only what the step is about, not something from another step.
+- **If a step needs earlier work, say so, with a way back** (20). Give it `uses`. Never lock **Next**.
+- **Hold a message only while its question is showing** (20). The tool does this for `ask`.
+- **Done means correct** (20). Check that end tags are there with `closed: true`, even where a browser forgives it.
 
 ## Decided
 
@@ -245,6 +250,18 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 **Turned down:** *a floating panel, as in App Builder.* At this size it would always cover the code, the page or some buttons. *A panel that follows the cursor:* learners should always know where to find it.
 
 **The cost:** settings are now furthest from the instructions. The ring and its label help there.
+
+### 20. Steps in any order, and Done means correct (23 Dec 2026)
+**What happened:** Matthew pressed **Next** before finishing the list. *Lose a closing tag* checked for the list inside the heading, so it could never pass. The message was held for a question that never showed, so he was stuck. A list with no `</li>` also said "Done".
+
+**What:** the first four are rules for every lesson.
+1. **Check only what the step is about.** *Lose a closing tag* now looks for the heading's missing end tag, whatever else is on the page.
+2. **Warn only when it matters, and never lock.** A step that works on something they skipped says so, with a button back to that step. Skipped steps stay unticked.
+3. **Hold a message only while its question is showing.**
+4. **Done means correct.** Every `<li>` needs its `</li>`. If something breaks after a tick, the tick stays and the panel adds "Line 14 needs fixing."
+5. **Where could it go?** is beside the message under the code, in place of **See in outline**. The fix is in the code, so the help is too. The Outline tab keeps its mark and shows what got caught.
+
+**Turned down:** *ticks worked out again after every change, as in App Builder.* Undoing work removes them there, and *Lose a closing tag* breaks the page on purpose. *Locking Next,* or a warning every time: learners may have a good reason to skip.
 
 ## Next bundle: changes to make together
 Nothing yet. Add what comes up while Matthew tries 0.33.0.

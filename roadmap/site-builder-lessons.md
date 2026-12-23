@@ -29,6 +29,10 @@ Defaults with reasons, not fixed rules. The numbers are decisions in the review 
 - **Let a step check itself where it can,** one numbered part at a time. Ticking by hand suits free choices and looking (7, 8).
 - **Never judge their writing.** Only the tool's own starting words, such as "New heading", don't count (6).
 - **Check exact typing only where something else depends on it,** such as an id, a class, a file name or a link (9).
+- **Steps work in any order** (20). Check only what the step is about, not something from another step.
+- **If a step needs earlier work, say so, with a way back** (20). Give it `uses`. Never lock **Next**.
+- **Hold a message only while its question is showing** (20). The tool does this for `ask`.
+- **Done means correct** (20). Check that end tags are there with `closed: true`, even where a browser forgives it.
 
 ### Example 1: several actions hidden in a paragraph
 **Before**
@@ -84,7 +88,8 @@ One missing tag can change a whole page. Break yours to see how, then fix it.
 - **`say` is what the panel shows while something isn't done.** In the live tool that's after they press **Check my work**. Once the review's tool changes merge, it always shows, as "what's left". Write it to work both ways. In a step with no ring, say where to look, not the answer: "Compare the two outlines", not "Add an image".
 - **New in 0.33.0** (live 23 Dec 2026):
   - `part: 2` on a check gives that numbered part its own ✓. `{count}` in `say` is how many there are so far.
-  - `own: true` leaves out the words a new thing comes with. `closed: true` needs the end tag to be there.
+  - `own: true` leaves out the words a new thing comes with. `closed: true` needs every one of them to have its end tag. `open: h1` is the opposite, for a step that takes an end tag away (0.34.1).
+  - `uses`, beside `check`, is what the step works on from an earlier one: `- { has: p, step: Add a sentence, say: "This step needs a sentence under your heading." }`. While it isn't there, the panel says so, with a button to that step (0.34.1).
   - `did: preview` notices what the site can't show: `preview`, `back`, `save`, `code`, `outline` and `style`, while that step is open.
   - `ask: 2` puts the step's own question in part 2, once the parts before it are done.
   - `starter: typed` opens an empty page to type on. `from:` names the lesson before, to open with their page from it.
