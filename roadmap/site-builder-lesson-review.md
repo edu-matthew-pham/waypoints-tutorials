@@ -281,7 +281,7 @@ Logged 23 Dec 2026, from Matthew trying 0.34.1. **Not built.** He's still testin
    - Once they press **Next** it's kept. If they go back and something is broken: "You finished this step, but line 12 needs fixing now."
    - *Lose a closing tag* keeps its own rules.
 2. **The picture step ticks for any `<img>`,** even an empty one. It should need a real picture's file name and some words in `alt`.
-3. **Picture name typos:** for `images/rivr.svg`, say "Did you mean images/river.svg?", not all 14 names. If they switch pictures but leave "A plant in a pot", remind them, without holding up the step.
+3. **Picture name typos:** for `images/rivr.svg`, say "Did you mean images/river.svg?", not all 14 names. The same for `river.svg` with no folder: Matthew typed that, and the message got him there, but only at the end of a long list. If they switch pictures but leave "A plant in a pot", remind them, without holding up the step.
 4. **Choose image…** beside the code (agreed, 21).
 5. **Closing tags automatically, sooner than 21 says.** Matthew doesn't see much harm in it, as *Lose a closing tag* shows why they matter. Suggested: they close the heading and the sentence themselves, then the tool does it from the list onwards. Typing the end tag anyway goes over the one that's there, and a deleted one never comes back.
 6. **An extra `<` or `>` goes unnoticed,** as in `<h1>>Netball</h1>`. It shows on the page, but there's no message and the step ticks. Found by the script below.
