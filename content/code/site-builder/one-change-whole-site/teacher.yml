@@ -6,15 +6,15 @@ goals:
   - I can choose the right file for a change.
   - I can change a colour in a real CSS file (when step 6 is included).
 before: |
-  **Not yet tried with students (23 Dec 2026).** The tool steps were checked in live Site Builder (0.21.0) by a script in Chrome on a laptop-sized screen. Tablets, trackpads, Safari, Firefox and a real text editor haven't been tried, and the timing is a guess. Site Builder itself is a prototype.
+  **Not yet tried with students (23 Dec 2026).** The tool steps were checked by a script in Chrome on a laptop-sized screen. Tablets, trackpads, Safari, Firefox and a real text editor haven't been tried, and the timing is a guess. Site Builder itself is a prototype.
 
-  Do the lesson once yourself. Students need a computer that can open [Site Builder](https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/one-change-whole-site). That link opens Site Builder with a lesson panel showing the in-tool steps alongside the page (the opening question, sorting check, optional download step and final bug check stay on this page). There's no sign-in, and work stays in their browser unless they save it.
+  Do the lesson once yourself. Students need a computer that can open [Site Builder](https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/one-change-whole-site). Steps 2 to 4 are done there, on Bush Club's site, with a guide and ticks. The others stay on the website. Students' own sites aren't touched. There's no sign-in, and work stays in their browser unless they save it.
 
-  **Try step 6 on a student device first.** It needs a way to unzip a file and a plain text editor, which some school devices don't have. If not, skip step 6 or show it on the board — step 7 still works cleanly without it.
+  **Try step 6 on a student device first.** It needs a way to unzip a file and a plain text editor, which some school devices don't have. If not, skip step 6 or show it on the board. Step 7 works without it.
 
   **The idea:** keeping one thing in one place is how people manage big sites, and most software. It's also what lets a site get a new look without rewriting its pages.
 
-  **Make it fit your class.** The steps in order: 1 Which files change?, 2 Change the colours, 3 Behind the look, 4 Add one more card, 5 Which file?, 6 Change it by hand, 7 The page with no look.
+  **Make it fit your class.** The steps in order: 1 Which files change?, 2 Change the colours, 3 Find where the colours are, 4 Add one more card, 5 Which file?, 6 Change it by hand, 7 The page with no look.
 
   | If you want | Try |
   |---|---|
@@ -23,9 +23,9 @@ before: |
   | More challenge | In step 6, change `--radius` or `--background` as well, and guess what will change before refreshing |
 running:
   - "Change the colours: picking a colour palette shows 'Only the top of style.css changed. The HTML is the same.' Have students switch between Home and About to see both update."
-  - "Behind the look: keeping **Code** open on the left while opening **Style** on the right lets students watch `--primary:` change live as they click palettes."
+  - "Find where the colours are: keeping **Code** open on the left while opening **Style** on the right lets students watch `--primary:` change live as they click palettes."
   - "Add one more card: the message says it shares the rules that are already there. Ask what 'shares' means here, and press **See them** to show `.card` in `css/style.css`."
-  - "Change it by hand: unzip the downloaded folder fully first — opening `index.html` from inside a zip can show it with no style. Buttons turn purple, so each page needs a button (the **Hero** has one)."
+  - "Change it by hand: **Export website** is in the **Share** menu. Unzip the downloaded folder fully first — opening `index.html` from inside a zip can show it with no style. Buttons turn purple, so each page needs a button (the **Hero** has one)."
   - "Good to say: changes made by hand in step 6 don't go back into Site Builder. The exported folder is theirs to carry on with."
 struggle: "Students often think each page stores its own colours, or that a website is one single file. Watching one change in `css/style.css` update both pages — and then spotting a broken `<link>` in `about.html` — clears up both."
 stuck:
