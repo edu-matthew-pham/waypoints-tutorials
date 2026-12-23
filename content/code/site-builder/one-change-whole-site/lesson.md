@@ -1,5 +1,5 @@
 ---
-order: 4
+order: 5
 unit: structure
 moveId: which-file-changes
 recipes: [page-wrapper]

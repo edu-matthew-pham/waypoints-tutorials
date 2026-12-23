@@ -1,223 +1,203 @@
 ---
-order: 1
+order: 2
 unit: structure
 moveId: outline-is-html
 recipes: [heading, paragraph, image, attribute, list]
 title: Same page, two ways
-summary: Make one page twice, by typing its HTML and by building it from parts, and find out that both have the same structure.
+summary: Make the page you typed again, this time from ready-made parts, and find out that the tool writes the same HTML you did.
 language: html
-hook: "Most people who make websites use a builder. Underneath, every builder is writing the same thing: HTML."
+hook: "Most people who make websites use a builder. Now that you've typed a page yourself, find out what a builder does for you."
 ---
-A web page is made of things inside other things. You'll make one page twice, by typing it and by building it, and see what matches.
+You typed your first page tag by tag. Now make it again without typing a single tag, and see what the tool does for you.
 
-## Count the things
+Open <a href="https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/same-page-two-ways" target="_blank" rel="noopener">this lesson in Site Builder</a> (it opens in a new tab) and follow the steps in its lesson panel. Your page from the last lesson should be there. If it isn't, press **Open** and choose the file you saved.
+
+## Start a new page
 
 ```step
-stage: predict
-code: page.html#plant
-insight: "Students often count lines of code, or count list items as if they sat beside the list. The indents and closing tags give enough to reason from, so a guess first makes the outline in step 4 mean something."
-check:
-  type: predict
-  q: "How many things sit directly on the page, not inside something else?"
-  options: ["9", "8", "5", "1"]
-  fault: logic
-  misconception: every-line-a-thing
-  actual: "5: a heading, a paragraph, a picture, another heading and a list. The three list items are inside the list, and </ul> only closes it."
+tool:
+  name: site-builder
+  level: 1
+  starter: page.html#example
+  from: type-your-first-page
+  check:
+    page: built
+    needs:
+      - { part: 1, made: page, say: "Press + Page, above your page." }
+      - { part: 2, named: page, say: "Give your new page its name." }
+  guide:
+    - { part: 1, page: built, at: + Page, label: "Press + Page", until: made }
+    - { part: 2, page: built, at: [Page name, This page], label: "Name it Built", until: named }
+stage: run
+insight: "Their typed page stays beside the new one, so the two can be compared all the way through."
+check: { type: reflect, text: "I have a new, empty page called Built." }
 ```
 
-Here's the code for a small page. How many things sit **directly on the page**, not inside something else?
+**Home** is the page you typed. Keep it, and make a second page for the new one.
 
-Answer below first. You'll check it when you build the page. Then get started:
+1. Press **+ Page**.
+2. Name it `Built`.
 
-1. Open <a href="https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/same-page-two-ways" target="_blank" rel="noopener">this lesson in Site Builder</a> (it opens in a new tab). The code is already there.
-2. Follow the steps in its lesson panel, on the right. They tick as you go.
-3. Come back here after **Make it yours** to sketch your page, and to answer the questions.
+## Add the first three parts
+
+```step
+tool:
+  name: site-builder
+  check:
+    page: built
+    needs:
+      - { part: 1, has: [h1, h2, h3], say: "Your Built page needs a heading." }
+      - { part: 1, has: [h1, h2, h3], own: true, say: "Type your own words in the heading." }
+      - { part: 2, has: p, say: "Next, your sentence." }
+      - { part: 2, has: p, own: true, say: "Type your own sentence." }
+      - { part: 3, has: img, say: "Next, your picture." }
+  guide:
+    - { part: 1, page: built, at: Add Heading, label: "Press Heading", until: [{ has: [h1, h2, h3] }] }
+    - { part: 1, page: built, at: Heading on the page, label: "Type your heading", until: [{ has: [h1, h2, h3], own: true }] }
+    - { part: 2, page: built, at: Add Paragraph, label: "Press Paragraph", until: [{ has: p }] }
+    - { part: 2, page: built, at: Paragraph on the page, label: "Type your sentence", until: [{ has: p, own: true }] }
+    - { part: 3, page: built, at: Add Image, label: "Press Image", until: [{ has: img }] }
+stage: run
+insight: "Each button does in one press what took a line of typing, so the saving is obvious because they've done the work."
+hint:
+  - "Click **Home** to check what you wrote, then click **Built** to come back."
+  - "To change words later, double-click them on the page."
+check: { type: reflect, text: "My Built page has my heading, sentence and picture." }
+```
+
+Make the same page again. This time, don't type any tags.
+
+1. Press **Heading**. Type the same heading as before.
+2. Press **Paragraph**. Type your sentence.
+3. Press **Image**. Choose your picture on the right.
+
+## Add the list
+
+```step
+tool:
+  name: site-builder
+  check:
+    page: built
+    needs:
+      - { part: 1, has: ul, say: "Your Built page needs its list." }
+      - { part: 1, has: li, inside: ul, own: true, say: "Type your first thing over First item." }
+      - { part: 2, has: li, inside: ul, own: true, count: 3, say: "{count} of 3 things in your list so far." }
+  guide:
+    - { part: 1, page: built, at: Add List, label: "Press List", until: [{ has: ul }] }
+    - { part: 1, page: built, at: List item on the page, label: "Type your first thing", until: [{ has: li, inside: ul, own: true }] }
+    - { part: 2, page: built, at: List item on the page, label: "Press Enter, then type the next one", until: [{ has: li, inside: ul, own: true, count: 3 }] }
+stage: run
+insight: "The list makes its own items, so the tool is looking after what's inside what."
+hint: "Clicked away from your list? Double-click the last thing in it, then press **Enter**."
+check: { type: reflect, text: "My list on Built has the same three things." }
+```
+
+1. Press **List**. Type your first thing.
+2. Press **Enter** and type the next one, until you have all three.
+
+## Look underneath
+
+```step
+tool:
+  name: site-builder
+  ask: 2
+  check:
+    page: built
+    needs:
+      - { part: 1, did: code, say: "Open the Code tab." }
+  guide:
+    - { part: 1, page: built, at: Code tab, label: "Open Code", until: done }
+stage: investigate
+insight: "The builder wrote ordinary HTML, the same tags they typed. There's no secret language underneath."
+check:
+  type: question
+  q: "What did Site Builder write for you?"
+  options: ["The same tags I typed", "Its own special code", "Only my words, with no tags"]
+  answer: 0
+  shuffle: false
+  feedback: [null, "Look for the line with your heading. Have you seen those tags before?", "Look at each side of your heading's words."]
+  fault: logic
+  misconception: builder-has-own-code
+  explain: "Site Builder writes the same HTML that you typed. Each button saves you typing the tags."
+```
+
+You didn't type any tags on **Built**. So what's underneath?
+
+1. On **Built**, open **Code**.
+2. Find your heading, your sentence and your list. What did Site Builder write?
+
+## Read the outline
+
+```step
+tool:
+  name: site-builder
+  ask: 2
+  check:
+    page: built
+    needs:
+      - { part: 1, did: outline, say: "Open the Outline tab." }
+  guide:
+    - { part: 1, page: built, at: Outline tab, label: "Open Outline", until: done }
+stage: investigate
+insight: "The outline is the HTML drawn another way: an indented row is an element inside another. The next lesson depends on reading it."
+check:
+  type: question
+  q: "What's inside your list?"
+  options: ["The three things I wrote", "My picture", "Everything on the page"]
+  answer: 0
+  shuffle: false
+  feedback: [null, "Find List in the outline. Which rows are set in underneath it?", "Everything is inside Page. Which rows are set in under List?"]
+  fault: logic
+  misconception: every-line-a-thing
+  explain: "The three items sit between <ul> and </ul>, so they're inside the list. The outline shows that by setting them in."
+```
+
+The outline is your HTML drawn another way. When a row is set in, it's inside the row above it.
+
+1. Open **Outline**.
+2. Find **List**. What's inside it?
+
+## Choose a look
+
+```step
+tool:
+  name: site-builder
+  check:
+    page: built
+    needs:
+      - { part: 1, did: style, say: "Press Style, above your page." }
+      - { part: 2, changed: look, say: "Choose a different style, on the right." }
+  guide:
+    - { part: 1, page: built, at: Style, label: "Press Style", until: done }
+    - { part: 2, page: built, at: Looks, label: "Try Editorial", until: done }
+stage: modify
+insight: "One choice changes both pages, because the look isn't in either page's HTML. A later lesson explains why."
+check: { type: reflect, text: "I chose a different look for my site." }
+```
+
+So far your pages look plain. That's quick to change.
+
+1. Press **Style**.
+2. Under **Style** on the right, choose **Editorial**. What happens to your heading?
+
+Now scroll down to **Colours** and try **Night**. Keep the ones you like, then click **Home**. Did it change as well?
 
 ## Make it yours
 
 ```step
 tool:
   name: site-builder
-  starter: page.html#plant
-  check:
-    page: typed
-    needs:
-      - { changed: h1, say: "Your main heading still has its first words." }
-      - { has: li, inside: ul, count: 4, say: "Your list needs one more item, with words in it." }
-stage: modify
-insight: "Changing given code gets students a page of their own without writing HTML from nothing. It's their own page they'll recognise when they build it."
+  done: "I'm happy with my page, and I've saved it."
+stage: make
+insight: "The free choice comes once there's a page to change and adding things is quick, so nobody is stuck at a blank one."
 hint:
-  - "Change only the words between the tags. Leave the tags as they are."
-  - "Copy a whole list item line, from `<li>` to `</li>`, paste it on the next line, then change its words."
-check: { type: reflect, text: "My page has my own words and four things in the list." }
+  - "To move something, drag it on the page."
+  - "Not sure what to add? Another heading with a sentence under it works for any topic."
+check: { type: reflect, text: "I'm happy with my page, and I've saved it." }
 ```
 
-Make this page about a plant, pet or hobby you know. You'll build the same page again later.
+The rest is up to you.
 
-1. Change the words between the tags. Keep them short.
-2. Add one more `<li>` to the list.
-3. Want another picture? Change `plant` to `river`, `forest`, `desk`, `tools`, `bowl`, `book` or `planet`. Then change the words after `alt=` to match.
-
-## Sketch it
-
-```step
-stage: investigate
-insight: "The sketch is the prediction for the outline, so it has to come before opening Outline. It shows at a glance who has put the list items beside the list."
-hint: "Look for a closing tag further down, like `</ul>`. Everything before it is inside."
-check: { type: reflect, text: "I've sketched my page, with anything inside something else indented." }
-```
-
-On paper, list everything on your page, from top to bottom. Indent anything that's inside something else:
-
-```text
-Page
-    Heading
-    Paragraph
-    …
-```
-
-Now open **Outline** on your **Home** page. It shows what the browser made of your HTML. Does it match your sketch?
-
-## Build it
-
-```step
-tool: site-builder
-stage: run
-insight: "Building the same page from parts produces the same outline as the typed HTML. Folding the list leaves five rows directly under Page."
-tasks:
-  - hint:
-      - "Add things in the same order as Home's outline: heading, paragraph, image, heading, list."
-      - "Double-click a list item to change its words. Press **Enter** after the last one to add another."
-      - "Is the first heading too small? Click it, then choose **Level 1** in its settings."
-    check: { type: reflect, text: "My Built page has the same parts as my Home page, in the same order." }
-    tool:
-      name: site-builder
-      done: "My Built page has the same parts as my Home page."
-      check:
-        page: built
-        needs:
-          - { has: p, say: "Something from Home is missing. Compare the outlines." }
-          - { has: img, say: "Something from Home is missing. Compare the outlines." }
-          - { has: ul, say: "Something from Home is missing. Compare the outlines." }
-          - { has: h1, say: "Your main heading on Built isn't Level 1 yet." }
-          - { has: h2, say: "Something from Home is missing. Compare the outlines." }
-          - { has: li, inside: ul, count: 4, say: "Count the items in both lists. Do they match?" }
-      guide:
-        - { part: 1, page: built, at: + Page, until: made }
-        - { part: 1, page: built, at: [Page name, This page], until: named }
-        - { part: 2, page: built, at: Add, until: [{ has: p }, { has: img }, { has: [h1, h2], count: 2 }, { has: li, inside: ul, count: 4 }] }
-        - { part: 3, page: built, at: [Level, Outline rows], until: [{ has: h1 }] }
-  - tool: { name: site-builder, done: "The two outlines match." }
-    check:
-      type: number
-      q: "Fold up the list with its small arrow. How many rows are directly under Page in the outline?"
-      answer: 5
-      feedback: [["9", "Is the list folded up? Its items are inside it."], ["8", "Fold up the list first, then count again."], ["6", "Don't count Page itself. Count what's under it."], ["1", "Count the rows under Page, not Page itself."]]
-      explain: "Five things sit directly on the page. The list items are inside the list, so they fold away with it."
-```
-
-### Build your page
-
-Now make your **Home** page again from ready-made parts, without typing any code. Will the two match?
-
-1. Press **+ Page** and name it `Built`.
-2. Look at Home's **Outline**. Make the same one on Built with the **Add** buttons, starting with **Heading**.
-3. Set the first heading to **Level 1**.
-
-### Compare the outlines
-
-You've made one page two ways. Keep **Outline** open and switch between **Home** and **Built**. What's the same?
-
-## Behind the outline
-
-```step
-tool: site-builder
-stage: investigate
-insight: "The outline isn't a menu beside the page. It is the HTML, drawn another way."
-check: { type: reflect, text: "I found the same thing in the outline, on the page and in the code." }
-```
-
-The outline and the code are two views of the same page. See how they match up.
-
-1. On **Built**, open **Code**. Click things on the page. Which lines are marked?
-2. Open **Outline**. The same thing is picked there.
-3. On **Home**, find the same tags in the code you typed.
-
-| Outline | Code |
-|---|---|
-| **Page** | `<body>` |
-| A row | An element, like `<p>` |
-| An indented row | An element inside another |
-
-The outline **is** the HTML, drawn another way.
-
-## Lose a closing tag
-
-```step
-tool:
-  name: site-builder
-  done: "I broke the heading, then fixed it."
-  check:
-    page: typed
-    in-order:
-      - { has: ul, inside: h2, say: "The list is still outside the heading. Look at the end of the <h2> line." }
-      - { has: ul, outside: h2, say: "The list is still inside the heading. Look at the end of the <h2> line." }
-stage: investigate
-insight: "A tag stays open until it's closed, so the list ends up inside the heading. No error stops the page; it only looks wrong."
-hint: "Scroll down the page to see the list, or open the **Outline** tab: a box shows everything caught inside the open heading."
-check:
-  type: question
-  q: "You deleted </h2>. What is the list inside now?"
-  options: ["The heading", "The paragraph", "Nothing: it's where it was", "The picture"]
-  answer: 0
-  feedback: [null, "The paragraph has its own </p>, so it's already closed. Which tag isn't?", "Look at the size of its words. What else on the page looks like that?", "A picture can't have anything inside it. Which tag is still open?"]
-  fault: syntax
-  misconception: line-ends-tag
-  explain: "The heading is never closed, so everything after it is inside it, list and all. A tag ends at its closing tag, not at the end of the line."
-```
-
-One missing tag can change a whole page. Break yours to see how, then fix it.
-
-1. On **Home**, open **Code** and find the `<h2>` line. Delete the `</h2>` at its end:
-
-   ```html find="</h2>"
-   <h2>Your words</h2>
-   ```
-
-2. Scroll down the page to see the list, then open **Outline**. Where has the list gone?
-3. Put `</h2>` back.
-
-## Move the list
-
-```step
-tool:
-  name: site-builder
-  done: "I moved the list, then put it back."
-  check:
-    page: built
-    in-order:
-      - { has: h1, say: "Your main heading needs to be Level 1 first." }
-      - { has: ul, before: h2, say: "The list hasn't moved above its heading yet." }
-      - { has: ul, after: h2, say: "The list is above its heading. Put it back where it was." }
-stage: investigate
-insight: "Moving a thing moves everything inside it. That's what being inside means, in the outline and in the code."
-hint: "Press **Undo**, check where `<ul>` and `</ul>` sit on the **Code** tab, then move **List** up again and look back at **Code**."
-check:
-  type: question
-  q: "You moved the list up one place. Which lines of code moved?"
-  options: ["Every line from <ul> to </ul>", "Only the line with <ul> on it", "Only the lines with <li> on them", "None: only the page changed"]
-  answer: 0
-  feedback: [null, "Then what would the items be inside? Look at the marked lines again.", "Where are <ul> and </ul> now?", "Press Undo, check the Code tab, move it again, and open Code to compare."]
-  fault: logic
-  misconception: every-line-a-thing
-  explain: "The items are inside the list, so they go with it. Moving a row in the outline moves its whole element in the code."
-```
-
-When you move something, what moves with it?
-
-1. On **Built**, open **Outline** and click **List**.
-2. Press **↑** to move it up one place.
-3. Open **Code**. The marked lines are the ones that moved.
-4. Press **Undo**.
-
-**Finished?** Press **Save** if you want to keep your site.
+- Add anything else you want to **Built**, or move things around.
+- Press **Preview** to see it as a visitor.
+- Press **Save** when you're happy with it.

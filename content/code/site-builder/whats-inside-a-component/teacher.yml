@@ -40,7 +40,7 @@ stuck:
 stretch: "Type a card by hand on the written page using `<article class=\"card\">` with a heading and paragraph inside, then compare it with a built card."
 support: "Stay with the hero (steps 1 to 3) and leave the card row for another lesson."
 leads: |
-  Next: planning a page for a visitor and building it from scratch (Lesson 3, coming soon).
+  Next: planning a page for a visitor and building it from scratch ([Your page](/code/site-builder/your-page/)).
 exit:
   q: "If you add a fifth card to a card row, does style.css get longer? Why?"
   a: "No: all the cards share class=\"card\", so one set of rules in style.css styles every card."
