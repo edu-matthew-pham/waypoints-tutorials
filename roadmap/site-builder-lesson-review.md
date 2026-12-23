@@ -4,7 +4,7 @@ Matthew is going through the Site Builder lessons as a learner would, starting w
 These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
-- **Settled:** 20 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
+- **Settled:** 21 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
 - **Merged, not published (23 Dec 2026):** Lessons 1 and 2, with their tool changes. The tool (0.33.0) is live. The lessons are on `main` here. *Type your first page* is new. *Same page, two ways* is rebuilt and keeps its address, so learners still see its earlier version until the publish. That version still works in 0.33.0.
   - 170 core and 139 browser tests pass in Chrome. Not tried: Safari, an iPad, a screen reader, or learners.
 - **Built, not merged:** decision 20, as 0.34.1, with the top bar (0.34.0) in it. The branch is `site-builder-any-order` in both repos. Matthew is trying a copy. 171 core and 144 browser tests pass in Chrome. Merge the tool first, then the lessons.
@@ -262,6 +262,15 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 5. **Where could it go?** is beside the message under the code, in place of **See in outline**. The fix is in the code, so the help is too. The Outline tab keeps its mark and shows what got caught.
 
 **Turned down:** *ticks worked out again after every change, as in App Builder.* Undoing work removes them there, and *Lose a closing tag* breaks the page on purpose. *Locking Next,* or a warning every time: learners may have a good reason to skip.
+
+### 21. Closing tags automatically, but only later (23 Dec 2026)
+**Agreed for later, not built.**
+- **Lesson 1:** no autocomplete. Typing `</h1>` is the skill, and *Lose a closing tag* depends on it.
+- **Later lessons:** type `<p>` and `</p>` appears after the cursor. A lesson turns it on once learners can close tags themselves (14, 15).
+- **Outside lessons:** an option, off to begin with.
+- **Choose image…** shows beside the code in the normal view, not only in **Full screen**. File names have to be exact, and guessing them teaches nothing.
+
+**Turned down:** *pop-up suggestions, as in VS Code.* They cover the code, learners can pick one without reading it, and beginners need only about ten tags.
 
 ## Next bundle: changes to make together
 Nothing yet. Add what comes up while Matthew tries 0.33.0.
