@@ -27,7 +27,7 @@ before: |
   | More support | Type the heading together on the board, then the sentence |
   | More challenge | Turn **Guide** off, or add a second heading with `h2` and a paragraph under it |
 running:
-  - "Choose your topic: give this a minute or two before anyone opens the tool. It's hard to fill a page without one."
+  - "Choose your topic: give this a minute or two before anyone opens the tool. It's hard to fill a page without one. Ask who might read it, too: that's all the planning this lesson needs, and a later lesson builds on it."
   - "Type a heading: show where the angle brackets and the slash are on your students' keyboards."
   - "Add a sentence: let them try before anyone opens the hint. Working out the second tag from the first is the point."
   - "Lose a closing tag: the message under the code waits until they've said what changed. Ask why the list went big too."

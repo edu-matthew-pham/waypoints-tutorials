@@ -20,6 +20,7 @@ tool:
   level: 1
   starter: page.html#example
   from: type-your-first-page
+  stand-in: Bush Club
   check:
     page: built
     needs:

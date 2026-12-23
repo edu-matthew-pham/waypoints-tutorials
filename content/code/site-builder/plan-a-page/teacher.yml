@@ -1,0 +1,54 @@
+summary: Students look at a club's page as a visitor, fill in a short plan, then use it to fix the page one part at a time.
+time: 40
+timing: "A guess: it hasn't been tried with a class. Planning and fixing the banner (steps 3 and 4) are the main idea."
+goals:
+  - I can say who a page is for and what they need first.
+  - I can put the most important thing where a visitor looks first.
+  - I can choose a part of a page by the question it answers.
+before: |
+  **Not yet tried with students (23 Dec 2026).** The steps were checked by a script in Chrome on a laptop-sized screen. Tablets, trackpads, Safari and Firefox haven't been tried. Site Builder itself is a prototype.
+
+  Do the lesson once yourself. Students need a computer that can open [the lesson in Site Builder](https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/plan-a-page). There's no sign-in, and work stays in their browser unless they save it.
+
+  **Everyone works on the same page.** Bush Club is made up, and its page has a real fault: the place it meets is only at the very bottom. Students' own sites aren't touched. Learning to plan on a shared example comes before planning their own.
+
+  **The plan.** Students type short answers into a table in the lesson panel, and each row says where on the page its answer goes. Later steps show the rows they need, with the whole plan there to open. It's kept in their browser, and in the file if they save. If you'd rather use paper, copy the five questions onto the board. A few words in each box still ticks the step.
+
+  **What ticks and what doesn't.** A step ticks when words have changed or a part is there. Nothing judges the plan or the writing, so a banner that still doesn't say where will tick. The last step asks students to check that for themselves.
+
+  **Make it fit your class.** The steps in order: 1 Where would you look?, 2 Be the visitor, 3 Plan the page, 4 Fix the banner, 5 Answer "What do you do?", 6 Answer "What do I bring?", 7 Be the visitor again.
+
+  | If you want | Try |
+  |---|---|
+  | A short version | Steps 2 to 4, then 7 |
+  | More support | Fill in the plan together, then let students fix the page |
+  | More challenge | Choose another question a new student would ask, and add a part that answers it |
+running:
+  - "Be the visitor: some students will say finding the place was easy. Ask how long a real visitor would look before giving up."
+  - "Plan the page: ask for one answer to 'What do they need to know first?' before anyone types. It should have a day, a time and a place."
+  - "Answer 'What do you do?': ask why cards suit this, and why a list suits what to bring."
+  - "Be the visitor again: have students swap screens. Can a partner say when and where without asking?"
+struggle: "Students often jump to colours, or add parts because they look good. Asking 'which question does that answer?' brings them back to the visitor."
+stuck:
+  - see: "The new heading landed inside a card."
+    ask: "What was picked in **Outline** when you pressed **Heading**?"
+    fix: "Press **Undo**, click **Card row**, then press **Heading** again."
+  - see: "'I don't know what to write in the plan.'"
+    ask: "If you were new, what would you need before you could turn up?"
+    fix: "Use a few words: Thursday, lunch, back gate."
+  - see: "The banner changed, but it still doesn't say where."
+    ask: "Read it as a new student. Where would you go?"
+    fix: "Add the place to the sentence under the heading."
+stretch: "What else would a new student ask? Add one part that answers it, such as who to talk to or what happens if it rains."
+support: "Plan and fix the banner only. That's the main idea."
+leads: |
+  Next: changing a whole site's look in one place in `style.css` ([One change, whole site](/code/site-builder/one-change-whole-site/)).
+exit:
+  q: "A swimming club's page says when it trains at the top, and which pool at the very bottom. What would you change, and why?"
+  a: "Put the pool beside the time at the top. A visitor needs both before they can turn up, and might not scroll down."
+explain: |
+  A good web page starts with its visitor: who they are, what they need to know first, and what they should do next.
+
+  A plan turns each answer into a place on the page. The most important answers go near the top.
+
+  Parts have jobs too. Cards suit a few things of the same kind. A list suits short things to check off.

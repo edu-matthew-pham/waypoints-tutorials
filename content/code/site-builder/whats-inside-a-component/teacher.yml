@@ -10,7 +10,7 @@ before: |
 
   Do the lesson once yourself. Students need a computer that can open [Site Builder](https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/whats-inside-a-component). There's no sign-in, and their work stays in their own browser unless they save it.
 
-  **Their site comes with them.** In the same browser, the lesson opens with the site from *Same page, two ways*. On another computer, they press **File**, then **Open**, and choose the file they saved. If there's neither, an example page is there to use.
+  **Their site comes with them.** In the same browser, the lesson opens with the site from *Same page, two ways*. On another computer, they press **File**, then **Open**, and choose the file they saved. If there's neither, they practise on Bush Club's page, and the panel says so on every step.
 
   **The idea:** most site builders and many websites are made from components. Knowing they're ordinary parts in a box with a class makes them easier to change and easier to fix.
 
@@ -46,7 +46,7 @@ stuck:
 stretch: "Type a card by hand on Home using `<article class=\"card\">` with a heading and paragraph inside, then compare it with a built card."
 support: "Do steps 5 and 6 together on the board, then let students try them on their own page."
 leads: |
-  Next: planning a page for a visitor and building it from scratch ([Your page](/code/site-builder/your-page/)).
+  Next: planning what a visitor needs, and fixing a page to match ([Plan a page](/code/site-builder/plan-a-page/)).
 exit:
   q: "Two boxes have the same words inside. One looks like a banner and one doesn't. What could be different?"
   a: "The class. The one with class=\"hero\" gets the banner look from style.css."
