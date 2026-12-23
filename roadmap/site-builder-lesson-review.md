@@ -273,7 +273,20 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 **Turned down:** *pop-up suggestions, as in VS Code.* They cover the code, learners can pick one without reading it, and beginners need only about ten tags.
 
 ## Next bundle: changes to make together
-Nothing yet. Add what comes up while Matthew tries 0.33.0.
+Logged 23 Dec 2026, from Matthew trying 0.34.1. **Not built.** He's still testing, so add to this list. The fixes are the assistant's suggestions, for him to agree.
+
+1. **"Done" comes too early, then contradicts itself.** Matthew typed the picture's line, and it said Done part way through. When he clicked away it said "Done. Line 12 needs fixing."
+   - No tick while there's a mistake in the code, including on the line being typed.
+   - The tick stays live until they move on: break it and Done goes, fix it and Done comes back.
+   - Once they press **Next** it's kept. If they go back and something is broken: "You finished this step, but line 12 needs fixing now."
+   - *Lose a closing tag* keeps its own rules.
+2. **The picture step ticks for any `<img>`,** even an empty one. It should need a real picture's file name and some words in `alt`.
+3. **Picture name typos:** for `images/rivr.svg`, say "Did you mean images/river.svg?", not all 14 names. If they switch pictures but leave "A plant in a pot", remind them, without holding up the step.
+4. **Choose image…** beside the code (agreed, 21).
+5. **Closing tags automatically, sooner than 21 says.** Matthew doesn't see much harm in it, as *Lose a closing tag* shows why they matter. Suggested: they close the heading and the sentence themselves, then the tool does it from the list onwards. Typing the end tag anyway goes over the one that's there, and a deleted one never comes back.
+6. **An extra `<` or `>` goes unnoticed,** as in `<h1>>Netball</h1>`. It shows on the page, but there's no message and the step ticks. Found by the script below.
+
+**Finding these without a person:** a script made every one-character slip in the tags of Lesson 1's first four steps (missing, doubled, swapped, or the key beside it) and read what the checks said. Of 355 slips, 206 got a message and no tick, 113 ticked although there was a message (109 in the picture step), 22 were an extra `<` or `>` that ticked with nothing said, 10 were spacing or a stray quote mark that mostly does no harm, and 4 (`<.p>` for `</p>`) got only "needs its end tag". It isn't in the tests yet; suggested. It can't tell what's confusing, badly placed or too much to read.
 
 ## Later: line up with App Builder
 Matthew, 23 Dec 2026: at some point, look at how consistent the two tools' lesson panels are, as some changes here might suit App Builder too. Not planned yet. *Suggested by the assistant:* do it once these changes have been tested here, and compare both ways.
