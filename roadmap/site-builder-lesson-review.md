@@ -5,11 +5,10 @@ These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
 - **Settled:** 22 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
-- **Merged, not published (23 Dec 2026):** Lessons 1 and 2, with their tool changes. The tool (0.33.0) is live. The lessons are on `main` here. *Type your first page* is new. *Same page, two ways* is rebuilt and keeps its address, so learners still see its earlier version until the publish. That version still works in 0.33.0.
-  - 170 core and 139 browser tests pass in Chrome. Not tried: Safari, an iPad, a screen reader, or learners.
-- **Built, not merged:** decisions 20 and 22, as 0.36.1, with everything up to 0.36.0 in it. The branch is `site-builder-any-order` in both repos. Matthew is trying a copy. 188 core and 155 browser tests pass in Chrome. Merge the tool first, then the lessons.
-- **Next:** small things, as Matthew finds them. Then the three later lessons.
-- **Before the publish** (one, after the top bar, 0.34.0, says Matthew): the top bar puts **New**, **Open** and **Recent** in a **File** menu. The teacher notes for Lessons 1 and 2 already say **File**, then **Open**. Still to change with it: the tool's own "Press Open" note, when a page from the last lesson isn't there (`src/ui/lesson-card.js`), and **New**, **Open** and **Recent** in the three later lessons.
+- **Merged, not published (23 Dec 2026):** Lessons 1 and 2, up to decision 22. The tool (0.36.2) is live and the lessons are on `main` here. Learners see the earlier *Same page, two ways* until the publish. It still works in 0.36.2.
+  - 189 core and 155 browser tests pass in Chrome. Not tried: Safari, an iPad, a screen reader, or learners. Matthew tried it and found it smooth.
+- **Next:** the three later lessons, reviewed the same way. They have no checks, guide or level yet.
+- **The publish** is one full publish, when Matthew says so. The **File** menu words are done in all five lessons.
 
 **How to carry on**
 - One question at a time, talked through with Matthew. Ask before building anything new.
@@ -275,7 +274,7 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 ### 22. Done is live, and the tool adds end tags (23 Dec 2026)
 **What Matthew found:** the picture step said Done while he was still typing, then "Done. Line 12 needs fixing" when he clicked away. He also skipped a step by pressing **Next** twice.
 
-**What:** all in 0.36.1.
+**What:** all in 0.36.2.
 1. **No tick while there's a mistake in the code,** the line being typed included. The tick is live while the step is open. Once they go on it stays, and going back to something broken says "You finished this step, but line 12 needs fixing now."
 2. **The picture step** needs a picture that shows and some words in `alt`. A name nearly right gets "Did you mean images/river.svg?" If "A plant in a pot" is left on another picture, a tip says so.
 3. **End tags are added as they type,** except in Lesson 1's first two steps (`end-tags: typed`), where they type their own. Typing one anyway never makes two, and a deleted one stays away. **Options** turns it off.
