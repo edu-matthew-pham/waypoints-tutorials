@@ -20,7 +20,7 @@ check: { type: reflect, text: "I added a note with the Prompt dialog, clicked Cl
 
 This is the finished **Quick notes** app. Click **Add note** to type into a Prompt dialog, then click **Clear all** — try **Cancel** first (your notes stay safe), then **OK** (notes clear and a Toast banner flashes at the bottom).
 
-To see full apps using Dialogs and Toasts, open **Maker Lab & Gear Loan Tracker** or **Checklist & Habit Tracker** in App Builder's **Templates** gallery.
+To see full apps using Dialogs and Toasts, open **Maker Lab & Gear Loan Tracker** or **Checklist & Habit Tracker** in App Builder's **Create › Templates** gallery.
 
 ## Goal 1: add a note with a Prompt dialog and Toast
 

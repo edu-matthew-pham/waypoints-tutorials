@@ -20,7 +20,7 @@ check: { type: reflect, text: "I typed a note on the Notes tab, switched to Prog
 
 This is the finished **Quick study** app. Type something in the box on the **Notes** tab, switch to **Progress**, click **+15 min**, then switch back to **Notes** — your note is still there. Going to another screen resets objects; **Tabs** keep their state.
 
-To see full apps built with Containers and Tabs, open the **Calculator & Converter Toolkit** or **Recipe Box & Catalogue** in App Builder's **Templates** gallery.
+To see full apps built with Containers and Tabs, open the **Calculator & Converter Toolkit** or **Recipe Box & Catalogue** in App Builder's **Create › Templates** gallery.
 
 ## Goal 1: line up the buttons in a row Container
 

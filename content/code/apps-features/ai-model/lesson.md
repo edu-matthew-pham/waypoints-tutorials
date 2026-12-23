@@ -29,12 +29,12 @@ check:
   text: "GuessBtn classifies Pad.picture, and ClearBtn clears the drawing and resets the message."
   rules: {"contains": ["extension model"], "event": [["when GuessBtn is clicked", "Classify picture Pad.picture with model"], ["when ClearBtn is clicked", "Clear Pad", "Set ResultText text to \"Draw something, then click Guess.\""]]}
 hint:
-  - "Turn on Pattern Trainer (AI Model) in Extensions. Which object holds the current picture?"
+  - "Turn on Pattern Trainer (AI Model) under Options › Extensions. Which object holds the current picture?"
   - "Use the model action on the Guess button’s click. Read Pad.picture as the input."
   - "Wire ClearBtn separately. Clear the Drawing, then set ResultText back to its starting message."
 ```
 
-Turn on **Pattern Trainer (AI Model)** in **Extensions**. Use **Load model (.json)** in the sidebar to open the practice model in this build, too. When `GuessBtn` is clicked, classify `Pad.picture`, the current sketch. When `ClearBtn` is clicked, clear `Pad` and put `"Draw something, then click Guess."` back in `ResultText`. Try drawing and clearing once. You'll display the guess in the next step.
+Turn on **Pattern Trainer (AI Model)** under **Options › Extensions**. Use **Load model (.json)** in the sidebar to open the practice model in this build, too. When `GuessBtn` is clicked, classify `Pad.picture`, the current sketch. When `ClearBtn` is clicked, clear `Pad` and put `"Draw something, then click Guess."` back in `ResultText`. Try drawing and clearing once. You'll display the guess in the next step.
 
 ## Show the model’s reply
 
