@@ -7,7 +7,8 @@ These notes are kept up to date so any assistant can take over.
 - **Settled:** 22 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
 - **Merged, not published (23 Dec 2026):** Lessons 1 and 2, up to decision 22. The tool (0.36.2) is live and the lessons are on `main` here. Learners see the earlier *Same page, two ways* until the publish. It still works in 0.36.2.
   - 189 core and 155 browser tests pass in Chrome. Not tried: Safari, an iPad, a screen reader, or learners. Matthew tried it and found it smooth.
-- **Next:** the three later lessons, reviewed the same way. They have no checks, guide or level yet.
+- **Built, not merged:** *What's inside a component?*, with a small tool change as 0.36.3. The branch is `site-builder-lesson-3` in both repos. Matthew tries it next. What the assistant chose is under Open.
+- **After that:** *Your page*, then *One change, whole site*. They have no checks, guide or level yet.
 - **The publish** is one full publish, when Matthew says so. The **File** menu words are done in all five lessons.
 
 **How to carry on**
@@ -302,7 +303,16 @@ Matthew, 23 Dec 2026: at some point, look at how consistent the two tools' lesso
 
 1. **Tool work still to do:** **Show me** on open steps (10; 18 has it for mistakes only), **Same as page name** (12), exact typing with **Put this in** (9). Highlighting all the words between tags (4) wasn't built, as no step uses it now.
 2. **Names.** *Type your first page* is the assistant's suggestion.
-3. **The three lessons after these** (*What's inside a component?*, *Your page*, *One change, whole site*) haven't been reviewed. They have no checks, guide or level yet.
+3. ***What's inside a component?*, rebuilt by the assistant to the rules above** (23 Dec 2026). For Matthew to check as a learner:
+   - **It carries on with their site** from *Same page, two ways*. They add a page, so the hero is at the top and has the only main heading. On their finished page it landed at the bottom, with a second one.
+   - **They make a hero by hand on the page they typed in Lesson 1.** The old step pasted a ready-made one.
+   - **Agreed with Matthew: the box first, then the class.** He saw that nothing before this lesson said what a section is. They type `<section>` round their heading and sentence, and the page looks the same, but the outline shows both inside it. Then `class="hero"` makes the banner. So a section groups things, and the class gives the look. It's explained where they first see one, as a box like `<ul>`. Lessons 1 and 2 stay as they are, as a section there would do nothing they could see.
+   - **Steps:** guess (website), add a hero, open it up, find its class, put yours in a box, give it a class, spell it wrong, add some cards, add one more card.
+   - **Guided:** what's new (hero, its class, the typed box and class, Copy). The rest has hints only.
+   - **If it feels long,** *Add one more card* could be optional.
+   - **In the panel, a question's own words aren't shown,** only its answers. The numbered part has to ask it.
+   - The old table of code and meanings is gone. The question after *Find its class* covers it.
+4. ***Your page* and *One change, whole site*** haven't been reviewed.
 
 ## What we found
 Tried in the live tool (0.31.0, Chrome, 1366 × 650) on 23 Dec 2026. *Make it yours*, *Build your page* and *Move the list* were done; the other three steps in the panel were only read.
