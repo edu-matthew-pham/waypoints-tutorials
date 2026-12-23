@@ -5,11 +5,10 @@ These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
 - **Settled:** 31 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
-- **Live (23 Dec 2026):** Lessons 1 and 2, up to decision 22, with the tool at 0.36.2. Published by run 51225398470 and checked; the result is at the top of [`site-builder-lessons.md`](site-builder-lessons.md).
-  - 189 core and 155 browser tests pass in Chrome. Not tried: Safari, an iPad, a screen reader, or learners. Matthew tried it and found it smooth.
-- **Built, not merged:** the other four lessons (*What's inside a component?*, *Improve a page*, *Improve your own site*, *One change, whole site*), small changes to the first two, and the tool at 0.39.0. The branch is `site-builder-lesson-3` in both repos. Lessons 5 and 6 are new to Matthew.
+- **Live (23 Dec 2026):** all six lessons, up to decision 31, with the tool at 0.39.1. Published by run 51258390911 and checked; the result is at the top of [`site-builder-lessons.md`](site-builder-lessons.md).
+  - 195 core and 187 browser tests passed in Chrome at 0.39.0. Not tried: Safari, an iPad, a screen reader, or learners. Matthew hasn't tried Lessons 5 and 6.
 - **Reviewing now:** Matthew has had enough of checking each step (23 Dec 2026). Use the checklist below first, and bring him a finished set.
-- **The next publish** is when Matthew says so. Until then, the live *One change, whole site* says to press **Export website**, which is now in the **Share** menu.
+- **Next:** watch two or three learners do the lessons before changing much more.
 
 **How to carry on**
 - **Check a lesson against the checklist below before Matthew sees it,** and fix what it finds. Ask him only about real choices, one at a time.

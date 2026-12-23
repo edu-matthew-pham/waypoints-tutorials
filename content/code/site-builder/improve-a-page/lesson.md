@@ -168,7 +168,7 @@ Nothing on the page says what to bring. A list is good for short things to check
 
 1. In **Outline**, click **Card row**. What you add next goes under it.
 2. Press **Heading**. Type `What to bring`.
-3. Press **List**. Type the things from your plan, one on each line.
+3. Press **List**. Type what to bring, such as a hat and water, one on each line.
 
 ## Be the visitor again
 
