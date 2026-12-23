@@ -46,7 +46,7 @@ stuck:
 stretch: "Type a card by hand on Home using `<article class=\"card\">` with a heading and paragraph inside, then compare it with a built card."
 support: "Do steps 5 and 6 together on the board, then let students try them on their own page."
 leads: |
-  Next: planning what a visitor needs, and fixing a page to match ([Plan a page](/code/site-builder/plan-a-page/)).
+  Next: improving a club's page so a visitor finds what they need ([Improve a page](/code/site-builder/improve-a-page/)).
 exit:
   q: "Two boxes have the same words inside. One looks like a banner and one doesn't. What could be different?"
   a: "The class. The one with class=\"hero\" gets the banner look from style.css."

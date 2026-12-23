@@ -40,7 +40,7 @@ for (const [old, to] of Object.entries(MATHS_MOVED)) {
 // is usually rewritten, so its old clips and pictures are not reused (10 Nov 2026: How you learn best rebuilt as five
 // primers; none of its lessons has clips).
 export const RENAMED_LESSONS = {
-  'code/site-builder/your-page': 'code/site-builder/plan-a-page', // 23 Dec 2026
+  'code/site-builder/your-page': 'code/site-builder/improve-a-page', // 23 Dec 2026
   'learning/how-you-learn/noticing-your-thinking': 'learning/how-you-learn/what-you-believe',
   'learning/how-you-learn/who-is-steering': 'learning/how-you-learn/your-learning-coach',
   'learning/how-you-learn/your-strategies': 'learning/how-you-learn/knowing-vs-using',

@@ -761,8 +761,8 @@
   "component-is-special": {"home": "code/site-builder/whats-inside-a-component", "text": "A component such as a hero is thought to be a special tag of its own; in fact it is ordinary HTML elements inside a container with a class."},
   "copy-adds-style": {"home": "code/site-builder/whats-inside-a-component", "text": "Every copied card is thought to need its own new CSS rules; in fact all cards with the same class share one set of rules in style.css."},
   "class-is-a-label": {"home": "code/site-builder/whats-inside-a-component", "text": "A class attribute is thought to be just a note, so misspelling it changes nothing; in fact it links the element to its CSS rules, so a typo drops the style."},
-  "any-order": {"home": "code/site-builder/plan-a-page", "text": "Information is thought to work anywhere on a page as long as it is included; visitors scan the top first and often miss key details buried in the footer."},
-  "looks-first": {"home": "code/site-builder/plan-a-page", "text": "Colours and pictures are chosen before deciding what the page needs to say; planning the visitor's needs and outline first makes the page useful before it is styled."},
+  "any-order": {"home": "code/site-builder/improve-a-page", "text": "Information is thought to work anywhere on a page as long as it is included; visitors scan the top first and often miss key details buried in the footer."},
+  "looks-first": {"home": "code/site-builder/improve-a-page", "text": "Colours and pictures are chosen before deciding what the page needs to say; planning the visitor's needs and outline first makes the page useful before it is styled."},
   "each-page-own-look": {"home": "code/site-builder/one-change-whole-site", "text": "Colours and styles are thought to be stored inside each HTML page, so every page must be edited separately; one shared style.css controls the look of every page linked to it."},
   "code-is-one-file": {"home": "code/site-builder/one-change-whole-site", "text": "A website is thought to be a single file; in fact it is a folder of HTML pages, a shared stylesheet and images, each with its own job."}
 }
