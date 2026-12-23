@@ -1,11 +1,10 @@
-summary: Students add a hero and cards to their own site, find ordinary HTML elements inside, and make a hero by hand to see that a class connects it to style.css.
-time: 40
-timing: "A rough guide for all nine steps; it hasn't been timed with a class. Up to *Give it a class* is the main idea; the rest shows why classes matter."
+summary: Students add a hero to their own site, find ordinary HTML elements inside, and make one by hand to see that its class gives it the look.
+time: 35
+timing: "A rough guide for all seven steps; it hasn't been timed with a class. Up to *Give it a class* is the main idea; *Spell it wrong* shows why the name matters."
 goals:
   - I can say what a section is for.
-  - I can name what's inside a hero and a card.
+  - I can name what's inside a hero.
   - I can explain what a class does.
-  - I can say why a fourth card needs no new CSS.
 before: |
   **Not yet tried with students (23 Dec 2026).** The steps were checked by a script in Chrome on a laptop-sized screen. Tablets, trackpads, Safari and Firefox haven't been tried, and the timing is a guess. Site Builder itself is a prototype.
 
@@ -15,14 +14,15 @@ before: |
 
   **The idea:** most site builders and many websites are made from components. Knowing they're ordinary parts in a box with a class makes them easier to change and easier to fix.
 
-  **What they see.** New things are guided with an orange mark: adding a hero, finding its class, the box and class they type, and copying a card. *Open it up*, *Spell it wrong* and *Add some cards* use what they already know, so they have hints and no mark. Steps tick themselves, and can be done in any order.
+  **What they see.** New things are guided with an orange mark: adding a hero, finding its class, and the box and class they type. *Open it up* and *Spell it wrong* use what they already know, so they have hints and no mark. Some hints have a small picture of an example. Steps tick themselves, and can be done in any order.
 
-  **Make it fit your class.** The steps in order: 1 Guess what's inside, 2 Add a hero, 3 Open it up, 4 Find its class, 5 Put yours in a box, 6 Give it a class, 7 Spell it wrong, 8 Add some cards, 9 Add one more card.
+  **Make it fit your class.** The steps in order: 1 Guess what's inside, 2 Add a hero, 3 Open it up, 4 Find its class, 5 Put yours in a box, 6 Give it a class, 7 Spell it wrong.
+
+  **CSS comes later.** Students only need this here: a class is a name, and `style.css` says how things with that name look. The few lines of CSS they see are to notice, not to learn. They change the file in *One change, whole site*.
 
   | If you want | Try |
   |---|---|
-  | A short version | Steps 1 to 6, then step 9 as a class vote |
-  | More support | Stay with the hero and leave out the cards |
+  | A short version | Steps 1 to 6 |
   | More challenge | Type a card by hand with `<article class="card">`, then compare it with a built one |
   | No typing | Show steps 5 to 7 on the board |
 running:
@@ -30,9 +30,8 @@ running:
   - "Put yours in a box: `<section>` is new here, so expect 'nothing happened'. That's the point: a section groups things and has no look of its own. The outline shows it worked."
   - "Give it a class: this is the moment to stop and look. One class gives the page they typed in Lesson 1 a banner. Ask what the tool did for them when they pressed **Hero**."
   - "Spell it wrong: nothing warns students about `heroo`. Ask how they'd spot a mistake like this when there is no error message."
-  - "Add one more card: the message says it shares the rules that are already there. Ask what 'shares' means here, and press **See them** to show `.card` in `css/style.css`."
   - "Extra question: delete the hero's button. Is it still a hero? Yes: it still has its `<section>` box and `class=\"hero\"`."
-struggle: "Students often think a component is a special indivisible block, or that every copy needs its own CSS. Typing a hero by hand and watching the 'No new CSS' message when copying a card clears up both."
+struggle: "Students often think a component is a special block that can't be taken apart, or that the tag makes the look. Typing the box first, with no class, separates the two."
 stuck:
   - see: "The Code tab shows the new page, and they can't type in it."
     ask: "Which page did you type yourself?"
@@ -43,16 +42,13 @@ stuck:
   - see: "The banner look won't come back in Spell it wrong."
     ask: "Check the spelling and quote marks on the class."
     fix: "It should read `class=\"hero\"`, with both quote marks and one `o`."
-  - see: "They can't find the cards inside Card row."
-    ask: "Is Card row still folded?"
-    fix: "Click the small arrow beside **Card row** in the **Outline** tab."
 stretch: "Type a card by hand on Home using `<article class=\"card\">` with a heading and paragraph inside, then compare it with a built card."
-support: "Stay with the hero (steps 1 to 7) and leave the cards for another lesson."
+support: "Do steps 5 and 6 together on the board, then let students try them on their own page."
 leads: |
   Next: planning a page for a visitor and building it from scratch ([Your page](/code/site-builder/your-page/)).
 exit:
-  q: "If you add a fifth card to a card row, does style.css get longer? Why?"
-  a: "No: all the cards share class=\"card\", so one set of rules in style.css styles every card."
+  q: "Two boxes have the same words inside. One looks like a banner and one doesn't. What could be different?"
+  a: "The class. The one with class=\"hero\" gets the banner look from style.css."
 explain: |
   A component is ordinary HTML elements inside one box element with a `class`.
 

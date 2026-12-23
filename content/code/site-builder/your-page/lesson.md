@@ -2,12 +2,13 @@
 order: 4
 unit: structure
 moveId: plan-for-a-visitor
+recipes: [div-span]
 title: Your page
-summary: Plan a page's outline from what a visitor needs, build it in Site Builder, and test it with a friend.
+summary: Decide what a visitor needs first, build a page of your own site around it, and try it on someone.
 language: html
 hook: "Builders make it easy to add parts. The harder job is deciding what a visitor needs first, and putting it where they'll actually look."
 ---
-A good page helps someone do something. You'll fix an example page, then plan and build your own.
+A good page helps someone do something. You'll look at one as a visitor, then plan and build your own.
 
 ## Where would you look?
 
@@ -25,109 +26,176 @@ check:
 
 You're new at school. You want to know **when and where** Bush Club meets. Where on their page would you look first?
 
-Answer the question below first. Then open <a href="https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/your-page" target="_blank" rel="noopener">Site Builder</a> (it opens in a new tab).
+Answer the question below first. Then open <a href="https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/your-page" target="_blank" rel="noopener">this lesson in Site Builder</a> (it opens in a new tab). Your site from the last lesson comes with you.
 
-## Try it
-
-```step
-tool: site-builder
-stage: run
-insight: "Reading the example page as a real visitor shows that having information on the page isn't enough if it's hidden at the bottom."
-hint: "Press **File** at the top left, then **New**. Then click **Start with an example** in the middle of the page."
-check: { type: reflect, text: "I found when and where Bush Club meets on the example page." }
-```
-
-Check the Bush Club page as a visitor. Was the information where you expected?
-
-1. Press **File**, then **New**, then **Start with an example**.
-2. Read the page to find **when** and **where** Bush Club meets.
-
-## Fix it
+## Be the visitor
 
 ```step
-tool: site-builder
-stage: modify
-insight: "Moving the key detail into the hero banner fixes the page for a first-time visitor without rebuilding anything."
-hint: "Double-click the sentence inside the top banner to edit it. Add where the club meets, then click outside the banner when you're done."
-check: { type: reflect, text: "The banner now says both when and where Bush Club meets." }
-```
-
-Change the top banner so a new student finds both **when** and **where** right away. Double-click the banner's words to type.
-
-## Three questions
-
-```step
+tool:
+  name: site-builder
+  level: 2
+  starter: page.html#example
+  from: whats-inside-a-component
+  shows: example.html#bush-club
+  ask: 1
 stage: investigate
-insight: "Three plain questions give students a repeatable way to decide what belongs on a page and in what order before touching colours."
-check: { type: reflect, text: "I know the three questions to answer before building a page." }
+insight: "The place is on the page, but at the very bottom. Looking as a visitor shows that having the information isn't enough."
+hint: "Press the picture to make it bigger, then scroll all the way down."
+check:
+  type: question
+  q: "Where does the page say the club meets?"
+  options: ["In the big banner", "On one of the cards", "Right at the bottom"]
+  answer: 2
+  shuffle: false
+  feedback: ["The banner says when. Does it say where?", "The cards say what the club does. Keep looking.", null]
+  fault: logic
+  misconception: any-order
+  explain: "The banner says when, but the place is right at the bottom. A new student could easily miss it. What a visitor needs most goes near the top."
 ```
 
-Before you build a page, answer these three questions:
+You're new at school. This is Bush Club's page.
+
+1. Press the picture to open it. Find **when** and **where** the club meets. Where does it say the place?
+
+## Plan for your visitor
+
+```step
+tool: { name: site-builder, done: "I know who my page is for and what they need first." }
+stage: investigate
+insight: "Three plain questions decide what belongs on a page, and in what order, before any building."
+hint: "Stuck on question 2? Think of someone who knows nothing about your topic. What would they ask you first?"
+check: { type: reflect, text: "I know who my page is for and what they need first." }
+```
+
+Your new page has a banner and not much else. Who's it for? Write down your answers, on paper is fine:
 
 | Question | For Bush Club |
 |---|---|
-| Who is it for? | Students who might join |
-| What do they need to know? | What we do, when and where |
-| What should they do next? | Come along on Thursday |
+| **Who** is it for? | Students who might join |
+| What do they need **first**? | When and where it meets |
+| What should they do **next**? | Come along on Thursday |
 
-The most important answer goes near the top. Colours come last.
+Keep private things off your page, such as your full name, address or phone number.
 
-## Plan yours
-
-```step
-stage: investigate
-insight: "Sketching the outline on paper stops students from piling up random parts and makes them check whether a visitor can follow the page."
-hint: "If you're stuck on what to write, go back to question 2: what does your visitor need to know first?"
-check: { type: reflect, text: "A friend looked at my sketch and could tell who the page is for." }
-```
-
-Choose a hobby, a club, or something you know about. On paper:
-
-1. Answer the three questions.
-2. Sketch your outline, with the most important things first.
-
-These parts in Site Builder can help:
-
-| If you need to | Use |
-|---|---|
-| Say what the page is about | Hero |
-| Show a few things of the same kind | Card row |
-| Put two things side by side | 2 columns |
-| Give steps or a list | List |
-| Finish the page | Footer |
-
-## Build yours
+## Put the main thing first
 
 ```step
-tool: site-builder
+tool:
+  name: site-builder
+  check:
+    page: built
+    with: { has: section, class: hero }
+    needs:
+      - { part: 1, has: section, class: hero, say: "Open the page with your hero. If there isn't one, press + Page, then Hero." }
+      - { part: 2, has: p, inside: section, own: true, say: "Type your visitor's answer over the sentence in your hero." }
 stage: make
-insight: "Building from an outline keeps focus on the visitor's needs first and leaves styling until the words are in place."
-hint:
-  - "To fill a column, click **Column** in the **Outline** tab, then add the part."
-  - "Finish your words first. Press **Style** when you're ready to choose colours and fonts."
-check: { type: reflect, text: "My page answers my three questions." }
+insight: "The most important answer goes in the first thing a visitor sees. They already know how to change a hero's words, so there's no guiding."
+hint: "Double-click the sentence under the hero's heading. Type yours, then press **Escape**."
+check: { type: reflect, text: "My hero says what my visitor needs first." }
 ```
 
-Build your page for a real visitor, words first and colours last.
+What did you write for question 2? That goes at the top.
 
-1. Answer three questions before you start: **Who is it for?**, **What do they need to know?**, and **What should they do next?** Put the most important answer near the top.
-2. Press **File**, then **New** and add the parts from your sketch.
-3. To fill a column, click it in **Outline**, then add a part.
-4. Once the words are done, press **Style** to choose how your page looks.
+1. Open the page with your **Hero**.
+2. Change the sentence under its heading to what your visitor needs **first**.
 
-## Read a friend's page
+## Add what else they need
 
 ```step
-stage: investigate
-insight: "Testing a page on someone who didn't make it shows immediately what's clear and what's hidden, and naming a component's elements reinforces the lesson on components."
-hint: "To see what a component is made of, click it on the page and open its small arrow in the **Outline** tab."
-check: { type: reflect, text: "I checked a friend's page, used their feedback to improve mine, and saved." }
+tool:
+  name: site-builder
+  example: example.html#more
+  uses:
+    - { has: section, class: hero, step: Put the main thing first, say: "This step needs the page with your hero." }
+  check:
+    page: built
+    with: { has: section, class: hero }
+    needs:
+      - { part: 1, has: [div, ul, ol, h1, h2, h3, p, img, table], outside: section, say: "Add something under your hero." }
+      - { part: 2, has: [h1, h2, h3, li, p], outside: section, own: true, say: "Type your own words in it." }
+stage: make
+insight: "Choosing a part by what it's for, not how it looks, is the planning in action. Cards appear here because a page needs them, not as something to study."
+hint: "Click **Page** in **Outline** first, so your new part goes under the hero and not inside something."
+check: { type: reflect, text: "My page answers my visitor's other questions." }
 ```
 
-Swap screens with a friend.
+What would your visitor ask next? Choose a part that answers it.
 
-1. What is their page for? Find the answer without asking them.
-2. Click a component on their page. Which ordinary elements is it made of?
-3. Tell them one thing that was easy to find, and one that wasn't.
+- **Card row**: a few things of the same kind, each in its own box
+- **List**: steps, times or things to bring
+- **Heading** and **Paragraph**: anything that needs explaining
 
-Swap back, change one thing on your page, and press **Save** to keep it.
+1. Add one under your hero.
+2. Type your own words in it. Change or delete the ones it came with.
+
+Add more if your visitor needs them. Is everything on the page there for a reason?
+
+## Say what to do next
+
+```step
+tool:
+  name: site-builder
+  uses:
+    - { has: section, class: hero, step: Put the main thing first, say: "This step needs the page with your hero." }
+  check:
+    page: built
+    with: { has: section, class: hero }
+    needs:
+      - { part: 1, has: a, inside: section, own: true, say: "Type your own words on your hero's button." }
+stage: make
+insight: "A button is a promise about where it goes. Naming the action, not 'Click here', answers the third question."
+hint:
+  - "Click the button on your page. On the right, change **Text**, then choose a page under **Goes to**."
+  - "Say what happens: **See our photos** is clearer than **Click here**."
+check: { type: reflect, text: "My button says what to do next, and goes somewhere useful." }
+```
+
+What did you write for question 3? Your hero's button can say it.
+
+1. Change the button's words to what your visitor should do next.
+
+Then choose where it goes: click the button and look under **Goes to**, on the right. Your **Home** page is a good place.
+
+## Type one part yourself
+
+```step
+tool:
+  name: site-builder
+  check:
+    page: typed
+    needs:
+      - { part: 1, has: h2, own: true, say: "On Home, type a smaller heading. Its tag is h2." }
+      - { part: 1, has: h2, closed: true, say: "Your h2 needs its end tag." }
+      - { part: 2, has: p, after: h2, say: "Now a sentence under that heading." }
+      - { part: 2, has: p, closed: true, say: "Your sentence needs its end tag." }
+stage: practise
+insight: "They typed a heading and a sentence once, in Lesson 1. Doing it again with no model shows whether the tags have stuck."
+hint:
+  - "It works like the `h1` and `p` you typed in your first lesson."
+  - "It looks like this, with your own words: `<h2>Your heading</h2>`, then `<p>Your sentence</p>` on the next line."
+check: { type: reflect, text: "I typed a heading and a sentence without copying them." }
+```
+
+**Home** is the page you typed. Does it need anything for your visitor? Add one more part by hand, and see what you remember.
+
+1. At the end of **Home**, type a smaller heading. Its tag is `h2`.
+2. Under it, type a sentence.
+
+## Try it on someone
+
+```step
+tool:
+  name: site-builder
+  done: "Someone tried my page, and I changed one thing."
+stage: make
+insight: "Watching someone else look for something shows what's clear and what's hidden, better than asking if they like it."
+hint: "Don't explain your page while they look. If they need help to find something, that's what to change."
+check: { type: reflect, text: "Someone tried my page, and I changed one thing." }
+```
+
+You know where everything is on your page. Does anyone else?
+
+- Press **Preview**, then ask someone to look. Can they say who it's for, and what to do next?
+- Change **one** thing that would make it easier for them.
+- Happy with the words? Now press **Style** to choose how it looks.
+- Press **Save**.

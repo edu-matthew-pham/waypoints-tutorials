@@ -73,6 +73,37 @@ Both pages have this line, so they share one look:
 <link rel="stylesheet" href="css/style.css">
 ```
 
+## Add one more card
+
+```step
+tool:
+  name: site-builder
+  ask: 2
+  check:
+    page: built
+    needs:
+      - { part: 1, has: article, class: card, inside: div, count: 4, say: "In Outline, click a card, then press Copy." }
+  guide:
+    - { part: 1, page: built, at: [Copy a card, Card in the outline], label: "Click a card, then Copy", until: done }
+stage: modify
+insight: "Every card shares the class card, so another one adds nothing to style.css. That's the point of a class."
+hint: "Can't see any cards in **Outline**? Click the small arrow beside **Card row**. Then click a **Card**, press **Copy**, and read the message at the bottom of the screen."
+check:
+  type: question
+  q: "You added a fourth card. What changed in style.css?"
+  options: ["It gets new rules for the card", "Nothing changes in style.css", "The card rules repeat again"]
+  answer: 1
+  feedback: ["Look at the message when you press Copy: it says no new CSS was added.", null, "All four cards share the class card, so one set of rules styles them all."]
+  fault: logic
+  misconception: copy-adds-style
+  explain: "Nothing changes in style.css. All four cards have class=\"card\", so they share the same rules."
+```
+
+Every card in the **Card row** on **Home** looks the same. Does another card need more CSS?
+
+1. On **Home**, open **Outline**. Click one **Card** and press **Copy**.
+2. Read the message at the bottom. What changed in `style.css`?
+
 ## Which file?
 
 ```step

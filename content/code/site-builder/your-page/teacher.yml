@@ -1,50 +1,57 @@
-summary: Students spot a layout problem in an example page, learn three planning questions, then plan, build and test a page of their own.
+summary: Students look at a page as a visitor, answer three planning questions, then build out a page of their own site and try it on someone.
 time: 50
-timing: "A rough guide for all seven steps; it hasn't been timed with a class. Steps 4 to 6 (planning and building) are the main idea and easily stretch across two lessons."
+timing: "A rough guide for all eight steps; it hasn't been timed with a class. Planning and building (steps 3 to 6) are the main idea and easily stretch across two lessons."
 goals:
-  - I can say who my page is for and what they need.
-  - I can plan an outline before I build.
-  - I can use what a friend noticed to improve my page.
+  - I can say who my page is for and what they need first.
+  - I can choose parts that answer my visitor's questions.
+  - I can type a heading and a sentence in HTML from memory.
+  - I can use what someone noticed to improve my page.
 before: |
-  **Not yet tried with students (22 Dec 2026).** The tool steps were checked in live Site Builder (0.21.0) by a script in Chrome on a laptop-sized screen. Tablets, trackpads, Safari, Firefox, and the paper and partner steps haven't been tried, and the timing is a guess. Site Builder itself is a prototype.
+  **Not yet tried with students (23 Dec 2026).** The steps were checked by a script in Chrome on a laptop-sized screen. Tablets, trackpads, Safari and Firefox haven't been tried, and the timing is a guess. Site Builder itself is a prototype.
 
-  Do the lesson once yourself. Students need paper and a computer that can open [Site Builder](https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/your-page). That link opens Site Builder with a lesson panel showing the in-tool steps alongside the page (the opening question, paper planning and partner check stay on this page). There's no sign-in, and work stays in their browser unless they save it.
+  Do the lesson once yourself. Students need a computer that can open [Site Builder](https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/your-page). There's no sign-in, and work stays in their browser unless they save it.
+
+  **Their site comes with them.** In the same browser, the lesson opens with the site from *What's inside a component?*, and they build out the page they put a hero on. On another computer, they press **File**, then **Open**, and choose the file they saved. If there's neither, an example site is there, and they add a page with a hero.
 
   **The idea:** builders make it easy to add things, so the harder part is deciding what belongs and in what order. That's true for apps, posters and reports too.
 
-  **Make it fit your class.** The steps in order: 1 Where would you look?, 2 Try it, 3 Fix it, 4 Three questions, 5 Plan yours, 6 Build yours, 7 Read a friend's page.
+  **What ticks and what doesn't.** Steps tick when their own words are in the right place. Nothing judges the plan or the writing: that's for you, or a partner. *Plan for your visitor* and *Try it on someone* are ticked by hand.
+
+  **A check on HTML.** *Type one part yourself* has no guiding and no code to copy. If many students need the second hint, the tags from Lesson 1 haven't stuck yet, and [Structure and style a page](/code/html/) would help.
+
+  **Make it fit your class.** The steps in order: 1 Where would you look?, 2 Be the visitor, 3 Plan for your visitor, 4 Put the main thing first, 5 Add what else they need, 6 Say what to do next, 7 Type one part yourself, 8 Try it on someone.
 
   | If you want | Try |
   |---|---|
-  | A short version | Skip steps 1 to 3, and build a hero and one other section |
-  | Several lessons | Stop after step 5, or part way through step 6. Students **Save**, then press **File** and **Open** next time |
-  | More support | Give everyone the same outline to fill with their own words, or start from **Templates** or the example and change it |
-  | More challenge | Add a second page, and use the hero's button to link to it |
+  | A short version | Steps 2 to 5, then 8 |
+  | Several lessons | Stop after step 3 or step 6. Students **Save**, then press **File** and **Open** next time |
+  | More support | Plan one page together as a class, then let students build it with their own words |
+  | More challenge | Add a third page, and use buttons to link all three |
   | A link to another subject | Explain a topic from science, history or a book |
   | To follow App Builder | Make a page about their app: what it does, how to use it and how it was made (they can embed it with **App**, or link to it from a button) |
 
   If your class already uses a planning method, use that in place of the three questions.
 running:
-  - "Try it: some students will say finding the place was easy. Ask how long a real visitor would look before giving up."
-  - "Plan yours: pages without a plan tend to grow by adding parts. Ask 'which question does that part answer?'"
-  - "Build yours: students can use the built-in pictures or upload their own (uploaded pictures stay in their browser and in their saved file). Remind them to keep out full names, addresses and phone numbers."
-  - "Read a friend's page: remind partners to read the page before asking questions — if the author has to explain it, the page isn't doing its job yet."
+  - "Be the visitor: some students will say finding the place was easy. Ask how long a real visitor would look before giving up."
+  - "Plan for your visitor: don't let anyone skip to building. Ask 'what does your visitor need first?' and wait for one sentence."
+  - "Add what else they need: pages without a plan grow by adding parts. Ask 'which question does that part answer?' Students can use the built-in pictures or upload their own."
+  - "Try it on someone: remind partners to look before asking questions. If the author has to explain it, the page isn't doing its job yet."
 struggle: "Students often jump straight into colours and pictures, or pile parts onto the page in whatever order they think of them. Holding off on Style until the words are done and testing on a partner both make the visitor's view real."
 stuck:
-  - see: "New things land inside a column when they wanted a new section."
-    ask: "Is a column still selected in the outline?"
+  - see: "New things land inside the hero or a card when they wanted them underneath."
+    ask: "What's selected in the outline?"
     fix: "Click **Page** in the **Outline** tab, then add the new part."
   - see: "'I don't know what to write.'"
     ask: "What's your answer to question 2?"
-    fix: "Go back to what the visitor needs to know first, and write one sentence for it."
+    fix: "Go back to what the visitor needs first, and write one sentence for it."
   - see: "All style, no words."
     ask: "Does the page answer your three questions yet?"
     fix: "Ask them to finish the words before opening **Style** again."
   - see: "Their page has gone."
     ask: "Did the tab reload or close?"
     fix: "Press **File** and look under **Recent**."
-stretch: "Add a second page with **+ Page** and link to it from the hero's button, or start a multi-page site from **Templates**."
-support: "Give everyone the same three-part outline (Hero, Card row, Footer) to fill with their own words, or start from **Templates** and adapt it."
+stretch: "Add another page with **+ Page** and link to it from the hero's button."
+support: "Give everyone the same plan (hero, card row, one heading and paragraph) to fill with their own words."
 leads: |
   Next: changing a whole site's look in one place in `style.css` ([One change, whole site](/code/site-builder/one-change-whole-site/)).
 exit:

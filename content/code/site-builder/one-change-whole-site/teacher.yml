@@ -1,44 +1,45 @@
 summary: Students change a two-page site's look in one place, watch style.css update live, sort HTML vs CSS edits, and optionally edit the exported CSS file by hand.
 time: 40
-timing: "A rough guide for all six steps; it hasn't been timed with a class. Steps 1 to 4 and 6 are the main idea and work without downloads."
+timing: "A rough guide for all seven steps; it hasn't been timed with a class. Steps 1 to 5 and 7 are the main idea and work without downloads."
 goals:
   - I can say what the HTML files and `style.css` are each for.
   - I can choose the right file for a change.
-  - I can change a colour in a real CSS file (when step 5 is included).
+  - I can change a colour in a real CSS file (when step 6 is included).
 before: |
   **Not yet tried with students (23 Dec 2026).** The tool steps were checked in live Site Builder (0.21.0) by a script in Chrome on a laptop-sized screen. Tablets, trackpads, Safari, Firefox and a real text editor haven't been tried, and the timing is a guess. Site Builder itself is a prototype.
 
   Do the lesson once yourself. Students need a computer that can open [Site Builder](https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/one-change-whole-site). That link opens Site Builder with a lesson panel showing the in-tool steps alongside the page (the opening question, sorting check, optional download step and final bug check stay on this page). There's no sign-in, and work stays in their browser unless they save it.
 
-  **Try step 5 on a student device first.** It needs a way to unzip a file and a plain text editor, which some school devices don't have. If not, skip step 5 or show it on the board — step 6 still works cleanly without it.
+  **Try step 6 on a student device first.** It needs a way to unzip a file and a plain text editor, which some school devices don't have. If not, skip step 6 or show it on the board — step 7 still works cleanly without it.
 
   **The idea:** keeping one thing in one place is how people manage big sites, and most software. It's also what lets a site get a new look without rewriting its pages.
 
-  **Make it fit your class.** The steps in order: 1 Which files change?, 2 Change the colours, 3 Behind the look, 4 Which file?, 5 Change it by hand, 6 The page with no look.
+  **Make it fit your class.** The steps in order: 1 Which files change?, 2 Change the colours, 3 Behind the look, 4 Add one more card, 5 Which file?, 6 Change it by hand, 7 The page with no look.
 
   | If you want | Try |
   |---|---|
-  | A short version or no downloads | Do steps 1 to 4 and 6, and show step 5 on the board (or stop after watching `--primary:` change in step 3) |
-  | More support | Do step 4 as a stand-up, sit-down vote |
-  | More challenge | In step 5, change `--radius` or `--background` as well, and guess what will change before refreshing |
+  | A short version or no downloads | Do steps 1 to 5 and 7, and show step 6 on the board (or stop after watching `--primary:` change in step 3) |
+  | More support | Do step 5 as a stand-up, sit-down vote |
+  | More challenge | In step 6, change `--radius` or `--background` as well, and guess what will change before refreshing |
 running:
   - "Change the colours: picking a colour palette shows 'Only the top of style.css changed. The HTML is the same.' Have students switch between Home and About to see both update."
   - "Behind the look: keeping **Code** open on the left while opening **Style** on the right lets students watch `--primary:` change live as they click palettes."
+  - "Add one more card: the message says it shares the rules that are already there. Ask what 'shares' means here, and press **See them** to show `.card` in `css/style.css`."
   - "Change it by hand: unzip the downloaded folder fully first — opening `index.html` from inside a zip can show it with no style. Buttons turn purple, so each page needs a button (the **Hero** has one)."
-  - "Good to say: changes made by hand in step 5 don't go back into Site Builder. The exported folder is theirs to carry on with."
+  - "Good to say: changes made by hand in step 6 don't go back into Site Builder. The exported folder is theirs to carry on with."
 struggle: "Students often think each page stores its own colours, or that a website is one single file. Watching one change in `css/style.css` update both pages — and then spotting a broken `<link>` in `about.html` — clears up both."
 stuck:
   - see: "They can't see `--primary:` change in step 3."
     ask: "Is the `css/style.css` tab open on the left?"
     fix: "Click **Code**, then click **css/style.css** before clicking a colour palette under **Style**."
-  - see: "Changing `--primary:` in step 5 did nothing."
+  - see: "Changing `--primary:` in step 6 did nothing."
     ask: "Did you save `css/style.css`, and is the `;` still at the end of the line?"
     fix: "Make sure it reads `--primary: purple;` with the semicolon, save the file, then refresh the browser."
   - see: "The exported page has no style at all."
     ask: "Was the zip folder unzipped first?"
     fix: "Extract all files from the zip into a normal folder, then open `index.html` from there."
 stretch: "In the exported `css/style.css`, change `--radius` or `--background` as well, and predict what will change on both pages before refreshing."
-support: "Skip step 5 and focus on steps 1 to 4 and 6; do step 4 together as a class vote."
+support: "Skip step 6 and focus on steps 1 to 5 and 7; do step 5 together as a class vote."
 leads: |
   Going further: *How a web page is made*, in the Data pathway, looks at content, structure and style in more depth.
 exit:

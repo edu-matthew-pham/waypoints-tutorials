@@ -12,6 +12,8 @@ before: |
 
   **The idea:** students meet HTML before a tool writes it for them, much as they learn to add before they use a calculator. In the next lesson they make the same page with buttons, and know what the buttons are doing.
 
+  **This course is a quick tour.** It shows how websites are put together, with enough HTML to see what the tool is doing. Lesson 1 meets five tags, most of them once, so a tick means it worked, not that it has stuck. For students who need HTML to stick, do [Structure and style a page](/code/html/) before or after.
+
   **What they see.** The steps are in a **lesson panel** beside the code. **⇆** moves it to the other side. An orange mark shows where to type or press, and **Guide** turns it off. Each step ticks itself, and the line under the instructions says what's left. Nothing is locked, and nobody's writing is judged.
 
   **Help fades, then comes back.** The heading is given in full. The sentence gives only the tag's name, as the pattern is the same. The picture is given in full again, because it's a new kind of tag. For the list, they see one item and write the rest. **Hint** has the full line for anyone who needs it.
