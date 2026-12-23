@@ -1,44 +1,51 @@
-summary: Students open up a hero and a card row in Site Builder, find ordinary HTML elements inside, and see how a class connects them to style.css.
+summary: Students add a hero and cards to their own site, find ordinary HTML elements inside, and make a hero by hand to see that a class connects it to style.css.
 time: 40
-timing: "A rough guide for all six steps; it hasn't been timed with a class. Steps 1 to 4 are the main idea; steps 5 and 6 show why classes matter."
+timing: "A rough guide for all eight steps; it hasn't been timed with a class. Up to Make one by hand is the main idea; the rest shows why classes matter."
 goals:
   - I can name what's inside a hero and a card.
   - I can explain what a class does.
   - I can say why a fourth card needs no new CSS.
 before: |
-  **Not yet tried with students (22 Dec 2026).** The steps were checked in Site Builder 0.21.0 by a script in Chrome on a laptop-sized screen. Tablets, trackpads, Safari and Firefox haven't been tried, and the timing is a guess. Site Builder itself is a prototype.
+  **Not yet tried with students (23 Dec 2026).** The steps were checked by a script in Chrome on a laptop-sized screen. Tablets, trackpads, Safari and Firefox haven't been tried, and the timing is a guess. Site Builder itself is a prototype.
 
-  Do the lesson once yourself. Students need a computer that can open [Site Builder](https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/whats-inside-a-component). That link opens Site Builder with a lesson panel showing the in-tool steps alongside the page (questions stay on this page). There's no sign-in, and their work stays in their own browser unless they save it.
+  Do the lesson once yourself. Students need a computer that can open [Site Builder](https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/whats-inside-a-component). There's no sign-in, and their work stays in their own browser unless they save it.
+
+  **Their site comes with them.** In the same browser, the lesson opens with the site from *Same page, two ways*. On another computer, they press **File**, then **Open**, and choose the file they saved. If there's neither, an example page is there to use.
 
   **The idea:** most site builders and many websites are made from components. Knowing they're ordinary parts in a box with a class makes them easier to change and easier to fix.
 
-  **Make it fit your class.** The steps in order: 1 Guess what's inside, 2 Open it up, 3 Behind the component, 4 Read a card row, 5 One more card, 6 Spell it wrong.
+  **What they see.** New things are guided with an orange mark: adding a hero, finding its class, the box they type, and copying a card. *Open it up*, *Spell it wrong* and *Add some cards* use what they already know, so they have hints and no mark. Steps tick themselves, and can be done in any order.
+
+  **Make it fit your class.** The steps in order: 1 Guess what's inside, 2 Add a hero, 3 Open it up, 4 Find its class, 5 Make one by hand, 6 Spell it wrong, 7 Add some cards, 8 Add one more card.
 
   | If you want | Try |
   |---|---|
-  | A short version | Do steps 1 to 3 on the board, then step 5 as a class vote |
-  | More support | Stay with the hero and leave out the card row |
+  | A short version | Steps 1 to 5, then step 8 as a class vote |
+  | More support | Stay with the hero and leave out the cards |
   | More challenge | Type a card by hand with `<article class="card">`, then compare it with a built one |
-  | No typing | Leave out step 6, or show it on the board |
+  | No typing | Show steps 5 and 6 on the board |
 running:
   - "Guess what's inside: take a quick vote before anyone opens Site Builder. Many students expect a special `<hero>` tag."
-  - "Behind the component: show this on the board. Click Hero in Outline, then open Code and point to `<section class=\"hero\">` and the three ordinary tags inside."
-  - "One more card: the message says 'Copied. No new CSS: it shares the image and card row rules.' Ask what 'shares' means here, and click See them to show `.card` in `css/style.css`."
+  - "Make one by hand: this is the moment to stop and look. Two lines give the page they typed in Lesson 1 a banner. Ask what the tool did for them when they pressed **Hero**."
   - "Spell it wrong: nothing warns students about `heroo`. Ask how they'd spot a mistake like this when there is no error message."
+  - "Add one more card: the message says it shares the rules that are already there. Ask what 'shares' means here, and press **See them** to show `.card` in `css/style.css`."
   - "Extra question: delete the hero's button. Is it still a hero? Yes: it still has its `<section>` box and `class=\"hero\"`."
-struggle: "Students often think a component is a special indivisible block, or that every copy needs its own CSS. Opening the outline and watching the 'No new CSS' message when copying a card clears up both."
+struggle: "Students often think a component is a special indivisible block, or that every copy needs its own CSS. Typing a hero by hand and watching the 'No new CSS' message when copying a card clears up both."
 stuck:
-  - see: "No code is showing."
-    ask: "Which tab is open on the left?"
-    fix: "Click the **Code** tab beside **Outline**."
-  - see: "The banner look won't come back after step 6."
+  - see: "The Code tab shows the new page, and they can't type in it."
+    ask: "Which page did you type yourself?"
+    fix: "Click **Home**, above the page. The code of a page made from parts can only be read."
+  - see: "The whole page turned into the banner."
+    ask: "Where does your box end?"
+    fix: "Type `</section>` on a new line under the sentence. **Where could it go?** shows a spot."
+  - see: "The banner look won't come back in Spell it wrong."
     ask: "Check the spelling and quote marks on the class."
     fix: "It should read `class=\"hero\"`, with both quote marks and one `o`."
   - see: "They can't find the cards inside Card row."
     ask: "Is Card row still folded?"
     fix: "Click the small arrow beside **Card row** in the **Outline** tab."
-stretch: "Type a card by hand on the written page using `<article class=\"card\">` with a heading and paragraph inside, then compare it with a built card."
-support: "Stay with the hero (steps 1 to 3) and leave the card row for another lesson."
+stretch: "Type a card by hand on Home using `<article class=\"card\">` with a heading and paragraph inside, then compare it with a built card."
+support: "Stay with the hero (steps 1 to 6) and leave the cards for another lesson."
 leads: |
   Next: planning a page for a visitor and building it from scratch ([Your page](/code/site-builder/your-page/)).
 exit:
