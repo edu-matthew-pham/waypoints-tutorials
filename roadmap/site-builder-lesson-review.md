@@ -4,11 +4,11 @@ Matthew is going through the Site Builder lessons as a learner would, starting w
 These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
-- **Settled:** 22 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
+- **Settled:** 26 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
 - **Live (23 Dec 2026):** Lessons 1 and 2, up to decision 22, with the tool at 0.36.2. Published by run 51225398470 and checked; the result is at the top of [`site-builder-lessons.md`](site-builder-lessons.md).
   - 189 core and 155 browser tests pass in Chrome. Not tried: Safari, an iPad, a screen reader, or learners. Matthew tried it and found it smooth.
-- **Built, not merged:** *What's inside a component?*, with a small tool change as 0.36.3. The branch is `site-builder-lesson-3` in both repos. Matthew tries it next. What the assistant chose is under Open.
-- **After that:** *Your page*, then *One change, whole site*. They have no checks, guide or level yet.
+- **Built, not merged:** *What's inside a component?* and *Your page*, with a small tool change as 0.36.3. The branch is `site-builder-lesson-3` in both repos. Matthew tries them next. What the assistant chose is under Open.
+- **After that:** *One change, whole site*. It has a new card step (23), but no `from`, level or guide for the rest yet.
 - **The next publish** is when Matthew says so. The **File** menu words are done in all five lessons.
 
 **How to carry on**
@@ -32,6 +32,8 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 - **If a step needs earlier work, say so, with a way back** (20). Give it `uses`. Never lock **Next**.
 - **Hold a message only while its question is showing** (20). The tool does this for `ask`.
 - **Done means correct** (20). Check that end tags are there with `closed: true`, even where a browser forgives it.
+- **One idea in each lesson** (26). Move anything dense to where it's needed (23).
+- **Show an example picture where words aren't enough** (25), on another topic, and never the code.
 
 ## Decided
 
@@ -289,6 +291,35 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 - *Typing:* all 331 one-character slips in Lesson 1's first four steps get a message and no tick. It's a test now (`tests/browser/typing-slips.test.mjs` in waypoints-tools). Add each lesson that has typed steps.
 - *Building:* a pretend student did about 10 to 25 random things in Lesson 2 (added, deleted, undid, skipped), then followed the steps. Eight different runs could all finish. It found that a chosen style is hard to get back to, so the step now says to press **Style** again. A small sample, and it can't tell what's confusing.
 
+### 23. No cards in *What's inside a component?* (23 Dec 2026)
+**What:** the lesson uses a hero only, and ends at *Spell it wrong*. Cards come in *Your page*, where a page has a use for them. *Add one more card* moves to *One change, whole site*, where it shows why a class saves writing.
+
+**Why:** Matthew found the card row an extra, dense idea: a card, a `div`, an `article` and three levels of nesting at once.
+
+**Turned down:** *making the card steps optional.*
+
+### 24. CSS comes later, with a small look at it first (23 Dec 2026)
+**What:** the lesson says a class is a name, and `style.css` says how anything with that name looks. It shows three simplified lines for `.hero`, to notice, not learn. *One change, whole site* is where `style.css` is taught.
+
+**Why:** learners have used **Style**, but haven't met CSS. Without a word about it, a class seems to work by magic.
+
+### 25. Example pictures, where words aren't enough (23 Dec 2026)
+**What:** Matthew's idea, from Grok Learning: show the finished thing. The picture is a small page, drawn by the tool from real HTML, so it can't go out of date. It's labelled "An example", uses another topic, shows the page and never the code, and opens larger.
+- **In the step:** when they're making something new that words don't show.
+- **In the hint:** for "what happened?" steps, so it doesn't give the answer away.
+- **In the hint, or none:** when they're making it their own, so they don't copy it.
+
+### 26. One idea in each lesson, and a quick tour (23 Dec 2026)
+| Lesson | Its one idea |
+|---|---|
+| *Type your first page* | Tags say what things are |
+| *Same page, two ways* | The tool writes the same HTML |
+| *What's inside a component?* | Ordinary parts in a box with a class |
+| *Your page* | Think of the visitor before you build |
+| *One change, whole site* | One file controls the look |
+
+**Pace:** the course goes faster than most HTML courses. Matthew is fine with that, if it's considerate. The first lesson's teacher notes say it's a quick tour. *Your page* has one typed part with no guide, to show whether the tags have stuck.
+
 ## Next bundle: changes to make together
 Nothing yet. Add what comes up.
 
@@ -307,12 +338,16 @@ Matthew, 23 Dec 2026: at some point, look at how consistent the two tools' lesso
    - **It carries on with their site** from *Same page, two ways*. They add a page, so the hero is at the top and has the only main heading. On their finished page it landed at the bottom, with a second one.
    - **They make a hero by hand on the page they typed in Lesson 1.** The old step pasted a ready-made one.
    - **Agreed with Matthew: the box first, then the class.** He saw that nothing before this lesson said what a section is. They type `<section>` round their heading and sentence, and the page looks the same, but the outline shows both inside it. Then `class="hero"` makes the banner. So a section groups things, and the class gives the look. It's explained where they first see one, as a box like `<ul>`. Lessons 1 and 2 stay as they are, as a section there would do nothing they could see.
-   - **Steps:** guess (website), add a hero, open it up, find its class, put yours in a box, give it a class, spell it wrong, add some cards, add one more card.
-   - **Guided:** what's new (hero, its class, the typed box and class, Copy). The rest has hints only.
-   - **If it feels long,** *Add one more card* could be optional.
+   - **Steps:** guess (website), add a hero, open it up, find its class, put yours in a box, give it a class, spell it wrong. The card steps are out (23).
+   - **Guided:** what's new (hero, its class, the typed box and class). The rest has hints only.
    - **In the panel, a question's own words aren't shown,** only its answers. The numbered part has to ask it.
    - The old table of code and meanings is gone. The question after *Find its class* covers it.
-4. ***Your page* and *One change, whole site*** haven't been reviewed.
+4. ***Your page*, rebuilt by the assistant to the rules above** (23 Dec 2026). For Matthew to check as a learner:
+   - **It carries on with their site.** They add a page for a visitor of their choice, in place of fixing the Bush Club example.
+   - **Steps:** guess (website), be the visitor, plan for your visitor, put the main thing first, add what else they need, say what to do next, type one part yourself, try it on someone.
+   - Checks look only for parts with their own words. Whether the page suits its visitor is for them and a partner to judge.
+5. ***One change, whole site*** still needs rebuilding. It starts from the Bush Club example, not their own site.
+6. **Suggested by the assistant:** optional extra practice at the end of *Type your first page*; publish again once all five lessons follow the same rules; watch a few learners do the first lesson.
 
 ## What we found
 Tried in the live tool (0.31.0, Chrome, 1366 × 650) on 23 Dec 2026. *Make it yours*, *Build your page* and *Move the list* were done; the other three steps in the panel were only read.

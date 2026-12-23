@@ -42,6 +42,8 @@ Defaults with reasons, not fixed rules. The numbers are decisions in the review 
 - **If a step needs earlier work, say so, with a way back** (20). Give it `uses`. Never lock **Next**.
 - **Hold a message only while its question is showing** (20). The tool does this for `ask`.
 - **Done means correct** (20). Check that end tags are there with `closed: true`, even where a browser forgives it.
+- **One idea in each lesson** (26). If a part brings in several new things at once, move it to where it's needed (23).
+- **Show an example picture where words aren't enough** (25). In the step for something new, in the hint for "what happened?" or for making it their own. Use another topic, and show the page, not the code.
 
 ### Example 1: several actions hidden in a paragraph
 **Before**
@@ -100,6 +102,7 @@ One missing tag can change a whole page. Break yours to see how, then fix it.
   - `own: true` leaves out the words a new thing comes with. `closed: true` needs every one of them to have its end tag. `open: h1` is the opposite, for a step that takes an end tag away (0.36.2).
   - `described: true`, with `has: img`, needs words in `alt`. `end-tags: typed`, beside `check`, has learners type their own end tags in that step; otherwise the tool adds them (0.36.2).
   - `class: hero`, with `has: section`, needs that class exactly; `not-class` is the opposite. `made: new page` is one more page than the lesson started with (0.36.3, not merged yet).
+  - `with: { has: section, class: hero }`, beside `page`, looks only at a page with that on it. `ask` with no `check` makes a step that's just its question. `example: example.html#hero` draws that part of the file as a small page in the hint, and `shows` puts it in the step (0.36.3, not merged yet).
   - `uses`, beside `check`, is what the step works on from an earlier one: `- { has: p, step: Add a sentence, say: "This step needs a sentence under your heading." }`. While it isn't there, the panel says so, with a button to that step (0.36.2).
   - `did: preview` notices what the site can't show: `preview`, `back`, `save`, `code`, `outline` and `style`, while that step is open.
   - `ask: 2` puts the step's own question in part 2, once the parts before it are done.
