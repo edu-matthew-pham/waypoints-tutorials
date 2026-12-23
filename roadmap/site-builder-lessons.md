@@ -90,6 +90,7 @@ One missing tag can change a whole page. Break yours to see how, then fix it.
   - `part: 2` on a check gives that numbered part its own ✓. `{count}` in `say` is how many there are so far.
   - `own: true` leaves out the words a new thing comes with. `closed: true` needs every one of them to have its end tag. `open: h1` is the opposite, for a step that takes an end tag away (0.36.2).
   - `described: true`, with `has: img`, needs words in `alt`. `end-tags: typed`, beside `check`, has learners type their own end tags in that step; otherwise the tool adds them (0.36.2).
+  - `class: hero`, with `has: section`, needs that class exactly; `not-class` is the opposite. `made: new page` is one more page than the lesson started with (0.36.3, not merged yet).
   - `uses`, beside `check`, is what the step works on from an earlier one: `- { has: p, step: Add a sentence, say: "This step needs a sentence under your heading." }`. While it isn't there, the panel says so, with a button to that step (0.36.2).
   - `did: preview` notices what the site can't show: `preview`, `back`, `save`, `code`, `outline` and `style`, while that step is open.
   - `ask: 2` puts the step's own question in part 2, once the parts before it are done.
