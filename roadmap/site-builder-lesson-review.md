@@ -5,11 +5,10 @@ These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
 - **Settled:** 19 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
-- **Built, not merged (23 Dec 2026):** Lessons 1 and 2, with their tool changes. Matthew is trying a copy.
-  - Lessons: branch `site-builder-first-page` here. *Type your first page* is new. *Same page, two ways* is rebuilt as Lesson 2 and keeps its address, as an earlier version of it is published.
-  - Tool: branch `site-builder-lesson-1` in waypoints-tools, 0.33.0, with 0.32.0 (levels) in it. 170 core and 139 browser tests pass in Chrome. Not tried: Safari, an iPad, a screen reader, or learners.
-- **Next:** what Matthew finds. When he says yes, merge the tool first, as the new lessons won't open in an older one. Then the lessons to `main` here. **Don't publish yet:** the top bar follows as 0.34.0, then there's one publish for both (Matthew).
-  - The top bar puts **New**, **Open** and **Recent** in a **File** menu. The teacher notes for Lessons 1 and 2 already say **File**, then **Open**. Still to change with it: the tool's own "Press Open" note, when a page from the last lesson isn't there (`src/ui/lesson-card.js`), and **New**, **Open** and **Recent** in the three later lessons.
+- **Merged, not published (23 Dec 2026):** Lessons 1 and 2, with their tool changes. The tool (0.33.0) is live. The lessons are on `main` here. *Type your first page* is new. *Same page, two ways* is rebuilt and keeps its address, so learners still see its earlier version until the publish. That version still works in 0.33.0.
+  - 170 core and 139 browser tests pass in Chrome. Not tried: Safari, an iPad, a screen reader, or learners.
+- **Next:** small things, as Matthew finds them. Then the three later lessons.
+- **Before the publish** (one, after the top bar, 0.34.0, says Matthew): the top bar puts **New**, **Open** and **Recent** in a **File** menu. The teacher notes for Lessons 1 and 2 already say **File**, then **Open**. Still to change with it: the tool's own "Press Open" note, when a page from the last lesson isn't there (`src/ui/lesson-card.js`), and **New**, **Open** and **Recent** in the three later lessons.
 
 **How to carry on**
 - One question at a time, talked through with Matthew. Ask before building anything new.

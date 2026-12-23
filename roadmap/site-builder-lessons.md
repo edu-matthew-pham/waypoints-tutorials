@@ -1,6 +1,6 @@
 # Site Builder: lessons 2 to 4 (22 Dec 2026)
 
-**Being reviewed (23 Dec 2026).** Matthew is going through the lessons as a learner. What's decided, why, what's open and what's next are in [`site-builder-lesson-review.md`](site-builder-lesson-review.md). The rules below are up to date with it. **The first two lessons are rebuilt** on the branch `site-builder-first-page`, not merged yet: *Type your first page*, in HTML, then *Same page, two ways*, which makes that page again from parts (decision 14).
+**Being reviewed (23 Dec 2026).** Matthew is going through the lessons as a learner. What's decided, why, what's open and what's next are in [`site-builder-lesson-review.md`](site-builder-lesson-review.md). The rules below are up to date with it. **The first two lessons are rebuilt** (on `main`, not published yet): *Type your first page*, in HTML, then *Same page, two ways*, which makes that page again from parts (decision 14).
 
 **Before using these drafts:**
 - They were written for Site Builder 0.8.1, so check every step in the live tool.
@@ -82,7 +82,7 @@ One missing tag can change a whole page. Break yours to see how, then fix it.
 - **The tick's words.** They come from the step's `reflect` check. If the check is a question, add them: `tool: { name: site-builder, done: "I broke the heading, then fixed it." }`. For a task, put that line in its entry under `tasks:`.
 - **Ticks by itself** (Site Builder 0.28.0). Give the step's `tool` a `check`, as Lesson 1 does; the words it can use are at the top of `site-builder/src/core/lesson-checks.js` in waypoints-tools. `needs` is for things that must be there. `in-order` is for something done and then put back. Without a check, students tick the step themselves, which suits looking and comparing.
 - **`say` is what the panel shows while something isn't done.** In the live tool that's after they press **Check my work**. Once the review's tool changes merge, it always shows, as "what's left". Write it to work both ways. In a step with no ring, say where to look, not the answer: "Compare the two outlines", not "Add an image".
-- **Not live yet** (0.33.0, on the branch `site-builder-lesson-1` in waypoints-tools). A lesson that uses these won't open in an older tool:
+- **New in 0.33.0** (live 23 Dec 2026):
   - `part: 2` on a check gives that numbered part its own ✓. `{count}` in `say` is how many there are so far.
   - `own: true` leaves out the words a new thing comes with. `closed: true` needs the end tag to be there.
   - `did: preview` notices what the site can't show: `preview`, `back`, `save`, `code`, `outline` and `style`, while that step is open.
