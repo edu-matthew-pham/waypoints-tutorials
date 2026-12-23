@@ -4,11 +4,12 @@ Matthew is going through the Site Builder lessons as a learner would, starting w
 These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
-- **Settled:** 18 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
+- **Settled:** 19 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
 - **Built, not merged (23 Dec 2026):** Lessons 1 and 2, with their tool changes. Matthew is trying a copy.
   - Lessons: branch `site-builder-first-page` here. *Type your first page* is new. *Same page, two ways* is rebuilt as Lesson 2 and keeps its address, as an earlier version of it is published.
-  - Tool: branch `site-builder-lesson-1` in waypoints-tools, 0.33.0, with 0.32.0 (levels) in it. 169 core and 138 browser tests pass in Chrome. Not tried: Safari, an iPad, a screen reader, or learners.
-- **Next:** what Matthew finds. When he says yes, merge the tool first, as the new lessons won't open in an older one. Then the lessons, then a publish.
+  - Tool: branch `site-builder-lesson-1` in waypoints-tools, 0.33.0, with 0.32.0 (levels) in it. 170 core and 139 browser tests pass in Chrome. Not tried: Safari, an iPad, a screen reader, or learners.
+- **Next:** what Matthew finds. When he says yes, merge the tool first, as the new lessons won't open in an older one. Then the lessons to `main` here. **Don't publish yet:** the top bar follows as 0.34.0, then there's one publish for both (Matthew).
+  - The top bar puts **New**, **Open** and **Recent** in a **File** menu. The teacher notes for Lessons 1 and 2 already say **File**, then **Open**. Still to change with it: the tool's own "Press Open" note, when a page from the last lesson isn't there (`src/ui/lesson-card.js`), and **New**, **Open** and **Recent** in the three later lessons.
 
 **How to carry on**
 - One question at a time, talked through with Matthew. Ask before building anything new.
@@ -236,6 +237,15 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 - *CodeMirror, a code editor plugin, for now:* about 560 KB, and the guide and picture tools would need rebuilding round it. Look again if learners write much longer pages.
 
 **Later, if they can edit the whole page:** content after `</body>` or `</html>`, and loose words in the `<head>`. For now, only a whole pasted page can have these, and one message covers that.
+
+### 19. The lesson panel goes beside the code (23 Dec 2026)
+**What:** it starts on the left, so it reads instruction, code, page. **⇆** moves it to the right, and the browser remembers. The label beside a mistake says what to do, such as "Make this `</h1>`", not "Look here". Lessons don't say which side the panel is on.
+
+**Why:** Matthew found the instructions too far from the typing. At 1366 pixels wide they were about 1,100 pixels apart, and are now about 270. No other panel gets smaller or covered.
+
+**Turned down:** *a floating panel, as in App Builder.* At this size it would always cover the code, the page or some buttons. *A panel that follows the cursor:* learners should always know where to find it.
+
+**The cost:** settings are now furthest from the instructions. The ring and its label help there.
 
 ## Next bundle: changes to make together
 Nothing yet. Add what comes up while Matthew tries 0.33.0.
