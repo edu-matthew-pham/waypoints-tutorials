@@ -38,6 +38,8 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 
 ## Before Matthew sees a lesson
 What he keeps finding, as questions to ask of every step. Go through the lesson as a learner, in the tool, first.
+The points that suit any tool are also in [`rules.md`](rules.md#check-a-lesson-inside-a-tool) (T28), with a reason for each. Update both when one changes.
+
 1. **Can every question be answered there?** One question at a time, each with its answers. No "What happened?" with nowhere to say (27).
 2. **Could they know the answer?** Ask about something they can see, or have been told (27).
 3. **Is it true?** A class doesn't make the look. `style.css` does (27).
