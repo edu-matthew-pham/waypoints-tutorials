@@ -11,6 +11,8 @@
 
 **Being reviewed (23 Dec 2026).** Matthew is going through the lessons as a learner. What's decided, why, what's open and what's next are in [`site-builder-lesson-review.md`](site-builder-lesson-review.md). The rules below are up to date with it. **The first two lessons are rebuilt** (live since 23 Dec 2026): *Type your first page*, in HTML, then *Same page, two ways*, which makes that page again from parts (decision 14).
 
+**Written a lesson? Check it** with [*Before Matthew sees a lesson*](site-builder-lesson-review.md#before-matthew-sees-a-lesson).
+
 **Before using these drafts:**
 - They were written for Site Builder 0.8.1, so check every step in the live tool.
 - Keep one prediction at most in each lesson (Matthew: too much predicting gets stale). Turn the others into things to do, look at or fix.
@@ -104,10 +106,11 @@ One missing tag can change a whole page. Break yours to see how, then fix it.
   - `part: 2` on a check gives that numbered part its own ✓. `{count}` in `say` is how many there are so far.
   - `own: true` leaves out the words a new thing comes with. `closed: true` needs every one of them to have its end tag. `open: h1` is the opposite, for a step that takes an end tag away (0.36.2).
   - `described: true`, with `has: img`, needs words in `alt`. `end-tags: typed`, beside `check`, has learners type their own end tags in that step; otherwise the tool adds them (0.36.2).
-  - `class: hero`, with `has: section`, needs that class exactly; `not-class` is the opposite. `made: new page` is one more page than the lesson started with (0.38.0, not merged yet).
-  - `with: { has: section, class: hero }`, beside `page`, looks only at a page with that on it. `ask` with no `check` makes a step that's just its question. `example: example.html#hero` draws that part of the file as a small page in the hint, and `shows` puts it in the step (0.38.0, not merged yet).
-  - `plan`, on the first step, is a finished plan to work from: a row for each `{ ask, answer, goes }`. `from-plan: [2, 3]` shows those rows in a step, with the rest there to open. There's nothing to fill in (0.38.0, not merged yet).
-  - `starter: bush-club` opens the example site. `stand-in: Bush Club`, beside `from`, is whose page the starter is, for when theirs isn't there (0.38.0, not merged yet).
+  - `class: hero`, with `has: section`, needs that class exactly; `not-class` is the opposite. `made: new page` is one more page than the lesson started with (0.39.0, not merged yet).
+  - `with: { has: section, class: hero }`, beside `page`, looks only at a page with that on it. `ask` with no `check` makes a step that's just its question. `example: example.html#hero` draws that part of the file as a small page in the hint, and `shows` puts it in the step (0.39.0, not merged yet).
+  - `plan`, on the first step, is a finished plan to work from: a row for each `{ ask, answer, goes }`. `from-plan: [2, 3]` shows those rows in a step, with the rest there to open. There's nothing to fill in (0.39.0, not merged yet).
+  - `starter: bush-club` opens the example site. `stand-in: Bush Club`, beside `from`, is whose page the starter is, for when theirs isn't there (0.39.0, not merged yet).
+  - `with: new page` looks only at pages added since the lesson began, and `with: last page` at the one at the end of the tabs. `finished: page` needs nothing to still have the words it came with. `linked: true`, with `has: a`, needs a button that goes somewhere (0.39.0, not merged yet).
   - `uses`, beside `check`, is what the step works on from an earlier one: `- { has: p, step: Add a sentence, say: "This step needs a sentence under your heading." }`. While it isn't there, the panel says so, with a button to that step (0.36.2).
   - `did: preview` notices what the site can't show: `preview`, `back`, `save`, `code`, `outline` and `style`, while that step is open.
   - `ask: 2` puts the step's own question in part 2, once the parts before it are done.

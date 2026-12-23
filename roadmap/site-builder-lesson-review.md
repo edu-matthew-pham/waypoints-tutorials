@@ -4,15 +4,15 @@ Matthew is going through the Site Builder lessons as a learner would, starting w
 These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
-- **Settled:** 30 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
+- **Settled:** 31 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
 - **Live (23 Dec 2026):** Lessons 1 and 2, up to decision 22, with the tool at 0.36.2. Published by run 51225398470 and checked; the result is at the top of [`site-builder-lessons.md`](site-builder-lessons.md).
   - 189 core and 155 browser tests pass in Chrome. Not tried: Safari, an iPad, a screen reader, or learners. Matthew tried it and found it smooth.
-- **Built, not merged:** *What's inside a component?* (27) and *Improve a page*, which replaces *Your page* (28, changed by 29), with small changes to the first two lessons and the tool at 0.38.0. The branch is `site-builder-lesson-3` in both repos. Matthew tries them next.
-- **After that:** a new Lesson 5, *Improve your own site* (28), then *One change, whole site* as Lesson 6. It has a new card step (23), but no `from`, level or guide for the rest yet.
-- **The next publish** is when Matthew says so. The **File** menu words are done in all five lessons.
+- **Built, not merged:** the other four lessons (*What's inside a component?*, *Improve a page*, *Improve your own site*, *One change, whole site*), small changes to the first two, and the tool at 0.39.0. The branch is `site-builder-lesson-3` in both repos. Lessons 5 and 6 are new to Matthew.
+- **Reviewing now:** Matthew has had enough of checking each step (23 Dec 2026). Use the checklist below first, and bring him a finished set.
+- **The next publish** is when Matthew says so. Until then, the live *One change, whole site* says to press **Export website**, which is now in the **Share** menu.
 
 **How to carry on**
-- One question at a time, talked through with Matthew. Ask before building anything new.
+- **Check a lesson against the checklist below before Matthew sees it,** and fix what it finds. Ask him only about real choices, one at a time.
 - After each thing is settled, add it here: what, why, and what was turned down. Ideas not agreed stay under Open.
 - Pull, then push this file straight to `main`. Nothing goes live without a publish. The repo is public, so keep private matters out.
 - **When the review is finished:** add the decisions to `site-builder/plans/site-builder-guided-tutorials-plan.md` in waypoints-tools and to `roadmap/site-builder-lessons.md` here, split into changes to the tool and changes to the lessons. Then write a short summary for the orchestrator chat.
@@ -35,6 +35,21 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 - **Lessons in the tool are for building** (29). Introduce planning with a finished example, then leave it for paper or class.
 - **One idea in each lesson** (26). Move anything dense to where it's needed (23).
 - **Show an example picture where words aren't enough** (25), on another topic, and never the code.
+
+## Before Matthew sees a lesson
+What he keeps finding, as questions to ask of every step. Go through the lesson as a learner, in the tool, first.
+1. **Can every question be answered there?** One question at a time, each with its answers. No "What happened?" with nowhere to say (27).
+2. **Could they know the answer?** Ask about something they can see, or have been told (27).
+3. **Is it true?** A class doesn't make the look. `style.css` does (27).
+4. **Does it say which page, and where on it?** "On your new page", "On **Home**, in **Code**" (28).
+5. **Does it say why, before what?** If a step seems pointless or vague, it probably is (28).
+6. **Is it about building?** Planning and other thinking go on paper or in class (29).
+7. **An example first for anything new, then their own** (28). With less help the second time.
+8. **Does a finished step mean finished work?** No placeholder words left, nothing half done (22, 28).
+9. **Is one thing pointed at, with words that match it?** (10)
+10. **Can they see the instruction without scrolling,** at 1366 × 650? Cut words until they can.
+11. **What if they skip, or their site isn't there?** (20, 28, 30)
+12. **Do the button names match the live tool today?** Other chats move them.
 
 ## Decided
 
@@ -341,7 +356,7 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 - **The new page in *What's inside a component?*** is about one thing from their list. They name it, and write the hero's heading and sentence. The button waits.
 - **Lesson 4 is *Plan a page*,** all on Bush Club: be the visitor, fill in a plan, fix the banner (sentence and button together), change a card, add a list, be the visitor again.
 - **The plan is a small table in the lesson panel.** Each row says where its answer goes on the page. Two rows are done, and three need a few words. Later steps show the rows they need, with the whole plan there to open. It's kept with their progress and in the saved file. Their answers are never judged.
-- **Lesson 5, not built: *Improve your own site*.** The same plan for their own site, with their heading and sentence already in it.
+- **Lesson 5: *Improve your own site*.** The same questions for their own site (built since, 31).
 - **One example in the whole course.** Bush Club replaces Biscuit. When a learner's own site isn't in the browser, every step says whose site this is.
 
 **Why:** an example comes first for a new idea, then their own. "Start from their own work" (1 to 3, 14) still suits practising something they know.
@@ -360,7 +375,7 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 2. **What's missing?** Nothing says what to bring.
 3. **Fix the banner, update a card, add a list:** guided. The club's finished plan shows the answers each step needs.
 4. **Be the visitor again:** does it work better now?
-5. **On the website:** the same questions, to answer on paper before building their own page.
+5. **Next lesson:** the same questions, on paper, for their own page (31).
 
 **Why:** learners notice the problems first, so the plan has a reason. Its answers are notes, which they turn into sentences on the page.
 
@@ -372,6 +387,19 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 **What:** once the last step is done, the panel lists any steps that aren't, with a button to each. Nothing is locked (20).
 
 **Why:** Matthew skipped ahead, and nothing told him some steps were incomplete.
+
+### 31. Check against his feedback first (23 Dec 2026)
+**What:** Matthew was tired of reviewing, and asked for his feedback to be applied without him. The assistant went through all the lessons with the checklist above.
+
+**Fixed**
+- *Type your first page:* two questions with nowhere to answer are now statements.
+- *Same page, two ways:* "Did it change as well?" is now a question with answers. The free choice at the end has a purpose: one more thing for their reader.
+- *What's inside a component?:* each step says which page.
+- *One change, whole site* is rebuilt. It opens on Bush Club's site, and the three steps in the tool are guided and tick themselves. The tool's **Export website** had moved into **Share**, so the lesson says that.
+
+**New: *Improve your own site*** (Lesson 5). Their own site comes back. They answer the four questions on paper, finish the banner and its button, add a part that answers another question, and try it on someone. There's less guiding than on Bush Club's page.
+
+**Moved:** the questions for paper are at the start of Lesson 5, not the end of Lesson 4, where they'd be said twice.
 
 ## Next bundle: changes to make together
 Nothing yet. Add what comes up.
@@ -400,8 +428,8 @@ Matthew, 23 Dec 2026: at some point, look at how consistent the two tools' lesso
    - The banner step ticks when its words change, even if they still don't say where. The last step asks learners to check.
    - The button still goes to the cards, so the lesson says it takes them down the page to find out more.
    - The address changes from `your-page` to `improve-a-page`. The old one forwards.
-5. ***One change, whole site*** still needs rebuilding. It starts from the Bush Club example, not their own site.
-6. **Suggested by the assistant:** optional extra practice at the end of *Type your first page*; publish again once all five lessons follow the same rules; watch a few learners do the first lesson.
+5. **Chosen by the assistant in Lessons 5 and 6, for Matthew to check:** their own site needs its last page to have the banner, as *What's inside a component?* leaves it. The third part of *Try it on someone* asks if the person could say what to do next. *One change, whole site* stays on Bush Club's site, so an experiment with colours doesn't change theirs.
+6. **Suggested by the assistant:** optional extra practice at the end of *Type your first page*; publish again once the lessons are merged; watch a few learners do the first lesson.
 
 ## What we found
 Tried in the live tool (0.31.0, Chrome, 1366 × 650) on 23 Dec 2026. *Make it yours*, *Build your page* and *Move the list* were done; the other three steps in the panel were only read.
