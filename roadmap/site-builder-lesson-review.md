@@ -305,9 +305,12 @@ Matthew, 23 Dec 2026: at some point, look at how consistent the two tools' lesso
 2. **Names.** *Type your first page* is the assistant's suggestion.
 3. ***What's inside a component?*, rebuilt by the assistant to the rules above** (23 Dec 2026). For Matthew to check as a learner:
    - **It carries on with their site** from *Same page, two ways*. They add a page, so the hero is at the top and has the only main heading. On their finished page it landed at the bottom, with a second one.
-   - **They make a hero by hand on the page they typed in Lesson 1,** with two lines round their heading and sentence. The old step pasted a ready-made one.
-   - **Steps:** guess (website), add a hero, open it up, find its class, make one by hand, spell it wrong, add some cards, add one more card.
-   - **Guided:** what's new (hero, its class, the typed box, Copy). The rest has hints only.
+   - **They make a hero by hand on the page they typed in Lesson 1.** The old step pasted a ready-made one.
+   - **Agreed with Matthew: the box first, then the class.** He saw that nothing before this lesson said what a section is. They type `<section>` round their heading and sentence, and the page looks the same, but the outline shows both inside it. Then `class="hero"` makes the banner. So a section groups things, and the class gives the look. It's explained where they first see one, as a box like `<ul>`. Lessons 1 and 2 stay as they are, as a section there would do nothing they could see.
+   - **Steps:** guess (website), add a hero, open it up, find its class, put yours in a box, give it a class, spell it wrong, add some cards, add one more card.
+   - **Guided:** what's new (hero, its class, the typed box and class, Copy). The rest has hints only.
+   - **If it feels long,** *Add one more card* could be optional.
+   - **In the panel, a question's own words aren't shown,** only its answers. The numbered part has to ask it.
    - The old table of code and meanings is gone. The question after *Find its class* covers it.
 4. ***Your page* and *One change, whole site*** haven't been reviewed.
 
