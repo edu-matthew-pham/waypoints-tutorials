@@ -4,10 +4,10 @@ Matthew is going through the Site Builder lessons as a learner would, starting w
 These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
-- **Settled:** 26 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
+- **Settled:** 27 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
 - **Live (23 Dec 2026):** Lessons 1 and 2, up to decision 22, with the tool at 0.36.2. Published by run 51225398470 and checked; the result is at the top of [`site-builder-lessons.md`](site-builder-lessons.md).
   - 189 core and 155 browser tests pass in Chrome. Not tried: Safari, an iPad, a screen reader, or learners. Matthew tried it and found it smooth.
-- **Built, not merged:** *What's inside a component?* and *Your page*, with a small tool change as 0.36.3. The branch is `site-builder-lesson-3` in both repos. Matthew tries them next. What the assistant chose is under Open.
+- **Built, not merged:** *What's inside a component?* and *Your page*, with a small tool change as 0.36.3. The branch is `site-builder-lesson-3` in both repos. Matthew has tried both. The first is fixed (27). *Your page* needs a new plan (Open, 4), so don't merge it as it is. What the assistant chose is under Open.
 - **After that:** *One change, whole site*. It has a new card step (23), but no `from`, level or guide for the rest yet.
 - **The next publish** is when Matthew says so. The **File** menu words are done in all five lessons.
 
@@ -320,6 +320,16 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 
 **Pace:** the course goes faster than most HTML courses. Matthew is fine with that, if it's considerate. The first lesson's teacher notes say it's a quick tour. *Your page* has one typed part with no guide, to show whether the tags have stuck.
 
+### 27. One question at a time, with somewhere to answer it (23 Dec 2026)
+**What Matthew found** in *What's inside a component?*, now fixed on the branch:
+- **Two questions, one answer.** "Did your page change? Where is your heading now?" had one set of answers. The first is now a statement.
+- **A question with no answer to give.** "What happens to your heading and sentence?" had nowhere to answer. It's now the step's check.
+- **"What makes this look like a banner? Its class"** was wrong, and learners couldn't have known. A class is only a name, and `style.css` has the look. *Find its class* now asks what they can see: what else is in the tag. What the name does comes when they add one.
+- **The `heroo` step is guided,** round the name in the quotes. Changing something inside a tag is still new. The mark waits while there's a question to answer.
+- **`End` stopped where a long line wraps.** **Home** and **End** now go to the ends of the whole line, and are meant to work on a Mac too (not tried on one).
+
+**Stays unguided:** finding **Hero** in **Outline**, as the lesson before covered it.
+
 ## Next bundle: changes to make together
 Nothing yet. Add what comes up.
 
@@ -342,10 +352,14 @@ Matthew, 23 Dec 2026: at some point, look at how consistent the two tools' lesso
    - **Guided:** what's new (hero, its class, the typed box and class). The rest has hints only.
    - **In the panel, a question's own words aren't shown,** only its answers. The numbered part has to ask it.
    - The old table of code and meanings is gone. The question after *Find its class* covers it.
-4. ***Your page*, rebuilt by the assistant to the rules above** (23 Dec 2026). For Matthew to check as a learner:
-   - **It carries on with their site.** They add a page for a visitor of their choice, in place of fixing the Bush Club example.
-   - **Steps:** guess (website), be the visitor, plan for your visitor, put the main thing first, add what else they need, say what to do next, type one part yourself, try it on someone.
-   - Checks look only for parts with their own words. Whether the page suits its visitor is for them and a partner to judge.
+4. ***Your page* needs a new plan** (Matthew tried it, 23 Dec 2026). He found it too open and vague:
+   - It asks learners to plan a website before they have an idea for one. The three questions don't lead to words for the page, so "who is it for?" doesn't help write a sentence.
+   - He changed Home, not the page with the hero, and still didn't know which page was meant.
+   - The button came as a separate step, but belongs with the banner.
+   - *Type one part yourself* and *Try it on someone* had no clear reason, or place, or finish.
+   - **His ideas:** Bush Club as the starting site. A table to fill in, in the tool, to look back at (mention that people often plan on paper). Show the parts one at a time. Then learners plan and make their own, by editing the site they have.
+   - **Why it happened** (the assistant): the plan wasn't agreed first (`rules.md` T14). It also skipped "change a small complete example, then make your own, with less help each time" (`BUILDING.md` 4) and "give the context, not just the instruction" (T22). Decision 1 to 3's "start from their own work" was applied to a new idea, where an example is needed first.
+   - **A new plan is with Matthew.** Nothing is built.
 5. ***One change, whole site*** still needs rebuilding. It starts from the Bush Club example, not their own site.
 6. **Suggested by the assistant:** optional extra practice at the end of *Type your first page*; publish again once all five lessons follow the same rules; watch a few learners do the first lesson.
 
