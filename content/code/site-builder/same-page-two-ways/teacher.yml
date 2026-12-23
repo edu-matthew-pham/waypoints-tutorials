@@ -10,7 +10,7 @@ before: |
 
   Do [Type your first page](/code/site-builder/type-your-first-page/) first, as this lesson carries on from it. Students open [this lesson in Site Builder](https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/same-page-two-ways).
 
-  **Their page comes with them.** In the same browser, the lesson opens with the page they typed. On another computer, they press **Open** and choose the file they saved. If there's neither, an example page is there to use.
+  **Their page comes with them.** In the same browser, the lesson opens with the page they typed. On another computer, they press **File**, then **Open**, and choose the file they saved. If there's neither, an example page is there to use.
 
   **The idea:** a builder saves typing, but it isn't doing anything they couldn't. Knowing what's underneath means they can fix things when a builder gets them wrong.
 
@@ -30,7 +30,7 @@ struggle: "Some students see the code and the page as two separate things. Have 
 stuck:
   - see: "Home isn't the page they typed."
     ask: "Did you save it? Is this the same computer?"
-    fix: "Press **Open** and choose the saved file, or carry on with the example."
+    fix: "Press **File**, then **Open**, and choose the saved file, or carry on with the example."
   - see: "Parts are landing on the wrong page."
     ask: "Which page tab is picked?"
     fix: "Click **Built** at the top, then add the part."

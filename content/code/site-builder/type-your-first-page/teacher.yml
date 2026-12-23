@@ -12,11 +12,11 @@ before: |
 
   **The idea:** students meet HTML before a tool writes it for them, much as they learn to add before they use a calculator. In the next lesson they make the same page with buttons, and know what the buttons are doing.
 
-  **What they see.** The steps are in a **lesson panel** on the right. An orange mark shows where to type or press, and **Guide** turns it off. Each step ticks itself, and the line under the instructions says what's left. Nothing is locked, and nobody's writing is judged.
+  **What they see.** The steps are in a **lesson panel** beside the code. **⇆** moves it to the other side. An orange mark shows where to type or press, and **Guide** turns it off. Each step ticks itself, and the line under the instructions says what's left. Nothing is locked, and nobody's writing is judged.
 
   **Help fades, then comes back.** The heading is given in full. The sentence gives only the tag's name, as the pattern is the same. The picture is given in full again, because it's a new kind of tag. For the list, they see one item and write the rest. **Hint** has the full line for anyone who needs it.
 
-  **Keep the saved file.** The next lesson carries on from this page. It finds the page by itself in the same browser. On another computer, students press **Open** and choose their file.
+  **Keep the saved file.** The next lesson carries on from this page. It finds the page by itself in the same browser. On another computer, students press **File**, then **Open**, and choose their file.
 
   | If you want | Try |
   |---|---|
