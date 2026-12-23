@@ -1,4 +1,4 @@
-summary: Students add a hero to their own site, find ordinary HTML elements inside, and make one by hand to see that its class gives it the look.
+summary: Students add a hero to their own site, find ordinary HTML elements inside, and make one by hand to see how a class connects it to its look.
 time: 35
 timing: "A rough guide for all seven steps; it hasn't been timed with a class. Up to *Give it a class* is the main idea; *Spell it wrong* shows why the name matters."
 goals:
@@ -14,7 +14,7 @@ before: |
 
   **The idea:** most site builders and many websites are made from components. Knowing they're ordinary parts in a box with a class makes them easier to change and easier to fix.
 
-  **What they see.** New things are guided with an orange mark: adding a hero, finding its class, and the box and class they type. *Open it up* and *Spell it wrong* use what they already know, so they have hints and no mark. Some hints have a small picture of an example. Steps tick themselves, and can be done in any order.
+  **What they see.** New things are guided with an orange mark: adding a hero, finding its class, and the box and class they type. *Spell it wrong* has a mark too, as changing something inside a tag is still new. *Open it up* has only a hint, as they read the outline in the last lesson. Some hints have a small picture of an example. Steps tick themselves, and can be done in any order.
 
   **Make it fit your class.** The steps in order: 1 Guess what's inside, 2 Add a hero, 3 Open it up, 4 Find its class, 5 Put yours in a box, 6 Give it a class, 7 Spell it wrong.
 
@@ -27,11 +27,12 @@ before: |
   | No typing | Show steps 5 to 7 on the board |
 running:
   - "Guess what's inside: take a quick vote before anyone opens Site Builder. Many students expect a special `<hero>` tag."
+  - "Find its class: students only notice the class here. If someone asks what it does, say they'll find out in two steps."
   - "Put yours in a box: `<section>` is new here, so expect 'nothing happened'. That's the point: a section groups things and has no look of its own. The outline shows it worked."
-  - "Give it a class: this is the moment to stop and look. One class gives the page they typed in Lesson 1 a banner. Ask what the tool did for them when they pressed **Hero**."
+  - "Give it a class: this is the moment to stop and look. The page they typed in Lesson 1 gets a banner. The class itself has no look: it's a name, and `style.css` has the look for it. Ask what the tool did for them when they pressed **Hero**."
   - "Spell it wrong: nothing warns students about `heroo`. Ask how they'd spot a mistake like this when there is no error message."
   - "Extra question: delete the hero's button. Is it still a hero? Yes: it still has its `<section>` box and `class=\"hero\"`."
-struggle: "Students often think a component is a special block that can't be taken apart, or that the tag makes the look. Typing the box first, with no class, separates the two."
+struggle: "Students often think a component is a special block that can't be taken apart, or that the tag makes the look. Typing the box first, with no class, separates the two. The class doesn't make the look either: it's the name that `style.css` looks for."
 stuck:
   - see: "The Code tab shows the new page, and they can't type in it."
     ask: "Which page did you type yourself?"
