@@ -42,6 +42,8 @@ Defaults with reasons, not fixed rules. The numbers are decisions in the review 
 - **If a step needs earlier work, say so, with a way back** (20). Give it `uses`. Never lock **Next**.
 - **Hold a message only while its question is showing** (20). The tool does this for `ask`.
 - **Done means correct** (20). Check that end tags are there with `closed: true`, even where a browser forgives it.
+- **An example first for a new idea, then their own** (28). Practising something they know can start from their own work.
+- **One question at a time, with somewhere to answer it** (27).
 - **One idea in each lesson** (26). If a part brings in several new things at once, move it to where it's needed (23).
 - **Show an example picture where words aren't enough** (25). In the step for something new, in the hint for "what happened?" or for making it their own. Use another topic, and show the page, not the code.
 
@@ -103,6 +105,8 @@ One missing tag can change a whole page. Break yours to see how, then fix it.
   - `described: true`, with `has: img`, needs words in `alt`. `end-tags: typed`, beside `check`, has learners type their own end tags in that step; otherwise the tool adds them (0.36.2).
   - `class: hero`, with `has: section`, needs that class exactly; `not-class` is the opposite. `made: new page` is one more page than the lesson started with (0.36.3, not merged yet).
   - `with: { has: section, class: hero }`, beside `page`, looks only at a page with that on it. `ask` with no `check` makes a step that's just its question. `example: example.html#hero` draws that part of the file as a small page in the hint, and `shows` puts it in the step (0.36.3, not merged yet).
+  - `plan` makes a table to fill in, a row for each `{ ask, goes, given, like }`: the question, where its answer goes, an answer that's done for them, and a pale example. `from-plan: [3, 4]` shows those rows in a later step (0.36.3, not merged yet).
+  - `starter: bush-club` opens the example site. `stand-in: Bush Club`, beside `from`, is whose page the starter is, for when theirs isn't there (0.36.3, not merged yet).
   - `uses`, beside `check`, is what the step works on from an earlier one: `- { has: p, step: Add a sentence, say: "This step needs a sentence under your heading." }`. While it isn't there, the panel says so, with a button to that step (0.36.2).
   - `did: preview` notices what the site can't show: `preview`, `back`, `save`, `code`, `outline` and `style`, while that step is open.
   - `ask: 2` puts the step's own question in part 2, once the parts before it are done.
@@ -132,7 +136,7 @@ Built in [`content/code/site-builder/whats-inside-a-component/`](../content/code
 
 # Lesson 3: Your page
 
-Built in [`content/code/site-builder/your-page/`](../content/code/site-builder/your-page/) (checked in Site Builder 0.21.0).
+Built as `your-page` (checked in Site Builder 0.21.0). *Plan a page* replaces it (decision 28 in the review notes), not merged yet.
 
 ---
 

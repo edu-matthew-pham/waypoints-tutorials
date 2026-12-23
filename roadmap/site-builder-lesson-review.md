@@ -4,11 +4,11 @@ Matthew is going through the Site Builder lessons as a learner would, starting w
 These notes are kept up to date so any assistant can take over.
 
 ## Where we're up to
-- **Settled:** 27 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
+- **Settled:** 28 decisions (below). **14 changes parts of 1 to 3.** **Writing a lesson? Start with Guide for lessons, next.**
 - **Live (23 Dec 2026):** Lessons 1 and 2, up to decision 22, with the tool at 0.36.2. Published by run 51225398470 and checked; the result is at the top of [`site-builder-lessons.md`](site-builder-lessons.md).
   - 189 core and 155 browser tests pass in Chrome. Not tried: Safari, an iPad, a screen reader, or learners. Matthew tried it and found it smooth.
-- **Built, not merged:** *What's inside a component?* and *Your page*, with a small tool change as 0.36.3. The branch is `site-builder-lesson-3` in both repos. Matthew has tried both. The first is fixed (27). *Your page* needs a new plan (Open, 4), so don't merge it as it is. What the assistant chose is under Open.
-- **After that:** *One change, whole site*. It has a new card step (23), but no `from`, level or guide for the rest yet.
+- **Built, not merged:** *What's inside a component?* (27) and *Plan a page*, which replaces *Your page* (28), with small changes to the first two lessons and the tool at 0.36.3. The branch is `site-builder-lesson-3` in both repos. 190 core and 161 browser tests pass in Chrome. Matthew tries them next.
+- **After that:** a new Lesson 5, *Improve your own site* (28), then *One change, whole site* as Lesson 6. It has a new card step (23), but no `from`, level or guide for the rest yet.
 - **The next publish** is when Matthew says so. The **File** menu words are done in all five lessons.
 
 **How to carry on**
@@ -315,10 +315,10 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 | *Type your first page* | Tags say what things are |
 | *Same page, two ways* | The tool writes the same HTML |
 | *What's inside a component?* | Ordinary parts in a box with a class |
-| *Your page* | Think of the visitor before you build |
+| *Plan a page* (was *Your page*) | Think of the visitor before you build |
 | *One change, whole site* | One file controls the look |
 
-**Pace:** the course goes faster than most HTML courses. Matthew is fine with that, if it's considerate. The first lesson's teacher notes say it's a quick tour. *Your page* has one typed part with no guide, to show whether the tags have stuck.
+**Pace:** the course goes faster than most HTML courses. Matthew is fine with that, if it's considerate. The first lesson's teacher notes say it's a quick tour. (*Your page* had one typed part with no guide, to show whether the tags had stuck. It went with 28.)
 
 ### 27. One question at a time, with somewhere to answer it (23 Dec 2026)
 **What Matthew found** in *What's inside a component?*, now fixed on the branch:
@@ -329,6 +329,25 @@ A short version of the decisions below, for whoever writes the next lesson. Thes
 - **`End` stopped where a long line wraps.** **Home** and **End** now go to the ends of the whole line, and are meant to work on a Mac too (not tried on one).
 
 **Stays unguided:** finding **Hero** in **Outline**, as the lesson before covered it.
+
+### 28. Planning starts small in Lesson 1, and is taught on Bush Club (23 Dec 2026)
+**What Matthew found:** *Your page* was too open and vague. It asked learners to plan a site they'd already half built, and the questions didn't lead to words for the page. He also changed the wrong page, and the Biscuit example mixed in with "your page" was confusing.
+
+**What**
+- **Lesson 1 asks who might read the page,** and what they'd want to know. One question to think about, not a table. The sentence and the list are for that reader.
+- **The new page in *What's inside a component?*** is about one thing from their list. They name it, and write the hero's heading and sentence. The button waits.
+- **Lesson 4 is *Plan a page*,** all on Bush Club: be the visitor, fill in a plan, fix the banner (sentence and button together), change a card, add a list, be the visitor again.
+- **The plan is a small table in the lesson panel.** Each row says where its answer goes on the page. Two rows are done, and three need a few words. Later steps show the rows they need, with the whole plan there to open. It's kept with their progress and in the saved file. Their answers are never judged.
+- **Lesson 5, not built: *Improve your own site*.** The same plan for their own site, with their heading and sentence already in it.
+- **One example in the whole course.** Bush Club replaces Biscuit. When a learner's own site isn't in the browser, every step says whose site this is.
+
+**Why:** an example comes first for a new idea, then their own. "Start from their own work" (1 to 3, 14) still suits practising something they know.
+
+**Turned down:** *planning on paper only* (the lesson mentions it), *planning and making a new site in one lesson* (too much), and *turning Bush Club's site into theirs* (it leaves their own site behind).
+
+**Taken out:** *Type one part yourself* and *Try it on someone*. The first may suit extra practice in Lesson 1.
+
+**A lesson from this:** agree the plan before building a lesson (`rules.md` T14).
 
 ## Next bundle: changes to make together
 Nothing yet. Add what comes up.
@@ -352,14 +371,11 @@ Matthew, 23 Dec 2026: at some point, look at how consistent the two tools' lesso
    - **Guided:** what's new (hero, its class, the typed box and class). The rest has hints only.
    - **In the panel, a question's own words aren't shown,** only its answers. The numbered part has to ask it.
    - The old table of code and meanings is gone. The question after *Find its class* covers it.
-4. ***Your page* needs a new plan** (Matthew tried it, 23 Dec 2026). He found it too open and vague:
-   - It asks learners to plan a website before they have an idea for one. The three questions don't lead to words for the page, so "who is it for?" doesn't help write a sentence.
-   - He changed Home, not the page with the hero, and still didn't know which page was meant.
-   - The button came as a separate step, but belongs with the banner.
-   - *Type one part yourself* and *Try it on someone* had no clear reason, or place, or finish.
-   - **His ideas:** Bush Club as the starting site. A table to fill in, in the tool, to look back at (mention that people often plan on paper). Show the parts one at a time. Then learners plan and make their own, by editing the site they have.
-   - **Why it happened** (the assistant): the plan wasn't agreed first (`rules.md` T14). It also skipped "change a small complete example, then make your own, with less help each time" (`BUILDING.md` 4) and "give the context, not just the instruction" (T22). Decision 1 to 3's "start from their own work" was applied to a new idea, where an example is needed first.
-   - **A new plan is with Matthew.** Nothing is built.
+4. ***Plan a page*, for Matthew to try as a learner** (28). Chosen by the assistant:
+   - The words in the plan, and the outdated card (planting is finished, and the club now builds nest boxes).
+   - The first card ticks when its words change. The banner ticks even if it still doesn't say where, so the last step asks them to check.
+   - The button still goes to the cards, so the lesson says it takes them down the page to find out more.
+   - The address changes from `your-page` to `plan-a-page`. The old one forwards.
 5. ***One change, whole site*** still needs rebuilding. It starts from the Bush Club example, not their own site.
 6. **Suggested by the assistant:** optional extra practice at the end of *Type your first page*; publish again once all five lessons follow the same rules; watch a few learners do the first lesson.
 
