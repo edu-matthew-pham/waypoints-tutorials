@@ -1,7 +1,8 @@
 summary: Students add a hero and cards to their own site, find ordinary HTML elements inside, and make a hero by hand to see that a class connects it to style.css.
 time: 40
-timing: "A rough guide for all eight steps; it hasn't been timed with a class. Up to Make one by hand is the main idea; the rest shows why classes matter."
+timing: "A rough guide for all nine steps; it hasn't been timed with a class. Up to *Give it a class* is the main idea; the rest shows why classes matter."
 goals:
+  - I can say what a section is for.
   - I can name what's inside a hero and a card.
   - I can explain what a class does.
   - I can say why a fourth card needs no new CSS.
@@ -14,19 +15,20 @@ before: |
 
   **The idea:** most site builders and many websites are made from components. Knowing they're ordinary parts in a box with a class makes them easier to change and easier to fix.
 
-  **What they see.** New things are guided with an orange mark: adding a hero, finding its class, the box they type, and copying a card. *Open it up*, *Spell it wrong* and *Add some cards* use what they already know, so they have hints and no mark. Steps tick themselves, and can be done in any order.
+  **What they see.** New things are guided with an orange mark: adding a hero, finding its class, the box and class they type, and copying a card. *Open it up*, *Spell it wrong* and *Add some cards* use what they already know, so they have hints and no mark. Steps tick themselves, and can be done in any order.
 
-  **Make it fit your class.** The steps in order: 1 Guess what's inside, 2 Add a hero, 3 Open it up, 4 Find its class, 5 Make one by hand, 6 Spell it wrong, 7 Add some cards, 8 Add one more card.
+  **Make it fit your class.** The steps in order: 1 Guess what's inside, 2 Add a hero, 3 Open it up, 4 Find its class, 5 Put yours in a box, 6 Give it a class, 7 Spell it wrong, 8 Add some cards, 9 Add one more card.
 
   | If you want | Try |
   |---|---|
-  | A short version | Steps 1 to 5, then step 8 as a class vote |
+  | A short version | Steps 1 to 6, then step 9 as a class vote |
   | More support | Stay with the hero and leave out the cards |
   | More challenge | Type a card by hand with `<article class="card">`, then compare it with a built one |
-  | No typing | Show steps 5 and 6 on the board |
+  | No typing | Show steps 5 to 7 on the board |
 running:
   - "Guess what's inside: take a quick vote before anyone opens Site Builder. Many students expect a special `<hero>` tag."
-  - "Make one by hand: this is the moment to stop and look. Two lines give the page they typed in Lesson 1 a banner. Ask what the tool did for them when they pressed **Hero**."
+  - "Put yours in a box: `<section>` is new here, so expect 'nothing happened'. That's the point: a section groups things and has no look of its own. The outline shows it worked."
+  - "Give it a class: this is the moment to stop and look. One class gives the page they typed in Lesson 1 a banner. Ask what the tool did for them when they pressed **Hero**."
   - "Spell it wrong: nothing warns students about `heroo`. Ask how they'd spot a mistake like this when there is no error message."
   - "Add one more card: the message says it shares the rules that are already there. Ask what 'shares' means here, and press **See them** to show `.card` in `css/style.css`."
   - "Extra question: delete the hero's button. Is it still a hero? Yes: it still has its `<section>` box and `class=\"hero\"`."
@@ -45,7 +47,7 @@ stuck:
     ask: "Is Card row still folded?"
     fix: "Click the small arrow beside **Card row** in the **Outline** tab."
 stretch: "Type a card by hand on Home using `<article class=\"card\">` with a heading and paragraph inside, then compare it with a built card."
-support: "Stay with the hero (steps 1 to 6) and leave the cards for another lesson."
+support: "Stay with the hero (steps 1 to 7) and leave the cards for another lesson."
 leads: |
   Next: planning a page for a visitor and building it from scratch ([Your page](/code/site-builder/your-page/)).
 exit:
