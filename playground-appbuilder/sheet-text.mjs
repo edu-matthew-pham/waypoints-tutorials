@@ -1,18 +1,15 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js @ 1c85044 (App Builder 2.8.8)
-// src/core/embed-bridge.js
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js @ b05a86a (App Builder 2.19.5)
+// ../shared/app-messages.js
 var MAX_TEXT = 1e3;
 var NAME = /^[A-Za-z][A-Za-z0-9_]{0,31}$/;
 var RESERVED = /* @__PURE__ */ new Set(["text", "x", "y", "w", "h", "visible", "page", "sends", "listens"]);
 function messageNames(s) {
-  const out = [];
-  for (const n of String(s ?? "").split(/[\s,;]+/)) if (NAME.test(n) && !RESERVED.has(n) && !out.includes(n)) out.push(n);
-  return out;
+  return [...new Set(String(s ?? "").split(/[\s,;]+/).filter((n) => NAME.test(n) && !RESERVED.has(n)))];
 }
 function plainValue(v) {
   if (typeof v === "number") return Number.isFinite(v) ? v : void 0;
   if (typeof v === "boolean") return v;
-  if (typeof v === "string") return v.length <= MAX_TEXT ? v : void 0;
-  return void 0;
+  if (typeof v === "string" && v.length <= MAX_TEXT) return v;
 }
 
 // src/core/components.js
@@ -35,9 +32,9 @@ var READABLE_PROPS = {
   chart: { ...PLACE, shows: "source" }
 };
 var COMPONENTS = {
-  button: { id: "button", label: "Button", category: "Basics", hint: "Something to tap or click.", base: "Button", props: { text: "Button", w: 150, h: 46 }, extra: { color: "" } },
+  button: { id: "button", label: "Button", category: "Basics", hint: "Something to tap or click.", base: "Button", props: { text: "Button", w: 150, h: 46 }, extra: { color: "" }, exposes: ["enabled"] },
   text: { id: "text", label: "Text", category: "Basics", hint: "Words on the screen. Events can change them.", base: "Text", props: { text: "Text", w: 220, h: 32 }, extra: { color: "" } },
-  input: { id: "input", label: "Text input", category: "Basics", hint: "A box where the user types.", base: "Input", props: { text: "", w: 220, h: 42 } },
+  input: { id: "input", label: "Text input", category: "Basics", hint: "A box where the user types.", base: "Input", props: { text: "", w: 220, h: 42 }, exposes: ["enabled"] },
   shape: { id: "shape", label: "Box", category: "Basics", hint: "A coloured rectangle: bars, backgrounds, dividers.", base: "Box", props: { text: "", w: 200, h: 24 }, extra: { color: "#2f6fdd" } },
   image: { id: "image", label: "Image", category: "Media", hint: "A picture: upload one or pick a built-in.", base: "Image", props: { text: "", w: 120, h: 120 }, extra: { image: "star" } },
   sound: { id: "sound", label: "Sound", category: "Media", hint: "Music or a sound effect, with a play button.", base: "Sound", props: { text: "", w: 260, h: 52 }, extra: { sound: "calm", player: true }, exposes: ["playing"] },
@@ -54,10 +51,10 @@ var COMPONENTS = {
   grid: { id: "grid", label: "Grid", category: "Data", hint: "Shows a 2D list as a clickable grid of cells (sequencers, keypads, board games).", base: "Grid", props: { text: "", w: 360, h: 240 }, extra: { source: "", gridStyle: "text", color: "" } },
   lineargraph: { id: "lineargraph", label: "Linear graph", category: "Data", hint: "Explore a line y = mx + c (Interactive Graphs extension).", base: "Graph", props: { text: "", w: 360, h: 300 }, extra: { value: 1, intercept: 1 }, exposes: ["value", "intercept"] },
   chart: { id: "chart", label: "Chart", category: "Data", hint: "A live bar, line or pie chart from a table (Charts extension).", base: "Chart", props: { text: "", w: 460, h: 260 }, extra: { source: "", chartType: "bar", xField: "", yField: "" } },
-  toggle: { id: "toggle", label: "Toggle", category: "Choices", hint: "An on/off switch with a label.", base: "Toggle", props: { text: "Switch", w: 180, h: 32 }, extra: { on: false, look: "switch" }, exposes: ["on"] },
+  toggle: { id: "toggle", label: "Toggle", category: "Choices", hint: "An on/off switch with a label.", base: "Toggle", props: { text: "Switch", w: 180, h: 32 }, extra: { on: false, look: "switch" }, exposes: ["on", "enabled"] },
   // look: 'switch' or 'tick' (a tick box), the same on/off
-  slider: { id: "slider", label: "Slider", category: "Choices", hint: "Drag to pick a number.", base: "Slider", props: { text: "", w: 240, h: 32 }, extra: { min: 0, max: 100, value: 50 }, exposes: ["value", "min", "max"] },
-  dropdown: { id: "dropdown", label: "Dropdown", category: "Choices", hint: "Pick one option from a list.", base: "Dropdown", props: { text: "", w: 220, h: 42 }, extra: { options: "Option 1, Option 2, Option 3", value: "Option 1", source: "", field: "" }, exposes: ["value"] },
+  slider: { id: "slider", label: "Slider", category: "Choices", hint: "Drag to pick a number.", base: "Slider", props: { text: "", w: 240, h: 32 }, extra: { min: 0, max: 100, value: 50 }, exposes: ["value", "min", "max", "enabled"] },
+  dropdown: { id: "dropdown", label: "Dropdown", category: "Choices", hint: "Pick one option from a list.", base: "Dropdown", props: { text: "", w: 220, h: 42 }, extra: { options: "Option 1, Option 2, Option 3", value: "Option 1", source: "", field: "" }, exposes: ["value", "enabled"] },
   container: { id: "container", label: "Container", category: "Layout", hint: "Arranges objects in a column, row, or scrollable box.", base: "Container", props: { text: "", w: 360, h: 180 }, extra: { layout: "column", gap: 10, padding: 12, align: "stretch", justify: "start", wrap: false, scroll: false, color: "", border: true } },
   tabs: { id: "tabs", label: "Tabs", category: "Layout", hint: "Switch between views without resetting the screen.", base: "Tabs", props: { text: "", w: 380, h: 44 }, extra: { tabs: "Overview, Details, Settings", value: "Overview", index: 0, layout: "free", gap: 10, padding: 12, align: "stretch", scroll: false }, exposes: ["value", "index"] }
 };
@@ -96,9 +93,10 @@ function fmt(v) {
   if (typeof v === "number") return Number.isInteger(v) ? String(v) : String(Math.round(v * 1e6) / 1e6);
   return String(v);
 }
-function needNum(v) {
+function needNum(v, joining = false) {
   if (typeof v !== "number") {
-    throw new ExprError(`Maths needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. Use int(...) to turn text into a number.`);
+    const words = joining && typeof v === "string" && v.trim() !== "" && Number.isNaN(Number(v));
+    throw new ExprError(`Maths needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. ${words ? 'To put a value into words, use { } inside the quotes, like "Total: {total}".' : "Turn text into a number first: int(...) for whole numbers, float(...) for decimals like 2.50."}`);
   }
   return v;
 }
@@ -216,6 +214,26 @@ function colourValue(v) {
   throw new ExprError(`"${s}" isn\u2019t a colour App Builder knows: try a name like "black" or "light blue", or a code like "#1c2333"`);
 }
 
+// ../event-core/dictionary.js
+var DICTIONARY = {
+  clicked: { event: true, slots: { target: "target" }, text: "{target} clicked", label: "{target} clicked" },
+  sends: { event: true, slots: { target: "name", param: "name" }, text: "{target} sends param {param}", label: "{target} sends param {param}", was: ["{target} sends {param}"] },
+  send: { slots: { target: "name", param: "name", value: "value" }, text: "Send to {target}: param {param} = {value}", label: "Send to {target} param {param} value {value}", was: ["Send {param} = {value} to {target}"] },
+  // Only Site Builder has these today. App Builder uses the same words if it ever gets classes
+  addClass: { slots: { classes: "classes", target: "target" }, text: "Add class {classes} to {target}", label: "Add class {classes} to {target}" },
+  removeClass: { slots: { classes: "classes", target: "target" }, text: "Remove class {classes} from {target}", label: "Remove class {classes} from {target}" },
+  toggleClass: { slots: { classes: "classes", target: "target" }, text: "Toggle class {classes} on {target}", label: "Toggle class {classes} on {target}" },
+  clearClasses: { slots: { target: "target" }, text: "Clear classes from {target}", label: "Clear classes from {target}" },
+  match: { slots: { target: "target", value: "value", choices: "choices" }, text: "Match {target} to {value}: {choices}", label: "Match {target} to the value" },
+  setStyle: { slots: { target: "target", value: "value" }, text: "{target} = {value}", label: "Set {target}" },
+  toggle: { slots: { target: "name", open: "yes/no?" }, text: "Toggle {target}", label: "Show or hide {target}" }
+};
+function wordsFor(id, names = {}) {
+  const { text, label, was } = DICTIONARY[id];
+  const mine = (s) => s.replace(/\{(\w+)\}/g, (m, slot) => `{${names[slot] ?? slot}}`);
+  return { means: id, text: mine(text), label: mine(label), ...was ? { was: was.map(mine) } : {} };
+}
+
 // ../event-core/events.js
 var entryIn = (catalog, kind, type) => (kind === "cond" ? catalog.conditions : catalog.actions)[type];
 
@@ -241,6 +259,7 @@ var KEYS = [
   ["ArrowRight", "Right arrow"],
   ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("").map((c) => [c, c])
 ];
+var CONTROLS = Object.values(COMPONENTS).filter((c) => c.exposes?.includes("enabled")).map((c) => c.id);
 var obj = (extra = {}) => ({ name: "target", type: "object", ...extra });
 var expr = (name = "value", def = "") => ({ name, type: "expr", default: def });
 var clickedDefault = (name, field, fallback) => ({ ...expr(name, `LIST.clickedItem.${field}`), fallback });
@@ -254,8 +273,8 @@ var CONDITIONS = {
   },
   onClicked: {
     category: "Object",
+    ...wordsFor("clicked"),
     label: "{target} is clicked",
-    text: "{target} clicked",
     trigger: "clicked",
     object: "target",
     params: [obj()]
@@ -263,7 +282,8 @@ var CONDITIONS = {
   onChanged: {
     category: "Object",
     label: "{target} text changes",
-    text: "{target}.text changes",
+    text: "{target}.text changed",
+    was: ["{target}.text changes"],
     trigger: "changed",
     object: "target",
     params: [obj({ kinds: ["input"] })]
@@ -311,7 +331,8 @@ var CONDITIONS = {
   onTabChanged: {
     category: "Object",
     label: "{target} tab changes",
-    text: "{target} tab changed",
+    text: "{target}.tab changed",
+    was: ["{target} tab changed"],
     trigger: "changed",
     object: "target",
     params: [obj({ kinds: ["tabs"] })]
@@ -319,7 +340,8 @@ var CONDITIONS = {
   onSubmitted: {
     category: "Object",
     label: "Enter is pressed in {target}",
-    text: "Enter in {target}",
+    text: "{target} submitted",
+    was: ["Enter in {target}"],
     trigger: "submitted",
     object: "target",
     params: [obj({ kinds: ["input"] })]
@@ -327,7 +349,8 @@ var CONDITIONS = {
   onDrawn: {
     category: "Object",
     label: "{target} is drawn on",
-    text: "{target} drawn on",
+    text: "{target} drawn",
+    was: ["{target} drawn on"],
     trigger: "changed",
     object: "target",
     params: [obj({ kinds: ["drawing"] })],
@@ -336,7 +359,8 @@ var CONDITIONS = {
   onPhotoTaken: {
     category: "Object",
     label: "A photo is taken with {target}",
-    text: "{target} photo taken",
+    text: "{target}.photo taken",
+    was: ["{target} photo taken"],
     trigger: "changed",
     object: "target",
     params: [obj({ kinds: ["photo"] })],
@@ -345,7 +369,8 @@ var CONDITIONS = {
   onRecorded: {
     category: "Object",
     label: "{target} finishes a recording",
-    text: "{target} recording finished",
+    text: "{target}.recording finished",
+    was: ["{target} recording finished"],
     trigger: "changed",
     object: "target",
     params: [obj({ kinds: ["recorder"] })],
@@ -353,8 +378,9 @@ var CONDITIONS = {
   },
   onEmbedSends: {
     category: "Object",
+    ...wordsFor("sends", { param: "message" }),
+    says: "{target} sends param {message}",
     label: "{target} sends {message}",
-    text: "{target} sends {message}",
     trigger: "embedSent",
     object: "target",
     message: "message",
@@ -364,7 +390,8 @@ var CONDITIONS = {
   onMidiNote: {
     category: "MIDI",
     label: "MIDI note is pressed",
-    text: "MIDI note pressed",
+    text: "MIDI.note pressed",
+    was: ["MIDI note pressed"],
     trigger: "midiNoteOn",
     params: [],
     help: "Runs when a key or pad on a connected MIDI instrument or Pico is pressed. Read MIDI.note, MIDI.velocity and MIDI.channel."
@@ -372,7 +399,8 @@ var CONDITIONS = {
   onMidiNoteOff: {
     category: "MIDI",
     label: "MIDI note is released",
-    text: "MIDI note released",
+    text: "MIDI.note released",
+    was: ["MIDI note released"],
     trigger: "midiNoteOff",
     params: [],
     help: "Runs when a key or pad on a connected MIDI instrument or Pico is let go. Read MIDI.note and MIDI.channel."
@@ -380,7 +408,8 @@ var CONDITIONS = {
   onMidiCC: {
     category: "MIDI",
     label: "MIDI control changes",
-    text: "MIDI control changed",
+    text: "MIDI.control changed",
+    was: ["MIDI control changed"],
     trigger: "midiCC",
     params: [],
     help: "Runs when a knob, slider, pedal or joystick sends a MIDI control change. Read MIDI.cc and MIDI.value."
@@ -467,7 +496,8 @@ var CONDITIONS = {
     text: "After {seconds} seconds",
     trigger: "timer",
     timer: "after",
-    params: [expr("seconds", "3")]
+    params: [expr("seconds", "3")],
+    help: "On its own, it counts from when the screen starts. In a sub-event (\u21B3) of a \u26A1 event, such as a click, it counts from that event, and only what\u2019s under it waits."
   },
   triggerOnce: {
     category: "System",
@@ -481,7 +511,8 @@ var CONDITIONS = {
   onItemClicked: {
     category: "Object",
     label: "An item in {target} is clicked",
-    text: "{target} item clicked",
+    text: "{target}.item clicked",
+    was: ["{target} item clicked"],
     trigger: "itemClicked",
     object: "target",
     params: [obj({ kinds: ["list", "table", "repeater", "grid"] })],
@@ -495,6 +526,16 @@ var CONDITIONS = {
     gives: "row",
     params: [{ name: "table", type: "table" }],
     help: "Runs the event once for every row. Inside it, row is the row (row.title is one field) and index is its position (the first is 0)."
+  },
+  onTableLoaded: {
+    category: "Tables",
+    label: "{table} has loaded",
+    text: "{table} loaded",
+    was: ["{table} has loaded"],
+    trigger: "tableLoaded",
+    table: "table",
+    params: [{ name: "table", type: "table", online: true }],
+    help: 'Runs each time the rows arrive from the Google Sheet. "Screen starts" runs before they do, so put anything that needs them here.'
   },
   forEach: {
     category: "Lists",
@@ -524,6 +565,7 @@ var CONDITIONS = {
     label: "Every tick",
     text: "Every tick",
     params: [],
+    always: true,
     test: () => true
   },
   compareVar: {
@@ -563,7 +605,8 @@ var CONDITIONS = {
   onConfirmed: {
     category: "System",
     label: "Dialog {tag} is confirmed",
-    text: "Confirmed {tag}",
+    text: "Dialog {tag} confirmed",
+    was: ["Confirmed {tag}"],
     trigger: "confirmed",
     tag: "tag",
     params: [expr("tag", '"ok"')],
@@ -698,7 +741,8 @@ var ACTIONS = {
   playInstrument: {
     category: "Synth",
     label: "Play {instrument} note {note} for {seconds} seconds",
-    text: "Play instrument {instrument} note {note} for {seconds}",
+    text: "Play note {note} for {seconds}: instrument = {instrument}",
+    was: ["Play instrument {instrument} note {note} for {seconds}"],
     params: [expr("instrument", '"Piano"'), expr("note", "60"), expr("seconds", "0.4")],
     help: 'Plays a MIDI note with its own sound. Use "Pluck", "Soft bells", an instrument name like "Piano", or a General MIDI program number (0\u2013127).',
     run: (rt, ctx, p) => {
@@ -715,7 +759,8 @@ var ACTIONS = {
   playMidiDrum: {
     category: "Synth",
     label: "Hit MIDI drum {note} with kit {kit} at velocity {velocity}",
-    text: "Hit MIDI drum {note} with kit {kit} at velocity {velocity}",
+    text: "Hit MIDI.drum: note = {note}, kit = {kit}, velocity = {velocity}",
+    was: ["Hit MIDI drum {note} with kit {kit} at velocity {velocity}"],
     params: [expr("note", "36"), expr("kit", '"Acoustic"'), expr("velocity", "100")],
     help: 'Play a percussion note such as 36 (kick) or 42 (closed hi-hat). Choose "Acoustic" or "Electronic".',
     run: (rt, ctx, p) => {
@@ -788,8 +833,9 @@ var ACTIONS = {
   },
   sendToEmbed: {
     category: "Object",
+    ...wordsFor("send", { param: "message" }),
+    says: "Send to {target} param {message} value {value}",
     label: "Send {message} = {value} to {target}",
-    text: "Send {message} = {value} to {target}",
     params: [obj({ kinds: ["embed"] }), { name: "message", type: "message", list: "listens" }, expr("value", "1")],
     help: "Sends one value (a number, text, true or false) to the Embed's page (list the names it listens for in its Properties). The page decides what to do with it.",
     run: (rt, ctx, p) => {
@@ -848,7 +894,8 @@ var ACTIONS = {
   highlightGridCell: {
     category: "Object",
     label: "Highlight {target} cell {row}, {col} for {seconds} seconds",
-    text: "Highlight {target} cell {row}, {col} for {seconds} seconds",
+    text: "Highlight {target}[{row}][{col}] for {seconds}",
+    was: ["Highlight {target} cell {row}, {col} for {seconds} seconds"],
     params: [obj({ kinds: ["grid"] }), expr("row", "0"), expr("col", "0"), expr("seconds", "0.25")],
     help: "Highlights a Grid cell for a short time. Row and column positions start at 0.",
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.highlightGridCell(
@@ -861,7 +908,8 @@ var ACTIONS = {
   setGridRows: {
     category: "Object",
     label: "Show {rows} in Grid {target}",
-    text: "Show rows {rows} in Grid {target}",
+    text: "{target}.rows = {rows}",
+    was: ["Show rows {rows} in Grid {target}"],
     params: [expr("rows", "[[1, 2], [3, 4]]"), obj({ kinds: ["grid"] })],
     help: "Gives this Grid its own rows while the app runs. Each row is a list of cells.",
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setGridRows(inst, rt.evalExpr(p.rows, c)))
@@ -893,6 +941,15 @@ var ACTIONS = {
     params: [{ name: "visible", type: "showhide" }, obj()],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.setProp(inst, "visible", p.visible !== "hide"))
   },
+  // For quizzes and forms: no second answer until the next question
+  setEnabled: {
+    category: "Object",
+    label: "{enabled} {target}",
+    text: "{target}.enabled = {enabled}",
+    params: [{ name: "enabled", type: "enable" }, obj({ kinds: CONTROLS })],
+    help: "Disable stops people using it: it stays on the screen, faded. Enable lets them again. Events can still change it. In an event where one of a group or its copies was clicked, this is only that one: to change them all, do it in a function.",
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.setProp(inst, "disabled", p.enabled === "disable"))
+  },
   createCopy: {
     category: "Object",
     label: "Create copy of {target} at {x}, {y}",
@@ -904,7 +961,8 @@ var ACTIONS = {
   createCopyWithContents: {
     category: "Object",
     label: "Copy {target} with contents at {x}, {y}",
-    text: "Create {target} with contents at {x}, {y}",
+    text: "Create {target} at {x}, {y}: contents = true",
+    was: ["Create {target} with contents at {x}, {y}"],
     params: [obj({ kinds: ["container", "tabs"] }), expr("x", "0"), expr("y", "0")],
     help: "Copies a Container or Tabs and its designed contents. Subsequent actions can configure the new copies.",
     run: (rt, ctx, p) => rt.createCopy(ctx, p.target, num(rt.evalExpr(p.x, ctx)), num(rt.evalExpr(p.y, ctx)), true)
@@ -920,7 +978,8 @@ var ACTIONS = {
   filterView: {
     category: "Object",
     label: "Filter {target} where {field} {op} {value}",
-    text: "Filter {target}: {field} {op} {value}",
+    text: "Filter {target} by {field} {op} {value}",
+    was: ["Filter {target}: {field} {op} {value}"],
     params: [
       obj({ kinds: ["table", "repeater", "list", "chart"] }),
       expr("field", '"any"'),
@@ -964,6 +1023,14 @@ var ACTIONS = {
     text: "{var} -= {value}",
     params: [expr(), { name: "var", type: "variable" }],
     run: (rt, ctx, p) => rt.setVar(p.var, num(rt.getVar(p.var)) - num(rt.evalExpr(p.value, ctx)))
+  },
+  resetVars: {
+    category: "Variables",
+    label: "Reset variables",
+    text: "Reset variables",
+    params: [],
+    help: "Puts every variable and list back to how it started, such as for a New game button. Tables stay as they are, and so does anything remembered between visits.",
+    run: (rt) => rt.resetVariables()
   },
   listAdd: {
     category: "Lists",
@@ -1038,6 +1105,22 @@ var ACTIONS = {
     run: (rt, ctx, p) => rt.listChange(p.list, (l) => {
       l.length = 0;
     })
+  },
+  listSort: {
+    category: "Lists",
+    label: "Sort list {list} {dir}",
+    text: "Sort {list}{dir}",
+    params: [{ name: "list", type: "list" }, { name: "dir", type: "sortdir" }],
+    help: "Puts the items in order: numbers by size, text A to Z (capitals make no difference).",
+    run: (rt, ctx, p) => rt.sortList(p.list, p.dir)
+  },
+  listShuffle: {
+    category: "Lists",
+    label: "Shuffle list {list}",
+    text: "Shuffle {list}",
+    params: [{ name: "list", type: "list" }],
+    help: "Puts the items in a new random order. Nothing is added, lost or repeated.",
+    run: (rt, ctx, p) => rt.listChange(p.list, (l) => rt.shuffle(l))
   },
   listSetAll: {
     category: "Lists",
@@ -1122,17 +1205,34 @@ var ACTIONS = {
     category: "Tables",
     label: "Sort table {table} by {field} {dir}",
     text: "Sort {table} by {field}{dir}",
+    was: ["Sort {table} by {field}{dir}"],
     params: [{ name: "table", type: "table" }, { name: "field", type: "field" }, { name: "dir", type: "sortdir" }],
-    run: (rt, ctx, p) => {
-      const type = rt.fieldType(p.table, p.field);
-      const sign = p.dir === "down" ? -1 : 1;
-      const key = (r) => r[p.field];
-      const cmp = type === "number" ? (a, b) => (Number(key(a)) || 0) - (Number(key(b)) || 0) : (a, b) => String(key(a)).localeCompare(String(key(b)), void 0, { sensitivity: "base", numeric: true });
-      rt.tableChange(p.table, (t) => {
-        const sorted = [...t].sort((a, b) => sign * cmp(a, b));
-        t.splice(0, t.length, ...sorted);
-      });
-    }
+    run: (rt, ctx, p) => rt.sortTable(p.table, p.field, p.dir)
+  },
+  tableShuffle: {
+    category: "Tables",
+    label: "Shuffle table {table}",
+    text: "Shuffle {table}",
+    params: [{ name: "table", type: "table" }],
+    help: "Puts the rows in a new random order. Nothing is added, lost or repeated.",
+    run: (rt, ctx, p) => rt.shuffleTable(p.table)
+  },
+  refreshTable: {
+    category: "Tables",
+    label: "Refresh {table}",
+    text: "Refresh {table}",
+    params: [{ name: "table", type: "table", online: true }],
+    help: 'Gets the rows from the Google Sheet again. When they arrive, "has loaded" runs. A search and a sort stay on.',
+    run: (rt, ctx, p) => rt.refreshTable(p.table)
+  },
+  openForm: {
+    category: "Tables",
+    label: "Open the form for {table}",
+    text: "Open form for {table}",
+    was: ["Open the form for {table}"],
+    params: [{ name: "table", type: "table", online: true }],
+    help: "Opens the Google Form people send new rows in with, in a new browser tab.",
+    run: (rt, ctx, p) => rt.openForm(p.table)
   },
   callFunction: {
     category: "Functions",
@@ -1168,7 +1268,8 @@ var ACTIONS = {
   askConfirm: {
     category: "System",
     label: "Ask confirm {message} as {tag}",
-    text: "Confirm {tag}: {message}",
+    text: "Confirm {tag}: message = {message}",
+    was: ["Confirm {tag}: {message}"],
     params: [expr("tag", '"ok"'), expr("message", '"Are you sure?"')],
     help: 'Shows an OK / Cancel dialog. If the user clicks OK, "Dialog ... is confirmed" runs.',
     run: (rt, ctx, p) => rt.askConfirm(fmt(rt.evalExpr(p.tag, ctx)), fmt(rt.evalExpr(p.message, ctx)))
@@ -1176,7 +1277,8 @@ var ACTIONS = {
   askInput: {
     category: "System",
     label: "Ask input {message} as {tag}",
-    text: "Prompt {tag}: {message}",
+    text: "Prompt {tag}: message = {message}",
+    was: ["Prompt {tag}: {message}"],
     params: [expr("tag", '"note"'), expr("message", '"Enter details:"')],
     help: 'Shows a dialog with a text box. If the user clicks OK, "Dialog ... is confirmed" runs and Dialog.value holds what they typed.',
     run: (rt, ctx, p) => rt.askInput(fmt(rt.evalExpr(p.tag, ctx)), fmt(rt.evalExpr(p.message, ctx)))
@@ -1224,11 +1326,12 @@ var ACTIONS = {
 };
 var clampTo = (inst, n) => inst.kind === "lineargraph" ? Number.isFinite(n) ? Math.max(-5, Math.min(5, n)) : inst.props.value : Math.max(inst.props.min, Math.min(inst.props.max, n));
 function num(v) {
-  if (typeof v !== "number") throw new ExprError(`Adding needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. Use int(...) to turn text into a number.`);
+  if (typeof v !== "number") throw new ExprError(`Adding needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. Turn text into a number first: int(...) for whole numbers, float(...) for decimals like 2.50.`);
   return v;
 }
 var CATALOG = { conditions: CONDITIONS, actions: ACTIONS };
 var entryFor = (kind, type) => entryIn(CATALOG, kind, type);
+var CHANGES_ROWS = new Set(["tableAdd", "tableSet", "tableAddTo", "tableRemove", "tableClear"].map((id) => ACTIONS[id]));
 var SORT_DIRS = [["up", "A to Z, smallest first"], ["down", "Z to A, biggest first"]];
 var NUM_OR_CALC = "A number, a variable, or a calculation like score + 1.";
 var PARAM_HELP = {
@@ -1282,7 +1385,7 @@ for (const table of [CONDITIONS, ACTIONS]) {
 }
 
 // src/core/sheet-text.js
-var SHOW = { showhide: { show: "Show", hide: "Hide" }, onoff: { on: "on", off: "off" }, posSize: { w: "width", h: "height", x: "x position", y: "y position" }, sortdir: Object.fromEntries(SORT_DIRS) };
+var SHOW = { showhide: { show: "Show", hide: "Hide" }, onoff: { on: "on", off: "off" }, enable: { enable: "Enable", disable: "Disable" }, posSize: { w: "width", h: "height", x: "x position", y: "y position" }, sortdir: Object.fromEntries(SORT_DIRS) };
 var KEY_NAMES = Object.fromEntries(KEYS);
 function itemText(kind, item, screens) {
   return labelParts(kind, item, screens).map((x) => x.text).join("").trim();
@@ -1290,7 +1393,7 @@ function itemText(kind, item, screens) {
 function labelParts(kind, item, screens) {
   const entry = entryFor(kind, item.type);
   if (!entry) return [{ text: `(unknown ${item.type})` }];
-  const out = [];
+  const out = kind === "cond" && item.not ? [{ text: "not " }] : [];
   let at = 0;
   for (const m of entry.label.matchAll(/\{(\w+)\}/g)) {
     if (m.index > at) out.push({ text: entry.label.slice(at, m.index) });
@@ -1317,6 +1420,11 @@ function paramWords(prm, v, screens) {
   if (SHOW[prm.type]) return SHOW[prm.type][v] ?? v;
   return String(v);
 }
+function joinWhens(ev, whens) {
+  if (!ev.or) return whens.join(" and ");
+  if (entryFor("cond", ev.conds[0]?.type)?.loop && whens.length > 1) return `${whens[0]} where ${whens.slice(1).join(" or ")}`;
+  return whens.join(" or ");
+}
 function sheetText(project) {
   const out = [];
   const val = (v) => JSON.stringify(v);
@@ -1325,13 +1433,13 @@ function sheetText(project) {
   for (const g of project.groups || []) out.push(`group ${g.name} = [${(g.members || []).join(", ")}]`);
   for (const v of project.variables || []) {
     const line = v.table ? `table ${v.name} = [${(v.table.fields || []).map((f) => f.type === "link" ? `${f.name} (links to ${f.to})` : f.name).join(", ")}] ${v.value.length} row${v.value.length === 1 ? "" : "s"}` : Array.isArray(v.value) ? `list ${v.name} = ${val(v.value)}` : `variable ${v.name} = ${val(v.value)}`;
-    out.push(line + (v.remember ? " (remembered)" : ""));
+    out.push(line + (v.table && v.source?.kind ? " (from a Google Sheet)" : "") + (v.remember ? " (remembered)" : ""));
   }
   const walk = (events, path) => {
     for (const ev of events || []) {
       if (ev.comment != null) continue;
       const conds = (ev.conds || []).map((c) => "when " + itemText("cond", c, project.screens));
-      const condPart = conds.join(ev.or ? " or " : " and ");
+      const condPart = joinWhens(ev, conds);
       const here = [...ev.else ? ["else"] : [], ...condPart ? [condPart] : []].join(" and ") || "always";
       const full = [...path, here];
       const acts = (ev.actions || []).map((a) => itemText("act", a, project.screens)).join("; ");
@@ -1362,6 +1470,7 @@ function sheetText(project) {
 }
 export {
   itemText,
+  joinWhens,
   labelParts,
   sheetText
 };

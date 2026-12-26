@@ -30,11 +30,11 @@ check:
   rules: {"contains": ["extension charts", "object RainChart (chart) text \"\" shows Rainfall chart bar"]}
 hint:
   - "Which column names the bars? Which column tells you their height?"
-  - "Turn on Charts in Extensions, then look for Chart in the Data category."
+  - "Turn on Charts under Options › Extensions, then look for Chart in the Data category."
   - "In RainChart’s properties, start with Shows. The two field pickers use columns from the selected table."
 ```
 
-Open **Extensions** and turn on **Charts**. Add a **Chart** from **Data**, name it `RainChart` and set **Shows** to `Rainfall`. Choose a bar chart. Choose `day` for **Label field** and `mm` for **Value field** so each day gets a bar as tall as its rainfall. Run the app and look for Thursday’s 15 mm bar.
+Open **Options › Extensions** and turn on **Charts**. Add a **Chart** from **Data**, name it `RainChart` and set **Shows** to `Rainfall`. Choose a bar chart. Choose `day` for **Label field** and `mm` for **Value field** so each day gets a bar as tall as its rainfall. Run the app and look for Thursday’s 15 mm bar.
 
 ## Add a reading from the text boxes
 

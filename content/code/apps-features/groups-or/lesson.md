@@ -20,7 +20,7 @@ check: { type: reflect, text: "I clicked Dodgeball, Relay and Trivia, saw Votes 
 
 This is the finished **Quick poll** app. Click **Dodgeball**, **Relay**, and **Trivia**. Notice that all three buttons run one shared event, and the *"Popular choice!"* message appears either when **Votes ≥ 5** OR when **LastPick = "Trivia"**.
 
-To see full apps using Object Groups and OR blocks, open **Flashcards & Quiz Trainer** or **Maker Lab & Gear Loan Tracker** in App Builder's **Templates** gallery.
+To see full apps using Object Groups and OR blocks, open **Flashcards & Quiz Trainer** or **Maker Lab & Gear Loan Tracker** in App Builder's **Create › Templates** gallery.
 
 ## Goal 1: handle all three vote buttons with one Object Group
 

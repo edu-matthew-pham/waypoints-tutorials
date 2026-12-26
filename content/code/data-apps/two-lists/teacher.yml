@@ -25,7 +25,7 @@ stuck:
     fix: "Use An item in TitleList is clicked, and Remove item TitleList.clickedIndex (not 1) from each list."
   - see: "The lists are different lengths."
     ask: "Is there an event that changes only one list?"
-    fix: "Every add and every remove must change both lists. Press Start again to get the starting lists back."
+    fix: "Every add and every remove must change both lists. Open File, then press Start again to get the starting lists back."
 stretch: "Add a Sort A to Z button. With only the list actions, how close can you get, and what goes wrong? (A table, next lesson, sorts whole rows.)"
 support: "Build 1 together as a class; pairs do Build 2."
 leads: "Next: One table instead, where each song is one row and can't be split up."

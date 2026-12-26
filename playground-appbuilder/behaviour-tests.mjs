@@ -1,4 +1,4 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ 1c85044 (App Builder 2.8.8): behaviour tests for App Builder steps, and checkText (sheet text + the student's own tests), run by tools/check-appbuilder.mjs
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ b05a86a (App Builder 2.19.5): behaviour tests for App Builder steps, and checkText (sheet text + the student's own tests), run by tools/check-appbuilder.mjs
 // ../event-core/names.js
 function distance(a, b) {
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
@@ -330,9 +330,10 @@ function fmt(v) {
   if (typeof v === "number") return Number.isInteger(v) ? String(v) : String(Math.round(v * 1e6) / 1e6);
   return String(v);
 }
-function needNum(v) {
+function needNum(v, joining = false) {
   if (typeof v !== "number") {
-    throw new ExprError(`Maths needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. Use int(...) to turn text into a number.`);
+    const words = joining && typeof v === "string" && v.trim() !== "" && Number.isNaN(Number(v));
+    throw new ExprError(`Maths needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. ${words ? 'To put a value into words, use { } inside the quotes, like "Total: {total}".' : "Turn text into a number first: int(...) for whole numbers, float(...) for decimals like 2.50."}`);
   }
   return v;
 }
@@ -448,8 +449,8 @@ function evaluate(n, env) {
     case "bin": {
       const a = ev(n.l), b = ev(n.r);
       if (n.op === "&") return fmt(a) + fmt(b);
-      needNum(a);
-      needNum(b);
+      needNum(a, n.op === "+");
+      needNum(b, n.op === "+");
       switch (n.op) {
         case "+":
           return a + b;
@@ -679,6 +680,13 @@ var RETURN = "setReturn";
 var uid = (prefix = "") => prefix + Math.random().toString(36).slice(2, 8);
 var entryIn = (catalog, kind, type) => (kind === "cond" ? catalog.conditions : catalog.actions)[type];
 var triggerIn = (catalog, ev) => (ev.conds || []).find((c) => catalog.conditions[c.type]?.trigger);
+var runsOnce = (catalog, ev) => (ev.conds || []).some((c) => catalog.conditions[c.type]?.trigger || catalog.conditions[c.type]?.once);
+var isAfter = (catalog, c) => catalog.conditions[c?.type]?.timer === "after";
+var NOT_ONCE = "This would start a new wait many times a second. Put After under a \u26A1 event, or under one with Trigger once while true.";
+var EVERY_INSIDE = "Every can't go in a sub-event: each time the event above ran, it would add another that never stops. Use After, or give Every an event of its own.";
+var WAIT_IN_FUNCTION = "A function can't wait. Put After under the event that calls it.";
+var canBeNot = (entry) => !!entry && !entry.trigger && !entry.loop && !entry.once && !entry.always;
+var NOT_A_CHECK = "not can only go in front of a check. This isn't one: it says when or how often the event runs.";
 function* allEvents(events) {
   for (const ev of events || []) {
     yield ev;
@@ -777,6 +785,7 @@ function fieldValue(type, v) {
 
 // ../event-core/runtime.js
 var MAX_DEPTH = 50;
+var MAX_WAITS = 1e3;
 var NOT_SYSTEM = Symbol("not a system name");
 var normaliseKey = (k) => k === " " ? "Space" : String(k).length === 1 ? String(k).toUpperCase() : String(k);
 function checkPosition(list, i, name2, what) {
@@ -812,6 +821,7 @@ var EventRuntime = class {
     this.lastKey = "";
     this.time = 0;
     this.timers = [];
+    this.at = null;
     this.once = /* @__PURE__ */ new Map();
     this.depth = 0;
     this.mentions = /* @__PURE__ */ new WeakMap();
@@ -823,6 +833,7 @@ var EventRuntime = class {
   start(screenId) {
     this.globals = new Map(this.project.variables.map((v) => [v.name, structuredClone(v.value)]));
     this.tables = new Map(this.project.variables.filter((v) => v.table).map((v) => [v.name, v.table.fields || []]));
+    this.loaded = /* @__PURE__ */ new Map();
     this.remembered = new Set(this.project.variables.filter((v) => v.remember).map((v) => v.name));
     for (const name2 of this.remembered) {
       let saved;
@@ -853,33 +864,36 @@ var EventRuntime = class {
     if (!this.screen || this.busy || !this.hasTimers) return;
     this.time += ms;
     this.clockMoved();
-    const list = this.timers;
-    for (const t of [...list]) {
-      let n = 0;
-      while (!t.done && t.due <= this.time && n++ < 20) {
-        this.fire("timer", { eventId: t.ev.id });
+    const list = this.timers, runs = /* @__PURE__ */ new Map();
+    try {
+      for (; ; ) {
+        let t = null;
+        for (const x of list) if (!x.done && x.due <= this.time && !(runs.get(x) >= 20) && (!t || x.due < t.due)) t = x;
+        if (!t) break;
+        runs.set(t, (runs.get(t) || 0) + 1);
+        this.at = t.due;
+        if (t.kind !== "every") t.done = true;
+        this.fire("timer", t.kind === "wait" ? { wait: t } : { eventId: t.ev.id });
         if (this.timers !== list) return;
-        if (t.kind === "after") {
-          t.done = true;
-          break;
-        }
+        if (t.done) continue;
         const gap = this.#timerGap(t.ev);
-        if (gap === null) {
-          t.done = true;
-          break;
-        }
-        t.due += gap;
+        if (gap === null) t.done = true;
+        else t.due += gap;
       }
-      if (!t.done && t.due <= this.time) t.due = this.time + (this.#timerGap(t.ev) ?? 1e3);
+      for (const t of list) if (!t.done && t.due <= this.time) t.due = this.time + (this.#timerGap(t.ev) ?? 1e3);
+      this.timers = list.filter((t) => !(t.kind === "wait" && t.done));
+    } finally {
+      this.at = null;
     }
   }
   // the app clock moved on (before timers run): a tool's own timed things
   clockMoved() {
   }
-  #timerGap(ev) {
+  #timerGap(ev, ctx = null) {
     const trig = this.triggerOf(ev);
     try {
-      const secs = this.evalExpr(trig.seconds, this.#ctx());
+      const secs = this.evalExpr(trig.seconds, ctx || this.#ctx());
+      if (ctx && secs === 0) return 0;
       if (typeof secs !== "number" || !(secs >= 0.1)) throw new ExprError("A timer needs a number of seconds of at least 0.1");
       return secs * 1e3;
     } catch (e) {
@@ -890,8 +904,37 @@ var EventRuntime = class {
       throw e;
     }
   }
+  // the events an After can start a wait in: under one that runs once, on this screen
+  #findWaits(events, once = false) {
+    for (const ev of events || []) {
+      if (once && isAfter(this.catalog, this.triggerOf(ev))) this.canWait.add(ev);
+      this.#findWaits(ev.children, once || runsOnce(this.catalog, ev));
+    }
+  }
+  // the event above an After has run: start its wait, keeping what that event had picked
+  #startWait(ev, ctx) {
+    if (!this.canWait.has(ev)) {
+      const { timer } = this.catalog.conditions[this.triggerOf(ev).type];
+      this.reportError(ev.id, this.#where(ctx, timer === "every" ? EVERY_INSIDE : timer !== "after" ? "Triggers can't go in sub-events. Only After can." : ctx.fn ? WAIT_IN_FUNCTION : NOT_ONCE));
+      return;
+    }
+    const gap = this.#timerGap(ev, ctx);
+    if (gap === null) return;
+    if (this.timers.filter((t) => t.kind === "wait" && !t.done).length >= MAX_WAITS) {
+      this.reportError(ev.id, `More than ${MAX_WAITS} waits are under way, so no more were started. Does something start them over and over?`);
+      return;
+    }
+    this.timers.push({ ev, ctx: { ...ctx, picked: new Map(ctx.picked) }, kind: "wait", due: (this.at ?? this.time) + gap, done: false });
+  }
+  // the time is up: run it with the copies that are still there
+  #runWait({ ev, ctx }) {
+    for (const [name2, list] of ctx.picked) ctx.picked.set(name2, list.filter((i) => this.byId.has(i.id)));
+    this.#runEvent(ev, ctx, this.triggerOf(ev));
+  }
   #setUpTimers() {
     this.timers = [];
+    this.canWait = /* @__PURE__ */ new Set();
+    this.#findWaits(this.events);
     for (const ev of this.events) {
       const entry = this.catalog.conditions[this.triggerOf(ev)?.type];
       if (!entry?.timer) continue;
@@ -976,7 +1019,7 @@ var EventRuntime = class {
     return true;
   }
   // is this child shown inside this (visible) parent?
-  shownIn(parent, child) {
+  shownIn(parent2, child) {
     return true;
   }
   instancesOf(name2) {
@@ -1003,6 +1046,23 @@ var EventRuntime = class {
     if (this.globals.get(name2) !== value) {
       this.globals.set(name2, isRecord(value) ? { ...value } : value);
       this.changed(name2);
+    }
+  }
+  // Every variable and list back to how the app starts. Not tables, which hold records people added, and not what's
+  // remembered between visits: a New game button mustn't wipe someone's work or a best score.
+  resetVariables() {
+    for (const { name: name2, value, table } of this.project.variables) {
+      if (table || this.remembered.has(name2)) continue;
+      this.hooks.onWrite?.(name2);
+      this.globals.set(name2, structuredClone(value));
+      this.changed(name2);
+    }
+  }
+  // the same items in a random order (Fisher and Yates), in place: none added, lost or repeated
+  shuffle(items) {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(this.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
     }
   }
   // a list or a table (both are lists of items; a table's items are rows)
@@ -1041,6 +1101,24 @@ var EventRuntime = class {
     const n = t === "" ? 0 : Number(t);
     if (!Number.isFinite(n)) throw new ExprError(`${field} is a number field, but this is text: "${v}". Use int(...) to turn text into a number.`);
     return n;
+  }
+  // A table's rows arrived from outside the app (the tool fetched them; the engine never uses the network): put them in
+  // and fire 'tableLoaded'. Rows the same as last time change nothing, so a sort and the clicked row stay.
+  // Returns whether they were different.
+  loadRows(name2, rows) {
+    this.tableOf(name2);
+    const key = JSON.stringify(rows), fresh = this.loaded.get(name2) !== key;
+    if (fresh) {
+      this.loaded.set(name2, key);
+      this.globals.set(name2, this.arranged(name2, structuredClone(rows)));
+      this.changed(name2);
+    }
+    this.fire("tableLoaded", { table: name2 });
+    return fresh;
+  }
+  // rows that arrived, in the order a tool wants them (App Builder sorts them as the app last did)
+  arranged(name2, rows) {
+    return rows;
   }
   tableChange(name2, fn) {
     fn(this.tableOf(name2));
@@ -1386,6 +1464,11 @@ var EventRuntime = class {
   #runBoth(occ) {
     this.current = occ;
     this.heard = false;
+    if (occ?.wait) {
+      this.#runWait(occ.wait);
+      this.current = null;
+      return;
+    }
     if (this.shared.length) this.#runChain(this.shared, this.#ctx(), true, occ);
     if (this.pendingScreen === null) this.#runChain(this.screen.events || [], this.#ctx(), true, occ);
     if (occ && !this.heard && this.reportsUnheard(occ)) this.hooks.onUnheard?.(occ);
@@ -1397,6 +1480,7 @@ var EventRuntime = class {
     if (entry.keyed && trig.key !== "any" && trig.key !== occ.key) return false;
     if (entry.timer && occ.eventId !== ev.id) return false;
     if (entry.message && trig[entry.message] !== occ.message) return false;
+    if (entry.table && trig[entry.table] !== occ.table) return false;
     if (entry.tag && fmt(this.evalExpr(trig[entry.tag], ctx)) !== occ.tag) return false;
     if (entry.object) {
       const target = trig[entry.object];
@@ -1409,7 +1493,6 @@ var EventRuntime = class {
     return true;
   }
   #runChain(events, parentCtx, top, occ) {
-    const CONDITIONS2 = this.catalog.conditions;
     let chainRan = true;
     for (const ev of events) {
       if (ev.comment != null) continue;
@@ -1422,26 +1505,36 @@ var EventRuntime = class {
           continue;
         }
         if (occ) this.heard = true;
+      } else if (trig) {
+        this.#startWait(ev, ctx);
+        chainRan = true;
+        continue;
       }
       if (ev.else && chainRan) continue;
-      const loopC = (ev.conds || []).find((c) => CONDITIONS2[c.type]?.loop);
-      const rounds = loopC ? this.#loopRounds(ev, loopC, ctx) : [null];
-      let ran = false;
-      for (const round of rounds) {
-        if (ctx.fn?.returned) break;
-        const rctx = round ? { picked: new Map(ctx.picked), loop: [...ctx.loop, round], clicked: ctx.clicked, fn: ctx.fn } : ctx;
-        this.hooks.onEventCheck?.(ev.id);
-        if (!this.#testConds(ev, rctx, trig)) continue;
-        ran = true;
-        this.hooks.onEventRan?.(ev.id);
-        this.#runActions(ev, rctx);
-        if (rctx.fn?.returned) break;
-        this.#runChain(ev.children || [], rctx, false, null);
-      }
+      const ran = this.#runEvent(ev, ctx, trig);
       if (ev.else) {
         if (ran) chainRan = true;
       } else chainRan = ran;
     }
+  }
+  // Test one event's conditions and, if they pass, run its actions and then its sub-events (once for each round of a loop).
+  // Returns whether it ran.
+  #runEvent(ev, ctx, trig) {
+    const loopC = (ev.conds || []).find((c) => this.catalog.conditions[c.type]?.loop);
+    const rounds = loopC ? this.#loopRounds(ev, loopC, ctx) : [null];
+    let ran = false;
+    for (const round of rounds) {
+      if (ctx.fn?.returned) break;
+      const rctx = round ? { picked: new Map(ctx.picked), loop: [...ctx.loop, round], clicked: ctx.clicked, fn: ctx.fn } : ctx;
+      this.hooks.onEventCheck?.(ev.id);
+      if (!this.#testConds(ev, rctx, trig)) continue;
+      ran = true;
+      this.hooks.onEventRan?.(ev.id);
+      this.#runActions(ev, rctx);
+      if (rctx.fn?.returned) break;
+      this.#runChain(ev.children || [], rctx, false, null);
+    }
+    return ran;
   }
   // the rounds of a For each / Repeat event: [{ index, item }]. The list is copied first, so adding to it
   // inside the loop can't make the loop run forever.
@@ -1471,13 +1564,27 @@ var EventRuntime = class {
       throw e;
     }
   }
+  // Does this check pass? With not, it passes when the check doesn't. A check that picks copies keeps the others instead,
+  // so "not Star.x == 40" is every star that isn't at 40, and it's false when all of them are (or there are none).
+  passes(entry, ctx, c) {
+    if (!c.not) return entry.test(this, ctx, c);
+    const tried = { ...ctx, picked: new Map(ctx.picked) };
+    const passed = entry.test(this, tried, c);
+    const picks = [...tried.picked].filter(([name2, list]) => list !== ctx.picked.get(name2));
+    if (!picks.length) return !passed;
+    for (const [name2, list] of picks) ctx.picked.set(name2, this.pickList(ctx, name2).filter((i) => !list.includes(i)));
+    return picks.some(([name2]) => ctx.picked.get(name2).length > 0);
+  }
   #testConds(ev, ctx, matchedTrigger) {
     const CONDITIONS2 = this.catalog.conditions;
     if (ev.or && (ev.conds || []).length > 0) {
       const basePicked = new Map(ctx.picked);
       const union = /* @__PURE__ */ new Map();
       let anyPassed = false;
-      for (const [ci, c] of (ev.conds || []).entries()) {
+      const looped = !!CONDITIONS2[ev.conds[0].type]?.loop;
+      if (looped && ev.conds.length === 1) return true;
+      for (const [ci, c] of ev.conds.entries()) {
+        if (looped && ci === 0) continue;
         const entry = CONDITIONS2[c.type];
         if (!entry) {
           this.reportError(ev.id, `Unknown condition "${c.type}"`);
@@ -1488,7 +1595,7 @@ var EventRuntime = class {
           return false;
         }
         if (entry.loop) {
-          this.reportError(ev.id, "An OR event can't contain a loop.");
+          this.reportError(ev.id, "In an OR event a loop has to come first.");
           return false;
         }
         if (entry.once) {
@@ -1498,7 +1605,7 @@ var EventRuntime = class {
         if (ctx.fn && this.#absent(c, entry)) continue;
         const bctx = { ...ctx, picked: new Map(basePicked) };
         try {
-          if (entry.test(this, bctx, c)) {
+          if (this.passes(entry, bctx, c)) {
             anyPassed = true;
             for (const [k, list] of bctx.picked) {
               if (list === basePicked.get(k)) continue;
@@ -1519,7 +1626,7 @@ var EventRuntime = class {
         }
       }
       if (!anyPassed) {
-        if (this.current) this.hooks.onCondFalse?.(ev.id, 0, ev.conds[0], this.current);
+        if (this.current) this.hooks.onCondFalse?.(ev.id, looped ? 1 : 0, ev.conds[looped ? 1 : 0], this.current);
         return false;
       }
       for (const [k, bucket] of union) ctx.picked.set(k, [...bucket.values()]);
@@ -1536,6 +1643,10 @@ var EventRuntime = class {
         this.reportError(ev.id, "A trigger can only be the first condition of a top-level event.");
         return false;
       }
+      if (c.not && !canBeNot(entry)) {
+        this.reportError(ev.id, NOT_A_CHECK);
+        return false;
+      }
       if (entry.loop) continue;
       if (ctx.fn && this.#absent(c, entry)) return false;
       if (entry.once) {
@@ -1545,7 +1656,7 @@ var EventRuntime = class {
         continue;
       }
       try {
-        if (!entry.test(this, ctx, c)) {
+        if (!this.passes(entry, ctx, c)) {
           if (this.current) this.hooks.onCondFalse?.(ev.id, ci, c, this.current);
           return false;
         }
@@ -1759,7 +1870,7 @@ function tablesToXlsx(sheets, date = /* @__PURE__ */ new Date()) {
   return makeZip(files, date);
 }
 function makeBackup(project, globals, now = /* @__PURE__ */ new Date()) {
-  const vars = project?.variables || [];
+  const vars = (project?.variables || []).filter((v) => !v.source?.kind);
   const picked = vars.some((v) => v.remember) ? vars.filter((v) => v.remember) : vars;
   const data = {};
   for (const v of picked) if (globals.has(v.name)) data[v.name] = structuredClone(globals.get(v.name));
@@ -1786,7 +1897,7 @@ function parseBackup(text, project) {
   let count = 0;
   for (const [k, val] of Object.entries(raw.data)) {
     const def = byName.get(k);
-    if (!def) continue;
+    if (!def || def.source?.kind) continue;
     const expectArray = Array.isArray(def.value);
     if (Array.isArray(val) !== expectArray) continue;
     data[k] = structuredClone(val);
@@ -1824,9 +1935,9 @@ var storedProp = (kind, name2) => (READABLE_PROPS[kind] || PLACE)[name2] ?? name
 var readableProps = (kind) => Object.keys(READABLE_PROPS[kind] || PLACE);
 var tabNames = (tabs) => String(tabs ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 var COMPONENTS = {
-  button: { id: "button", label: "Button", category: "Basics", hint: "Something to tap or click.", base: "Button", props: { text: "Button", w: 150, h: 46 }, extra: { color: "" } },
+  button: { id: "button", label: "Button", category: "Basics", hint: "Something to tap or click.", base: "Button", props: { text: "Button", w: 150, h: 46 }, extra: { color: "" }, exposes: ["enabled"] },
   text: { id: "text", label: "Text", category: "Basics", hint: "Words on the screen. Events can change them.", base: "Text", props: { text: "Text", w: 220, h: 32 }, extra: { color: "" } },
-  input: { id: "input", label: "Text input", category: "Basics", hint: "A box where the user types.", base: "Input", props: { text: "", w: 220, h: 42 } },
+  input: { id: "input", label: "Text input", category: "Basics", hint: "A box where the user types.", base: "Input", props: { text: "", w: 220, h: 42 }, exposes: ["enabled"] },
   shape: { id: "shape", label: "Box", category: "Basics", hint: "A coloured rectangle: bars, backgrounds, dividers.", base: "Box", props: { text: "", w: 200, h: 24 }, extra: { color: "#2f6fdd" } },
   image: { id: "image", label: "Image", category: "Media", hint: "A picture: upload one or pick a built-in.", base: "Image", props: { text: "", w: 120, h: 120 }, extra: { image: "star" } },
   sound: { id: "sound", label: "Sound", category: "Media", hint: "Music or a sound effect, with a play button.", base: "Sound", props: { text: "", w: 260, h: 52 }, extra: { sound: "calm", player: true }, exposes: ["playing"] },
@@ -1843,10 +1954,10 @@ var COMPONENTS = {
   grid: { id: "grid", label: "Grid", category: "Data", hint: "Shows a 2D list as a clickable grid of cells (sequencers, keypads, board games).", base: "Grid", props: { text: "", w: 360, h: 240 }, extra: { source: "", gridStyle: "text", color: "" } },
   lineargraph: { id: "lineargraph", label: "Linear graph", category: "Data", hint: "Explore a line y = mx + c (Interactive Graphs extension).", base: "Graph", props: { text: "", w: 360, h: 300 }, extra: { value: 1, intercept: 1 }, exposes: ["value", "intercept"] },
   chart: { id: "chart", label: "Chart", category: "Data", hint: "A live bar, line or pie chart from a table (Charts extension).", base: "Chart", props: { text: "", w: 460, h: 260 }, extra: { source: "", chartType: "bar", xField: "", yField: "" } },
-  toggle: { id: "toggle", label: "Toggle", category: "Choices", hint: "An on/off switch with a label.", base: "Toggle", props: { text: "Switch", w: 180, h: 32 }, extra: { on: false, look: "switch" }, exposes: ["on"] },
+  toggle: { id: "toggle", label: "Toggle", category: "Choices", hint: "An on/off switch with a label.", base: "Toggle", props: { text: "Switch", w: 180, h: 32 }, extra: { on: false, look: "switch" }, exposes: ["on", "enabled"] },
   // look: 'switch' or 'tick' (a tick box), the same on/off
-  slider: { id: "slider", label: "Slider", category: "Choices", hint: "Drag to pick a number.", base: "Slider", props: { text: "", w: 240, h: 32 }, extra: { min: 0, max: 100, value: 50 }, exposes: ["value", "min", "max"] },
-  dropdown: { id: "dropdown", label: "Dropdown", category: "Choices", hint: "Pick one option from a list.", base: "Dropdown", props: { text: "", w: 220, h: 42 }, extra: { options: "Option 1, Option 2, Option 3", value: "Option 1", source: "", field: "" }, exposes: ["value"] },
+  slider: { id: "slider", label: "Slider", category: "Choices", hint: "Drag to pick a number.", base: "Slider", props: { text: "", w: 240, h: 32 }, extra: { min: 0, max: 100, value: 50 }, exposes: ["value", "min", "max", "enabled"] },
+  dropdown: { id: "dropdown", label: "Dropdown", category: "Choices", hint: "Pick one option from a list.", base: "Dropdown", props: { text: "", w: 220, h: 42 }, extra: { options: "Option 1, Option 2, Option 3", value: "Option 1", source: "", field: "" }, exposes: ["value", "enabled"] },
   container: { id: "container", label: "Container", category: "Layout", hint: "Arranges objects in a column, row, or scrollable box.", base: "Container", props: { text: "", w: 360, h: 180 }, extra: { layout: "column", gap: 10, padding: 12, align: "stretch", justify: "start", wrap: false, scroll: false, color: "", border: true } },
   tabs: { id: "tabs", label: "Tabs", category: "Layout", hint: "Switch between views without resetting the screen.", base: "Tabs", props: { text: "", w: 380, h: 44 }, extra: { tabs: "Overview, Details, Settings", value: "Overview", index: 0, layout: "free", gap: 10, padding: 12, align: "stretch", scroll: false }, exposes: ["value", "index"] }
 };
@@ -1899,20 +2010,57 @@ function colourValue(v) {
   throw new ExprError(`"${s}" isn\u2019t a colour App Builder knows: try a name like "black" or "light blue", or a code like "#1c2333"`);
 }
 
-// src/core/embed-bridge.js
+// ../shared/app-messages.js
 var MAX_TEXT = 1e3;
 var NAME = /^[A-Za-z][A-Za-z0-9_]{0,31}$/;
 var RESERVED = /* @__PURE__ */ new Set(["text", "x", "y", "w", "h", "visible", "page", "sends", "listens"]);
 function messageNames(s) {
-  const out = [];
-  for (const n of String(s ?? "").split(/[\s,;]+/)) if (NAME.test(n) && !RESERVED.has(n) && !out.includes(n)) out.push(n);
-  return out;
+  return [...new Set(String(s ?? "").split(/[\s,;]+/).filter((n) => NAME.test(n) && !RESERVED.has(n)))];
 }
 function plainValue(v) {
   if (typeof v === "number") return Number.isFinite(v) ? v : void 0;
   if (typeof v === "boolean") return v;
-  if (typeof v === "string") return v.length <= MAX_TEXT ? v : void 0;
-  return void 0;
+  if (typeof v === "string" && v.length <= MAX_TEXT) return v;
+}
+function cleanChoices(values) {
+  return [...new Set((Array.isArray(values) ? values : []).filter((v) => typeof v === "string" && v.length && v.length <= MAX_TEXT))].slice(0, 30);
+}
+function cleanMessages(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return void 0;
+  const names = (v) => messageNames(Array.isArray(v) ? v.join(",") : typeof v === "string" ? v : "");
+  const sends = names(raw.sends), listens = names(raw.listens);
+  const choices = Object.fromEntries([.../* @__PURE__ */ new Set([...sends, ...listens])].flatMap((n) => {
+    const list = cleanChoices(Object.hasOwn(raw.choices || {}, n) ? raw.choices[n] : []);
+    return list.length ? [[n, list]] : [];
+  }));
+  return { sends, listens, choices };
+}
+function hasWebPageConflict(project) {
+  return project.groups?.some((g) => g.name === "WebPage") || project.screens?.some((s) => s.objects?.some((o) => o.name === "WebPage"));
+}
+function messageFacts(project) {
+  const messages = !hasWebPageConflict(project) && cleanMessages(project.webPage);
+  return messages ? { messages } : {};
+}
+
+// ../event-core/dictionary.js
+var DICTIONARY = {
+  clicked: { event: true, slots: { target: "target" }, text: "{target} clicked", label: "{target} clicked" },
+  sends: { event: true, slots: { target: "name", param: "name" }, text: "{target} sends param {param}", label: "{target} sends param {param}", was: ["{target} sends {param}"] },
+  send: { slots: { target: "name", param: "name", value: "value" }, text: "Send to {target}: param {param} = {value}", label: "Send to {target} param {param} value {value}", was: ["Send {param} = {value} to {target}"] },
+  // Only Site Builder has these today. App Builder uses the same words if it ever gets classes
+  addClass: { slots: { classes: "classes", target: "target" }, text: "Add class {classes} to {target}", label: "Add class {classes} to {target}" },
+  removeClass: { slots: { classes: "classes", target: "target" }, text: "Remove class {classes} from {target}", label: "Remove class {classes} from {target}" },
+  toggleClass: { slots: { classes: "classes", target: "target" }, text: "Toggle class {classes} on {target}", label: "Toggle class {classes} on {target}" },
+  clearClasses: { slots: { target: "target" }, text: "Clear classes from {target}", label: "Clear classes from {target}" },
+  match: { slots: { target: "target", value: "value", choices: "choices" }, text: "Match {target} to {value}: {choices}", label: "Match {target} to the value" },
+  setStyle: { slots: { target: "target", value: "value" }, text: "{target} = {value}", label: "Set {target}" },
+  toggle: { slots: { target: "name", open: "yes/no?" }, text: "Toggle {target}", label: "Show or hide {target}" }
+};
+function wordsFor(id, names = {}) {
+  const { text, label, was } = DICTIONARY[id];
+  const mine = (s) => s.replace(/\{(\w+)\}/g, (m, slot) => `{${names[slot] ?? slot}}`);
+  return { means: id, text: mine(text), label: mine(label), ...was ? { was: was.map(mine) } : {} };
 }
 
 // src/core/catalog.js
@@ -1929,6 +2077,7 @@ var KEYS = [
   ["ArrowRight", "Right arrow"],
   ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("").map((c) => [c, c])
 ];
+var CONTROLS = Object.values(COMPONENTS).filter((c) => c.exposes?.includes("enabled")).map((c) => c.id);
 var obj = (extra = {}) => ({ name: "target", type: "object", ...extra });
 var expr = (name2 = "value", def = "") => ({ name: name2, type: "expr", default: def });
 var clickedDefault = (name2, field, fallback) => ({ ...expr(name2, `LIST.clickedItem.${field}`), fallback });
@@ -1942,8 +2091,8 @@ var CONDITIONS = {
   },
   onClicked: {
     category: "Object",
+    ...wordsFor("clicked"),
     label: "{target} is clicked",
-    text: "{target} clicked",
     trigger: "clicked",
     object: "target",
     params: [obj()]
@@ -1951,7 +2100,8 @@ var CONDITIONS = {
   onChanged: {
     category: "Object",
     label: "{target} text changes",
-    text: "{target}.text changes",
+    text: "{target}.text changed",
+    was: ["{target}.text changes"],
     trigger: "changed",
     object: "target",
     params: [obj({ kinds: ["input"] })]
@@ -1999,7 +2149,8 @@ var CONDITIONS = {
   onTabChanged: {
     category: "Object",
     label: "{target} tab changes",
-    text: "{target} tab changed",
+    text: "{target}.tab changed",
+    was: ["{target} tab changed"],
     trigger: "changed",
     object: "target",
     params: [obj({ kinds: ["tabs"] })]
@@ -2007,7 +2158,8 @@ var CONDITIONS = {
   onSubmitted: {
     category: "Object",
     label: "Enter is pressed in {target}",
-    text: "Enter in {target}",
+    text: "{target} submitted",
+    was: ["Enter in {target}"],
     trigger: "submitted",
     object: "target",
     params: [obj({ kinds: ["input"] })]
@@ -2015,7 +2167,8 @@ var CONDITIONS = {
   onDrawn: {
     category: "Object",
     label: "{target} is drawn on",
-    text: "{target} drawn on",
+    text: "{target} drawn",
+    was: ["{target} drawn on"],
     trigger: "changed",
     object: "target",
     params: [obj({ kinds: ["drawing"] })],
@@ -2024,7 +2177,8 @@ var CONDITIONS = {
   onPhotoTaken: {
     category: "Object",
     label: "A photo is taken with {target}",
-    text: "{target} photo taken",
+    text: "{target}.photo taken",
+    was: ["{target} photo taken"],
     trigger: "changed",
     object: "target",
     params: [obj({ kinds: ["photo"] })],
@@ -2033,7 +2187,8 @@ var CONDITIONS = {
   onRecorded: {
     category: "Object",
     label: "{target} finishes a recording",
-    text: "{target} recording finished",
+    text: "{target}.recording finished",
+    was: ["{target} recording finished"],
     trigger: "changed",
     object: "target",
     params: [obj({ kinds: ["recorder"] })],
@@ -2041,8 +2196,9 @@ var CONDITIONS = {
   },
   onEmbedSends: {
     category: "Object",
+    ...wordsFor("sends", { param: "message" }),
+    says: "{target} sends param {message}",
     label: "{target} sends {message}",
-    text: "{target} sends {message}",
     trigger: "embedSent",
     object: "target",
     message: "message",
@@ -2052,7 +2208,8 @@ var CONDITIONS = {
   onMidiNote: {
     category: "MIDI",
     label: "MIDI note is pressed",
-    text: "MIDI note pressed",
+    text: "MIDI.note pressed",
+    was: ["MIDI note pressed"],
     trigger: "midiNoteOn",
     params: [],
     help: "Runs when a key or pad on a connected MIDI instrument or Pico is pressed. Read MIDI.note, MIDI.velocity and MIDI.channel."
@@ -2060,7 +2217,8 @@ var CONDITIONS = {
   onMidiNoteOff: {
     category: "MIDI",
     label: "MIDI note is released",
-    text: "MIDI note released",
+    text: "MIDI.note released",
+    was: ["MIDI note released"],
     trigger: "midiNoteOff",
     params: [],
     help: "Runs when a key or pad on a connected MIDI instrument or Pico is let go. Read MIDI.note and MIDI.channel."
@@ -2068,7 +2226,8 @@ var CONDITIONS = {
   onMidiCC: {
     category: "MIDI",
     label: "MIDI control changes",
-    text: "MIDI control changed",
+    text: "MIDI.control changed",
+    was: ["MIDI control changed"],
     trigger: "midiCC",
     params: [],
     help: "Runs when a knob, slider, pedal or joystick sends a MIDI control change. Read MIDI.cc and MIDI.value."
@@ -2155,7 +2314,8 @@ var CONDITIONS = {
     text: "After {seconds} seconds",
     trigger: "timer",
     timer: "after",
-    params: [expr("seconds", "3")]
+    params: [expr("seconds", "3")],
+    help: "On its own, it counts from when the screen starts. In a sub-event (\u21B3) of a \u26A1 event, such as a click, it counts from that event, and only what\u2019s under it waits."
   },
   triggerOnce: {
     category: "System",
@@ -2169,7 +2329,8 @@ var CONDITIONS = {
   onItemClicked: {
     category: "Object",
     label: "An item in {target} is clicked",
-    text: "{target} item clicked",
+    text: "{target}.item clicked",
+    was: ["{target} item clicked"],
     trigger: "itemClicked",
     object: "target",
     params: [obj({ kinds: ["list", "table", "repeater", "grid"] })],
@@ -2183,6 +2344,16 @@ var CONDITIONS = {
     gives: "row",
     params: [{ name: "table", type: "table" }],
     help: "Runs the event once for every row. Inside it, row is the row (row.title is one field) and index is its position (the first is 0)."
+  },
+  onTableLoaded: {
+    category: "Tables",
+    label: "{table} has loaded",
+    text: "{table} loaded",
+    was: ["{table} has loaded"],
+    trigger: "tableLoaded",
+    table: "table",
+    params: [{ name: "table", type: "table", online: true }],
+    help: 'Runs each time the rows arrive from the Google Sheet. "Screen starts" runs before they do, so put anything that needs them here.'
   },
   forEach: {
     category: "Lists",
@@ -2212,6 +2383,7 @@ var CONDITIONS = {
     label: "Every tick",
     text: "Every tick",
     params: [],
+    always: true,
     test: () => true
   },
   compareVar: {
@@ -2251,7 +2423,8 @@ var CONDITIONS = {
   onConfirmed: {
     category: "System",
     label: "Dialog {tag} is confirmed",
-    text: "Confirmed {tag}",
+    text: "Dialog {tag} confirmed",
+    was: ["Confirmed {tag}"],
     trigger: "confirmed",
     tag: "tag",
     params: [expr("tag", '"ok"')],
@@ -2386,7 +2559,8 @@ var ACTIONS = {
   playInstrument: {
     category: "Synth",
     label: "Play {instrument} note {note} for {seconds} seconds",
-    text: "Play instrument {instrument} note {note} for {seconds}",
+    text: "Play note {note} for {seconds}: instrument = {instrument}",
+    was: ["Play instrument {instrument} note {note} for {seconds}"],
     params: [expr("instrument", '"Piano"'), expr("note", "60"), expr("seconds", "0.4")],
     help: 'Plays a MIDI note with its own sound. Use "Pluck", "Soft bells", an instrument name like "Piano", or a General MIDI program number (0\u2013127).',
     run: (rt, ctx, p) => {
@@ -2403,7 +2577,8 @@ var ACTIONS = {
   playMidiDrum: {
     category: "Synth",
     label: "Hit MIDI drum {note} with kit {kit} at velocity {velocity}",
-    text: "Hit MIDI drum {note} with kit {kit} at velocity {velocity}",
+    text: "Hit MIDI.drum: note = {note}, kit = {kit}, velocity = {velocity}",
+    was: ["Hit MIDI drum {note} with kit {kit} at velocity {velocity}"],
     params: [expr("note", "36"), expr("kit", '"Acoustic"'), expr("velocity", "100")],
     help: 'Play a percussion note such as 36 (kick) or 42 (closed hi-hat). Choose "Acoustic" or "Electronic".',
     run: (rt, ctx, p) => {
@@ -2476,8 +2651,9 @@ var ACTIONS = {
   },
   sendToEmbed: {
     category: "Object",
+    ...wordsFor("send", { param: "message" }),
+    says: "Send to {target} param {message} value {value}",
     label: "Send {message} = {value} to {target}",
-    text: "Send {message} = {value} to {target}",
     params: [obj({ kinds: ["embed"] }), { name: "message", type: "message", list: "listens" }, expr("value", "1")],
     help: "Sends one value (a number, text, true or false) to the Embed's page (list the names it listens for in its Properties). The page decides what to do with it.",
     run: (rt, ctx, p) => {
@@ -2536,7 +2712,8 @@ var ACTIONS = {
   highlightGridCell: {
     category: "Object",
     label: "Highlight {target} cell {row}, {col} for {seconds} seconds",
-    text: "Highlight {target} cell {row}, {col} for {seconds} seconds",
+    text: "Highlight {target}[{row}][{col}] for {seconds}",
+    was: ["Highlight {target} cell {row}, {col} for {seconds} seconds"],
     params: [obj({ kinds: ["grid"] }), expr("row", "0"), expr("col", "0"), expr("seconds", "0.25")],
     help: "Highlights a Grid cell for a short time. Row and column positions start at 0.",
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.highlightGridCell(
@@ -2549,7 +2726,8 @@ var ACTIONS = {
   setGridRows: {
     category: "Object",
     label: "Show {rows} in Grid {target}",
-    text: "Show rows {rows} in Grid {target}",
+    text: "{target}.rows = {rows}",
+    was: ["Show rows {rows} in Grid {target}"],
     params: [expr("rows", "[[1, 2], [3, 4]]"), obj({ kinds: ["grid"] })],
     help: "Gives this Grid its own rows while the app runs. Each row is a list of cells.",
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setGridRows(inst, rt.evalExpr(p.rows, c)))
@@ -2581,6 +2759,15 @@ var ACTIONS = {
     params: [{ name: "visible", type: "showhide" }, obj()],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.setProp(inst, "visible", p.visible !== "hide"))
   },
+  // For quizzes and forms: no second answer until the next question
+  setEnabled: {
+    category: "Object",
+    label: "{enabled} {target}",
+    text: "{target}.enabled = {enabled}",
+    params: [{ name: "enabled", type: "enable" }, obj({ kinds: CONTROLS })],
+    help: "Disable stops people using it: it stays on the screen, faded. Enable lets them again. Events can still change it. In an event where one of a group or its copies was clicked, this is only that one: to change them all, do it in a function.",
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.setProp(inst, "disabled", p.enabled === "disable"))
+  },
   createCopy: {
     category: "Object",
     label: "Create copy of {target} at {x}, {y}",
@@ -2592,7 +2779,8 @@ var ACTIONS = {
   createCopyWithContents: {
     category: "Object",
     label: "Copy {target} with contents at {x}, {y}",
-    text: "Create {target} with contents at {x}, {y}",
+    text: "Create {target} at {x}, {y}: contents = true",
+    was: ["Create {target} with contents at {x}, {y}"],
     params: [obj({ kinds: ["container", "tabs"] }), expr("x", "0"), expr("y", "0")],
     help: "Copies a Container or Tabs and its designed contents. Subsequent actions can configure the new copies.",
     run: (rt, ctx, p) => rt.createCopy(ctx, p.target, num(rt.evalExpr(p.x, ctx)), num(rt.evalExpr(p.y, ctx)), true)
@@ -2608,7 +2796,8 @@ var ACTIONS = {
   filterView: {
     category: "Object",
     label: "Filter {target} where {field} {op} {value}",
-    text: "Filter {target}: {field} {op} {value}",
+    text: "Filter {target} by {field} {op} {value}",
+    was: ["Filter {target}: {field} {op} {value}"],
     params: [
       obj({ kinds: ["table", "repeater", "list", "chart"] }),
       expr("field", '"any"'),
@@ -2652,6 +2841,14 @@ var ACTIONS = {
     text: "{var} -= {value}",
     params: [expr(), { name: "var", type: "variable" }],
     run: (rt, ctx, p) => rt.setVar(p.var, num(rt.getVar(p.var)) - num(rt.evalExpr(p.value, ctx)))
+  },
+  resetVars: {
+    category: "Variables",
+    label: "Reset variables",
+    text: "Reset variables",
+    params: [],
+    help: "Puts every variable and list back to how it started, such as for a New game button. Tables stay as they are, and so does anything remembered between visits.",
+    run: (rt) => rt.resetVariables()
   },
   listAdd: {
     category: "Lists",
@@ -2726,6 +2923,22 @@ var ACTIONS = {
     run: (rt, ctx, p) => rt.listChange(p.list, (l) => {
       l.length = 0;
     })
+  },
+  listSort: {
+    category: "Lists",
+    label: "Sort list {list} {dir}",
+    text: "Sort {list}{dir}",
+    params: [{ name: "list", type: "list" }, { name: "dir", type: "sortdir" }],
+    help: "Puts the items in order: numbers by size, text A to Z (capitals make no difference).",
+    run: (rt, ctx, p) => rt.sortList(p.list, p.dir)
+  },
+  listShuffle: {
+    category: "Lists",
+    label: "Shuffle list {list}",
+    text: "Shuffle {list}",
+    params: [{ name: "list", type: "list" }],
+    help: "Puts the items in a new random order. Nothing is added, lost or repeated.",
+    run: (rt, ctx, p) => rt.listChange(p.list, (l) => rt.shuffle(l))
   },
   listSetAll: {
     category: "Lists",
@@ -2810,17 +3023,34 @@ var ACTIONS = {
     category: "Tables",
     label: "Sort table {table} by {field} {dir}",
     text: "Sort {table} by {field}{dir}",
+    was: ["Sort {table} by {field}{dir}"],
     params: [{ name: "table", type: "table" }, { name: "field", type: "field" }, { name: "dir", type: "sortdir" }],
-    run: (rt, ctx, p) => {
-      const type = rt.fieldType(p.table, p.field);
-      const sign = p.dir === "down" ? -1 : 1;
-      const key = (r) => r[p.field];
-      const cmp = type === "number" ? (a, b) => (Number(key(a)) || 0) - (Number(key(b)) || 0) : (a, b) => String(key(a)).localeCompare(String(key(b)), void 0, { sensitivity: "base", numeric: true });
-      rt.tableChange(p.table, (t) => {
-        const sorted = [...t].sort((a, b) => sign * cmp(a, b));
-        t.splice(0, t.length, ...sorted);
-      });
-    }
+    run: (rt, ctx, p) => rt.sortTable(p.table, p.field, p.dir)
+  },
+  tableShuffle: {
+    category: "Tables",
+    label: "Shuffle table {table}",
+    text: "Shuffle {table}",
+    params: [{ name: "table", type: "table" }],
+    help: "Puts the rows in a new random order. Nothing is added, lost or repeated.",
+    run: (rt, ctx, p) => rt.shuffleTable(p.table)
+  },
+  refreshTable: {
+    category: "Tables",
+    label: "Refresh {table}",
+    text: "Refresh {table}",
+    params: [{ name: "table", type: "table", online: true }],
+    help: 'Gets the rows from the Google Sheet again. When they arrive, "has loaded" runs. A search and a sort stay on.',
+    run: (rt, ctx, p) => rt.refreshTable(p.table)
+  },
+  openForm: {
+    category: "Tables",
+    label: "Open the form for {table}",
+    text: "Open form for {table}",
+    was: ["Open the form for {table}"],
+    params: [{ name: "table", type: "table", online: true }],
+    help: "Opens the Google Form people send new rows in with, in a new browser tab.",
+    run: (rt, ctx, p) => rt.openForm(p.table)
   },
   callFunction: {
     category: "Functions",
@@ -2856,7 +3086,8 @@ var ACTIONS = {
   askConfirm: {
     category: "System",
     label: "Ask confirm {message} as {tag}",
-    text: "Confirm {tag}: {message}",
+    text: "Confirm {tag}: message = {message}",
+    was: ["Confirm {tag}: {message}"],
     params: [expr("tag", '"ok"'), expr("message", '"Are you sure?"')],
     help: 'Shows an OK / Cancel dialog. If the user clicks OK, "Dialog ... is confirmed" runs.',
     run: (rt, ctx, p) => rt.askConfirm(fmt(rt.evalExpr(p.tag, ctx)), fmt(rt.evalExpr(p.message, ctx)))
@@ -2864,7 +3095,8 @@ var ACTIONS = {
   askInput: {
     category: "System",
     label: "Ask input {message} as {tag}",
-    text: "Prompt {tag}: {message}",
+    text: "Prompt {tag}: message = {message}",
+    was: ["Prompt {tag}: {message}"],
     params: [expr("tag", '"note"'), expr("message", '"Enter details:"')],
     help: 'Shows a dialog with a text box. If the user clicks OK, "Dialog ... is confirmed" runs and Dialog.value holds what they typed.',
     run: (rt, ctx, p) => rt.askInput(fmt(rt.evalExpr(p.tag, ctx)), fmt(rt.evalExpr(p.message, ctx)))
@@ -2912,11 +3144,12 @@ var ACTIONS = {
 };
 var clampTo = (inst, n) => inst.kind === "lineargraph" ? Number.isFinite(n) ? Math.max(-5, Math.min(5, n)) : inst.props.value : Math.max(inst.props.min, Math.min(inst.props.max, n));
 function num(v) {
-  if (typeof v !== "number") throw new ExprError(`Adding needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. Use int(...) to turn text into a number.`);
+  if (typeof v !== "number") throw new ExprError(`Adding needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. Turn text into a number first: int(...) for whole numbers, float(...) for decimals like 2.50.`);
   return v;
 }
 var CATALOG = { conditions: CONDITIONS, actions: ACTIONS };
 var entryFor = (kind, type) => entryIn(CATALOG, kind, type);
+var CHANGES_ROWS = new Set(["tableAdd", "tableSet", "tableAddTo", "tableRemove", "tableClear"].map((id) => ACTIONS[id]));
 var SORT_DIRS = [["up", "A to Z, smallest first"], ["down", "Z to A, biggest first"]];
 var NUM_OR_CALC = "A number, a variable, or a calculation like score + 1.";
 var PARAM_HELP = {
@@ -2969,16 +3202,338 @@ for (const table of [CONDITIONS, ACTIONS]) {
   }
 }
 
+// ../shared/app-size.js
+var SIZES = { web: { w: 800, h: 600 }, wide: { w: 1200, h: 720 }, phone: { w: 390, h: 700 } };
+
+// src/core/extensions.js
+var EXTENSIONS = {
+  graphs: {
+    id: "graphs",
+    name: "Interactive Graphs",
+    summary: "Plot a line and explore how its slope changes.",
+    kinds: ["lineargraph"],
+    cond: [],
+    act: [],
+    globals: []
+  },
+  charts: {
+    id: "charts",
+    name: "Charts",
+    summary: "Turn any Table into a live bar, line or pie chart.",
+    kinds: ["chart"],
+    cond: [],
+    act: [],
+    globals: []
+  },
+  synth: {
+    id: "synth",
+    name: "Synth & Drums",
+    summary: "Play musical notes (by MIDI number) and electronic drums using Web Audio.",
+    kinds: [],
+    cond: [],
+    act: ["playNote", "stopNote", "playDrum", "setSynthWave"],
+    globals: []
+  },
+  midi: {
+    id: "midi",
+    name: "Web MIDI",
+    summary: "Connect a USB MIDI keyboard or Raspberry Pi Pico instrument (Chrome or Edge).",
+    kinds: [],
+    cond: ["onMidiNote", "onMidiNoteOff", "onMidiCC"],
+    act: [],
+    globals: ["MIDI"]
+  },
+  instruments: {
+    id: "instruments",
+    name: "MIDI Instruments",
+    summary: "Play General MIDI instruments and switch between acoustic and electronic drums.",
+    kinds: [],
+    cond: [],
+    act: ["playInstrument", "playMidiDrum"],
+    globals: []
+  },
+  model: {
+    id: "model",
+    name: "Pattern Trainer (AI Model)",
+    summary: "Load a trained image or pose model (.json) from Pattern Trainer and classify photos or drawings.",
+    kinds: [],
+    cond: ["onModelReady"],
+    act: ["classifyPicture"],
+    globals: ["Model"]
+  },
+  export: {
+    id: "export",
+    name: "Export & Backup",
+    summary: "Download tables as CSV or Excel (.xlsx), print tables, and save or restore JSON backups.",
+    kinds: [],
+    cond: ["onBackupRestored"],
+    act: ["exportCsv", "exportXlsx", "exportBackup", "importBackup", "printTable"],
+    globals: []
+  },
+  // A table's rows from a Google Sheet (core/online-source.js). Not offered to an AI (ai: false): only a person can share a
+  // sheet and connect it. An app that already has one says so in its prompt.
+  online: {
+    id: "online",
+    name: "Online data",
+    summary: "Show a table\u2019s rows from a Google Sheet that anyone can open. For adults and older students.",
+    kinds: [],
+    cond: ["onTableLoaded"],
+    act: ["refreshTable", "openForm"],
+    globals: [],
+    ai: false,
+    uses: (project) => (project.variables || []).some((v) => v.table && v.source?.kind)
+  }
+};
+var EXTENSION_LIST = Object.values(EXTENSIONS);
+var AI_EXTENSIONS = EXTENSION_LIST.filter((e) => e.ai !== false);
+var EXTENSION_KINDS = new Set(EXTENSION_LIST.flatMap((e) => e.kinds));
+var EXTENSION_CONDS = new Set(EXTENSION_LIST.flatMap((e) => e.cond));
+var EXTENSION_ACTS = new Set(EXTENSION_LIST.flatMap((e) => e.act));
+function enabledExtensions(project) {
+  return (project?.extensions || []).filter((id) => id in EXTENSIONS);
+}
+function hasExtension(project, id) {
+  return enabledExtensions(project).includes(id);
+}
+
+// src/core/web-page.js
+var WEB_PAGE = "WebPage";
+var WEB_ID = "web-page";
+function pageId(project) {
+  const ids = new Set(project.screens.flatMap((s) => (s.objects || []).flatMap((o) => (o.instances || []).map((i) => i.id))));
+  let id = WEB_ID;
+  while (ids.has(id)) id += "-";
+  return id;
+}
+function withWebPage(project, screen) {
+  const { messages: m } = messageFacts(project);
+  if (!m || !screen || hasWebPageConflict(project)) return screen;
+  const object = { name: WEB_PAGE, virtualPage: true, kind: "embed", instanceVars: [], instances: [{
+    id: pageId(project),
+    text: "",
+    page: "",
+    x: 0,
+    y: 0,
+    w: 0,
+    h: 0,
+    visible: true,
+    vars: {},
+    sends: m.listens.join(", "),
+    listens: m.sends.join(", ")
+  }] };
+  return { ...screen, objects: [...screen.objects || [], object] };
+}
+function projectWithWebPage(project) {
+  return messageFacts(project).messages ? { ...project, screens: project.screens.map((s) => withWebPage(project, s)) } : project;
+}
+
+// src/core/project.js
+var DEVICES = {
+  web: { ...SIZES.web, label: "Web page" },
+  wide: { ...SIZES.wide, label: "Widescreen" },
+  phone: { ...SIZES.phone, label: "Phone" }
+};
+var PROP_NAMES = ["text", "x", "y", "w", "h", "visible"];
+var isTable = (v) => !!v?.table;
+var isList = (v) => Array.isArray(v?.value) && !v.table;
+var tableFields = (v) => (v?.table?.fields || []).map((f) => f.name);
+function groupsOf(project) {
+  return project?.groups || [];
+}
+function objectMatchesKinds(o, kinds) {
+  if (!kinds) return true;
+  if (o.kind !== "group") return kinds.includes(o.kind);
+  return (o.memberKinds?.length || 0) > 0 && o.memberKinds.every((k) => kinds.includes(k));
+}
+function groupInfo(project, screen, g) {
+  const byName = new Map((screen?.objects || []).map((o) => [o.name, o]));
+  let present = g.members.map((n) => byName.get(n)).filter(Boolean);
+  if (!present.length && project?.screens) {
+    const all = /* @__PURE__ */ new Map();
+    for (const s of project.screens) for (const o of s.objects || []) if (!all.has(o.name)) all.set(o.name, o);
+    present = g.members.map((n) => all.get(n)).filter(Boolean);
+  }
+  const memberKinds = [...new Set(present.map((o) => o.kind))];
+  const vars = present.length ? present[0].instanceVars.map((v) => v.name).filter((n) => present.every((o) => o.instanceVars.some((v) => v.name === n))) : [];
+  return { present, memberKinds, vars };
+}
+function scopeFor(project, screen) {
+  screen = withWebPage(project, screen);
+  const objs = (screen?.objects || []).map((o) => ({
+    name: o.name,
+    kind: o.kind,
+    ...o.virtualPage ? { virtualPage: true } : {},
+    vars: o.instanceVars.map((v) => v.name),
+    ...o.kind === "embed" ? { sends: messageNames(o.instances[0]?.sends), listens: messageNames(o.instances[0]?.listens) } : {}
+  }));
+  const groups = groupsOf(project).map((g) => {
+    const { memberKinds, vars } = groupInfo(project, screen, g);
+    return { name: g.name, kind: "group", members: [...g.members], memberKinds, vars };
+  });
+  return {
+    objects: [...objs, ...groups],
+    groups: groupsOf(project).map((g) => ({ name: g.name, members: [...g.members] })),
+    variables: project.variables.filter((v) => !Array.isArray(v.value)).map((v) => v.name),
+    lists: project.variables.filter(isList).map((v) => v.name),
+    tables: project.variables.filter(isTable).map((v) => v.name),
+    onlineTables: project.variables.filter(isOnline).map((v) => v.name),
+    tableFields: Object.fromEntries(project.variables.filter(isTable).map((v) => [v.name, tableFields(v)])),
+    screens: project.screens.map((s) => ({ id: s.id, name: s.name })),
+    functions: (project.functions || []).map((f) => ({ name: f.name, params: [...f.params], gives: givesValue(f) })),
+    pictures: imageNames(project),
+    sounds: soundNames(project)
+  };
+}
+function exprScopeFor(project, screen, fn) {
+  screen = withWebPage(project, screen);
+  const objStarts = Object.fromEntries((screen?.objects || []).map((o) => {
+    const i = o.instances[0] || {};
+    const k = OBJECT_KINDS[o.kind] || {};
+    const vals = { text: i.text ?? "", x: i.x ?? 0, y: i.y ?? 0, w: i.w ?? 0, h: i.h ?? 0, visible: i.visible !== false };
+    for (const [key, v] of Object.entries(k.extra || {})) vals[key] = i[key] ?? v;
+    for (const name2 of readableProps(o.kind)) if (!(name2 in vals) && storedProp(o.kind, name2) in vals) vals[name2] = vals[storedProp(o.kind, name2)];
+    if (k.exposes?.includes("playing")) vals.playing = false;
+    if (k.exposes?.includes("enabled")) vals.enabled = true;
+    for (const iv of o.instanceVars) vals[iv.name] = i.vars && iv.name in i.vars ? i.vars[iv.name] : iv.value;
+    return [o.name, vals];
+  }));
+  const groupEntries = groupsOf(project).map((g) => {
+    const { present, vars } = groupInfo(project, screen, g);
+    if (present.length && objStarts[present[0].name]) objStarts[g.name] = { ...objStarts[present[0].name] };
+    const props = /* @__PURE__ */ new Set([...PROP_NAMES, ...vars]);
+    if (present.length) {
+      const firstReadable = [...readableProps(present[0].kind), ...OBJECT_KINDS[present[0].kind]?.exposes || []];
+      for (const p of firstReadable) {
+        if (present.every((o) => readableProps(o.kind).includes(p) || (OBJECT_KINDS[o.kind]?.exposes || []).includes(p))) props.add(p);
+      }
+    }
+    return [g.name, props];
+  });
+  const start = {
+    vars: Object.fromEntries(project.variables.map((v) => [v.name, v.value])),
+    objects: objStarts
+  };
+  return {
+    start,
+    fields: new Set(project.variables.filter(isTable).flatMap(tableFields)),
+    vars: /* @__PURE__ */ new Set([...project.variables.map((v) => v.name), ...fn?.params || []]),
+    params: new Set(fn?.params || []),
+    pictures: imageNames(project),
+    sounds: soundNames(project),
+    functions: new Map((project.functions || []).map((f) => [f.name, f.params])),
+    // an Embed's values are the names it sends (Sim.period)
+    objects: new Map([
+      ...(screen?.objects || []).map((o) => [o.name, /* @__PURE__ */ new Set([
+        ...PROP_NAMES,
+        ...readableProps(o.kind),
+        ...OBJECT_KINDS[o.kind]?.exposes || [],
+        ...o.instanceVars.map((v) => v.name),
+        ...o.kind === "embed" ? messageNames(o.instances[0]?.sends) : []
+      ])]),
+      ...groupEntries,
+      ...hasExtension(project, "midi") ? [["MIDI", /* @__PURE__ */ new Set(["note", "velocity", "channel", "cc", "value", "device", "input"])]] : [],
+      ...hasExtension(project, "model") ? [["Model", /* @__PURE__ */ new Set(["label", "confidence", "scores", "classes", "probs"])]] : []
+    ])
+  };
+}
+
+// src/core/rename.js
+var RESERVED2 = /* @__PURE__ */ new Set([...FUNCTION_NAMES(), ...LOOP_WORDS, "Pictures", "Sounds", "Screen", "true", "false", "and", "or", "not"]);
+
+// src/core/online-source.js
+var isOnline = (v) => !!v?.table && !!v.source?.kind;
+var isConnected = (v) => isOnline(v) && !!v.source.id;
+function readFormLink(text) {
+  let url;
+  try {
+    url = new URL(String(text ?? "").trim());
+  } catch {
+    url = null;
+  }
+  const ok = url?.protocol === "https:" && (url.hostname === "forms.gle" && url.pathname.length > 1 || url.hostname === "docs.google.com" && /^\/forms\/(?:u\/\d+\/)?d\/.+\/viewform$/.test(url.pathname));
+  return ok ? url.href : null;
+}
+
 // src/core/runtime.js
+var inOrder = (numbers, dir) => {
+  const sign = dir === "down" ? -1 : 1;
+  return numbers ? (a, b) => sign * ((Number(a) || 0) - (Number(b) || 0)) : (a, b) => sign * String(a).localeCompare(String(b), void 0, { sensitivity: "base", numeric: true });
+};
 var Runtime = class extends EventRuntime {
   constructor(project, opts = {}) {
-    super(project, { ...opts, catalog: CATALOG });
+    super(projectWithWebPage(project), { ...opts, catalog: CATALOG });
     this.gridHighlights = /* @__PURE__ */ new Map();
     this.midi = { note: 0, velocity: 0, channel: 1, cc: 0, value: 0, device: "", input: "" };
     this.model = { label: "", confidence: 0, scores: {}, classes: [], probs: [] };
     this.dialog = { tag: "", value: "" };
     this.lastToast = "";
     this.pendingDialog = null;
+    this.sorts = /* @__PURE__ */ new Map();
+  }
+  // ---------- tables that read a Google Sheet (online-source.js) ----------
+  // The page fetches the rows (online-loader.js) and says so with hooks.refreshTable. Without that (tests, trying an AI's
+  // app), the example rows count as the ones that arrived, so "has loaded" still runs.
+  start(screenId) {
+    this.sorts.clear();
+    super.start(screenId);
+    if (!this.hooks.refreshTable) {
+      for (const v of this.project.variables) if (isOnline(v)) this.loadRows(v.name, v.value);
+    }
+  }
+  #online(name2) {
+    this.tableOf(name2);
+    const v = this.project.variables.find((x) => x.name === name2);
+    return isOnline(v) ? v : null;
+  }
+  refreshTable(name2) {
+    const v = this.#online(name2);
+    if (!v) throw new ExprError(`${name2} doesn't read a Google Sheet, so there's nothing to refresh`);
+    if (this.current?.name === "tableLoaded" && this.current.table === name2) throw new ExprError(`Refresh ${name2} can't go under "${name2} has loaded": it would never stop`);
+    if (this.hooks.refreshTable) this.hooks.refreshTable(name2);
+    else this.loadRows(name2, v.value);
+  }
+  openForm(name2) {
+    const v = this.#online(name2);
+    if (!v) throw new ExprError(`${name2} doesn't read a Google Sheet, so it has no form`);
+    if (!isConnected(v)) {
+      this.toast(`${name2} isn't connected to a Google Sheet yet`);
+      return;
+    }
+    const url = readFormLink(v.source.form?.url);
+    if (!url) throw new ExprError(`${name2} has no form. Choose Set up beside the table to add one.`);
+    this.hooks.openForm?.({ url, prototype: !!v.source.prototype });
+  }
+  tableChange(name2, fn) {
+    if (this.#online(name2)) throw new ExprError(`${name2} reads a Google Sheet, so the app can't change its rows. Change them in the sheet.`);
+    super.tableChange(name2, fn);
+  }
+  sortTable(name2, field, dir) {
+    const order = this.#order(name2, field, dir);
+    if (this.#online(name2)) {
+      this.sorts.set(name2, [...(this.sorts.get(name2) || []).filter(([f]) => f !== field), [field, dir]]);
+    }
+    super.tableChange(name2, (t) => {
+      const sorted = [...t].sort(order);
+      t.splice(0, t.length, ...sorted);
+    });
+  }
+  shuffleTable(name2) {
+    this.sorts.delete(name2);
+    super.tableChange(name2, (t) => this.shuffle(t));
+  }
+  // a list has no field type, so it sorts by size when every item is a number (typed ones, "10", count)
+  sortList(name2, dir) {
+    this.listChange(name2, (l) => {
+      l.sort(inOrder(l.every((v) => String(v).trim() !== "" && Number.isFinite(Number(v))), dir));
+    });
+  }
+  #order(name2, field, dir) {
+    const order = inOrder(this.fieldType(name2, field) === "number", dir);
+    return (a, b) => order(a[field], b[field]);
+  }
+  arranged(name2, rows) {
+    for (const [field, dir] of this.sorts.get(name2) || []) rows.sort(this.#order(name2, field, dir));
+    return rows;
   }
   // ---------- the engine's places for App Builder's objects ----------
   get hasTimers() {
@@ -3075,12 +3630,13 @@ var Runtime = class extends EventRuntime {
   readObject(o, p, inst, kind, ctx) {
     if ((kind === "list" || kind === "table" || kind === "repeater" || kind === "grid") && (p === "clickedItem" || p === "clickedIndex" || p === "clickedRow" || p === "clickedCol")) {
       const clickedMatch = ctx.clicked?.object === o || this.groups.get(o)?.has(ctx.clicked?.object);
-      if (!clickedMatch) throw new ExprError(`${o}.${p} only works in a "${o} item clicked" event`);
+      if (!clickedMatch) throw new ExprError(`${o}.${p} only works in a "${o}.item clicked" event`);
       if (p === "clickedRow") return ctx.clicked.row ?? ctx.clicked.index;
       if (p === "clickedCol") return ctx.clicked.col ?? 0;
       return p === "clickedIndex" ? ctx.clicked.index : ctx.clicked.item;
     }
     if (!inst) throw new ExprError(`There's no ${o} to read "${p}" from`);
+    if (p === "enabled" && !(p in inst.vars) && OBJECT_KINDS[inst.kind]?.exposes?.includes(p)) return !inst.props.disabled;
     p = storedProp(kind, p);
     if (p in inst.vars) return inst.vars[p];
     if (p === "picture" && (inst.kind === "drawing" || inst.kind === "photo")) return this.pictureOf(inst);
@@ -3093,10 +3649,26 @@ var Runtime = class extends EventRuntime {
     throw new ExprError(`${o} has no property "${p}".${meant(p, [...Object.keys(inst.props), ...Object.keys(inst.vars)])}`);
   }
   // ---------- input from the stage ----------
+  // A control an event turned off ignores the user. Letting go still counts, so a note or a move that began can end.
+  isOff(instanceId) {
+    return !!this.byId.get(instanceId)?.props.disabled;
+  }
+  click(id) {
+    if (!this.isOff(id)) super.click(id);
+  }
+  press(id) {
+    if (!this.isOff(id)) super.press(id);
+  }
+  submit(id) {
+    if (!this.isOff(id)) super.submit(id);
+  }
+  typeInto(id, text) {
+    if (!this.isOff(id)) super.typeInto(id, text);
+  }
   // The user changed a value: text typed, toggle switched, slider moved.
   userChange(instanceId, value) {
     const inst = this.byId.get(instanceId);
-    if (!inst) return;
+    if (!inst || inst.props.disabled) return;
     if (inst.kind === "input") inst.props.text = String(value);
     else if (inst.kind === "toggle") inst.props.on = !!value;
     else if (inst.kind === "slider" || inst.kind === "lineargraph") {
@@ -3444,7 +4016,7 @@ var Runtime = class extends EventRuntime {
 };
 
 // src/core/sheet-text.js
-var SHOW = { showhide: { show: "Show", hide: "Hide" }, onoff: { on: "on", off: "off" }, posSize: { w: "width", h: "height", x: "x position", y: "y position" }, sortdir: Object.fromEntries(SORT_DIRS) };
+var SHOW = { showhide: { show: "Show", hide: "Hide" }, onoff: { on: "on", off: "off" }, enable: { enable: "Enable", disable: "Disable" }, posSize: { w: "width", h: "height", x: "x position", y: "y position" }, sortdir: Object.fromEntries(SORT_DIRS) };
 var KEY_NAMES = Object.fromEntries(KEYS);
 function itemText(kind, item, screens) {
   return labelParts(kind, item, screens).map((x) => x.text).join("").trim();
@@ -3452,7 +4024,7 @@ function itemText(kind, item, screens) {
 function labelParts(kind, item, screens) {
   const entry = entryFor(kind, item.type);
   if (!entry) return [{ text: `(unknown ${item.type})` }];
-  const out = [];
+  const out = kind === "cond" && item.not ? [{ text: "not " }] : [];
   let at = 0;
   for (const m of entry.label.matchAll(/\{(\w+)\}/g)) {
     if (m.index > at) out.push({ text: entry.label.slice(at, m.index) });
@@ -3479,6 +4051,11 @@ function paramWords(prm, v, screens) {
   if (SHOW[prm.type]) return SHOW[prm.type][v] ?? v;
   return String(v);
 }
+function joinWhens(ev, whens) {
+  if (!ev.or) return whens.join(" and ");
+  if (entryFor("cond", ev.conds[0]?.type)?.loop && whens.length > 1) return `${whens[0]} where ${whens.slice(1).join(" or ")}`;
+  return whens.join(" or ");
+}
 function sheetText(project) {
   const out = [];
   const val = (v) => JSON.stringify(v);
@@ -3487,13 +4064,13 @@ function sheetText(project) {
   for (const g of project.groups || []) out.push(`group ${g.name} = [${(g.members || []).join(", ")}]`);
   for (const v of project.variables || []) {
     const line = v.table ? `table ${v.name} = [${(v.table.fields || []).map((f) => f.type === "link" ? `${f.name} (links to ${f.to})` : f.name).join(", ")}] ${v.value.length} row${v.value.length === 1 ? "" : "s"}` : Array.isArray(v.value) ? `list ${v.name} = ${val(v.value)}` : `variable ${v.name} = ${val(v.value)}`;
-    out.push(line + (v.remember ? " (remembered)" : ""));
+    out.push(line + (v.table && v.source?.kind ? " (from a Google Sheet)" : "") + (v.remember ? " (remembered)" : ""));
   }
   const walk = (events, path) => {
     for (const ev of events || []) {
       if (ev.comment != null) continue;
       const conds = (ev.conds || []).map((c) => "when " + itemText("cond", c, project.screens));
-      const condPart = conds.join(ev.or ? " or " : " and ");
+      const condPart = joinWhens(ev, conds);
       const here = [...ev.else ? ["else"] : [], ...condPart ? [condPart] : []].join(" and ") || "always";
       const full = [...path, here];
       const acts = (ev.actions || []).map((a) => itemText("act", a, project.screens)).join("; ");
@@ -3523,187 +4100,9 @@ function sheetText(project) {
   return out.join("\n");
 }
 
-// src/core/rename.js
-var RESERVED2 = /* @__PURE__ */ new Set([...FUNCTION_NAMES(), ...LOOP_WORDS, "Pictures", "Sounds", "Screen", "true", "false", "and", "or", "not"]);
-
-// src/core/extensions.js
-var EXTENSIONS = {
-  graphs: {
-    id: "graphs",
-    name: "Interactive Graphs",
-    summary: "Plot a line and explore how its slope changes.",
-    kinds: ["lineargraph"],
-    cond: [],
-    act: [],
-    globals: []
-  },
-  charts: {
-    id: "charts",
-    name: "Charts",
-    summary: "Turn any Table into a live bar, line or pie chart.",
-    kinds: ["chart"],
-    cond: [],
-    act: [],
-    globals: []
-  },
-  synth: {
-    id: "synth",
-    name: "Synth & Drums",
-    summary: "Play musical notes (by MIDI number) and electronic drums using Web Audio.",
-    kinds: [],
-    cond: [],
-    act: ["playNote", "stopNote", "playDrum", "setSynthWave"],
-    globals: []
-  },
-  midi: {
-    id: "midi",
-    name: "Web MIDI",
-    summary: "Connect a USB MIDI keyboard or Raspberry Pi Pico instrument (Chrome or Edge).",
-    kinds: [],
-    cond: ["onMidiNote", "onMidiNoteOff", "onMidiCC"],
-    act: [],
-    globals: ["MIDI"]
-  },
-  instruments: {
-    id: "instruments",
-    name: "MIDI Instruments",
-    summary: "Play General MIDI instruments and switch between acoustic and electronic drums.",
-    kinds: [],
-    cond: [],
-    act: ["playInstrument", "playMidiDrum"],
-    globals: []
-  },
-  model: {
-    id: "model",
-    name: "Pattern Trainer (AI Model)",
-    summary: "Load a trained image or pose model (.json) from Pattern Trainer and classify photos or drawings.",
-    kinds: [],
-    cond: ["onModelReady"],
-    act: ["classifyPicture"],
-    globals: ["Model"]
-  },
-  export: {
-    id: "export",
-    name: "Export & Backup",
-    summary: "Download tables as CSV or Excel (.xlsx), print tables, and save or restore JSON backups.",
-    kinds: [],
-    cond: ["onBackupRestored"],
-    act: ["exportCsv", "exportXlsx", "exportBackup", "importBackup", "printTable"],
-    globals: []
-  }
-};
-var EXTENSION_LIST = Object.values(EXTENSIONS);
-var EXTENSION_KINDS = new Set(EXTENSION_LIST.flatMap((e) => e.kinds));
-var EXTENSION_CONDS = new Set(EXTENSION_LIST.flatMap((e) => e.cond));
-var EXTENSION_ACTS = new Set(EXTENSION_LIST.flatMap((e) => e.act));
-function enabledExtensions(project) {
-  return (project?.extensions || []).filter((id) => id in EXTENSIONS);
-}
-function hasExtension(project, id) {
-  return enabledExtensions(project).includes(id);
-}
-
-// src/core/project.js
-var PROP_NAMES = ["text", "x", "y", "w", "h", "visible"];
-var isTable = (v) => !!v?.table;
-var isList = (v) => Array.isArray(v?.value) && !v.table;
-var tableFields = (v) => (v?.table?.fields || []).map((f) => f.name);
-function groupsOf(project) {
-  return project?.groups || [];
-}
-function objectMatchesKinds(o, kinds) {
-  if (!kinds) return true;
-  if (o.kind !== "group") return kinds.includes(o.kind);
-  return (o.memberKinds?.length || 0) > 0 && o.memberKinds.every((k) => kinds.includes(k));
-}
-function groupInfo(project, screen, g) {
-  const byName = new Map((screen?.objects || []).map((o) => [o.name, o]));
-  let present = g.members.map((n) => byName.get(n)).filter(Boolean);
-  if (!present.length && project?.screens) {
-    const all = /* @__PURE__ */ new Map();
-    for (const s of project.screens) for (const o of s.objects || []) if (!all.has(o.name)) all.set(o.name, o);
-    present = g.members.map((n) => all.get(n)).filter(Boolean);
-  }
-  const memberKinds = [...new Set(present.map((o) => o.kind))];
-  const vars = present.length ? present[0].instanceVars.map((v) => v.name).filter((n) => present.every((o) => o.instanceVars.some((v) => v.name === n))) : [];
-  return { present, memberKinds, vars };
-}
-function scopeFor(project, screen) {
-  const objs = (screen?.objects || []).map((o) => ({
-    name: o.name,
-    kind: o.kind,
-    vars: o.instanceVars.map((v) => v.name),
-    ...o.kind === "embed" ? { sends: messageNames(o.instances[0]?.sends), listens: messageNames(o.instances[0]?.listens) } : {}
-  }));
-  const groups = groupsOf(project).map((g) => {
-    const { memberKinds, vars } = groupInfo(project, screen, g);
-    return { name: g.name, kind: "group", members: [...g.members], memberKinds, vars };
-  });
-  return {
-    objects: [...objs, ...groups],
-    groups: groupsOf(project).map((g) => ({ name: g.name, members: [...g.members] })),
-    variables: project.variables.filter((v) => !Array.isArray(v.value)).map((v) => v.name),
-    lists: project.variables.filter(isList).map((v) => v.name),
-    tables: project.variables.filter(isTable).map((v) => v.name),
-    tableFields: Object.fromEntries(project.variables.filter(isTable).map((v) => [v.name, tableFields(v)])),
-    screens: project.screens.map((s) => ({ id: s.id, name: s.name })),
-    functions: (project.functions || []).map((f) => ({ name: f.name, params: [...f.params], gives: givesValue(f) })),
-    pictures: imageNames(project),
-    sounds: soundNames(project)
-  };
-}
-function exprScopeFor(project, screen, fn) {
-  const objStarts = Object.fromEntries((screen?.objects || []).map((o) => {
-    const i = o.instances[0] || {};
-    const k = OBJECT_KINDS[o.kind] || {};
-    const vals = { text: i.text ?? "", x: i.x ?? 0, y: i.y ?? 0, w: i.w ?? 0, h: i.h ?? 0, visible: i.visible !== false };
-    for (const [key, v] of Object.entries(k.extra || {})) vals[key] = i[key] ?? v;
-    for (const name2 of readableProps(o.kind)) if (!(name2 in vals) && storedProp(o.kind, name2) in vals) vals[name2] = vals[storedProp(o.kind, name2)];
-    if (k.exposes?.includes("playing")) vals.playing = false;
-    for (const iv of o.instanceVars) vals[iv.name] = i.vars && iv.name in i.vars ? i.vars[iv.name] : iv.value;
-    return [o.name, vals];
-  }));
-  const groupEntries = groupsOf(project).map((g) => {
-    const { present, vars } = groupInfo(project, screen, g);
-    if (present.length && objStarts[present[0].name]) objStarts[g.name] = { ...objStarts[present[0].name] };
-    const props = /* @__PURE__ */ new Set([...PROP_NAMES, ...vars]);
-    if (present.length) {
-      const firstReadable = [...readableProps(present[0].kind), ...OBJECT_KINDS[present[0].kind]?.exposes || []];
-      for (const p of firstReadable) {
-        if (present.every((o) => readableProps(o.kind).includes(p) || (OBJECT_KINDS[o.kind]?.exposes || []).includes(p))) props.add(p);
-      }
-    }
-    return [g.name, props];
-  });
-  const start = {
-    vars: Object.fromEntries(project.variables.map((v) => [v.name, v.value])),
-    objects: objStarts
-  };
-  return {
-    start,
-    fields: new Set(project.variables.filter(isTable).flatMap(tableFields)),
-    vars: /* @__PURE__ */ new Set([...project.variables.map((v) => v.name), ...fn?.params || []]),
-    params: new Set(fn?.params || []),
-    pictures: imageNames(project),
-    sounds: soundNames(project),
-    functions: new Map((project.functions || []).map((f) => [f.name, f.params])),
-    // an Embed's values are the names it sends (Sim.period)
-    objects: new Map([
-      ...(screen?.objects || []).map((o) => [o.name, /* @__PURE__ */ new Set([
-        ...PROP_NAMES,
-        ...readableProps(o.kind),
-        ...OBJECT_KINDS[o.kind]?.exposes || [],
-        ...o.instanceVars.map((v) => v.name),
-        ...o.kind === "embed" ? messageNames(o.instances[0]?.sends) : []
-      ])]),
-      ...groupEntries,
-      ...hasExtension(project, "midi") ? [["MIDI", /* @__PURE__ */ new Set(["note", "velocity", "channel", "cc", "value", "device", "input"])]] : [],
-      ...hasExtension(project, "model") ? [["Model", /* @__PURE__ */ new Set(["label", "confidence", "scores", "classes", "probs"])]] : []
-    ])
-  };
-}
-
 // ../event-core/event-text.js
+var ONCE = "Once while";
+var ONCE_ALONE = `${ONCE} true`;
 function compile(template) {
   const parts = [];
   let at = 0;
@@ -3761,6 +4160,8 @@ function fits(parts, line, shapeOk) {
 }
 
 // src/core/event-text.js
+var EVENT_TEXT_NUMBER = 3;
+var EVENT_TEXT_VERSION = `events v${EVENT_TEXT_NUMBER}`;
 var q = (v) => JSON.stringify(String(v ?? ""));
 var word = (v) => /^[\w-]+$/.test(String(v)) ? String(v) : q(v);
 var SETTINGS = [
@@ -3770,9 +4171,10 @@ var SETTINGS = [
   ["allowCamera", "camera", (v) => v ? "on" : null],
   ["allowMic", "mic", (v) => v ? "on" : null],
   ["allowYoutube", "YouTube", (v) => v ? "on" : null],
-  ["allowAnyEmbed", "any embed", (v) => v ? "on" : null]
+  ["allowAnyEmbed", "any embed", (v) => v ? "on" : null],
+  ["fit", "fit", (v) => Number.isInteger(v) ? String(v) : null]
 ];
-var KNOWN_TOP = /* @__PURE__ */ new Set(["version", "name", "features", "variables", "screens", "allScreens", "functions", "groups", "assets", "sounds", "pages", "extensions", "model", ...SETTINGS.map((s) => s[0])]);
+var KNOWN_TOP = /* @__PURE__ */ new Set(["webPage", "version", "name", "features", "variables", "screens", "allScreens", "functions", "groups", "assets", "sounds", "pages", "extensions", "model", ...SETTINGS.map((s) => s[0])]);
 var KIND_WORD = Object.fromEntries(Object.values(COMPONENTS).map((c) => [c.id, c.label.toLowerCase()]));
 
 // src/core/event-text-read.js
@@ -3840,7 +4242,7 @@ var OPS = { "==": "=", "!=": "\u2260", "<=": "\u2264", ">=": "\u2265", "<": "<",
 var OLD_OPS = /* @__PURE__ */ new Set(["=", "\u2260", "\u2264", "\u2265"]);
 var KEY_IDS = new Map(KEYS.map(([id, label]) => [id.toLowerCase(), id]));
 var KEY_LABELS = new Map(KEYS.map(([id, label]) => [label.toLowerCase(), id]));
-function shape(type, s, old) {
+function shape(type, s, old, was) {
   switch (type) {
     case "object":
     case "variable":
@@ -3861,12 +4263,14 @@ function shape(type, s, old) {
       return s in OPS || /^(is|contains(?:\s*all)?)$/i.test(s);
     case "onoff":
       return old ? /^(on|off)$/i.test(s) : /^(true|false)$/i.test(s);
+    case "enable":
+      return old ? /^(enable|disable)$/i.test(s) : /^(true|false)$/i.test(s);
     case "showhide":
       return /^(show|hide)$/i.test(s);
     case "posSize":
       return old ? /^(width|height|x position|y position)$/i.test(s) : /^(width|height|x|y)$/i.test(s);
     case "sortdir":
-      return old ? /^(A to Z, smallest first|Z to A, biggest first)$/i.test(s) : s === "" || /^,\s*biggest first$/i.test(s);
+      return old ? /^(A to Z, smallest first|Z to A, biggest first)$/i.test(s) : was ? /^,\s*biggest first$/i.test(s) : s === "" || /^:\s*order\s*=\s*"?(up|down)"?$/i.test(s);
     case "picture":
       return collectionName("Pictures", s) != null || old && /^[\w -]+$/.test(s);
     case "sound":
@@ -3889,6 +4293,10 @@ function templatesOf(kind) {
     out.push({ type, entry, parts, size, order: order++, old: false });
     const bare = t.replace(/:\s*\{(\w+)\}$/, (m, name2) => entry.params.find((p) => p.name === name2)?.type === "fields" ? "" : m);
     if (bare !== t) out.push({ type, entry, parts: compile(bare), size, order: order++, old: false });
+  }
+  for (const [type, entry] of Object.entries(book)) for (const t of entry.was || []) {
+    const parts = compile(t);
+    out.push({ type, entry, parts, size: parts.reduce((n, p) => n + (p.size || 0), 0), order: order++, old: true, was: true });
   }
   for (const [type, entry] of Object.entries(book)) {
     if (!entry.text || entry.text === entry.label) continue;
@@ -3972,12 +4380,14 @@ function readPiece(prm, piece, item, names, { old } = {}) {
       return { value: /^contains\s*all$/i.test(piece) ? "containsAll" : /^contains$/i.test(piece) ? "contains" : OPS[piece] ?? "=" };
     case "onoff":
       return { value: /^(true|on)$/i.test(piece) ? "on" : "off" };
+    case "enable":
+      return { value: /^(true|enable)$/i.test(piece) ? "enable" : "disable" };
     case "showhide":
       return { value: piece.toLowerCase() };
     case "posSize":
       return { value: { width: "w", height: "h", x: "x", y: "y", "x position": "x", "y position": "y" }[piece.toLowerCase()] };
     case "sortdir":
-      return { value: /biggest/i.test(piece) ? "down" : "up" };
+      return { value: /biggest|down/i.test(piece) ? "down" : "up" };
     case "picture":
       return { value: collectionName("Pictures", piece) ?? piece };
     // the 2.0.0 English: "to heart"
@@ -4014,14 +4424,37 @@ function valuesOf(entry, item) {
 }
 var FIRST = /* @__PURE__ */ new Set(["object", "table", "function"]);
 var byNeed = (params) => [...params.filter((p) => FIRST.has(p.type)), ...params.filter((p) => !FIRST.has(p.type))];
-var inOrder = (entry, item) => Object.fromEntries([["type", item.type], ...entry.params.filter((p) => p.name in item).map((p) => [p.name, item[p.name]])]);
+var inOrder2 = (entry, item) => Object.fromEntries([["type", item.type], ...entry.params.filter((p) => p.name in item).map((p) => [p.name, item[p.name]])]);
+var firstName = (x) => x.t.entry.params.find((p) => ["object", "list", "table"].includes(p.type));
+var thingIn = (x) => {
+  const p = firstName(x);
+  return p.type === "object" ? p.kinds?.length === 1 ? `the ${KIND_NAME[p.kinds[0]].toLowerCase()}` : "the object" : `the ${p.type}`;
+};
+var clashes = (a, b) => {
+  const p = firstName(a), q2 = firstName(b);
+  return !!p && !!q2 && p.type !== q2.type && a.item[p.name] === b.item[q2.name];
+};
 function matchLine(kind, line, names) {
+  const plain = matchPlain(kind, line, names);
+  if (kind !== "cond" || !plain.error) return plain;
+  const text = line.trim(), late = text.match(/^(\S+)\s+not\s+(contains\s.+)$/i);
+  if (late) return { error: `Put not in front of the check: not ${late[1]} ${late[2]}` };
+  const m = text.match(/^not(?:\s+|(?=\())(.+)$/i);
+  if (!m) return plain;
+  if (/^\(.*\)$/.test(m[1])) return { error: "Leave the brackets out: not goes in front of one check, like not score > 3. For more than one, put not in front of each." };
+  const r = matchPlain(kind, m[1], names);
+  if (r.error) return r;
+  if (!canBeNot(r.entry)) return { error: `not goes in front of a check, and ${m[1]} isn't one: it says when or how often the event runs.` };
+  return { ...r, item: { ...r.item, not: true } };
+}
+function matchPlain(kind, line, names) {
   const text = line.trim();
   const tried = [];
   for (const t of templates(kind)) {
-    for (const pieces of fits(t.parts, text, (type, piece) => shape(t.entry.params.find((p) => p.name === type)?.type, piece, t.old))) {
+    for (const pieces of fits(t.parts, text, (type, piece) => shape(t.entry.params.find((p) => p.name === type)?.type, piece, t.old && !t.was, t.was))) {
       const item = { type: t.type };
       let problem = null, nameProblems = 0, oldOp = false;
+      if (t.type === "setEnabled" && names.objects.get(pieces.target)?.vars?.includes("enabled")) continue;
       for (const prm of byNeed(t.entry.params)) {
         const r = readPiece(prm, pieces[prm.name] ?? "", item, names, { old: t.old });
         if (r.error) {
@@ -4048,7 +4481,9 @@ function matchLine(kind, line, names) {
   tried.sort((a, b) => a.nameProblems - b.nameProblems || a.t.old - b.t.old || b.t.size - a.t.size || a.t.order - b.t.order);
   const best = tried[0];
   if (best.problem) return { error: best.problem };
-  return { item: inOrder(best.t.entry, best.item), old: best.t.old, oldOp: best.oldOp, entry: best.t.entry };
+  const other = tried.find((x) => !x.problem && x.t.old === best.t.old && clashes(x, best));
+  if (other) return { error: `This could mean ${thingIn(best)} or ${thingIn(other)} called ${best.item[firstName(best)?.name]}. Give one of them another name.` };
+  return { item: inOrder2(best.t.entry, best.item), old: best.t.old, oldOp: best.oldOp, entry: best.t.entry };
 }
 var KIND_WORDS = Object.values(COMPONENTS).map((c) => [c.label.toLowerCase(), c.id]).sort((a, b) => b[0].length - a[0].length);
 
@@ -4175,7 +4610,7 @@ function eventLabels(project, roots = /* @__PURE__ */ new Map()) {
     let prev = null;
     for (const ev of evs || []) {
       if (ev.comment != null) continue;
-      const conds = (ev.conds || []).map((c) => "when " + itemText("cond", c, screens)).join(ev.or ? " or " : " and ");
+      const conds = joinWhens(ev, (ev.conds || []).map((c) => "when " + itemText("cond", c, screens)));
       const otherwise = prev ? `else (not ${prev})` : "else";
       const here = [...ev.else ? [otherwise] : [], ...conds ? [conds] : []].join(" and ") || "always";
       if (!ev.else) prev = conds || "always";

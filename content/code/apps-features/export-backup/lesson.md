@@ -29,7 +29,7 @@ check:
   text: "The CSV, Excel and print buttons each read Readings."
   rules: {"contains": ["extension export"], "event": [["when CsvBtn is clicked", "Download table Readings as CSV"], ["when ExcelBtn is clicked", "Download tables \"Readings\" as Excel"], ["when PrintBtn is clicked", "Print table Readings"]]}
 hint:
-  - "Turn on Export & Backup in Extensions. Start by finding the action that downloads one table as CSV."
+  - "Turn on Export & Backup under Options › Extensions. Start by finding the action that downloads one table as CSV."
   - "Use one click event per button. All three actions need the same table name."
   - "The Excel action can take several table names as an expression. For this app, pass \"Readings\"."
 ```
