@@ -134,19 +134,21 @@ smaller:
     feedback: [null, "not turns the condition round. The list does contain Ben, so this one is false.", "They're opposites, so only one can be true at a time.", "They're opposites, so one of them is always true."]
     explain: "Ben is on the list, so the first is true. With not in front, it's true only when Ben isn't there."
 hint:
-  - "The event should run when the button is clicked **and** the name isn't on the list. Which part is missing?"
-  - "Add a second condition to the **AddBtn is clicked** event: **List … contains**, in the **Lists** group."
-  - "The list is *Names* and the value is `NameInput.text`. Tick **Not** before you add it."
+  - "The event should run when the button is clicked **and** the name isn't on the list. That's two conditions."
+  - "**List … contains** is in the **Lists** group. The list is *Names*, the value is `NameInput.text`, and you tick **Not**."
+  - "The action is in the **Lists** group too: add `NameInput.text` to the end of *Names*."
 ```
 
-**Add** works already, but it lets you add *Ava* twice.
+The **Add** button doesn't do anything yet. It should add the typed name, unless that name is on the list already.
 
 **List contains** is true when something is on the list. Put **not** in front and it's the other way round:
 
 - `Names contains NameInput.text` is true when the typed name **is** on the list
 - `not Names contains NameInput.text` is true when it **isn't**
 
-Add the **not** one as a second condition on the **AddBtn is clicked** event. The event now needs both: the click, and a name that isn't there yet.
+1. Make a new event for when **AddBtn** is clicked.
+2. Give the same event a second condition: **not** *Names* contains `NameInput.text`. Now it needs both, the click and a new name.
+3. Add the action: add `NameInput.text` to the end of *Names*.
 
 ```test
 Test: A name that's there already isn't added

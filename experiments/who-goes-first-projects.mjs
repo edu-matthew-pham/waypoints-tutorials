@@ -26,7 +26,7 @@ function change(text, from, to) {
   return text.replace(from, () => to);
 }
 
-// The screen, the list and two plain events are given; students add the three new blocks.
+// The screen, the list and Reset's event are given; students add the three new blocks.
 const start = `# App Who goes first
 - level: 4
 - size: phone
@@ -41,9 +41,6 @@ const start = `# App Who goes first
 - ResultText: text "Press Pick."; x: 20; y: 182; width: 350; height: 36
 - NamesList: list; shows: Names; x: 20; y: 230; width: 350; height: 260
 
-## AddBtn clicked
-- Add NameInput.text to Names
-
 ## ResetBtn clicked
 - ResultText.text = "Press Pick."
 `;
@@ -56,8 +53,8 @@ const picks = change(start, '## ResetBtn clicked',
 let once = change(picks, 'goes first!"\n', 'goes first!"\n- PickBtn.enabled = false\n');
 once = change(once, '## ResetBtn clicked\n', '## ResetBtn clicked\n- PickBtn.enabled = true\n');
 
-// Goal 3: a name that's on the list already isn't added
-const noRepeats = change(once, '## AddBtn clicked', '## AddBtn clicked and not Names contains NameInput.text');
+// Goal 3: Add puts a new name on the list, but not one that's there already
+const noRepeats = once + '\n## AddBtn clicked and not Names contains NameInput.text\n- Add NameInput.text to Names\n';
 
 const regions = {
   done: parse(noRepeats, 'done'),
