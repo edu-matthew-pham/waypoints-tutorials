@@ -1,5 +1,5 @@
 ---
-order: 11
+order: 12
 unit: text-code
 title: "Editable Event Text"
 summary: "Edit a score counter as Event Text, then check the same events in Blocks and Run."

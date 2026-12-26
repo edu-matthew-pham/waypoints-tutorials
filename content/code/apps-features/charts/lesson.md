@@ -1,5 +1,5 @@
 ---
-order: 7
+order: 8
 unit: extensions
 title: "Live charts"
 summary: "Connect a chart to a table and watch it update when you add a reading."
