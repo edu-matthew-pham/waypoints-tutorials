@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:03.325
+Is digit asks the text if it is all digits.
+
+2
+00:00:04.301 --> 00:00:06.526
+The answer is true or false.
+
+3
+00:00:16.462 --> 00:00:19.537
+No crash. The else path answered instead.

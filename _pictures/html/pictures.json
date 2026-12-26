@@ -1,0 +1,386 @@
+{
+ "h1-heading": {
+  "hash": "78938d34f8e841ee",
+  "w": 422,
+  "h": 132,
+  "div": 3
+ },
+ "h2-subheading": {
+  "hash": "c39835a797890a28",
+  "w": 422,
+  "h": 228,
+  "div": 3
+ },
+ "p-paragraph": {
+  "hash": "7efd3cc01b1cf5f1",
+  "w": 320,
+  "h": 150,
+  "div": 3
+ },
+ "ul-list": {
+  "hash": "6939c1a18db06f5f",
+  "w": 204,
+  "h": 156,
+  "div": 3
+ },
+ "ol-numbered-list": {
+  "hash": "bc082dddb0faaf20",
+  "w": 244,
+  "h": 156,
+  "div": 3
+ },
+ "comment": {
+  "hash": "885e101f505c08cd",
+  "w": 248,
+  "h": 82,
+  "div": 3
+ },
+ "a-link": {
+  "hash": "b26a69da7385369c",
+  "w": 288,
+  "h": 82,
+  "div": 3
+ },
+ "img-image": {
+  "hash": "83f9caf6638939ea",
+  "w": 232,
+  "h": 308,
+  "div": 3
+ },
+ "strong-bold": {
+  "hash": "9487db75ebcf5276",
+  "w": 320,
+  "h": 82,
+  "div": 3
+ },
+ "em-emphasis": {
+  "hash": "306abd95a6e7d9d4",
+  "w": 264,
+  "h": 82,
+  "div": 3
+ },
+ "button": {
+  "hash": "db666382068089bd",
+  "w": 122,
+  "h": 74,
+  "div": 3
+ },
+ "br-line-break": {
+  "hash": "a73520da7d1ff669",
+  "w": 148,
+  "h": 118,
+  "div": 3
+ },
+ "hr-line": {
+  "hash": "383dc38c6bab3583",
+  "w": 640,
+  "h": 186,
+  "div": 3
+ },
+ "table": {
+  "hash": "e299aa93a7c19a91",
+  "w": 228,
+  "h": 168,
+  "div": 3
+ },
+ "header": {
+  "hash": "786a0e6d77878aa0",
+  "w": 326,
+  "h": 210,
+  "div": 3
+ },
+ "nav": {
+  "hash": "3c7d40e6e87edfcc",
+  "w": 208,
+  "h": 66,
+  "div": 3
+ },
+ "main": {
+  "hash": "b49b8d0c1fc5ea4e",
+  "w": 336,
+  "h": 184,
+  "div": 3
+ },
+ "section": {
+  "hash": "1a8c074859e04c0e",
+  "w": 260,
+  "h": 184,
+  "div": 3
+ },
+ "footer": {
+  "hash": "1cc0788a0f18fb42",
+  "w": 420,
+  "h": 150,
+  "div": 3
+ },
+ "page-parts": {
+  "hash": "4a0b06cbca452b8f",
+  "w": 414,
+  "h": 484,
+  "div": 3
+ },
+ "jump-link": {
+  "hash": "64adc890174be8d8",
+  "w": 310,
+  "h": 458,
+  "div": 3
+ },
+ "form": {
+  "hash": "5d1accd9940d839b",
+  "w": 558,
+  "h": 74,
+  "div": 3
+ },
+ "label-and-input": {
+  "hash": "d6808b5fad6e873a",
+  "w": 464,
+  "h": 74,
+  "div": 3
+ },
+ "select-drop-down": {
+  "hash": "1a7b7ba9b9e8e23d",
+  "w": 210,
+  "h": 70,
+  "div": 3
+ },
+ "style-block": {
+  "hash": "316f321abd623f38",
+  "w": 346,
+  "h": 184,
+  "div": 3
+ },
+ "rule": {
+  "hash": "111071952d23dfe2",
+  "w": 170,
+  "h": 120,
+  "div": 3
+ },
+ "class-selector": {
+  "hash": "e2c44f354325d7a7",
+  "w": 422,
+  "h": 150,
+  "div": 3
+ },
+ "several-selectors": {
+  "hash": "2538143a25dbf9fb",
+  "w": 216,
+  "h": 278,
+  "div": 3
+ },
+ "color": {
+  "hash": "2a791ed71b0b36be",
+  "w": 178,
+  "h": 82,
+  "div": 3
+ },
+ "background-color": {
+  "hash": "be93aa47c1416025",
+  "w": 640,
+  "h": 110,
+  "div": 3
+ },
+ "font-size": {
+  "hash": "29fb7b68b8f315de",
+  "w": 148,
+  "h": 278,
+  "div": 3
+ },
+ "font-family": {
+  "hash": "4c248b9c092779fd",
+  "w": 174,
+  "h": 72,
+  "div": 3
+ },
+ "text-align": {
+  "hash": "8c1b9fc968895965",
+  "w": 420,
+  "h": 184,
+  "div": 3
+ },
+ "display-flex": {
+  "hash": "171fa89edeb2086c",
+  "w": 218,
+  "h": 98,
+  "div": 3
+ },
+ "gap": {
+  "hash": "c6b0e89f4abb8d27",
+  "w": 378,
+  "h": 98,
+  "div": 3
+ },
+ "flex-wrap": {
+  "hash": "1ddb76d8bee3f8d4",
+  "w": 364,
+  "h": 248,
+  "div": 3
+ },
+ "justify-content": {
+  "hash": "3d07eb73ea6354bd",
+  "w": 476,
+  "h": 136,
+  "div": 3
+ },
+ "list-style": {
+  "hash": "2458c8fe03cf8f93",
+  "w": 208,
+  "h": 120,
+  "div": 3
+ },
+ "display-grid": {
+  "hash": "11cf46aeff9d582f",
+  "w": 640,
+  "h": 216,
+  "div": 3
+ },
+ "grid-template-columns": {
+  "hash": "4d4a14cdff7ccc1a",
+  "w": 640,
+  "h": 68,
+  "div": 3
+ },
+ "width": {
+  "hash": "a5a2d900a403c5ee",
+  "w": 272,
+  "h": 104,
+  "div": 3
+ },
+ "padding": {
+  "hash": "120a8eabc44fad10",
+  "w": 640,
+  "h": 164,
+  "div": 3
+ },
+ "margin": {
+  "hash": "426d20e85f0c2407",
+  "w": 600,
+  "h": 176,
+  "div": 3
+ },
+ "border": {
+  "hash": "d0667bf708f4a0c9",
+  "w": 640,
+  "h": 92,
+  "div": 3
+ },
+ "menu-links": {
+  "hash": "513bf739c84b1d0b",
+  "w": 440,
+  "h": 186,
+  "div": 3
+ },
+ "card-box": {
+  "hash": "c960dffbd6106200",
+  "w": 528,
+  "h": 314,
+  "div": 3
+ },
+ "flex-row": {
+  "hash": "d41f14019bc5704e",
+  "w": 640,
+  "h": 124,
+  "div": 3
+ },
+ "wrapping-row": {
+  "hash": "66f8c9006dce5e10",
+  "w": 640,
+  "h": 472,
+  "div": 3
+ },
+ "card-component": {
+  "hash": "97ca1a25604e0542",
+  "w": 640,
+  "h": 572,
+  "div": 3
+ },
+ "btn-button": {
+  "hash": "3c5746449598b9e6",
+  "w": 456,
+  "h": 92,
+  "div": 3
+ },
+ "alert": {
+  "hash": "82b4abe49b1eea1c",
+  "w": 640,
+  "h": 132,
+  "div": 3
+ },
+ "spacing-and-text-classes": {
+  "hash": "faeab32cbf77febd",
+  "w": 640,
+  "h": 288,
+  "div": 3
+ },
+ "navbar": {
+  "hash": "5e97a862b499b9cd",
+  "w": 640,
+  "h": 128,
+  "div": 3
+ },
+ "card": {
+  "hash": "c9e0a102292958e7",
+  "w": 640,
+  "h": 212,
+  "div": 3
+ },
+ "row-and-col": {
+  "hash": "bbef378bd5e49f84",
+  "w": 640,
+  "h": 68,
+  "div": 3
+ },
+ "form-control": {
+  "hash": "32f63c1ec15de91a",
+  "w": 640,
+  "h": 172,
+  "div": 3
+ },
+ "bulma-button": {
+  "hash": "522d6d72661eea49",
+  "w": 346,
+  "h": 120,
+  "div": 3
+ },
+ "tailwind-utility-classes": {
+  "hash": "0f586023345b0a57",
+  "w": 632,
+  "h": 144,
+  "div": 3
+ },
+ "daisyui-button": {
+  "hash": "f8f664ced1bfac2c",
+  "w": 166,
+  "h": 120,
+  "div": 3
+ },
+ "pico-no-classes": {
+  "hash": "89f667387abe0757",
+  "w": 188,
+  "h": 238,
+  "div": 3
+ },
+ "vue-app": {
+  "hash": "ef2acd8f745cc62b",
+  "w": 204,
+  "h": 82,
+  "div": 3
+ },
+ "v-for": {
+  "hash": "2f667b719203200a",
+  "w": 192,
+  "h": 156,
+  "div": 3
+ },
+ "svelte-component": {
+  "hash": "0cfd5005906df872",
+  "w": 206,
+  "h": 82,
+  "div": 3
+ },
+ "fetch-json": {
+  "hash": "dd075040fe0a3aa6",
+  "w": 132,
+  "h": 82,
+  "div": 3
+ }
+}

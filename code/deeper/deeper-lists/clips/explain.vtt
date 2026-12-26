@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:03.400
+A list can grow and shrink while the program runs.
+
+2
+00:00:04.379 --> 00:00:07.929
+append adds to the end, and remove takes one out.
+
+3
+00:00:08.855 --> 00:00:13.180
+in asks whether something is in the list, and join lists it neatly.
+
+4
+00:00:14.687 --> 00:00:18.587
+The bag now holds the lamp and the key. The map is gone.

@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:03.200
+Every 0.1 seconds, while Ready
+
+2
+00:00:03.775 --> 00:00:05.675
+Every seconds repeats.
+
+3
+00:00:12.690 --> 00:00:15.290
+Only after NOW. Ready is true.
+
+4
+00:00:23.109 --> 00:00:24.934
+Add point one to Time.
+
+5
+00:00:32.561 --> 00:00:34.536
+Time now counts in tenths.

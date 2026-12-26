@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:04.950
+A module is a file of related functions that any program can use.
+
+2
+00:00:05.950 --> 00:00:10.575
+This line brings the square function in, from the file shapes dot py.
+
+3
+00:00:11.550 --> 00:00:14.150
+Now call it, like any other function.
+
+4
+00:00:20.071 --> 00:00:25.021
+There is one copy, in the module, so one fix fixes every program.

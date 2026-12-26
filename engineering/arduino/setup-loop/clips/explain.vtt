@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.175
+Watch the counters at the top.
+
+2
+00:00:02.952 --> 00:00:05.627
+Setup runs once, when the board starts.
+
+3
+00:00:09.106 --> 00:00:11.806
+Then loop runs again and again, for ever.

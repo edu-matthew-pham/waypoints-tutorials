@@ -1,0 +1,181 @@
+{
+ "forward": {
+  "hash": "de784a61b26ecdb3",
+  "w": 370,
+  "h": 134
+ },
+ "backward": {
+  "hash": "aebbc37077a67d86",
+  "w": 394,
+  "h": 134
+ },
+ "right": {
+  "hash": "79d045dd70fca170",
+  "w": 278,
+  "h": 266
+ },
+ "left": {
+  "hash": "c5f6232e264cec7e",
+  "w": 278,
+  "h": 266
+ },
+ "goto": {
+  "hash": "4c5c5c8e485f64a2",
+  "w": 318,
+  "h": 278
+ },
+ "setheading": {
+  "hash": "861084008ab573a6",
+  "w": 132,
+  "h": 266
+ },
+ "home": {
+  "hash": "c5726790bc37bc43",
+  "w": 342,
+  "h": 226
+ },
+ "penup": {
+  "hash": "ec6342c8632c1f5d",
+  "w": 422,
+  "h": 134
+ },
+ "pendown": {
+  "hash": "ec6342c8632c1f5d",
+  "w": 422,
+  "h": 134
+ },
+ "pensize": {
+  "hash": "80b97c281c246064",
+  "w": 376,
+  "h": 134
+ },
+ "pencolor": {
+  "hash": "1db41427d6163ab3",
+  "w": 370,
+  "h": 134
+ },
+ "dot": {
+  "hash": "d57d3ff8a778f46e",
+  "w": 182,
+  "h": 182
+ },
+ "write": {
+  "hash": "be0e79e8323014c9",
+  "w": 233,
+  "h": 145
+ },
+ "fillcolor": {
+  "hash": "6f9c616f382436b7",
+  "w": 314,
+  "h": 330
+ },
+ "begin-fill-end-fill": {
+  "hash": "b1ef672773a1a7ce",
+  "w": 290,
+  "h": 278
+ },
+ "bgcolor": {
+  "hash": "7da28e37c51336c8",
+  "w": 318,
+  "h": 134
+ },
+ "hideturtle": {
+  "hash": "d315c888e8b3f726",
+  "w": 318,
+  "h": 110
+ },
+ "circle": {
+  "hash": "f3042c53a6189ec4",
+  "w": 370,
+  "h": 382
+ },
+ "square-loop": {
+  "hash": "66c52fefa85916f7",
+  "w": 394,
+  "h": 382
+ },
+ "for-loop": {
+  "hash": "ed6f59750d5cfb0d",
+  "w": 432,
+  "h": 134
+ },
+ "while-loop": {
+  "hash": "6b056a7b0393f97c",
+  "w": 396,
+  "h": 407
+ },
+ "ask-and-reply": {
+  "hash": "0555bc4d0700667e",
+  "w": 840,
+  "h": 200,
+  "div": 3
+ },
+ "check-then-convert": {
+  "hash": "8ba5cd172dae0340",
+  "w": 840,
+  "h": 200,
+  "div": 3
+ },
+ "running-total": {
+  "hash": "6b47fe512afe7d0d",
+  "w": 840,
+  "h": 344,
+  "div": 3
+ },
+ "menu-loop": {
+  "hash": "e95aef071d541ed8",
+  "w": 840,
+  "h": 296,
+  "div": 3
+ },
+ "if-else": {
+  "hash": "5dff4a3f5dc848e6",
+  "w": 652,
+  "h": 182
+ },
+ "every-other": {
+  "hash": "81aa7dbaf9580072",
+  "w": 310,
+  "h": 316
+ },
+ "variable": {
+  "hash": "a709412dc68e9003",
+  "w": 434,
+  "h": 266
+ },
+ "named-turn": {
+  "hash": "21631e608bef028c",
+  "w": 422,
+  "h": 393
+ },
+ "counter-step": {
+  "hash": "b3127ef09ede10b5",
+  "w": 498,
+  "h": 499
+ },
+ "grow-value": {
+  "hash": "ccc2a9ef9f4a616e",
+  "w": 511,
+  "h": 512
+ },
+ "for-each-item": {
+  "hash": "c4db18eaa94ea1ae",
+  "w": 433,
+  "h": 134
+ },
+ "def-function": {
+  "hash": "aab29758e169a3e1",
+  "w": 441,
+  "h": 177
+ },
+ "onscreenclick": {
+  "hash": "c13fa93ef12d6192",
+  "w": 442,
+  "h": 286
+ },
+ "onkey": {
+  "hash": "b0fb6597c2a26af5",
+  "w": 266,
+  "h": 132
+ }
+}

@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:03.400
+Turtle makes another turtle, and you give it a name.
+
+2
+00:00:04.204 --> 00:00:08.254
+Turtle makes a new turtle. Its name is how you talk to it.
+
+3
+00:00:09.005 --> 00:00:13.355
+a dot forward moves only a. b dot left turns only b.
+
+4
+00:00:15.875 --> 00:00:20.475
+Each turtle keeps its own position, its own heading and its own colour.

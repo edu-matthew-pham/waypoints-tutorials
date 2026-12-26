@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.375
+The button only changes Glasses
+
+2
+00:00:03.400 --> 00:00:07.100
+AddButton adds one to Glasses. No Set text needed.
+
+3
+00:00:20.587 --> 00:00:22.662
+Every tick showed the new count.

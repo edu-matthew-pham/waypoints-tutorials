@@ -1,0 +1,67 @@
+{
+  "question": "Select every occurrence of the variable name in this Python code.",
+  "style": "code",
+  "parts": [
+    {
+      "text": "size",
+      "selectable": true,
+      "correct": true
+    },
+    {
+      "text": " = "
+    },
+    {
+      "text": "100",
+      "selectable": true
+    },
+    {
+      "text": "\n"
+    },
+    {
+      "text": "forward",
+      "selectable": true
+    },
+    {
+      "text": "("
+    },
+    {
+      "text": "size",
+      "selectable": true,
+      "correct": true
+    },
+    {
+      "text": ")\n"
+    },
+    {
+      "text": "right",
+      "selectable": true
+    },
+    {
+      "text": "("
+    },
+    {
+      "text": "90",
+      "selectable": true
+    },
+    {
+      "text": ")\n"
+    },
+    {
+      "text": "forward",
+      "selectable": true
+    },
+    {
+      "text": "("
+    },
+    {
+      "text": "size",
+      "selectable": true,
+      "correct": true
+    },
+    {
+      "text": ")"
+    }
+  ],
+  "hint": "Which name holds a value? The commands and numbers do different jobs.",
+  "explain": "Correct. size names the value 100. Both forward commands use that value; right turns the turtle by 90 degrees."
+}

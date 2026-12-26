@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.101 --> 00:00:02.176
+Get the message from A to H.
+
+2
+00:00:05.101 --> 00:00:08.076
+A, C, then E. Quick, but E is overloaded.
+
+3
+00:00:12.475 --> 00:00:15.850
+Twelve milliseconds, but packets get lost at E.
