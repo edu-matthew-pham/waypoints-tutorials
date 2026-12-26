@@ -1,4 +1,4 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ b05a86a (App Builder 2.19.5): behaviour tests for App Builder steps, and checkText (sheet text + the student's own tests), run by tools/check-appbuilder.mjs
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ f1a191c (App Builder 2.19.7): behaviour tests for App Builder steps, and checkText (sheet text + the student's own tests), run by tools/check-appbuilder.mjs
 // ../event-core/names.js
 function distance(a, b) {
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
