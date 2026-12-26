@@ -20,7 +20,7 @@ check: { type: reflect, text: "I switched the Dropdown between Fruit, Savoury an
 
 This is the finished **Snack finder** app. Pick **Fruit**, **Savoury**, and **All** in the Dropdown. Notice that the cards narrow down, the colour stripe matches each snack's kind, and the **Snacks** table in the sidebar still holds all 4 rows.
 
-To see full apps using Cards and live filters, open **Kanban Task Board** or **Recipe Box & Catalogue** in App Builder's **Templates** gallery.
+To see full apps using Cards and live filters, open **Kanban Task Board** or **Recipe Box & Catalogue** in App Builder's **Create › Templates** gallery.
 
 ## Goal 1: show the Snacks table as Cards
 

@@ -78,7 +78,7 @@ check:
   rules: { contains: ["(remembered)"], event: [["For each row in table"]] }
 ```
 
-Tick **💾** on your table, and test both a first visit and a return visit. Then build at least one way to find something. You can build here, or paste in your project: open it, **Save**, then **Open…** the file here.
+Tick **💾** on your table, and test both a first visit and a return visit. Then build at least one way to find something. You can build here, or paste in your project: open it, **Save**, then choose **File**, **Open…** for the file here.
 
 ## Milestone 4: test with a real user
 

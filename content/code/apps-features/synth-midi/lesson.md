@@ -29,12 +29,12 @@ check:
   text: "Both note buttons, both drum buttons and the waveform picker control the synth."
   rules: {"contains": ["extension synth"], "event": [["when NoteCBtn is clicked", "Play note 60 for 0.4 s"], ["when NoteGBtn is clicked", "Play note 67 for 0.4 s"], ["when KickBtn is clicked", "Play drum \"kick\""], ["when SnareBtn is clicked", "Play drum \"snare\""], ["when WavePicker choice changes", "Set synth wave to WavePicker.value"]]}
 hint:
-  - "Turn on Synth & Drums in Extensions and start with a single button click."
+  - "Turn on Synth & Drums under Options › Extensions and start with a single button click."
   - "Use Play note for pitched sounds and Play drum for kick and snare."
   - "Look for Set synth wave. Read WavePicker.value when the choice changes."
 ```
 
-Turn on **Synth & Drums** in **Extensions**. On clicks, make `NoteCBtn` play 60 and `NoteGBtn` play 67, both for 0.4 seconds. These are MIDI note numbers. Make `KickBtn` play the drum `"kick"` and `SnareBtn` play `"snare"`. When `WavePicker` changes choice, set the synth wave to `WavePicker.value`. Try the same note with two waveforms and listen for what changes.
+Turn on **Synth & Drums** under **Options › Extensions**. On clicks, make `NoteCBtn` play 60 and `NoteGBtn` play 67, both for 0.4 seconds. These are MIDI note numbers. Make `KickBtn` play the drum `"kick"` and `SnareBtn` play `"snare"`. When `WavePicker` changes choice, set the synth wave to `WavePicker.value`. Try the same note with two waveforms and listen for what changes.
 
 ## Use the note that arrives from MIDI
 

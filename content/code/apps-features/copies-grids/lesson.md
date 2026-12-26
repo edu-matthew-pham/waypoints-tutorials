@@ -20,7 +20,7 @@ check: { type: reflect, text: "I spawned several stars, clicked them to destroy 
 
 This is the finished **Tile studio** app. Click **Spawn star** a few times, then click any star to pop just that one. Below it, click cells on the 3×3 **Grid** to toggle them on and off.
 
-To see full apps built with these features, open **Reflex Target Arcade**, **2D Grid Studio**, or **Jam Pad** in App Builder's **Templates** gallery.
+To see full apps built with these features, open **Reflex Target Arcade**, **2D Grid Studio**, or **Jam Pad** in App Builder's **Create › Templates** gallery.
 
 ## Goal 1: spawn and destroy Star copies
 

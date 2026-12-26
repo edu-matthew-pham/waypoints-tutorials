@@ -20,7 +20,7 @@ check: { type: reflect, text: "I picked different clubs from the Dropdown and wa
 
 This is the finished **Club sign-up** app in Dark theme. Pick a club from the **Dropdown** and watch the status text update immediately.
 
-To see full apps using Themes and Dropdowns, open **Budget & Expense Tracker** or **Checklist & Habit Tracker** in App Builder's **Templates** gallery.
+To see full apps using Themes and Dropdowns, open **Budget & Expense Tracker** or **Checklist & Habit Tracker** in App Builder's **Create › Templates** gallery.
 
 ## Goal 1: switch to Dark theme and add a Dropdown
 
