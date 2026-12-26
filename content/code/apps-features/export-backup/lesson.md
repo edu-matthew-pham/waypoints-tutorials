@@ -1,5 +1,5 @@
 ---
-order: 10
+order: 11
 unit: extensions
 title: "Export, print and backup"
 summary: "Share table readings and make a backup the app can restore."

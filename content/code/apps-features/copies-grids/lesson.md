@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 7
 unit: interactive
 title: "Spawning copies and grids"
 summary: "Create and remove object copies while an app runs, and turn a 2D list into a clickable Grid for boards, seating plans, and beat pads."

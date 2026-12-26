@@ -1,0 +1,37 @@
+summary: "A short, self-contained build (no videos) that fixes a working quiz with Shuffle, a button that turns off and on, and a not condition."
+time: 20
+timing: "Find the problems 3 min · Goal 1 4 min · Check 2 min · Goal 2 4 min · Goal 3 4 min · Make 3 min or more"
+goals:
+  - I can shuffle a table so each game asks its questions in a new order.
+  - I can turn a button off when it shouldn't be used, and on again when it should.
+  - I can use not to do something only when a list doesn't have an item yet.
+struggle: "Turning Check off is easy to remember; turning it back on is easy to forget. Students often find out on question 2, when nothing happens."
+before: |
+  Level 4, no videos. Assumes functions (App Builder apps › Tidy up) and tables (Data apps › One table instead). Students read `Questions[Current].capital` but don't have to write it from nothing.
+
+  Core Digital Technologies skill (T23): testing a working program for ways it can be misused, then changing it.
+running:
+  - "Let students cheat in the first step before you name any block. The five points from one answer is the one they remember."
+  - "In Blocks, a new action goes to the bottom of its event. For Goal 1, students delete Call ShowQuestion and add it again after Shuffle, or type the line in Text view."
+  - "Shuffle is random, so the same first question can come up twice in a row. Try New game several times before deciding it doesn't work."
+stuck:
+  - see: "The right answer is marked wrong after New game."
+    ask: "In StartGame, which runs first: Shuffle or ShowQuestion?"
+    fix: "Put Shuffle table Questions above Call ShowQuestion."
+  - see: "Check stays faded on the second question."
+    ask: "What turns CheckBtn back on, and when does it run?"
+    fix: "Add Enable CheckBtn to the ShowQuestion function."
+  - see: "Nothing is ever added to Places to practise."
+    ask: "What does the condition say when the list is empty?"
+    fix: "Turn on not, so the condition is true when the place isn't on the list yet."
+  - see: "Places are still listed twice."
+    ask: "Is there more than one Add action?"
+    fix: "Remove the old Add from the Else, and keep only the one in the sub-event."
+stretch: "Clear the practice list with each new game. Reset variables does it in one action, because it puts every variable and list back to how it started. Is that better for someone revising?"
+support: "Point students to 💡 Hint and the Blocks guide. For Goal 3, open the smaller step first."
+leads: "Pairs well with Dialogs and toast (ask before starting again) or Object groups (four answer buttons with one event)."
+exit:
+  q: "A quiz turns its Check button off after a right answer. What else does it need, and where?"
+  a: "Something that turns it on again whenever a new question shows, such as in the function that shows the question."
+explain: |
+  **Shuffle** puts a table's rows, or a list's items, in a new random order. **Disable** turns a button off: it stays on the screen, faded, and can't be clicked until **Enable** turns it on. **not** turns a condition round, so it's true when the condition isn't.

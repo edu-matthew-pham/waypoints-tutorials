@@ -1,5 +1,5 @@
 ---
-order: 9
+order: 10
 unit: extensions
 title: "AI image classifier"
 summary: "Send a sketch to a Pattern Trainer model and display its prediction."
