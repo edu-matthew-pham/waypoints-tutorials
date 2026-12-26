@@ -1,0 +1,59 @@
+summary: Students press a button that highlights part of a page, find that the event only adds a class, change the CSS behind it, then make buttons of their own.
+time: 40
+timing: "A rough guide for all eight steps; it hasn't been timed with a class. Steps 1 to 5 are the main idea."
+goals:
+  - I can say what a click changes on a page, and what it doesn't.
+  - I can change how a class looks in CSS.
+  - I can make a button that adds a class.
+before: |
+  **Not yet tried with students (27 Dec 2026).** The steps were checked by a script in Chrome on a laptop-sized screen. Tablets, trackpads, Safari and Firefox haven't been tried, and the timing is a guess. Site Builder itself is a prototype.
+
+  Do the lesson once yourself. Students need a computer that can open [Site Builder](https://tools.learningwaypoints.com/site-builder/?lesson=code/site-builder/a-button-that-changes-the-page). Steps 2 to 6 are done there, on Bush Club's page, with a guide and ticks. The others stay on the website. Students' own sites aren't touched. There's no sign-in, and work stays in their browser unless they save it.
+
+  **The idea:** a click changes *which* parts have a class. The CSS says how anything with that class *looks*. Menus, tabs and pop-ups on many websites work this way.
+
+  **What they should know:** a class is a name that connects a part to its look, from [What's inside a component?](/code/site-builder/whats-inside-a-component/). They don't need to have written CSS before.
+
+  **What they see.** The **Events** tab is on from the start here. The first steps are guided with an orange mark. In *Make your own button* the mark only shows where to begin, as the window covers the rest. *Give a class its own look* has no mark, and students tick it themselves.
+
+  **Make it fit your class.** The steps in order: 1 What does the click change?, 2 Press the button, 3 Find where the gold comes from, 4 Change the look, 5 Make your own button, 6 Give a class its own look, 7 Event or CSS?, 8 The button that does nothing.
+
+  | If you want | Try |
+  |---|---|
+  | A short version | Steps 1 to 5, then step 7 as a stand-up, sit-down vote |
+  | More support | Do step 5 together on the board, then let students do step 6 in pairs |
+  | More challenge | The stretch task below |
+running:
+  - "What does the click change?: take a quick vote. Many students expect the click to make the colour."
+  - "Find where the gold comes from: this is the moment to stop and look. Press **Restart** and the button a few times on the board. The count goes from 0 to 1, and the CSS never changes."
+  - "Change the look: the page doesn't change while they edit the CSS, as nothing has been clicked in **Design**. Let students puzzle over it before they answer."
+  - "Make your own button: the lesson's words stay in view on the left while the window is open. Its first action is **Show or hide a section**, so students need to change it to **Add class**."
+  - "Give a class its own look: Site Builder warns when only the colour changes. Ask who might miss a change like that."
+  - "On their own site: choose **Layout** beside **Parts**, then **Options**, then **Show Events**."
+struggle: "Students often think the click itself makes the colour. Seeing the class count change while the CSS stays the same separates the two jobs. The new event window also has a lot in it, so take step 5 one numbered part at a time."
+stuck:
+  - see: "The new colour doesn't show in step 4."
+    ask: "Has anyone clicked the button since you changed it?"
+    fix: "Open **Events** and press **What do I bring?** If it still looks plain, check that `background:` ends with a `;`."
+  - see: "**Save event** says to pick a part."
+    ask: "Which part should get the class?"
+    fix: "Under **Target kind**, choose **One part**. Then choose **Where to meet (heading)** under **Part**."
+  - see: "It says another event controls the same button or state."
+    ask: "Does another button already add that class to that heading?"
+    fix: "Choose a different heading, or a different class."
+  - see: "Their button runs, but the heading looks the same."
+    ask: "Is the class spelt the same way in the event and in the CSS?"
+    fix: "Press the action to edit it, and type `highlight` again. There's no dot in the event."
+stretch: "Change one event from **Add class** to **Toggle class**. Press its button twice. What does toggle do that add doesn't, and which is better for this page?"
+support: "Skip step 6. Do step 5 together on the board, one numbered part at a time."
+leads: |
+  Going further: toggle a class to open and close things, or see how the same idea works in JavaScript in the DOM course.
+exit:
+  q: "A button makes a paragraph turn blue. What did the click change, and where does the blue come from?"
+  a: "The click gave the paragraph a class. The blue comes from the CSS rule for that class."
+explain: |
+  An **event** says what happens and when: when this button is clicked, add this class to that part.
+
+  The **CSS** says how anything with that class looks. The rule is there before the click, but it doesn't show until a part has the class.
+
+  That's why one rule can light up many parts, and why changing the CSS changes the look everywhere without touching the events.
