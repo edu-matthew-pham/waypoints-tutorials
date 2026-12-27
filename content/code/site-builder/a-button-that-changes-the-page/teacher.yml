@@ -37,7 +37,7 @@ stuck:
     fix: "Open **Events** and press **Highlight what to bring**. If it still looks plain, check that `background:` ends with a `;`."
   - see: "The window says to choose what to change."
     ask: "Which part should get the class?"
-    fix: "Under **What to change**, choose **Where to meet (heading)**. The actions show after that."
+    fix: "Press the box under **What to change**, then pick **Where to meet**. The actions show after that."
   - see: "It says another event controls the same button or state."
     ask: "Does another button already add that class to that heading?"
     fix: "Choose a different heading, or a different class."
