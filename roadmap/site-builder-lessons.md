@@ -17,6 +17,14 @@
 - Steps done in the tool must make sense on their own, as guided tutorials use the same words.
 - When a lesson becomes real, replace its draft here with a link to it.
 
+## Lesson 7: A button that changes the page (27 Dec 2026)
+Built in [`content/code/site-builder/a-button-that-changes-the-page/`](../content/code/site-builder/a-button-that-changes-the-page/). **It needs Site Builder 0.66.0 live before it's published,** as an older one can't read its checks.
+- **The one idea:** a click changes which parts have a class; the CSS says how that class looks.
+- **Shape:** press a working button, find its class and CSS, change the CSS, then make two buttons. Reusing `highlight` comes before a class of their own.
+- **Why headings are the targets:** an event can only pick a part that can have an id. A card or a column can't, and a section shares its name with its first heading.
+- **New words for lessons:** `events: true`, `event: add` with `class`, `to` and `count`, `changed: css` with `class`, and `did: events`, `class card` or `event run`. They're explained at the top of `lesson-checks.js`.
+- **Left for later:** Toggle is the stretch task. Two events can't add and remove the same class on the same part, so "only one lit at a time" isn't in this lesson.
+
 ## How a step should read (Matthew, 23 Dec 2026)
 **The intent: be concise and show what to do visually, with some context around it. Students shouldn't have to read a lot to unpack a series of steps.** Judge each step by that. There's no word limit.
 

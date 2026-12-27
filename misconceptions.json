@@ -764,5 +764,6 @@
   "any-order": {"home": "code/site-builder/improve-a-page", "text": "Information is thought to work anywhere on a page as long as it is included; visitors scan the top first and often miss key details buried in the footer."},
   "looks-first": {"home": "code/site-builder/improve-a-page", "text": "Colours and pictures are chosen before deciding what the page needs to say; planning the visitor's needs and outline first makes the page useful before it is styled."},
   "each-page-own-look": {"home": "code/site-builder/one-change-whole-site", "text": "Colours and styles are thought to be stored inside each HTML page, so every page must be edited separately; one shared style.css controls the look of every page linked to it."},
-  "code-is-one-file": {"home": "code/site-builder/one-change-whole-site", "text": "A website is thought to be a single file; in fact it is a folder of HTML pages, a shared stylesheet and images, each with its own job."}
+  "code-is-one-file": {"home": "code/site-builder/one-change-whole-site", "text": "A website is thought to be a single file; in fact it is a folder of HTML pages, a shared stylesheet and images, each with its own job."},
+  "click-writes-css": {"home": "code/site-builder/a-button-that-changes-the-page", "text": "Clicking a button is thought to make the colour or write new CSS; in fact the rule is already there, and the click only adds the class it's waiting for."}
 }
