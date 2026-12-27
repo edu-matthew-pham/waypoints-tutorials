@@ -32,7 +32,7 @@ const start = `# App Speaking timer
 - size: phone
 - variable finished = 0
 
-# Screen Talks
+# Screen Home
 - Title: text "Speaking timer"; x: 20; y: 16; width: 350; height: 36
 - SpeakerButton: button "Ava"; x: 20; y: 64; width: 170; height: 46
   - copy "Ben"; x: 200; y: 64; width: 170; height: 46

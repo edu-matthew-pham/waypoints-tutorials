@@ -2,7 +2,7 @@
 order: 6.5
 unit: interactive
 title: "Behaviours: ready-made abilities"
-summary: "Build a speaking timer for class talks. Behaviours let a text count down, let people choose one button at a time, and let them drag a button into a box. Your events decide what happens next."
+summary: "Build a speaking timer for taking turns in a pair or group, then use it. Behaviours let a text count down, let people choose one button at a time, and let them drag a button into a box. Your events decide what happens next."
 language: maths
 shape: build
 hook: "A countdown takes several events to build. A behaviour gives any text a countdown in a few clicks, and you can still open it up to see how it works."
@@ -18,7 +18,7 @@ try: { playground: appbuilder, starter: "app.json#done", tab: run, level: 4, hei
 check: { type: reflect, text: "I chose a speaker, started the timer, waited for it to reach 0, and dragged the speaker into the box." }
 ```
 
-This is the finished **Speaking timer**, open on the **Run** tab. It helps a class take turns to give a short talk.
+This is the finished **Speaking timer**, open on the **Run** tab. It helps a pair or a small group take turns to speak.
 
 1. Choose a speaker, then press **Start**. The timer counts down from 10.
 2. Choose someone else. What happens to the first name you chose?
@@ -124,7 +124,7 @@ check:
     - "Add a play sound action to the event StartButton is clicked"
     - "Take the behaviour off, because a timer with a behaviour can't play sounds"
   answer: 0
-  feedback: [null, "Look at its settings. They're all about counting, and none of them is about sound.", "That would play the bell at the start of the talk.", "A behaviour works together with your events, so you can keep it."]
+  feedback: [null, "Look at its settings. They're all about counting, and none of them is about sound.", "That would play the bell at the start of the turn.", "A behaviour works together with your events, so you can keep it."]
   explain: "The behaviour counts, and it lets your events know when it gets to 0. Your events decide what happens then."
 ```
 
@@ -257,17 +257,43 @@ check:
 
 You've used three behaviours. App Builder has three more, and their names say what they do.
 
-## Make it yours: finish the timer
+## Make it yours: set it up for your group
 
 ```step
 stage: make
-insight: "Changing settings and adding an event to a working app shows that behaviours are parts to build with, not a finished app."
+insight: "Changing names, a setting and an action turns an example app into one a real group can use."
 try: { playground: appbuilder, starter: "app.json#sol-step-6", keep: build, level: 4, height: 660 }
-check: { type: reflect, text: "I improved the timer and tried it from start to finish." }
+check: { type: reflect, text: "My timer has our names on it and gives each person 30 seconds." }
 ```
 
-Choose one, or use your own idea:
+You'll use your timer in the next step, so get it ready for a pair or a small group.
 
-- **Longer talks:** give each speaker 30 seconds. You'll need to change the number in two places.
-- **No one chosen:** at the moment, the timer starts even if nobody is chosen. Show `"Choose a speaker first"` instead.
-- **All finished:** show a message when all four names are in the box.
+1. In **Design**, put your names on the *SpeakerButton* copies. In a pair, you can use **A** and **B**. Delete any copies you don't need.
+2. *FinishedText* says `of 4`. If there aren't four of you, change the number in its text and in the event.
+3. Ten seconds is too short to share an idea. Make it `30` in the **Counts down** setting, and in the action that sets the seconds remaining.
+
+Run it and try one turn.
+
+## Use it: take turns to share
+
+```step
+stage: make
+insight: "Explaining a behaviour to someone else shows whether you can tell its job apart from the job your events do."
+try: { playground: appbuilder, starter: "app.json#sol-step-6", keep: build, tab: run, level: 4, height: 660 }
+check: { type: reflect, text: "Everyone had a turn, and I can explain what a behaviour does and what my events do." }
+```
+
+Work with a partner, or in a group of three or four. Use one person's timer.
+
+**What to talk about:** choose one behaviour in your app. What does it do by itself? What did your events have to do?
+
+1. Partner A talks until the time is up. Partner B listens.
+2. Partner B says one thing they heard.
+3. Drag A into the box, then swap.
+
+In a group, each person talks about a different behaviour if they can. The person on your left says one thing they heard.
+
+**Then make the timer better.** What got in the way when you used it? Fix that, or try one of these:
+
+- **No one chosen:** the timer starts even if nobody is chosen. Show `"Choose a speaker first"` instead.
+- **All finished:** show a message when everyone's name is in the box.
