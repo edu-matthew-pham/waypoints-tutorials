@@ -16,10 +16,10 @@ running:
 stuck:
   - see: "The message names someone who isn't at the top of the list."
     ask: "Which action runs first?"
-    fix: "Put Shuffle list Names above Set ResultText. In Blocks, delete the text action and add it again after Shuffle."
+    fix: "Put Shuffle list names above Set ResultText. In Blocks, delete the text action and add it again after Shuffle."
   - see: "Pick stays faded after Reset."
-    ask: "Which event turns PickBtn on again?"
-    fix: "Add Enable PickBtn to the ResetBtn is clicked event."
+    ask: "Which event turns PickButton on again?"
+    fix: "Add Enable PickButton to the ResetButton is clicked event."
   - see: "Only names that are on the list already can be added."
     ask: "Read the condition aloud. Is it true for a new name?"
     fix: "Click the condition and tick Not."
@@ -27,7 +27,7 @@ stretch: "Use the shuffled list for something else, such as two teams: positions
 support: "Point students to 💡 Hint and the Blocks guide. For Goal 3, open the smaller question first."
 leads: "Pairs well with Object groups and OR blocks, or Dialogs and toast (say why a name wasn't added)."
 exit:
-  q: "An event has the condition: not Names contains \"Ben\". When does it run?"
+  q: "An event has the condition: not names contains \"Ben\". When does it run?"
   a: "When Ben isn't on the list."
 explain: |
   **Shuffle** puts a list, or a table's rows, in a new random order. **Disable** turns a control off: it stays on the screen, faded, and can't be used until **Enable** turns it on. **not** turns a condition round, so it's true when the condition isn't.

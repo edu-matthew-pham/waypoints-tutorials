@@ -14,7 +14,7 @@ running:
 stuck:
   - see: "Notes disappear even when clicking Cancel."
     ask: "Which event is Clear list inside?"
-    fix: "Move Clear list out of ClearBtn is clicked and into Dialog \"clear\" is confirmed."
+    fix: "Move Clear list out of ClearButton is clicked and into Dialog \"clear\" is confirmed."
   - see: "Clicking OK does nothing."
     ask: "Do the tag in Ask confirm and the tag in Dialog ... is confirmed match letter for letter?"
     fix: "Match both tags exactly (including quotes), e.g. \"clear\"."
@@ -22,7 +22,7 @@ stretch: "Use a Prompt dialog to let the user rename the app's title or add a ta
 support: "Point students to 💡 Hint and the Blocks guide for Dialog.value and tag syntax."
 leads: "Pairs well with Cards and live filters or any Data apps project."
 exit:
-  q: "Why shouldn't Clear list go straight after Ask confirm in the ClearBtn clicked event?"
+  q: "Why shouldn't Clear list go straight after Ask confirm in the ClearButton clicked event?"
   a: "Actions in the click event run immediately without waiting for the user, so the list would clear even if they clicked Cancel."
 explain: |
   **Ask confirm** and **Ask input** open an on-screen dialog with a tag. When the user clicks OK, **Dialog "`<tag>`" is confirmed** runs (with `Dialog.value` holding any typed text). **Show toast** flashes a brief message at the bottom of the screen.

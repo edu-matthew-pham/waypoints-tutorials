@@ -73,26 +73,26 @@ check:
 2. In its **Properties**, tick **Allow camera in this app**. The browser will ask too.
 3. Run it: tap the Photo to start the camera, or click **Choose a photo**.
 
-We've made room beside each chore for its photo: *BedPic*, *FeedPic* and *HomeworkPic*. They're hidden until they have a photo.
+We've made room beside each chore for its photo: *BedPicture*, *FeedPicture* and *HomeworkPicture*. They're hidden until they have a photo.
 
 ## Build 2: remember which chore
 
 ```step
 stage: run
-insight: "The tick and the photo are two separate events, so a variable carries the chore from the first to the second, as Chosen carried the value between screens in the journal."
+insight: "The tick and the photo are two separate events, so a variable carries the chore from the first to the second, as chosen carried the value between screens in the journal."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 3, height: 680 }
 guide: open
 check:
   type: code
-  text: "A variable ForChore, set to \"Bed\", \"Feed\" or \"Homework\" when that chore is ticked."
-  rules: { contains: ["variable ForChore ="], event: [["BedJob is switched", "BedJob is on", "Set variable ForChore to \"Bed\""], ["FeedJob is switched", "FeedJob is on", "Set variable ForChore to \"Feed\""], ["HomeworkJob is switched", "HomeworkJob is on", "Set variable ForChore to \"Homework\""]] }
+  text: "A variable forChore, set to \"Bed\", \"Feed\" or \"Homework\" when that chore is ticked."
+  rules: { contains: ["variable forChore ="], event: [["BedJob is switched", "BedJob is on", "Set variable forChore to \"Bed\""], ["FeedJob is switched", "FeedJob is on", "Set variable forChore to \"Feed\""], ["HomeworkJob is switched", "HomeworkJob is on", "Set variable forChore to \"Homework\""]] }
 ```
 
-1. Add a variable *ForChore*. Leave it empty.
+1. Add a variable *forChore*. Leave it empty.
 2. Add an event: **BedJob**, **BedJob is switched**. It runs when the tick box is ticked *or* unticked.
-3. From its **⋯** menu, **Add a sub-event**: **BedJob**, **BedJob is on** (it's just been ticked), with the action **Set variable** ForChore to `"Bed"`.
+3. From its **⋯** menu, **Add a sub-event**: **BedJob**, **BedJob is on** (it's just been ticked), with the action **Set variable** forChore to `"Bed"`.
 4. Do the same for FeedJob (`"Feed"`) and HomeworkJob (`"Homework"`).
-5. Run it and tick a chore. Watch *ForChore* on the left.
+5. Run it and tick a chore. Watch *forChore* on the left.
 
 Why only when ticking, not unticking? A photo shows a chore is *done*.
 
@@ -100,13 +100,13 @@ Why only when ticking, not unticking? A photo shows a chore is *done*.
 Test: Ticking a chore remembers which one
 - Switch FeedJob on
 Expect:
-- ForChore == "Feed"
+- forChore == "Feed"
 
 Test: The last chore ticked is the one remembered
 - Switch BedJob on
 - Switch HomeworkJob on
 Expect:
-- ForChore == "Homework"
+- forChore == "Homework"
 ```
 
 ## Build 3: put the photo beside its chore
@@ -124,7 +124,7 @@ clip:
   - click: { selector: "[data-ab='group:object:Camera']" }
   - click: { selector: "[data-ab='entry:onPhotoTaken']" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - caption: { text: "A sub-event for each chore. First: ForChore = \"Bed\".", say: "A sub-event for each chore. First, ForChore equals Bed." }
+  - caption: { text: "A sub-event for each chore. First: forChore = \"Bed\".", say: "A sub-event for each chore. First, forChore equals Bed." }
   - click: { selector: ".view-events .ev.sel [data-ab='event-menu']" }
   - click: { selector: "[data-ab='menu:add-a-sub-event']" }
   - click: { selector: ".view-events .ev.sel [data-ab='add-condition']" }
@@ -132,36 +132,36 @@ clip:
   - click: { selector: "[data-ab='entry:compareVar']" }
   - type: { selector: "dialog[open] [data-ab='param:value']", text: "\"Bed\"" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - caption: { text: "Then BedPic shows the photo: Set picture to the one in Camera.picture, and Show.", say: "Then BedPic shows the photo, and appears." }
+  - caption: { text: "Then BedPicture shows the photo: Set picture to the one in Camera.picture, and Show.", say: "Then BedPicture shows the photo, and appears." }
   - click: { selector: ".view-events .ev.sel [data-ab='add-action']" }
-  - click: { selector: "[data-ab='group:object:BedPic']" }
+  - click: { selector: "[data-ab='group:object:BedPicture']" }
   - click: { selector: "[data-ab='entry:setImageFrom']" }
   - type: { selector: "dialog[open] [data-ab='param:value']", text: "Camera.picture" }
   - click: { selector: "dialog[open] [data-ab='done']" }
   - click: { selector: ".view-events .ev.sel [data-ab='add-action']" }
-  - click: { selector: "[data-ab='group:object:BedPic']" }
+  - click: { selector: "[data-ab='group:object:BedPicture']" }
   - click: { selector: "[data-ab='entry:setVisible']" }
   - click: { selector: "dialog[open] [data-ab='done']" }
   - expect: { selector: ".view-events event-sheet", contains: "Camera.picture" }
   - caption: { text: "Then the same for Feed and Homework.", say: "Then the same for Feed and Homework." }
   - wait: 1200
-insight: "One photo event serves all three chores; its sub-events check ForChore, so only the matching chore's picture changes."
+insight: "One photo event serves all three chores; its sub-events check forChore, so only the matching chore's picture changes."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 3, height: 680 }
 guide: open
 reveal: "Show me how"
 hint:
-  - "One photo event, and inside it, one sub-event for each chore that checks ForChore. Only the matching sub-event's actions run."
+  - "One photo event, and inside it, one sub-event for each chore that checks forChore. Only the matching sub-event's actions run."
   - "You checked a variable in a sub-event in [the chores checklist, Build 4](../chores-checklist/#step-5), and in [the water tracker](../water-tracker/#step-3)."
-  - "The event is **A photo is taken with Camera**. Its first sub-event: **Variable** ForChore **=** `\"Bed\"`, with **Set BedPic picture to the one in** `Camera.picture` and **Show BedPic**."
+  - "The event is **A photo is taken with Camera**. Its first sub-event: **Variable** forChore **=** `\"Bed\"`, with **Set BedPicture picture to the one in** `Camera.picture` and **Show BedPicture**."
 check:
   type: code
-  text: "When a photo is taken, the chore ForChore names shows it: BedPic for \"Bed\", FeedPic for \"Feed\", HomeworkPic for \"Homework\"."
-  rules: { event: [["A photo is taken with Camera", "ForChore = \"Bed\"", "Set BedPic picture to the one in Camera.picture", "Show BedPic"], ["A photo is taken with Camera", "ForChore = \"Feed\"", "Set FeedPic picture to the one in Camera.picture", "Show FeedPic"], ["A photo is taken with Camera", "ForChore = \"Homework\"", "Set HomeworkPic picture to the one in Camera.picture", "Show HomeworkPic"]] }
+  text: "When a photo is taken, the chore forChore names shows it: BedPicture for \"Bed\", FeedPicture for \"Feed\", HomeworkPicture for \"Homework\"."
+  rules: { event: [["A photo is taken with Camera", "forChore = \"Bed\"", "Set BedPicture picture to the one in Camera.picture", "Show BedPicture"], ["A photo is taken with Camera", "forChore = \"Feed\"", "Set FeedPicture picture to the one in Camera.picture", "Show FeedPicture"], ["A photo is taken with Camera", "forChore = \"Homework\"", "Set HomeworkPicture picture to the one in Camera.picture", "Show HomeworkPicture"]] }
 ```
 
 **No video first this time:** you've built an event with a sub-event for each case before. Have a go; the hints and a video are there if you need them.
 
-When a photo is taken, it should appear beside the chore *ForChore* names, and only that one: *BedPic* for `"Bed"`, *FeedPic* for `"Feed"`, *HomeworkPic* for `"Homework"`. Each picture starts hidden, so show it too.
+When a photo is taken, it should appear beside the chore *forChore* names, and only that one: *BedPicture* for `"Bed"`, *FeedPicture* for `"Feed"`, *HomeworkPicture* for `"Homework"`. Each picture starts hidden, so show it too.
 
 Run it: tick a chore, add a photo, then another chore and another photo.
 
@@ -169,15 +169,15 @@ Run it: tick a chore, add a photo, then another chore and another photo.
 
 ```step
 stage: investigate
-insight: "Tracing ForChore through a tick, an untick and a photo shows that a variable keeps its value until something sets it again."
+insight: "Tracing forChore through a tick, an untick and a photo shows that a variable keeps its value until something sets it again."
 tasks:
   - check:
       type: question
       q: "You tick Do my homework, then untick it, then choose a photo. Where does the photo go?"
       options: ["Beside Do my homework", "Nowhere: nothing is ticked", "Beside Make my bed", "Beside every chore"]
       answer: 0
-      feedback: [null, "Unticking doesn't change ForChore. What does it still say?", "Bed is the first sub-event, but does ForChore = \"Bed\"?", "Only the sub-event that matches ForChore runs its actions."]
-      explain: "Unticking doesn't change ForChore, so it still says \"Homework\" and the photo goes there. (Make it yours fixes that.)"
+      feedback: [null, "Unticking doesn't change forChore. What does it still say?", "Bed is the first sub-event, but does forChore = \"Bed\"?", "Only the sub-event that matches forChore runs its actions."]
+      explain: "Unticking doesn't change forChore, so it still says \"Homework\" and the photo goes there. (Make it yours fixes that.)"
   - check:
       type: bug
       code: "working.txt#nib"
@@ -185,16 +185,16 @@ tasks:
       answer: 3
       fault: logic
       misconception: missing-which-check
-      explain: "Line 3: Nib's photo event sets BedPic every time, without checking ForChore. The sub-events with ForChore = \"Bed\", \"Feed\" and \"Homework\" are what send each photo to its own chore."
+      explain: "Line 3: Nib's photo event sets BedPicture every time, without checking forChore. The sub-events with forChore = \"Bed\", \"Feed\" and \"Homework\" are what send each photo to its own chore."
 ```
 
 ### Tick, untick, photo
 
-Watch *ForChore* on the left as you try it.
+Watch *forChore* on the left as you try it.
 
 ### Nib's photos
 
-Nib set ForChore when ticking, just like you.
+Nib set forChore when ticking, just like you.
 
 ## Make it yours: untick hides the photo
 
@@ -206,19 +206,19 @@ guide: open
 check:
   type: code
   text: "Unticking a chore hides its photo."
-  rules: { event: [["BedJob is switched > else", "Hide BedPic"], ["FeedJob is switched > else", "Hide FeedPic"], ["HomeworkJob is switched > else", "Hide HomeworkPic"]] }
+  rules: { event: [["BedJob is switched > else", "Hide BedPicture"], ["FeedJob is switched > else", "Hide FeedPicture"], ["HomeworkJob is switched > else", "Hide HomeworkPicture"]] }
 ```
 
-When a chore is unticked, its photo should go too. Select each *is on* sub-event, choose **⋯**, **Add an Else below** (it runs when the chore is unticked), and give it **Hide BedPic** (or FeedPic, HomeworkPic). A new photo shows it again.
+When a chore is unticked, its photo should go too. Select each *is on* sub-event, choose **⋯**, **Add an Else below** (it runs when the chore is unticked), and give it **Hide BedPicture** (or FeedPicture, HomeworkPicture). A new photo shows it again.
 
-More ideas: a **Take a photo** button of your own (untick *Show a take-photo button* on the Photo, then **Take a photo with Camera** in your button's event, with what comes next in that same event), or set ForChore back to `""` when unticking, so a photo with nothing ticked goes nowhere.
+More ideas: a **Take a photo** button of your own (untick *Show a take-photo button* on the Photo, then **Take a photo with Camera** in your button's event, with what comes next in that same event), or set forChore back to `""` when unticking, so a photo with nothing ticked goes nowhere.
 
 ```test
 Test: Unticking a chore hides its photo
 - Switch BedJob on
-- Do: Show BedPic
+- Do: Show BedPicture
 - Switch BedJob off
 Expect:
-- BedPic.visible == false
+- BedPicture.visible == false
 ```
 

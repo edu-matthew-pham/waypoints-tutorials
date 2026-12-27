@@ -2,7 +2,7 @@
 
 # region: nib
 Nib wants the button to go dark on one click and light on the next.
-Nib adds an event: ModeButton is clicked, and Variable Dark = false: set Dark to true and go dark.
-Nib adds a second event: ModeButton is clicked, and Variable Dark = true: set Dark to false and go light.
+Nib adds an event: ModeButton is clicked, and Variable dark = false: set dark to true and go dark.
+Nib adds a second event: ModeButton is clicked, and Variable dark = true: set dark to false and go light.
 Nib clicks the button, and the screen stays light.
 # endregion

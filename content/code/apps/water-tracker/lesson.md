@@ -58,11 +58,11 @@ app: true
 query: { code: "@app.json#start", level: 2, id: build-1 }
 caption: "Every tick keeps the text right"
 clip:
-  - caption: { text: "Two variables first: Glasses starts at 0.", say: "Two variables first. Glasses starts at zero." }
-  - type: { selector: "[data-ab='new-variable-name']", text: "Glasses" }
+  - caption: { text: "Two variables first: glasses starts at 0.", say: "Two variables first. glasses starts at zero." }
+  - type: { selector: "[data-ab='new-variable-name']", text: "glasses" }
   - press: Enter
-  - caption: { text: "Goal starts at 8: type the name, then the starting value.", say: "Goal starts at eight. Type the name, then the starting value." }
-  - type: { selector: "[data-ab='new-variable-name']", text: "Goal" }
+  - caption: { text: "goal starts at 8: type the name, then the starting value.", say: "goal starts at eight. Type the name, then the starting value." }
+  - type: { selector: "[data-ab='new-variable-name']", text: "goal" }
   - type: { selector: "[data-ab='new-variable-value']", text: "8" }
   - press: Enter
   - click: { selector: "[data-ab='tab:events']" }
@@ -75,7 +75,7 @@ clip:
   - click: { selector: ".view-events .ev.sel [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:object:GlassText']" }
   - click: { selector: "[data-ab='entry:setText']" }
-  - type: { selector: "dialog[open] [data-ab='param:value']", text: "\"Glasses: {Glasses} of {Goal}\"" }
+  - type: { selector: "dialog[open] [data-ab='param:value']", text: "\"Glasses: {glasses} of {goal}\"" }
   - click: { selector: "dialog[open] [data-ab='done']" }
   - expect: { selector: ".view-events .preview-col .stage", contains: "Glasses: 0 of 8" }
   - caption: { text: "The preview already shows it: Every tick set the text.", say: "The preview already shows it. Every tick set the text." }
@@ -85,17 +85,17 @@ try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 2,
 guide: locked
 check:
   type: code
-  text: "Variables Glasses (0) and Goal (8), and an Every tick event that sets GlassText from them."
-  rules: { contains: ["variable Glasses = 0", "variable Goal = 8"], event: [["when Every tick", "Set GlassText text to", "Glasses", "Goal"]] }
+  text: "Variables glasses (0) and goal (8), and an Every tick event that sets GlassText from them."
+  rules: { contains: ["variable glasses = 0", "variable goal = 8"], event: [["when Every tick", "Set GlassText text to", "glasses", "goal"]] }
 ```
 
 Why every tick? The text keeps itself up to date many times a second, so the buttons only have to change the numbers. No other event needs to set the text.
 
 The screen is made for you: GlassText, AddButton and ResetButton.
 
-1. Under **Variables** on the left, add *Glasses* starting at 0, and *Goal* starting at 8.
+1. Under **Variables** on the left, add *glasses* starting at 0, and *goal* starting at 8.
 2. On the **Events** tab, choose **+ Add event**, **+ Condition**, **System**, **Every tick**.
-3. Add the action **GlassText**, **Set GlassText text to …**: `"Glasses: {Glasses} of {Goal}"`
+3. Add the action **GlassText**, **Set GlassText text to …**: `"Glasses: {glasses} of {goal}"`
 
 ## Build 2: the Add button, with a cap
 
@@ -103,10 +103,10 @@ The screen is made for you: GlassText, AddButton and ResetButton.
 stage: run
 app: true
 query: { code: "@app.json#sol-step-2", level: 2, id: build-2 }
-caption: "The button only changes Glasses"
+caption: "The button only changes glasses"
 clip:
   - click: { selector: "[data-ab='tab:events']" }
-  - caption: { text: "AddButton adds 1 to Glasses. No Set text needed.", say: "AddButton adds one to Glasses. No Set text needed." }
+  - caption: { text: "AddButton adds 1 to glasses. No Set text needed.", say: "AddButton adds one to glasses. No Set text needed." }
   - click: { selector: ".view-events [data-ab='add-event']" }
   - click: { selector: ".view-events .ev.sel [data-ab='add-condition']" }
   - click: { selector: "[data-ab='group:object:AddButton']" }
@@ -127,12 +127,12 @@ try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, leve
 guide: guided
 check:
   type: code
-  text: "AddButton is clicked adds 1 to Glasses, with a sub-event that checks Glasses < Goal (built as set out, slip and all)."
-  rules: { event: [["when AddButton is clicked", "Add 1 to variable Glasses"], ["when AddButton is clicked > when Variable Glasses < Goal"]] }
+  text: "AddButton is clicked adds 1 to glasses, with a sub-event that checks glasses < goal (built as set out, slip and all)."
+  rules: { event: [["when AddButton is clicked", "Add 1 to variable glasses"], ["when AddButton is clicked > when Variable glasses < goal"]] }
 ```
 
-1. Add an event: **AddButton**, **AddButton is clicked**. Add the action **Variables**, **Add … to variable**: 1 to Glasses. Click Add in the preview: the count changes, because Every tick sets the text.
-2. Now a cap, so it stops at the goal. Click the AddButton event, then its **⋯** button, and choose **Add a sub-event**. Give the sub-event the condition **Variables**, **Variable … … …**: Glasses **<** Goal. Leave the Add 1 action where it is, on the AddButton event.
+1. Add an event: **AddButton**, **AddButton is clicked**. Add the action **Variables**, **Add … to variable**: 1 to glasses. Click Add in the preview: the count changes, because Every tick sets the text.
+2. Now a cap, so it stops at the goal. Click the AddButton event, then its **⋯** button, and choose **Add a sub-event**. Give the sub-event the condition **Variables**, **Variable … … …**: glasses **<** goal. Leave the Add 1 action where it is, on the AddButton event.
 
 ## Build 3: Reset, then test
 
@@ -144,10 +144,10 @@ guide: open
 check:
   type: code
   text: "Clicking Reset sets the glasses back to 0."
-  rules: { event: [["when ResetButton is clicked", "Set variable Glasses to 0"]] }
+  rules: { event: [["when ResetButton is clicked", "Set variable glasses to 0"]] }
 ```
 
-1. Add an event: **ResetButton is clicked**, with the action **Set variable … to …**: Glasses to 0.
+1. Add an event: **ResetButton is clicked**, with the action **Set variable … to …**: glasses to 0.
 2. In the preview, click Add 12 times. What does the screen say? Then click Reset.
 
 
@@ -156,7 +156,7 @@ Test: Reset sets the glasses back to 0
 - Click AddButton 3 times
 - Click ResetButton
 Expect:
-- Glasses == 0
+- glasses == 0
 - The screen shows "0 of 8"
 ```
 
@@ -198,7 +198,7 @@ guide: open
 check:
   type: code
   text: "Adding stops at the goal: clicking Add 12 times still shows 8 of 8."
-  rules: { event: [["when AddButton is clicked > when Variable Glasses < Goal", "Add 1 to variable Glasses"]], lacks: ["event: when AddButton is clicked | do: Add 1 to variable Glasses"] }
+  rules: { event: [["when AddButton is clicked > when Variable glasses < goal", "Add 1 to variable glasses"]], lacks: ["event: when AddButton is clicked | do: Add 1 to variable glasses"] }
 ```
 
 Move **Add 1** into the sub-event: click the action on the AddButton event and choose **Delete**, then click the sub-event, choose **+ Action** and add it there. Then click Add 12 times in the preview again.
@@ -208,19 +208,19 @@ Move **Add 1** into the sub-event: click the action on the AddButton event and c
 Test: Adding stops at the goal
 - Click AddButton 12 times
 Expect:
-- Glasses == 8
+- glasses == 8
 - The screen shows "8 of 8"
 
 Test: Adding still counts below the goal
 - Click AddButton 3 times
 Expect:
-- Glasses == 3
+- glasses == 3
 ```
 
 | When (condition) | Do (actions) |
 |---|---|
 | ⚡ AddButton is clicked | |
-| ↳ Variable Glasses < Goal | Add 1 to variable Glasses |
+| ↳ Variable glasses < goal | Add 1 to variable glasses |
 
 ## Make it yours: a message and a progress bar
 
@@ -232,24 +232,24 @@ guide: open
 tasks:
   - check:
       type: question
-      q: "The bar is a box 300 pixels wide when full. Glasses is 2 and Goal is 8. What width should the bar be?"
+      q: "The bar is a box 300 pixels wide when full. glasses is 2 and goal is 8. What width should the bar be?"
       options: ["75", "150", "37.5", "100"]
       answer: 0
       feedback: [null, "That would be half full, 4 of 8.", "That's 300 ÷ 8, one glass's worth.", "There's no glass amount that gives 100 here."]
-      explain: "2 of 8 is a quarter, and a quarter of 300 is 75. In App Builder: Glasses / Goal * 300."
+      explain: "2 of 8 is a quarter, and a quarter of 300 is 75. In App Builder: glasses / goal * 300."
   - appPicture: [{ click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }, { click: AddButton }]
     check:
       type: code
       text: "A message that says \"Goal reached!\" or \"Keep going\", and a bar, BarFill, whose width follows the glasses."
-      rules: { event: [["when Variable Glasses = Goal", "Set Message text to"], ["else", "Set Message text to"], ["when Every tick", "Set BarFill width to", "Glasses", "Goal"]] }
+      rules: { event: [["when Variable glasses = goal", "Set Message text to"], ["else", "Set Message text to"], ["when Every tick", "Set BarFill width to", "glasses", "goal"]] }
 ```
 
 ### Work out the width
 
 ### Build it
 
-- **Message:** add a Text and rename it *Message*. Add an event **Variables**, **Variable … … …**: Glasses **=** Goal, with the action **Set Message text to** *Goal reached!*. From the event's **⋯** menu, choose **Add an Else below**, and give the Else the action that sets it to *Keep going*.
-- **Progress bar:** add a **Box** and rename it *BarBack*: grey, 300 wide. Then add another Box, *BarFill*, in blue, the same size and in the same place (set X and Y in Properties). The one added later sits on top. In the Every tick event add **BarFill**, **Set BarFill width to …**: `Glasses / Goal * 300`
+- **Message:** add a Text and rename it *Message*. Add an event **Variables**, **Variable … … …**: glasses **=** goal, with the action **Set Message text to** *Goal reached!*. From the event's **⋯** menu, choose **Add an Else below**, and give the Else the action that sets it to *Keep going*.
+- **Progress bar:** add a **Box** and rename it *BarBack*: grey, 300 wide. Then add another Box, *BarFill*, in blue, the same size and in the same place (set X and Y in Properties). The one added later sits on top. In the Every tick event add **BarFill**, **Set BarFill width to …**: `glasses / goal * 300`
 
 ```test
 Test: The message says when the goal is reached
@@ -269,4 +269,4 @@ Expect:
 - BarFill.width == 75
 ```
 
-**Another idea:** add a glass with the space bar. Add an event **Key Space is pressed** with the same check as the Add button (Glasses < Goal), so it still stops at the goal.
+**Another idea:** add a glass with the space bar. Add an event **Key Space is pressed** with the same check as the Add button (glasses < goal), so it still stops at the goal.

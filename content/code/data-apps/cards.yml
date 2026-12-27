@@ -55,18 +55,18 @@ cards:
     lesson: records-and-fields
     idea: "A row is a record; a dot and a field name read one detail of it."
     steps:
-      - "Songs[1].artist is the artist of row 1, the second (rows count from 0)."
+      - "songs[1].artist is the artist of row 1, the second (rows count from 0)."
       - "SongTable.clickedItem.title is the title of the row clicked in SongTable."
       - "Inside For each row, row.length is this row's length."
     apps:
-      "App Builder": "A variable can hold a whole row: Set variable best to Songs[0], then best.title."
+      "App Builder": "A variable can hold a whole row: Set variable best to songs[0], then best.title."
   - id: running-total
     title: "Total or best so far: For each row"
     unit: tables
     lesson: records-and-fields
     idea: "For each row in table runs a sub-event once per row. A running total adds each row's value; a best so far keeps the row that beats the rest."
     steps:
-      - "On the event: start the total at 0 (or the best at Table[0])."
+      - "On the event: start the total at 0 (or the best at songs[0])."
       - "Sub-event: For each row in table, then add row.field (or a Compare and Set variable best to row)."
       - "A sub-event after it, with no condition, shows the answer."
     watch: "Starting the total inside the loop wipes it every row."
@@ -80,7 +80,7 @@ cards:
     steps:
       - "Click the 💾 beside it on the left so it lights up."
       - "Test a return visit with Restart, and a first visit with Forget saved data."
-      - "count(Table) = 0 when the screen starts tells a first visit from a return visit."
+      - "count(songs) = 0 when the screen starts tells a first visit from a return visit."
     watch: "It's kept in this browser only: not in the project file you Save, and not on other computers."
     apps:
       "App Builder": "Level 3 and up. Each lesson step keeps its own remembered values."
@@ -101,9 +101,9 @@ cards:
     lesson: search-filter-sort
     idea: "Go through every row and copy the ones that match into a second table. The original table stays whole."
     steps:
-      - "On the event: Clear table Results."
-      - "Sub-event: For each row in table, and a Compare test, such as contains(lower(row.title), lower(Search.text)) = true."
-      - "Its action: Add a row to table Results, each field from row."
+      - "On the event: Clear table results."
+      - "Sub-event: For each row in table, and a Compare test, such as contains(lower(row.title), lower(SearchInput.text)) = true."
+      - "Its action: Add a row to table results, each field from row."
     watch: "Never remove the rows that don't match from the original table: they'd be gone for good."
     apps:
       "App Builder": "lower(...) makes capitals not matter. Find expressions lists contains() and lower()."

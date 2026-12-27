@@ -8,7 +8,7 @@
   },
   "variables": [
     {
-      "name": "Minutes",
+      "name": "minutes",
       "value": 0
     }
   ],
@@ -62,7 +62,7 @@
           ]
         },
         {
-          "name": "Add5Btn",
+          "name": "Add5Button",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -82,7 +82,7 @@
           ]
         },
         {
-          "name": "Add15Btn",
+          "name": "Add15Button",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -102,7 +102,7 @@
           ]
         },
         {
-          "name": "ResetBtn",
+          "name": "ResetButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -193,19 +193,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "Add5Btn"
+              "target": "Add5Button"
             }
           ],
           "actions": [
             {
               "type": "addTo",
               "value": "5",
-              "var": "Minutes"
+              "var": "minutes"
             },
             {
               "type": "setText",
               "target": "TotalText",
-              "value": "\"Total: {Minutes} min\""
+              "value": "\"Total: {minutes} min\""
             }
           ],
           "children": []
@@ -216,19 +216,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "Add15Btn"
+              "target": "Add15Button"
             }
           ],
           "actions": [
             {
               "type": "addTo",
               "value": "15",
-              "var": "Minutes"
+              "var": "minutes"
             },
             {
               "type": "setText",
               "target": "TotalText",
-              "value": "\"Total: {Minutes} min\""
+              "value": "\"Total: {minutes} min\""
             }
           ],
           "children": []
@@ -239,19 +239,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "ResetBtn"
+              "target": "ResetButton"
             }
           ],
           "actions": [
             {
               "type": "setVar",
-              "var": "Minutes",
+              "var": "minutes",
               "value": "0"
             },
             {
               "type": "setText",
               "target": "TotalText",
-              "value": "\"Total: {Minutes} min\""
+              "value": "\"Total: {minutes} min\""
             }
           ],
           "children": []
@@ -278,7 +278,7 @@
   },
   "variables": [
     {
-      "name": "Minutes",
+      "name": "minutes",
       "value": 0
     }
   ],
@@ -306,7 +306,7 @@
           ]
         },
         {
-          "name": "Add5Btn",
+          "name": "Add5Button",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -324,7 +324,7 @@
           ]
         },
         {
-          "name": "Add15Btn",
+          "name": "Add15Button",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -342,7 +342,7 @@
           ]
         },
         {
-          "name": "ResetBtn",
+          "name": "ResetButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -402,19 +402,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "Add5Btn"
+              "target": "Add5Button"
             }
           ],
           "actions": [
             {
               "type": "addTo",
               "value": "5",
-              "var": "Minutes"
+              "var": "minutes"
             },
             {
               "type": "setText",
               "target": "TotalText",
-              "value": "\"Total: {Minutes} min\""
+              "value": "\"Total: {minutes} min\""
             }
           ],
           "children": []
@@ -425,19 +425,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "Add15Btn"
+              "target": "Add15Button"
             }
           ],
           "actions": [
             {
               "type": "addTo",
               "value": "15",
-              "var": "Minutes"
+              "var": "minutes"
             },
             {
               "type": "setText",
               "target": "TotalText",
-              "value": "\"Total: {Minutes} min\""
+              "value": "\"Total: {minutes} min\""
             }
           ],
           "children": []
@@ -448,19 +448,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "ResetBtn"
+              "target": "ResetButton"
             }
           ],
           "actions": [
             {
               "type": "setVar",
-              "var": "Minutes",
+              "var": "minutes",
               "value": "0"
             },
             {
               "type": "setText",
               "target": "TotalText",
-              "value": "\"Total: {Minutes} min\""
+              "value": "\"Total: {minutes} min\""
             }
           ],
           "children": []
@@ -487,7 +487,7 @@
   },
   "variables": [
     {
-      "name": "Minutes",
+      "name": "minutes",
       "value": 0
     }
   ],
@@ -541,7 +541,7 @@
           ]
         },
         {
-          "name": "Add5Btn",
+          "name": "Add5Button",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -561,7 +561,7 @@
           ]
         },
         {
-          "name": "Add15Btn",
+          "name": "Add15Button",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -581,7 +581,7 @@
           ]
         },
         {
-          "name": "ResetBtn",
+          "name": "ResetButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -643,19 +643,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "Add5Btn"
+              "target": "Add5Button"
             }
           ],
           "actions": [
             {
               "type": "addTo",
               "value": "5",
-              "var": "Minutes"
+              "var": "minutes"
             },
             {
               "type": "setText",
               "target": "TotalText",
-              "value": "\"Total: {Minutes} min\""
+              "value": "\"Total: {minutes} min\""
             }
           ],
           "children": []
@@ -666,19 +666,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "Add15Btn"
+              "target": "Add15Button"
             }
           ],
           "actions": [
             {
               "type": "addTo",
               "value": "15",
-              "var": "Minutes"
+              "var": "minutes"
             },
             {
               "type": "setText",
               "target": "TotalText",
-              "value": "\"Total: {Minutes} min\""
+              "value": "\"Total: {minutes} min\""
             }
           ],
           "children": []
@@ -689,19 +689,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "ResetBtn"
+              "target": "ResetButton"
             }
           ],
           "actions": [
             {
               "type": "setVar",
-              "var": "Minutes",
+              "var": "minutes",
               "value": "0"
             },
             {
               "type": "setText",
               "target": "TotalText",
-              "value": "\"Total: {Minutes} min\""
+              "value": "\"Total: {minutes} min\""
             }
           ],
           "children": []
@@ -728,7 +728,7 @@
   },
   "variables": [
     {
-      "name": "Minutes",
+      "name": "minutes",
       "value": 0
     }
   ],
@@ -782,7 +782,7 @@
           ]
         },
         {
-          "name": "Add5Btn",
+          "name": "Add5Button",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -802,7 +802,7 @@
           ]
         },
         {
-          "name": "Add15Btn",
+          "name": "Add15Button",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -822,7 +822,7 @@
           ]
         },
         {
-          "name": "ResetBtn",
+          "name": "ResetButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -913,19 +913,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "Add5Btn"
+              "target": "Add5Button"
             }
           ],
           "actions": [
             {
               "type": "addTo",
               "value": "5",
-              "var": "Minutes"
+              "var": "minutes"
             },
             {
               "type": "setText",
               "target": "TotalText",
-              "value": "\"Total: {Minutes} min\""
+              "value": "\"Total: {minutes} min\""
             }
           ],
           "children": []
@@ -936,19 +936,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "Add15Btn"
+              "target": "Add15Button"
             }
           ],
           "actions": [
             {
               "type": "addTo",
               "value": "15",
-              "var": "Minutes"
+              "var": "minutes"
             },
             {
               "type": "setText",
               "target": "TotalText",
-              "value": "\"Total: {Minutes} min\""
+              "value": "\"Total: {minutes} min\""
             }
           ],
           "children": []
@@ -959,19 +959,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "ResetBtn"
+              "target": "ResetButton"
             }
           ],
           "actions": [
             {
               "type": "setVar",
-              "var": "Minutes",
+              "var": "minutes",
               "value": "0"
             },
             {
               "type": "setText",
               "target": "TotalText",
-              "value": "\"Total: {Minutes} min\""
+              "value": "\"Total: {minutes} min\""
             }
           ],
           "children": []
@@ -998,7 +998,7 @@
   },
   "variables": [
     {
-      "name": "Minutes",
+      "name": "minutes",
       "value": 0
     }
   ],
@@ -1052,7 +1052,7 @@
           ]
         },
         {
-          "name": "Add5Btn",
+          "name": "Add5Button",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -1072,7 +1072,7 @@
           ]
         },
         {
-          "name": "Add15Btn",
+          "name": "Add15Button",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -1092,7 +1092,7 @@
           ]
         },
         {
-          "name": "ResetBtn",
+          "name": "ResetButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -1203,19 +1203,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "Add5Btn"
+              "target": "Add5Button"
             }
           ],
           "actions": [
             {
               "type": "addTo",
               "value": "5",
-              "var": "Minutes"
+              "var": "minutes"
             },
             {
               "type": "setText",
               "target": "TotalText",
-              "value": "\"Total: {Minutes} min\""
+              "value": "\"Total: {minutes} min\""
             }
           ],
           "children": []
@@ -1226,19 +1226,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "Add15Btn"
+              "target": "Add15Button"
             }
           ],
           "actions": [
             {
               "type": "addTo",
               "value": "15",
-              "var": "Minutes"
+              "var": "minutes"
             },
             {
               "type": "setText",
               "target": "TotalText",
-              "value": "\"Total: {Minutes} min\""
+              "value": "\"Total: {minutes} min\""
             }
           ],
           "children": []
@@ -1249,19 +1249,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "ResetBtn"
+              "target": "ResetButton"
             }
           ],
           "actions": [
             {
               "type": "setVar",
-              "var": "Minutes",
+              "var": "minutes",
               "value": "0"
             },
             {
               "type": "setText",
               "target": "TotalText",
-              "value": "\"Total: {Minutes} min\""
+              "value": "\"Total: {minutes} min\""
             }
           ],
           "children": []

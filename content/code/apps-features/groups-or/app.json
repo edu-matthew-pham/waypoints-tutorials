@@ -8,11 +8,11 @@
   },
   "variables": [
     {
-      "name": "Votes",
+      "name": "votes",
       "value": 0
     },
     {
-      "name": "LastPick",
+      "name": "lastPick",
       "value": ""
     }
   ],
@@ -40,7 +40,7 @@
           ]
         },
         {
-          "name": "PizzaBtn",
+          "name": "PizzaButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -58,7 +58,7 @@
           ]
         },
         {
-          "name": "TriviaBtn",
+          "name": "TriviaButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -76,7 +76,7 @@
           ]
         },
         {
-          "name": "RelayBtn",
+          "name": "RelayButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -112,7 +112,7 @@
           ]
         },
         {
-          "name": "ResetBtn",
+          "name": "ResetButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -137,24 +137,24 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "VoteBtns"
+              "target": "VoteButtons"
             }
           ],
           "actions": [
             {
               "type": "addTo",
               "value": "1",
-              "var": "Votes"
+              "var": "votes"
             },
             {
               "type": "setVar",
-              "var": "LastPick",
-              "value": "VoteBtns.text"
+              "var": "lastPick",
+              "value": "VoteButtons.text"
             },
             {
               "type": "setText",
               "target": "StatusText",
-              "value": "\"Votes: {Votes} (last: {LastPick})\""
+              "value": "\"Votes: {votes} (last: {lastPick})\""
             }
           ],
           "children": []
@@ -165,18 +165,18 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "ResetBtn"
+              "target": "ResetButton"
             }
           ],
           "actions": [
             {
               "type": "setVar",
-              "var": "Votes",
+              "var": "votes",
               "value": "0"
             },
             {
               "type": "setVar",
-              "var": "LastPick",
+              "var": "lastPick",
               "value": "\"\""
             },
             {
@@ -193,13 +193,13 @@
           "conds": [
             {
               "type": "compareVar",
-              "var": "Votes",
+              "var": "votes",
               "op": "≥",
               "value": "5"
             },
             {
               "type": "compareVar",
-              "var": "LastPick",
+              "var": "lastPick",
               "op": "=",
               "value": "\"Trivia\""
             }
@@ -208,7 +208,7 @@
             {
               "type": "setText",
               "target": "StatusText",
-              "value": "\"Popular choice! Votes: {Votes}\""
+              "value": "\"Popular choice! Votes: {votes}\""
             }
           ],
           "children": [],
@@ -225,11 +225,11 @@
   "sounds": [],
   "groups": [
     {
-      "name": "VoteBtns",
+      "name": "VoteButtons",
       "members": [
-        "PizzaBtn",
-        "TriviaBtn",
-        "RelayBtn"
+        "PizzaButton",
+        "TriviaButton",
+        "RelayButton"
       ]
     }
   ]
@@ -246,11 +246,11 @@
   },
   "variables": [
     {
-      "name": "Votes",
+      "name": "votes",
       "value": 0
     },
     {
-      "name": "LastPick",
+      "name": "lastPick",
       "value": ""
     }
   ],
@@ -278,7 +278,7 @@
           ]
         },
         {
-          "name": "PizzaBtn",
+          "name": "PizzaButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -296,7 +296,7 @@
           ]
         },
         {
-          "name": "TriviaBtn",
+          "name": "TriviaButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -314,7 +314,7 @@
           ]
         },
         {
-          "name": "RelayBtn",
+          "name": "RelayButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -350,7 +350,7 @@
           ]
         },
         {
-          "name": "ResetBtn",
+          "name": "ResetButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -390,11 +390,11 @@
   },
   "variables": [
     {
-      "name": "Votes",
+      "name": "votes",
       "value": 0
     },
     {
-      "name": "LastPick",
+      "name": "lastPick",
       "value": ""
     }
   ],
@@ -422,7 +422,7 @@
           ]
         },
         {
-          "name": "PizzaBtn",
+          "name": "PizzaButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -440,7 +440,7 @@
           ]
         },
         {
-          "name": "TriviaBtn",
+          "name": "TriviaButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -458,7 +458,7 @@
           ]
         },
         {
-          "name": "RelayBtn",
+          "name": "RelayButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -494,7 +494,7 @@
           ]
         },
         {
-          "name": "ResetBtn",
+          "name": "ResetButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -519,24 +519,24 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "VoteBtns"
+              "target": "VoteButtons"
             }
           ],
           "actions": [
             {
               "type": "addTo",
               "value": "1",
-              "var": "Votes"
+              "var": "votes"
             },
             {
               "type": "setVar",
-              "var": "LastPick",
-              "value": "VoteBtns.text"
+              "var": "lastPick",
+              "value": "VoteButtons.text"
             },
             {
               "type": "setText",
               "target": "StatusText",
-              "value": "\"Votes: {Votes} (last: {LastPick})\""
+              "value": "\"Votes: {votes} (last: {lastPick})\""
             }
           ],
           "children": []
@@ -552,11 +552,11 @@
   "sounds": [],
   "groups": [
     {
-      "name": "VoteBtns",
+      "name": "VoteButtons",
       "members": [
-        "PizzaBtn",
-        "TriviaBtn",
-        "RelayBtn"
+        "PizzaButton",
+        "TriviaButton",
+        "RelayButton"
       ]
     }
   ]
@@ -573,11 +573,11 @@
   },
   "variables": [
     {
-      "name": "Votes",
+      "name": "votes",
       "value": 0
     },
     {
-      "name": "LastPick",
+      "name": "lastPick",
       "value": ""
     }
   ],
@@ -605,7 +605,7 @@
           ]
         },
         {
-          "name": "PizzaBtn",
+          "name": "PizzaButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -623,7 +623,7 @@
           ]
         },
         {
-          "name": "TriviaBtn",
+          "name": "TriviaButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -641,7 +641,7 @@
           ]
         },
         {
-          "name": "RelayBtn",
+          "name": "RelayButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -677,7 +677,7 @@
           ]
         },
         {
-          "name": "ResetBtn",
+          "name": "ResetButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -702,24 +702,24 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "VoteBtns"
+              "target": "VoteButtons"
             }
           ],
           "actions": [
             {
               "type": "addTo",
               "value": "1",
-              "var": "Votes"
+              "var": "votes"
             },
             {
               "type": "setVar",
-              "var": "LastPick",
-              "value": "VoteBtns.text"
+              "var": "lastPick",
+              "value": "VoteButtons.text"
             },
             {
               "type": "setText",
               "target": "StatusText",
-              "value": "\"Votes: {Votes} (last: {LastPick})\""
+              "value": "\"Votes: {votes} (last: {lastPick})\""
             }
           ],
           "children": []
@@ -730,18 +730,18 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "ResetBtn"
+              "target": "ResetButton"
             }
           ],
           "actions": [
             {
               "type": "setVar",
-              "var": "Votes",
+              "var": "votes",
               "value": "0"
             },
             {
               "type": "setVar",
-              "var": "LastPick",
+              "var": "lastPick",
               "value": "\"\""
             },
             {
@@ -758,13 +758,13 @@
           "conds": [
             {
               "type": "compareVar",
-              "var": "Votes",
+              "var": "votes",
               "op": "≥",
               "value": "5"
             },
             {
               "type": "compareVar",
-              "var": "LastPick",
+              "var": "lastPick",
               "op": "=",
               "value": "\"Trivia\""
             }
@@ -773,7 +773,7 @@
             {
               "type": "setText",
               "target": "StatusText",
-              "value": "\"Popular choice! Votes: {Votes}\""
+              "value": "\"Popular choice! Votes: {votes}\""
             }
           ],
           "children": [],
@@ -790,11 +790,11 @@
   "sounds": [],
   "groups": [
     {
-      "name": "VoteBtns",
+      "name": "VoteButtons",
       "members": [
-        "PizzaBtn",
-        "TriviaBtn",
-        "RelayBtn"
+        "PizzaButton",
+        "TriviaButton",
+        "RelayButton"
       ]
     }
   ]

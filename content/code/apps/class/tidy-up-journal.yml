@@ -11,4 +11,4 @@ activities:
     minutes: 5
     do: |
       Put the four Choose events side by side on the board. Students circle what's the same in all four and underline what's different.
-    notes: "Circled: Set variable Chosen, Go to screen Describe. Underlined: the value. Circled becomes the function's actions, underlined becomes its parameter."
+    notes: "Circled: Set variable chosen, Go to screen Describe. Underlined: the value. Circled becomes the function's actions, underlined becomes its parameter."

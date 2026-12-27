@@ -11,12 +11,12 @@ activities:
     minutes: 3
     do: |
       Show the one-event table. Hands up for each option after three clicks. Don't settle it: step 10 of the build is the reveal.
-    notes: "Most say 45. Minutes is 45; the screen still says 0."
+    notes: "Most say 45. minutes is 45; the screen still says 0."
 questions:
   - at: investigate
     title: "Read the text"
     type: question
-    q: "Minutes is 20. The text is set to \"Total: {Minutes}\". What shows?"
-    options: ["Total: 20", "Total: {Minutes}", "Total: Minutes", "20"]
+    q: "minutes is 20. The text is set to \"Total: {minutes}\". What shows?"
+    options: ["Total: 20", "Total: {minutes}", "Total: minutes", "20"]
     answer: 0
-    explain: "Quoted words are shown as they are; {Minutes} inside them is replaced by its value."
+    explain: "Quoted words are shown as they are; {minutes} inside them is replaced by its value."

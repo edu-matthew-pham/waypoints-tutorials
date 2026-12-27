@@ -1,4 +1,4 @@
-summary: "Students rebuild the playlist as a table: Songs, with the fields title, artist and length (a number field), made in App Builder's sidebar spreadsheet. A Table object shows it; Add a row takes one value per field; clicking a row removes it with Remove row SongTable.clickedIndex. The Check traces row numbers after a removal and asks why a table can't split a song."
+summary: "Students rebuild the playlist as a table: songs, with the fields title, artist and length (a number field), made in App Builder's sidebar spreadsheet. A Table object shows it; Add a row takes one value per field; clicking a row removes it with Remove row SongTable.clickedIndex. The Check traces row numbers after a removal and asks why a table can't split a song."
 time: 60
 timing: "Try 5 min · Build 1–4 30 min · Check 8 min · Make it yours 15 min"
 goals:
@@ -14,12 +14,12 @@ before: |
   Removing a row renumbers the rows below it, as a list does.
 running:
   - "Before Build 1 (whole class): draw the two lists from last lesson, then redraw them as one table. What's the same, what's better?"
-  - "Build 1: checkpoint: everyone's Songs table has three fields and length shows 123 (number)."
+  - "Build 1: checkpoint: everyone's songs table has three fields and length shows 123 (number)."
   - "Check: act it out: three students hold cards for three rows; remove the middle one, and the third steps up."
 stuck:
   - see: "The Table object says Choose a table in Properties."
     ask: "Which table does SongTable show?"
-    fix: "Click SongTable on the Design tab and set Shows table to Songs."
+    fix: "Click SongTable on the Design tab and set Shows table to songs."
   - see: "Add a row shows a box for name, not title."
     ask: "Did the first field get renamed?"
     fix: "Click the field's name in the sidebar, Rename, and call it title; the action's boxes follow."

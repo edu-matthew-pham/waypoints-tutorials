@@ -9,7 +9,7 @@ support: "Start with CSV and open it as plain text to match the header and two r
 stretch: "Compare the spreadsheet output with the backup and explain who would need each."
 running:
   - "Print preview is enough."
-  - "The Readings table has Remember between visits turned on."
+  - "The readings table has Remember between visits turned on."
 exit:
   q: "Why does the confirmation belong in Backup is restored?"
   a: "That event fires after a restore succeeds, so cancelling the picker gives no success message."

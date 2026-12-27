@@ -26,15 +26,15 @@ try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4,
 guide: open
 check:
   type: code
-  text: "The CSV, Excel and print buttons each read Readings."
-  rules: {"contains": ["extension export"], "event": [["when CsvBtn is clicked", "Download table Readings as CSV"], ["when ExcelBtn is clicked", "Download tables \"Readings\" as Excel"], ["when PrintBtn is clicked", "Print table Readings"]]}
+  text: "The CSV, Excel and print buttons each read readings."
+  rules: {"contains": ["extension export"], "event": [["when CsvButton is clicked", "Download table readings as CSV"], ["when ExcelButton is clicked", "Download tables \"readings\" as Excel"], ["when PrintButton is clicked", "Print table readings"]]}
 hint:
   - "Turn on Export & Backup under Options › Extensions. Start by finding the action that downloads one table as CSV."
   - "Use one click event per button. All three actions need the same table name."
-  - "The Excel action can take several table names as an expression. For this app, pass \"Readings\"."
+  - "The Excel action can take several table names as an expression. For this app, pass \"readings\"."
 ```
 
-Turn on **Export & Backup**. Wire **CSV** to download the `Readings` table as CSV, **Excel** to download `"Readings"` as Excel, and **Print** to print `Readings`. Check that each output includes **Beaker A** and **Beaker B**. You can close the print preview after checking.
+Turn on **Export & Backup**. Wire **CSV** to download the `readings` table as CSV, **Excel** to download `"readings"` as Excel, and **Print** to print `readings`. Check that each output includes **Beaker A** and **Beaker B**. You can close the print preview after checking.
 
 ## Save and restore a backup
 
@@ -44,11 +44,11 @@ try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, leve
 guide: open
 check:
   type: code
-  text: "BackupBtn downloads a backup, RestoreBtn restores it, and the completion event updates StatusText."
-  rules: {"event": [["when BackupBtn is clicked", "Download backup (.json)"], ["when RestoreBtn is clicked", "Restore backup (.json)"], ["when Backup is restored", "Set StatusText text to \"Lab readings restored\""]]}
+  text: "BackupButton downloads a backup, RestoreButton restores it, and the completion event updates StatusText."
+  rules: {"event": [["when BackupButton is clicked", "Download backup (.json)"], ["when RestoreButton is clicked", "Restore backup (.json)"], ["when Backup is restored", "Set StatusText text to \"Lab readings restored\""]]}
 hint:
   - "Look in Export for the two actions that use JSON."
-  - "Choose Download backup for BackupBtn and Restore backup for RestoreBtn."
+  - "Choose Download backup for BackupButton and Restore backup for RestoreButton."
   - "Show the confirmation after the Backup is restored condition. The file picker can be cancelled."
 ```
 

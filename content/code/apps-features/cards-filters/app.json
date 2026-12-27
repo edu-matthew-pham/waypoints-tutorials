@@ -8,11 +8,11 @@
   },
   "variables": [
     {
-      "name": "Total",
+      "name": "total",
       "value": 0
     },
     {
-      "name": "Snacks",
+      "name": "snacks",
       "table": {
         "fields": [
           {
@@ -133,7 +133,7 @@
               "text": "",
               "visible": true,
               "vars": {},
-              "source": "Snacks",
+              "source": "snacks",
               "titleField": "name",
               "bodyField": "kind",
               "pictureField": "",
@@ -160,13 +160,13 @@
           "actions": [
             {
               "type": "setVar",
-              "var": "Total",
-              "value": "sum(Snacks, \"cost\")"
+              "var": "total",
+              "value": "sum(snacks, \"cost\")"
             },
             {
               "type": "setText",
               "target": "SummaryText",
-              "value": "\"Total menu cost: ${Total}\""
+              "value": "\"Total menu cost: ${total}\""
             }
           ],
           "children": []
@@ -243,11 +243,11 @@
   },
   "variables": [
     {
-      "name": "Total",
+      "name": "total",
       "value": 0
     },
     {
-      "name": "Snacks",
+      "name": "snacks",
       "table": {
         "fields": [
           {
@@ -381,11 +381,11 @@
   },
   "variables": [
     {
-      "name": "Total",
+      "name": "total",
       "value": 0
     },
     {
-      "name": "Snacks",
+      "name": "snacks",
       "table": {
         "fields": [
           {
@@ -506,7 +506,7 @@
               "text": "",
               "visible": true,
               "vars": {},
-              "source": "Snacks",
+              "source": "snacks",
               "titleField": "name",
               "bodyField": "kind",
               "pictureField": "",
@@ -543,11 +543,11 @@
   },
   "variables": [
     {
-      "name": "Total",
+      "name": "total",
       "value": 0
     },
     {
-      "name": "Snacks",
+      "name": "snacks",
       "table": {
         "fields": [
           {
@@ -668,7 +668,7 @@
               "text": "",
               "visible": true,
               "vars": {},
-              "source": "Snacks",
+              "source": "snacks",
               "titleField": "name",
               "bodyField": "kind",
               "pictureField": "",
@@ -695,13 +695,13 @@
           "actions": [
             {
               "type": "setVar",
-              "var": "Total",
-              "value": "sum(Snacks, \"cost\")"
+              "var": "total",
+              "value": "sum(snacks, \"cost\")"
             },
             {
               "type": "setText",
               "target": "SummaryText",
-              "value": "\"Total menu cost: ${Total}\""
+              "value": "\"Total menu cost: ${total}\""
             }
           ],
           "children": []
@@ -778,11 +778,11 @@
   },
   "variables": [
     {
-      "name": "Total",
+      "name": "total",
       "value": 0
     },
     {
-      "name": "Snacks",
+      "name": "snacks",
       "table": {
         "fields": [
           {
@@ -876,7 +876,7 @@
           ]
         },
         {
-          "name": "CheapBtn",
+          "name": "CheapButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -921,7 +921,7 @@
               "text": "",
               "visible": true,
               "vars": {},
-              "source": "Snacks",
+              "source": "snacks",
               "titleField": "name",
               "bodyField": "kind",
               "pictureField": "",
@@ -948,13 +948,13 @@
           "actions": [
             {
               "type": "setVar",
-              "var": "Total",
-              "value": "sum(Snacks, \"cost\")"
+              "var": "total",
+              "value": "sum(snacks, \"cost\")"
             },
             {
               "type": "setText",
               "target": "SummaryText",
-              "value": "\"Total menu cost: ${Total}\""
+              "value": "\"Total menu cost: ${total}\""
             }
           ],
           "children": []
@@ -1015,7 +1015,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "CheapBtn"
+              "target": "CheapButton"
             }
           ],
           "actions": [

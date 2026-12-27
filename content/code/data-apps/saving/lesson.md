@@ -2,7 +2,7 @@
 order: 4
 unit: saving
 title: Saving between visits
-summary: "Make the playlist remember its songs when the app is closed and opened again: tick Remember between visits on the Songs table, test a return visit and a first visit, and greet the user differently on each. The songs are kept in this browser only."
+summary: "Make the playlist remember its songs when the app is closed and opened again: tick Remember between visits on the songs table, test a return visit and a first visit, and greet the user differently on each. The songs are kept in this browser only."
 language: maths
 shape: build
 hook: "Close a notes app and open it tomorrow: your notes are still there. An app that forgets everything when it closes isn't much use for keeping a list."
@@ -41,8 +41,8 @@ app: true
 query: { code: "@app.json#start", level: 4, id: build-1 }
 caption: "Remember between visits"
 clip:
-  - caption: { text: "Click the disk beside Songs: it's remembered now.", say: "Click the disk beside Songs. It's remembered now." }
-  - click: { selector: "[data-ab='remember:Songs']" }
+  - caption: { text: "Click the disk beside songs: it's remembered now.", say: "Click the disk beside songs. It's remembered now." }
+  - click: { selector: "[data-ab='remember:songs']" }
   - click: { selector: "[data-ab='tab:run']" }
   - caption: { text: "Add a song while the app runs…", say: "Add a song while the app runs." }
   - type: { selector: ".view-run [data-ab='widget:TitleInput'] input", text: "Cove" }
@@ -57,11 +57,11 @@ try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4,
 guide: locked
 check:
   type: code
-  text: "The Songs table is remembered between visits."
-  rules: { contains: ["table Songs =", "(remembered)"] }
+  text: "The songs table is remembered between visits."
+  rules: { contains: ["table songs =", "(remembered)"] }
 ```
 
-1. On the left, under **Tables**, find *Songs* and click its **💾** button. It lights up: Songs is now remembered.
+1. On the left, under **Tables**, find *songs* and click its **💾** button. It lights up: songs is now remembered.
 2. Open the **Run** tab. Add two songs.
 3. Press **↻ Restart**. Are your songs still there?
 4. Press **Forget saved data**. The table goes back to its one starting song.
@@ -70,18 +70,18 @@ check:
 
 ```step
 stage: run
-insight: "Checking count(Songs) when the screen starts lets the app tell a first visit from a return visit, using a sub-event and Else."
+insight: "Checking count(songs) when the screen starts lets the app tell a first visit from a return visit, using a sub-event and Else."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }
 guide: open
 check:
   type: code
   text: "When the screen starts: with no songs, WelcomeText says to add the first one; otherwise it welcomes the user back with the number of songs."
-  rules: { event: [["when On start of screen > when Compare count(Songs) = 0", "Set WelcomeText text to"], ["when On start of screen > else", "Set WelcomeText text to", "count(Songs)"]] }
+  rules: { event: [["when On start of screen > when Compare count(songs) = 0", "Set WelcomeText text to"], ["when On start of screen > else", "Set WelcomeText text to", "count(songs)"]] }
 ```
 
 1. Add an event: **Screen**, **On start of screen**. Leave it with no actions.
-2. Give it a sub-event with the condition **Compare** `count(Songs)` **=** `0`, and the action **Set WelcomeText text to** `"Add your first song"`.
-3. Add an **Else** below the sub-event (its ⋯ menu), with **Set WelcomeText text to** `"Welcome back. Songs saved: {count(Songs)}"`.
+2. Give it a sub-event with the condition **Compare** `count(songs)` **=** `0`, and the action **Set WelcomeText text to** `"Add your first song"`.
+3. Add an **Else** below the sub-event (its ⋯ menu), with **Set WelcomeText text to** `"Welcome back. Songs saved: {count(songs)}"`.
 4. Test both visits: Restart with songs saved, then remove every song and Restart again.
 
 ```test
@@ -95,7 +95,7 @@ Expect:
 - contains(WelcomeText.text, "2") == true
 
 Test: With no songs it says to add the first one
-- Do: Clear Songs
+- Do: Clear songs
 - Close and reopen the app
 Expect:
 - contains(WelcomeText.text, "1") == false
@@ -110,7 +110,7 @@ insight: "Asking where the songs actually live, and what Save holds, separates t
 tasks:
   - check:
       type: question
-      q: "Kai's playlist remembers Songs. Kai adds five songs at home, then opens the same app on a school computer. What does the table show?"
+      q: "Kai's playlist remembers songs. Kai adds five songs at home, then opens the same app on a school computer. What does the table show?"
       options: ["Only the starting rows", "All five songs", "Nothing at all", "Only the five songs"]
       answer: 0
       feedback: [null, "Nothing is sent anywhere. Remember keeps values in the browser it ran in, at home.", "The app still starts from its starting rows; this browser just has nothing saved yet.", "This browser has nothing saved, so the app starts from its starting rows."]
@@ -140,18 +140,18 @@ guide: open
 tasks:
   - check:
       type: code
-      text: "A remembered variable LastAdded is set to the new title when a song is added, and the welcome back message shows it."
-      rules: { contains: ["variable LastAdded = \"\" (remembered)"], event: [["when AddButton is clicked", "Set variable LastAdded to"], ["when On start of screen > else", "LastAdded"]] }
+      text: "A remembered variable lastAdded is set to the new title when a song is added, and the welcome back message shows it."
+      rules: { contains: ["variable lastAdded = \"\" (remembered)"], event: [["when AddButton is clicked", "Set variable lastAdded to"], ["when On start of screen > else", "lastAdded"]] }
   - check: { type: reflect, text: "I thought about a shared computer: I wrote down one thing a user of my app should know about what it remembers, and where I'd tell them." }
 ```
 
 ### The last song added
 
-There's a variable *LastAdded*.
+There's a variable *lastAdded*.
 
 1. Click its **💾** so it's remembered too.
-2. In the AddButton event, add **Set variable LastAdded to** `TitleInput.text`.
-3. Add it to the welcome back message, inside its quotes, such as `. Last added: {LastAdded}` at the end.
+2. In the AddButton event, add **Set variable lastAdded to** `TitleInput.text`.
+3. Add it to the welcome back message, inside its quotes, such as `. Last added: {lastAdded}` at the end.
 
 ```test
 Test: The welcome back names the last song added

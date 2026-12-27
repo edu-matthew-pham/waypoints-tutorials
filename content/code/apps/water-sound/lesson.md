@@ -80,13 +80,13 @@ app: true
 query: { code: "@app.json#sol-step-2", level: 2, id: water-sound-1-b }
 caption: "Play"
 clip:
-  - caption: { text: "A new event: Variable Glasses = Goal, then Play Cheer.", say: "A new event. Variable Glasses equals Goal, then Play Cheer." }
+  - caption: { text: "A new event: Variable glasses = goal, then Play Cheer.", say: "A new event. Variable glasses equals goal, then Play Cheer." }
   - click: { selector: "[data-ab='tab:events']" }
   - click: { selector: ".view-events [data-ab='add-event']" }
   - click: { selector: ".view-events .ev.sel [data-ab='add-condition']" }
   - click: { selector: "[data-ab='group:Variables']" }
   - click: { selector: "[data-ab='entry:compareVar']" }
-  - type: { selector: "dialog[open] [data-ab='param:value']", text: "Goal" }
+  - type: { selector: "dialog[open] [data-ab='param:value']", text: "goal" }
   - click: { selector: "dialog[open] [data-ab='done']" }
   - click: { selector: ".view-events .ev.sel [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:object:Cheer']" }
@@ -100,13 +100,13 @@ try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, leve
 guide: locked
 check:
   type: code
-  text: "An event: Variable Glasses = Goal → Play Cheer."
-  rules: { event: [["when Variable Glasses = Goal", "Play Cheer"]] }
+  text: "An event: Variable glasses = goal → Play Cheer."
+  rules: { event: [["when Variable glasses = goal", "Play Cheer"]] }
 ```
 
-Why no ⚡ this time? An event without a trigger is checked over and over while the app runs, so it notices the moment Glasses reaches the goal. Listen for what that means.
+Why no ⚡ this time? An event without a trigger is checked over and over while the app runs, so it notices the moment glasses reaches the goal. Listen for what that means.
 
-1. On the **Events** tab, click **+ Add event**: **Variables**, **Variable** Glasses **=** `Goal`, with the action **Cheer**, **Play Cheer**.
+1. On the **Events** tab, click **+ Add event**: **Variables**, **Variable** glasses **=** `goal`, with the action **Cheer**, **Play Cheer**.
 2. Run it, add glasses until you reach 8, and **listen**.
 
 ## Why does it sound like that?
@@ -120,7 +120,7 @@ check:
   options: ["Its event runs every tick, so Play keeps restarting it", "The Win jingle is too short to hear", "Play only works in a button's event", "The sound waits until the app is stopped"]
   answer: 0
   feedback: [null, "Click ▶ on the Sound object: you can hear the whole jingle.", "Play works in any event.", "Run's sound plays while the app runs."]
-  explain: "Variable Glasses = Goal isn't a trigger like 'is clicked'. It's checked every tick, and while it's true its actions run every tick. Play starts the sound from the beginning, so it never gets past the start."
+  explain: "Variable glasses = goal isn't a trigger like 'is clicked'. It's checked every tick, and while it's true its actions run every tick. Play starts the sound from the beginning, so it never gets past the start."
 ```
 
 Think back to the water tracker lesson: which events run every tick?
@@ -136,7 +136,7 @@ guide: open
 check:
   type: code
   text: "The cheer event has Trigger once while true, so it plays once when the goal is reached."
-  rules: { event: [["when Variable Glasses = Goal", "Trigger once while true", "Play Cheer"]] }
+  rules: { event: [["when Variable glasses = goal", "Trigger once while true", "Play Cheer"]] }
   how: { event: [["Trigger once while true", "Play Cheer"]] }  # behaviour tests decide the tick; this is the point of the step
 ```
 
@@ -144,7 +144,7 @@ check:
 2. Run it and reach 8: one cheer.
 3. Click **Reset**, then reach 8 again. Does it cheer again?
 
-*Once while true* means once each time the condition **becomes** true. Reset makes Glasses = Goal false, so the next time you reach 8 it's a new moment.
+*Once while true* means once each time the condition **becomes** true. Reset makes glasses = goal false, so the next time you reach 8 it's a new moment.
 
 ```test
 Test: The cheer plays once at the goal
@@ -170,10 +170,10 @@ tasks:
   - check:
       type: question
       q: "You reach 8, hear the cheer, then click Add a glass three more times (the cap keeps it at 8). How many more cheers?"
-      options: ["None: Glasses = Goal stayed true the whole time", "Three: one for each click", "One: the next click starts it again", "None: Trigger once only works once ever"]
+      options: ["None: glasses = goal stayed true the whole time", "Three: one for each click", "One: the next click starts it again", "None: Trigger once only works once ever"]
       answer: 0
-      feedback: [null, "The cap stops Glasses going past 8. Did Glasses = Goal stop being true?", "Did the condition become false in between?", "It's once while true, so it can happen again, after Reset."]
-      explain: "Glasses stays at 8, so Glasses = Goal stays true and Trigger once waits. Only after it's false (Reset) can it cheer again."
+      feedback: [null, "The cap stops glasses going past 8. Did glasses = goal stop being true?", "Did the condition become false in between?", "It's once while true, so it can happen again, after Reset."]
+      explain: "glasses stays at 8, so glasses = goal stays true and Trigger once waits. Only after it's false (Reset) can it cheer again."
   - check:
       type: bug
       code: "working.txt#nib"
@@ -181,12 +181,12 @@ tasks:
       answer: 2
       fault: logic
       misconception: action-in-wrong-event
-      explain: "Line 2: Play Cheer is in the Add button's event, so it runs on every click that adds a glass. It belongs in an event about the goal (Glasses = Goal, once while true), or in a sub-event that checks Glasses = Goal after adding."
+      explain: "Line 2: Play Cheer is in the Add button's event, so it runs on every click that adds a glass. It belongs in an event about the goal (glasses = goal, once while true), or in a sub-event that checks glasses = goal after adding."
 ```
 
 ### More clicks at 8
 
-The cap from the water tracker lesson keeps Glasses at 8.
+The cap from the water tracker lesson keeps glasses at 8.
 
 ### Nib's cheer
 
@@ -234,7 +234,7 @@ Test: Reset stops the cheer
 - Click ResetButton
 Expect:
 - Cheer is not playing
-- Glasses == 0
+- glasses == 0
 ```
 
 More ideas: a **Pop** sound on every glass (that one *should* play every click), your own sound with **+ Upload sound**, or hide the cheer's player: untick **Show a player** in Cheer's properties. It still plays from events and takes no space; its credit shows under the app.

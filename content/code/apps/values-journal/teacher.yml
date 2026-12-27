@@ -1,4 +1,4 @@
-summary: "Students build a three-screen journal: choose a value, describe what they did, and see every entry in a list. A whole-app variable (Chosen) carries the choice between screens, a list variable (Journal) stores entries with Add to the end of list, and a List object on screen 3 shows the list."
+summary: "Students build a three-screen journal: choose a value, describe what they did, and see every entry in a list. A whole-app variable (chosen) carries the choice between screens, a list variable (journal) stores entries with Add to the end of list, and a List object on screen 3 shows the list."
 time: 75
 timing: "Try 5 min · Build 1–4 35 min · Check 8 min · Make it yours 20 min"
 goals:
@@ -19,7 +19,7 @@ before: |
 running:
   - "Before Build 2 (whole class, on the deck): will screen 2 know which value was clicked on screen 1? Ask what 'whole app' might mean."
   - "Build 2: checkpoint: does screen 2 show the chosen value? Fix that before lists."
-  - "Check: write index 0, 1, 2 under three entries on the board, and point to Journal[0], Journal[1], Journal[2]. Why 0: a position is how far from the start, as in Python and JavaScript; the count is still 3."
+  - "Check: write index 0, 1, 2 under three entries on the board, and point to journal[0], journal[1], journal[2]. Why 0: a position is how far from the start, as in Python and JavaScript; the count is still 3."
   - "Make it yours: pair students from different tables, so the tester hasn't seen the app built."
 stuck:
   - see: "A screen's buttons do nothing."
@@ -27,21 +27,21 @@ stuck:
     fix: "Look at the Events tab's heading. Move the event by rebuilding it on the right screen."
   - see: "Screen 3's list is empty."
     ask: "What does the List's Shows property say, and does the Add run before Go to screen?"
-    fix: "Set Shows to Journal, and keep Add to the end of list above Go to screen in AddButton's event."
+    fix: "Set Shows to journal, and keep Add to the end of list above Go to screen in AddButton's event."
   - see: "The question says 'What did you do to show ?'"
     ask: "Did you run from the Choose screen?"
     fix: "Open the Choose screen, then Run, so a value is chosen first."
-stretch: "Show only the Courage entries: on the Journal screen, use For each item in list Journal with a condition on item, and add matching ones to a second list."
+stretch: "Show only the Courage entries: on the Journal screen, use For each item in list journal with a condition on item, and add matching ones to a second list."
 support: "Build screens 1 and 2 as a class first, then let students build screen 3 in pairs."
 leads: "Next: Creature stats, where one object has many copies, each with its own values."
 exit:
-  q: "A shopping app has a Cart screen and a Pay screen. The Cart screen sets a variable Total to 25. How can the Pay screen show $25?"
-  a: "Make Total a whole-app variable (in the sidebar); it keeps its value when the app goes to the Pay screen, so the Pay screen can set its text from it."
+  q: "A shopping app has a Cart screen and a Pay screen. The Cart screen sets a variable total to 25. How can the Pay screen show $25?"
+  a: "Make total a whole-app variable (in the sidebar); it keeps its value when the app goes to the Pay screen, so the Pay screen can set its text from it."
 explain: |
   Each screen has its own objects and events. **Go to screen** moves between them.
 
   A variable in the sidebar belongs to the **whole app**, so it keeps its value when the app changes screen. That's how screen 2 knows what you chose on screen 1.
 
-  A **list variable** keeps many entries; **Add … to the end of list** adds one at the back, and **count(Journal)** is how many there are. A **List** object shows a list, one row per entry.
+  A **list variable** keeps many entries; **Add … to the end of list** adds one at the back, and **count(journal)** is how many there are. A **List** object shows a list, one row per entry.
 solutions:
   step-7#t1: app.json#sol-count

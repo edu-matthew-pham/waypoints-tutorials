@@ -2,7 +2,7 @@
 order: 5
 unit: saving
 title: A journal with drawings
-summary: "Give every journal entry its own drawing: a table Entries with a picture field, a row added for each entry, a Table on the Journal screen with a thumbnail per row, and a click to see one big. Remember it between visits, tidy away the old list, and hand it in as a file with the drawings inside."
+summary: "Give every journal entry its own drawing: a table entries with a picture field, a row added for each entry, a Table on the Journal screen with a thumbnail per row, and a click to see one big. Remember it between visits, tidy away the old list, and hand it in as a file with the drawings inside."
 language: maths
 shape: build
 hook: "A photo app keeps every photo with its date and place, not just the latest one. A table with a picture field does the same: one row per entry, and the picture is part of the row."
@@ -36,7 +36,7 @@ check: { type: reflect, text: "I added two entries with different drawings, clic
 
 Add two entries with different drawings. On the Journal screen, click each row: its drawing shows big underneath. Then press **↻ Restart**: the entries are still there.
 
-If you didn't do *Draw how you showed it* in App Builder apps, this is the same values journal: Choose a value, Describe it (with a drawing), see your Journal.
+If you didn't do *Draw how you showed it* in App Builder apps, this is the same values journal: Choose a value, Describe it (with a drawing), see your journal.
 
 ## Build 1: a table with a picture field
 
@@ -47,21 +47,21 @@ query: { code: "@app.json#start", level: 4, id: drawings-1 }
 caption: "A picture field"
 clip:
   - caption: { text: "A table for the entries: type its name, then +.", say: "A table for the entries. Type its name, then plus." }
-  - type: { selector: "[data-ab='new-table-name']", text: "Entries" }
+  - type: { selector: "[data-ab='new-table-name']", text: "entries" }
   - click: { selector: "[data-ab='new-table-add']" }
   - caption: { text: "Three fields: value, note and drawing.", say: "Three fields. Value, note and drawing." }
-  - click: { selector: "[data-ab='field-menu:Entries.name']" }
+  - click: { selector: "[data-ab='field-menu:entries.name']" }
   - click: { selector: "[data-ab='menu:rename']" }
   - type: { selector: "input[aria-label='Field name']", text: "value" }
   - press: Enter
-  - click: { selector: "[data-ab='add-field:Entries']" }
+  - click: { selector: "[data-ab='add-field:entries']" }
   - type: { selector: "input[aria-label='Field name']", text: "note" }
   - press: Enter
-  - click: { selector: "[data-ab='add-field:Entries']" }
+  - click: { selector: "[data-ab='add-field:entries']" }
   - type: { selector: "input[aria-label='Field name']", text: "drawing" }
   - press: Enter
   - caption: { text: "drawing holds pictures, so choose Picture.", say: "Drawing holds pictures, so choose Picture." }
-  - click: { selector: "[data-ab='field-menu:Entries.drawing']" }
+  - click: { selector: "[data-ab='field-menu:entries.drawing']" }
   - click: { selector: "[data-ab='menu:picture']" }
   - expect: { selector: ".side", contains: "drawing" }
   - wait: 1200
@@ -70,11 +70,11 @@ try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4,
 guide: locked
 check:
   type: code
-  text: "A table Entries with fields value, note and drawing (drawing set to Picture: it shows 🖼)."
-  rules: { contains: ["table Entries = [value, note, drawing]"] }
+  text: "A table entries with fields value, note and drawing (drawing set to Picture: it shows 🖼)."
+  rules: { contains: ["table entries = [value, note, drawing]"] }
 ```
 
-1. On the left, under **Tables**, type *Entries* and click **+**.
+1. On the left, under **Tables**, type *entries* and click **+**.
 2. Click the field *name*, choose **Rename**, and call it *value*.
 3. Click **+** beside the fields to add *note*, then *drawing*.
 4. Click *drawing* and choose **Picture**. It shows 🖼 instead of abc.
@@ -91,15 +91,15 @@ try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, leve
 guide: open
 check:
   type: code
-  text: "When Add is clicked, a row is added to Entries with the value, the note and the drawing."
-  rules: { event: [["when AddButton is clicked", "Add a row to table Entries", "value = Chosen", "note = NoteInput.text", "drawing = Drawing.picture"]] }
+  text: "When Add is clicked, a row is added to entries with the value, the note and the drawing."
+  rules: { event: [["when AddButton is clicked", "Add a row to table entries", "value = chosen", "note = NoteInput.text", "drawing = Drawing.picture"]] }
 ```
 
-1. Open the **Describe** screen's events. In **AddButton is clicked**, add an action before *Go to screen*: **Tables**, **Add a row to** Entries.
-2. Fill in its fields: value `Chosen`, note `NoteInput.text`, drawing `Drawing.picture`
-3. Run it and add an entry. Watch Entries on the left: a row appears, with a thumbnail.
+1. Open the **Describe** screen's events. In **AddButton is clicked**, add an action before *Go to screen*: **Tables**, **Add a row to** entries.
+2. Fill in its fields: value `chosen`, note `NoteInput.text`, drawing `Drawing.picture`
+3. Run it and add an entry. Watch entries on the left: a row appears, with a thumbnail.
 
-The old list and LastDrawing still work for now. You'll tidy them away once the table does their job.
+The old list and lastDrawing still work for now. You'll tidy them away once the table does their job.
 
 ## Build 3: show the table, see one big
 
@@ -119,7 +119,7 @@ clip:
   - click: { selector: "[data-ab='menu:rename']" }
   - type: { selector: ".side input.rename", text: "EntriesTable" }
   - press: Enter
-  - caption: { text: "Where the list was: x 229, y 110, width 342, height 210. Shows: Entries.", say: "Put it where the list was. It shows Entries." }
+  - caption: { text: "Where the list was: x 229, y 110, width 342, height 210. Shows: entries.", say: "Put it where the list was. It shows entries." }
   - type: { selector: "[data-ab='prop:x']", text: "229" }
   - press: Tab
   - type: { selector: "[data-ab='prop:y']", text: "110" }
@@ -144,30 +144,30 @@ clip:
   - type: { selector: "dialog[open] [data-ab='param:value']", text: "EntriesTable.clickedItem.drawing" }
   - click: { selector: "dialog[open] [data-ab='done']" }
   - expect: { selector: ".view-events event-sheet", contains: "EntriesTable.clickedItem.drawing" }
-  - caption: { text: "Next, in On start: count Entries, and delete the old LastDrawing action.", say: "Next, in On start, count Entries, and delete the old LastDrawing action." }
+  - caption: { text: "Next, in On start: count entries, and delete the old lastDrawing action.", say: "Next, in On start, count entries, and delete the old lastDrawing action." }
   - wait: 1500
 insight: "EntriesTable.clickedItem is the row that was clicked, so EntriesTable.clickedItem.drawing is that entry's own picture, whichever row it is."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 680 }
 guide: open
 reveal: "Show me how"
 hint:
-  - "A Table shows every row of Entries. When a row is clicked, the app knows which row it was, and so which drawing."
+  - "A Table shows every row of entries. When a row is clicked, the app knows which row it was, and so which drawing."
   - "You did both in the playlist: a Table in [One table instead, Build 2](../one-table/#step-3), and a click on a row in [Records and fields, Build 1](../records-and-fields/#step-2)."
-  - "The event is **An item in EntriesTable is clicked**, and its action is **Set LastImage picture to the one in** `EntriesTable.clickedItem.drawing`. The count is `\"Entries: {count(Entries)}\"`."
+  - "The event is **An item in EntriesTable is clicked**, and its action is **Set LastImage picture to the one in** `EntriesTable.clickedItem.drawing`. The count is `\"Entries: {count(entries)}\"`."
 check:
   type: code
-  text: "The Journal shows Entries in a Table, counts Entries, and clicking a row shows that row's drawing in LastImage."
-  rules: { contains: ["object EntriesTable (table) text \"\" shows Entries"], event: [["when On start of screen", "count(Entries)"], ["An item in EntriesTable is clicked", "Set LastImage picture to the one in EntriesTable.clickedItem.drawing"]] }
+  text: "The journal shows entries in a Table, counts entries, and clicking a row shows that row's drawing in LastImage."
+  rules: { contains: ["object EntriesTable (table) text \"\" shows entries"], event: [["when On start of screen", "count(entries)"], ["An item in EntriesTable is clicked", "Set LastImage picture to the one in EntriesTable.clickedItem.drawing"]] }
 ```
 
 **No video first this time:** a Table and a click on a row are things you built in the playlist. Have a go; the hints and a video are there if you need them.
 
-On the **Journal** screen, swap the List for a Table called *EntriesTable* that shows *Entries*, in the same place (x 229, y 110, width 342, height 210). The count should count Entries, and the old *Set LastImage picture to the one in LastDrawing* action goes. Clicking a row shows that entry's own drawing in *LastImage*.
+On the **Journal** screen, swap the List for a Table called *EntriesTable* that shows *entries*, in the same place (x 229, y 110, width 342, height 210). The count should count entries, and the old *Set LastImage picture to the one in lastDrawing* action goes. Clicking a row shows that entry's own drawing in *LastImage*.
 
 Run it, add two entries, and click each row.
 
 ```test
-Test: The Journal counts the entries
+Test: The journal counts the entries
 - Click KindnessButton
 - Click AddButton
 - Click AnotherButton
@@ -188,25 +188,25 @@ try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, leve
 guide: open
 check:
   type: code
-  text: "Entries is remembered between visits, and the old Journal list and LastDrawing are gone."
-  rules: { contains: ["table Entries =", "(remembered)"], lacks: ["list Journal", "LastDrawing"] }
-  how: { lacks: ["list Journal", "LastDrawing"] }  # the tidy-up is the point
+  text: "entries is remembered between visits, and the old journal list and lastDrawing are gone."
+  rules: { contains: ["table entries =", "(remembered)"], lacks: ["list journal", "lastDrawing"] }
+  how: { lacks: ["list journal", "lastDrawing"] }  # the tidy-up is the point
 ```
 
-1. Click the **💾** beside *Entries*, as in [Saving between visits](../saving/). The entries and their drawings are kept in this browser.
-2. On Describe, in **AddButton is clicked**, delete the action that adds to the list Journal and the one that sets LastDrawing.
-3. Delete the list *Journal* and the variable *LastDrawing* in the sidebar. Nothing uses them now.
+1. Click the **💾** beside *entries*, as in [Saving between visits](../saving/). The entries and their drawings are kept in this browser.
+2. On Describe, in **AddButton is clicked**, delete the action that adds to the list journal and the one that sets lastDrawing.
+3. Delete the list *journal* and the variable *lastDrawing* in the sidebar. Nothing uses them now.
 4. Run it, add an entry, then **↻ Restart**. Is it still there? Does each row still show its own drawing?
 
 The drawings are kept in this browser, like the rows. **Forget saved data** removes both.
 
 ```test
-Test: Entries are kept after the app closes
+Test: entries are kept after the app closes
 - Click KindnessButton
 - Click AddButton
 - Close and reopen the app
 Expect:
-- count(Entries) == 1
+- count(entries) == 1
 ```
 
 ## Check: Nib and handing it in
@@ -222,7 +222,7 @@ tasks:
       answer: 3
       fault: logic
       misconception: one-variable-for-all-rows
-      explain: "Line 3: LastDrawing is one variable, holding the drawing from the last Add. The clicked row's own drawing is EntriesTable.clickedItem.drawing."
+      explain: "Line 3: lastDrawing is one variable, holding the drawing from the last Add. The clicked row's own drawing is EntriesTable.clickedItem.drawing."
   - check:
       type: question
       q: "Kai finishes the journal, adds five entries with drawings, and sends the teacher a Share link. What does the teacher see?"

@@ -31,108 +31,108 @@ function writeAppJson(slug, regions) {
 // ============================================================================
 const ctStart = parse(`# App Quick Study
 - level: 3
-- variable Minutes = 0
+- variable minutes = 0
 
 # Screen Home
 - Title: text "Quick study"; x: 20; y: 14; width: 320; height: 34
-- Add5Btn: button "+5 min"; x: 20; y: 70; width: 100; height: 42
-- Add15Btn: button "+15 min"; x: 140; y: 70; width: 110; height: 42
-- ResetBtn: button "Reset"; x: 265; y: 70; width: 90; height: 42
+- Add5Button: button "+5 min"; x: 20; y: 70; width: 100; height: 42
+- Add15Button: button "+15 min"; x: 140; y: 70; width: 110; height: 42
+- ResetButton: button "Reset"; x: 265; y: 70; width: 90; height: 42
 - NoteInput: text input ""; x: 20; y: 200; width: 320; height: 42
 - TotalText: text "Total: 0 min"; x: 20; y: 260; width: 320; height: 36
 
-## Add5Btn clicked
-- Minutes += 5
-- TotalText.text = "Total: {Minutes} min"
+## Add5Button clicked
+- minutes += 5
+- TotalText.text = "Total: {minutes} min"
 
-## Add15Btn clicked
-- Minutes += 15
-- TotalText.text = "Total: {Minutes} min"
+## Add15Button clicked
+- minutes += 15
+- TotalText.text = "Total: {minutes} min"
 
-## ResetBtn clicked
-- Minutes = 0
-- TotalText.text = "Total: {Minutes} min"
+## ResetButton clicked
+- minutes = 0
+- TotalText.text = "Total: {minutes} min"
 `, 'containers-tabs#start');
 
 const ctSol2 = parse(`# App Quick Study
 - level: 3
-- variable Minutes = 0
+- variable minutes = 0
 
 # Screen Home
 - Title: text "Quick study"; x: 20; y: 14; width: 320; height: 34
 - ActionBar: container; layout: row; x: 20; y: 60; width: 340; height: 64; gap: 10; padding: 10
-- Add5Btn: button "+5 min"; width: 100; height: 42; in: ActionBar; fill: yes
-- Add15Btn: button "+15 min"; width: 110; height: 42; in: ActionBar; fill: yes
-- ResetBtn: button "Reset"; width: 90; height: 42; in: ActionBar; fill: yes
+- Add5Button: button "+5 min"; width: 100; height: 42; in: ActionBar; fill: yes
+- Add15Button: button "+15 min"; width: 110; height: 42; in: ActionBar; fill: yes
+- ResetButton: button "Reset"; width: 90; height: 42; in: ActionBar; fill: yes
 - NoteInput: text input ""; x: 20; y: 200; width: 320; height: 42
 - TotalText: text "Total: 0 min"; x: 20; y: 260; width: 320; height: 36
 
-## Add5Btn clicked
-- Minutes += 5
-- TotalText.text = "Total: {Minutes} min"
+## Add5Button clicked
+- minutes += 5
+- TotalText.text = "Total: {minutes} min"
 
-## Add15Btn clicked
-- Minutes += 15
-- TotalText.text = "Total: {Minutes} min"
+## Add15Button clicked
+- minutes += 15
+- TotalText.text = "Total: {minutes} min"
 
-## ResetBtn clicked
-- Minutes = 0
-- TotalText.text = "Total: {Minutes} min"
+## ResetButton clicked
+- minutes = 0
+- TotalText.text = "Total: {minutes} min"
 `, 'containers-tabs#sol-step-2');
 
 const ctSol3 = parse(`# App Quick Study
 - level: 3
-- variable Minutes = 0
+- variable minutes = 0
 
 # Screen Home
 - Title: text "Quick study"; x: 20; y: 14; width: 320; height: 34
 - ActionBar: container; layout: row; x: 20; y: 60; width: 340; height: 64; gap: 10; padding: 10
-- Add5Btn: button "+5 min"; width: 100; height: 42; in: ActionBar; fill: yes
-- Add15Btn: button "+15 min"; width: 110; height: 42; in: ActionBar; fill: yes
-- ResetBtn: button "Reset"; width: 90; height: 42; in: ActionBar; fill: yes
+- Add5Button: button "+5 min"; width: 100; height: 42; in: ActionBar; fill: yes
+- Add15Button: button "+15 min"; width: 110; height: 42; in: ActionBar; fill: yes
+- ResetButton: button "Reset"; width: 90; height: 42; in: ActionBar; fill: yes
 - StudyTabs: tabs; tabs: "Notes, Progress"; x: 20; y: 140; width: 340; height: 220
 - NoteInput: text input ""; x: 16; y: 16; width: 300; height: 42; in: StudyTabs; tab: "Notes"
 - TotalText: text "Total: 0 min"; x: 16; y: 16; width: 300; height: 36; in: StudyTabs; tab: "Progress"
 
-## Add5Btn clicked
-- Minutes += 5
-- TotalText.text = "Total: {Minutes} min"
+## Add5Button clicked
+- minutes += 5
+- TotalText.text = "Total: {minutes} min"
 
-## Add15Btn clicked
-- Minutes += 15
-- TotalText.text = "Total: {Minutes} min"
+## Add15Button clicked
+- minutes += 15
+- TotalText.text = "Total: {minutes} min"
 
-## ResetBtn clicked
-- Minutes = 0
-- TotalText.text = "Total: {Minutes} min"
+## ResetButton clicked
+- minutes = 0
+- TotalText.text = "Total: {minutes} min"
 `, 'containers-tabs#sol-step-3');
 
 const ctMake = parse(`# App Quick Study
 - level: 3
-- variable Minutes = 0
+- variable minutes = 0
 
 # Screen Home
 - Title: text "Quick study"; x: 20; y: 14; width: 320; height: 34
 - ActionBar: container; layout: row; x: 20; y: 60; width: 340; height: 64; gap: 10; padding: 10
-- Add5Btn: button "+5 min"; width: 100; height: 42; in: ActionBar; fill: yes
-- Add15Btn: button "+15 min"; width: 110; height: 42; in: ActionBar; fill: yes
-- ResetBtn: button "Reset"; width: 90; height: 42; in: ActionBar; fill: yes
+- Add5Button: button "+5 min"; width: 100; height: 42; in: ActionBar; fill: yes
+- Add15Button: button "+15 min"; width: 110; height: 42; in: ActionBar; fill: yes
+- ResetButton: button "Reset"; width: 90; height: 42; in: ActionBar; fill: yes
 - StudyTabs: tabs; tabs: "Notes, Progress, Goal"; x: 20; y: 140; width: 340; height: 220
 - NoteInput: text input ""; x: 16; y: 16; width: 300; height: 42; in: StudyTabs; tab: "Notes"
 - TotalText: text "Total: 0 min"; x: 16; y: 16; width: 300; height: 36; in: StudyTabs; tab: "Progress"
 - GoalText: text "Aim for 30 minutes today."; x: 16; y: 16; width: 300; height: 36; in: StudyTabs; tab: "Goal"
 
-## Add5Btn clicked
-- Minutes += 5
-- TotalText.text = "Total: {Minutes} min"
+## Add5Button clicked
+- minutes += 5
+- TotalText.text = "Total: {minutes} min"
 
-## Add15Btn clicked
-- Minutes += 15
-- TotalText.text = "Total: {Minutes} min"
+## Add15Button clicked
+- minutes += 15
+- TotalText.text = "Total: {minutes} min"
 
-## ResetBtn clicked
-- Minutes = 0
-- TotalText.text = "Total: {Minutes} min"
+## ResetButton clicked
+- minutes = 0
+- TotalText.text = "Total: {minutes} min"
 `, 'containers-tabs#sol-make');
 
 // ============================================================================
@@ -144,7 +144,7 @@ const tdStart = parse(`# App Club Sign-Up
 # Screen Home
 - Title: text "Club sign-up"; x: 20; y: 16; width: 320; height: 36
 - StatusText: text "Pick a club to see when it meets."; x: 20; y: 140; width: 340; height: 60
-- ResetBtn: button "Reset"; x: 20; y: 220; width: 120; height: 42
+- ResetButton: button "Reset"; x: 20; y: 220; width: 120; height: 42
 `, 'themes-dropdowns#start');
 
 const tdSol2 = parse(`# App Club Sign-Up
@@ -155,7 +155,7 @@ const tdSol2 = parse(`# App Club Sign-Up
 - Title: text "Club sign-up"; x: 20; y: 16; width: 320; height: 36
 - ClubPicker: dropdown; options: "Chess, Robotics, Choir"; x: 20; y: 72; width: 260; height: 42
 - StatusText: text "Pick a club to see when it meets."; x: 20; y: 140; width: 340; height: 60
-- ResetBtn: button "Reset"; x: 20; y: 220; width: 120; height: 42
+- ResetButton: button "Reset"; x: 20; y: 220; width: 120; height: 42
 `, 'themes-dropdowns#sol-step-2');
 
 const tdSol3 = parse(`# App Club Sign-Up
@@ -166,7 +166,7 @@ const tdSol3 = parse(`# App Club Sign-Up
 - Title: text "Club sign-up"; x: 20; y: 16; width: 320; height: 36
 - ClubPicker: dropdown; options: "Chess, Robotics, Choir"; x: 20; y: 72; width: 260; height: 42
 - StatusText: text "Pick a club to see when it meets."; x: 20; y: 140; width: 340; height: 60
-- ResetBtn: button "Reset"; x: 20; y: 220; width: 120; height: 42
+- ResetButton: button "Reset"; x: 20; y: 220; width: 120; height: 42
 
 ## ClubPicker changed
 - StatusText.text = "Selected: {ClubPicker.value}"
@@ -180,12 +180,12 @@ const tdMake = parse(`# App Club Sign-Up
 - Title: text "Club sign-up"; x: 20; y: 16; width: 320; height: 36
 - ClubPicker: dropdown; options: "Chess, Robotics, Choir"; x: 20; y: 72; width: 260; height: 42
 - StatusText: text "Pick a club to see when it meets."; x: 20; y: 140; width: 340; height: 60
-- ResetBtn: button "Reset"; x: 20; y: 220; width: 120; height: 42
+- ResetButton: button "Reset"; x: 20; y: 220; width: 120; height: 42
 
 ## ClubPicker changed
 - StatusText.text = "Selected: {ClubPicker.value}"
 
-## ResetBtn clicked
+## ResetButton clicked
 - ClubPicker.value = "Chess"
 - StatusText.text = "Selected: Chess"
 `, 'themes-dropdowns#sol-make');
@@ -195,8 +195,8 @@ const tdMake = parse(`# App Club Sign-Up
 // ============================================================================
 const cfStart = parse(`# App Snack Finder
 - level: 4
-- variable Total = 0
-- table Snacks: name (text), kind (text), cost (number), colour (text)
+- variable total = 0
+- table snacks: name (text), kind (text), cost (number), colour (text)
   | name | kind | cost | colour |
   | Apple | Fruit | 2 | #2e8b57 |
   | Pretzels | Savoury | 3 | #d9822b |
@@ -211,8 +211,8 @@ const cfStart = parse(`# App Snack Finder
 
 const cfSol2 = parse(`# App Snack Finder
 - level: 4
-- variable Total = 0
-- table Snacks: name (text), kind (text), cost (number), colour (text)
+- variable total = 0
+- table snacks: name (text), kind (text), cost (number), colour (text)
   | name | kind | cost | colour |
   | Apple | Fruit | 2 | #2e8b57 |
   | Pretzels | Savoury | 3 | #d9822b |
@@ -223,13 +223,13 @@ const cfSol2 = parse(`# App Snack Finder
 - Title: text "Snack finder"; x: 20; y: 14; width: 300; height: 34
 - KindPicker: dropdown; options: "All, Fruit, Savoury"; x: 20; y: 56; width: 180; height: 40
 - SummaryText: text "Total menu cost: $0"; x: 215; y: 62; width: 240; height: 34
-- SnackCards: cards; shows: Snacks; titleField: "name"; bodyField: "kind"; colourField: "colour"; x: 20; y: 112; width: 440; height: 280
+- SnackCards: cards; shows: snacks; titleField: "name"; bodyField: "kind"; colourField: "colour"; x: 20; y: 112; width: 440; height: 280
 `, 'cards-filters#sol-step-2');
 
 const cfSol3 = parse(`# App Snack Finder
 - level: 4
-- variable Total = 0
-- table Snacks: name (text), kind (text), cost (number), colour (text)
+- variable total = 0
+- table snacks: name (text), kind (text), cost (number), colour (text)
   | name | kind | cost | colour |
   | Apple | Fruit | 2 | #2e8b57 |
   | Pretzels | Savoury | 3 | #d9822b |
@@ -240,11 +240,11 @@ const cfSol3 = parse(`# App Snack Finder
 - Title: text "Snack finder"; x: 20; y: 14; width: 300; height: 34
 - KindPicker: dropdown; options: "All, Fruit, Savoury"; x: 20; y: 56; width: 180; height: 40
 - SummaryText: text "Total menu cost: $0"; x: 215; y: 62; width: 240; height: 34
-- SnackCards: cards; shows: Snacks; titleField: "name"; bodyField: "kind"; colourField: "colour"; x: 20; y: 112; width: 440; height: 280
+- SnackCards: cards; shows: snacks; titleField: "name"; bodyField: "kind"; colourField: "colour"; x: 20; y: 112; width: 440; height: 280
 
 ## Screen starts
-- Total = sum(Snacks, "cost")
-- SummaryText.text = "Total menu cost: \${Total}"
+- total = sum(snacks, "cost")
+- SummaryText.text = "Total menu cost: \${total}"
 
 ## KindPicker changed
 ### KindPicker.value == "All"
@@ -255,8 +255,8 @@ const cfSol3 = parse(`# App Snack Finder
 
 const cfMake = parse(`# App Snack Finder
 - level: 4
-- variable Total = 0
-- table Snacks: name (text), kind (text), cost (number), colour (text)
+- variable total = 0
+- table snacks: name (text), kind (text), cost (number), colour (text)
   | name | kind | cost | colour |
   | Apple | Fruit | 2 | #2e8b57 |
   | Pretzels | Savoury | 3 | #d9822b |
@@ -266,13 +266,13 @@ const cfMake = parse(`# App Snack Finder
 # Screen Home
 - Title: text "Snack finder"; x: 20; y: 14; width: 300; height: 34
 - KindPicker: dropdown; options: "All, Fruit, Savoury"; x: 20; y: 56; width: 180; height: 40
-- CheapBtn: button "Under $3"; x: 215; y: 56; width: 120; height: 40
+- CheapButton: button "Under $3"; x: 215; y: 56; width: 120; height: 40
 - SummaryText: text "Total menu cost: $0"; x: 20; y: 404; width: 300; height: 34
-- SnackCards: cards; shows: Snacks; titleField: "name"; bodyField: "kind"; colourField: "colour"; x: 20; y: 112; width: 440; height: 280
+- SnackCards: cards; shows: snacks; titleField: "name"; bodyField: "kind"; colourField: "colour"; x: 20; y: 112; width: 440; height: 280
 
 ## Screen starts
-- Total = sum(Snacks, "cost")
-- SummaryText.text = "Total menu cost: \${Total}"
+- total = sum(snacks, "cost")
+- SummaryText.text = "Total menu cost: \${total}"
 
 ## KindPicker changed
 ### KindPicker.value == "All"
@@ -280,7 +280,7 @@ const cfMake = parse(`# App Snack Finder
 ### Else
 - Filter SnackCards: "kind" == KindPicker.value
 
-## CheapBtn clicked
+## CheapButton clicked
 - Filter SnackCards: "cost" <= 2
 `, 'cards-filters#sol-make');
 
@@ -289,55 +289,55 @@ const cfMake = parse(`# App Snack Finder
 // ============================================================================
 const dtStart = parse(`# App Quick Notes
 - level: 3
-- list Notes = ["Bring charger", "Pack headphones"]
+- list notes = ["Bring charger", "Pack headphones"]
 
 # Screen Home
 - Title: text "Quick notes"; x: 20; y: 14; width: 300; height: 34
-- AddBtn: button "Add note"; x: 20; y: 60; width: 140; height: 42
-- ClearBtn: button "Clear all"; x: 175; y: 60; width: 140; height: 42
-- NotesList: list; shows: Notes; x: 20; y: 116; width: 320; height: 220
+- AddButton: button "Add note"; x: 20; y: 60; width: 140; height: 42
+- ClearButton: button "Clear all"; x: 175; y: 60; width: 140; height: 42
+- NotesList: list; shows: notes; x: 20; y: 116; width: 320; height: 220
 `, 'dialogs-toast#start');
 
 const dtSol2 = parse(`# App Quick Notes
 - level: 3
-- list Notes = ["Bring charger", "Pack headphones"]
+- list notes = ["Bring charger", "Pack headphones"]
 
 # Screen Home
 - Title: text "Quick notes"; x: 20; y: 14; width: 300; height: 34
-- AddBtn: button "Add note"; x: 20; y: 60; width: 140; height: 42
-- ClearBtn: button "Clear all"; x: 175; y: 60; width: 140; height: 42
-- NotesList: list; shows: Notes; x: 20; y: 116; width: 320; height: 220
+- AddButton: button "Add note"; x: 20; y: 60; width: 140; height: 42
+- ClearButton: button "Clear all"; x: 175; y: 60; width: 140; height: 42
+- NotesList: list; shows: notes; x: 20; y: 116; width: 320; height: 220
 
-## AddBtn clicked
+## AddButton clicked
 - Prompt "add": "New note:"
 
 ## Confirmed "add"
-- Add Dialog.value to Notes
+- Add Dialog.value to notes
 - Toast "Note added"
 `, 'dialogs-toast#sol-step-2');
 
 const dtSol3 = parse(`# App Quick Notes
 - level: 3
-- list Notes = ["Bring charger", "Pack headphones"]
+- list notes = ["Bring charger", "Pack headphones"]
 
 # Screen Home
 - Title: text "Quick notes"; x: 20; y: 14; width: 300; height: 34
-- AddBtn: button "Add note"; x: 20; y: 60; width: 140; height: 42
-- ClearBtn: button "Clear all"; x: 175; y: 60; width: 140; height: 42
-- NotesList: list; shows: Notes; x: 20; y: 116; width: 320; height: 220
+- AddButton: button "Add note"; x: 20; y: 60; width: 140; height: 42
+- ClearButton: button "Clear all"; x: 175; y: 60; width: 140; height: 42
+- NotesList: list; shows: notes; x: 20; y: 116; width: 320; height: 220
 
-## AddBtn clicked
+## AddButton clicked
 - Prompt "add": "New note:"
 
 ## Confirmed "add"
-- Add Dialog.value to Notes
+- Add Dialog.value to notes
 - Toast "Note added"
 
-## ClearBtn clicked
+## ClearButton clicked
 - Confirm "clear": "Delete every note?"
 
 ## Confirmed "clear"
-- Clear Notes
+- Clear notes
 - Toast "All notes cleared"
 `, 'dialogs-toast#sol-step-3');
 
@@ -346,64 +346,64 @@ const dtSol3 = parse(`# App Quick Notes
 // ============================================================================
 const goStart = parse(`# App Quick Poll
 - level: 4
-- variable Votes = 0
-- variable LastPick = ""
+- variable votes = 0
+- variable lastPick = ""
 
 # Screen Home
 - Title: text "Vote for Friday's game"; x: 20; y: 14; width: 340; height: 34
-- PizzaBtn: button "Dodgeball"; x: 20; y: 64; width: 110; height: 44
-- TriviaBtn: button "Trivia"; x: 140; y: 64; width: 110; height: 44
-- RelayBtn: button "Relay"; x: 260; y: 64; width: 110; height: 44
+- PizzaButton: button "Dodgeball"; x: 20; y: 64; width: 110; height: 44
+- TriviaButton: button "Trivia"; x: 140; y: 64; width: 110; height: 44
+- RelayButton: button "Relay"; x: 260; y: 64; width: 110; height: 44
 - StatusText: text "Votes: 0"; x: 20; y: 130; width: 340; height: 44
-- ResetBtn: button "Reset"; x: 20; y: 190; width: 120; height: 42
+- ResetButton: button "Reset"; x: 20; y: 190; width: 120; height: 42
 `, 'groups-or#start');
 
 const goSol2 = parse(`# App Quick Poll
 - level: 4
-- group VoteBtns = [PizzaBtn, TriviaBtn, RelayBtn]
-- variable Votes = 0
-- variable LastPick = ""
+- group VoteButtons = [PizzaButton, TriviaButton, RelayButton]
+- variable votes = 0
+- variable lastPick = ""
 
 # Screen Home
 - Title: text "Vote for Friday's game"; x: 20; y: 14; width: 340; height: 34
-- PizzaBtn: button "Dodgeball"; x: 20; y: 64; width: 110; height: 44
-- TriviaBtn: button "Trivia"; x: 140; y: 64; width: 110; height: 44
-- RelayBtn: button "Relay"; x: 260; y: 64; width: 110; height: 44
+- PizzaButton: button "Dodgeball"; x: 20; y: 64; width: 110; height: 44
+- TriviaButton: button "Trivia"; x: 140; y: 64; width: 110; height: 44
+- RelayButton: button "Relay"; x: 260; y: 64; width: 110; height: 44
 - StatusText: text "Votes: 0"; x: 20; y: 130; width: 340; height: 44
-- ResetBtn: button "Reset"; x: 20; y: 190; width: 120; height: 42
+- ResetButton: button "Reset"; x: 20; y: 190; width: 120; height: 42
 
-## VoteBtns clicked
-- Votes += 1
-- LastPick = VoteBtns.text
-- StatusText.text = "Votes: {Votes} (last: {LastPick})"
+## VoteButtons clicked
+- votes += 1
+- lastPick = VoteButtons.text
+- StatusText.text = "Votes: {votes} (last: {lastPick})"
 `, 'groups-or#sol-step-2');
 
 const goSol3 = parse(`# App Quick Poll
 - level: 4
-- group VoteBtns = [PizzaBtn, TriviaBtn, RelayBtn]
-- variable Votes = 0
-- variable LastPick = ""
+- group VoteButtons = [PizzaButton, TriviaButton, RelayButton]
+- variable votes = 0
+- variable lastPick = ""
 
 # Screen Home
 - Title: text "Vote for Friday's game"; x: 20; y: 14; width: 340; height: 34
-- PizzaBtn: button "Dodgeball"; x: 20; y: 64; width: 110; height: 44
-- TriviaBtn: button "Trivia"; x: 140; y: 64; width: 110; height: 44
-- RelayBtn: button "Relay"; x: 260; y: 64; width: 110; height: 44
+- PizzaButton: button "Dodgeball"; x: 20; y: 64; width: 110; height: 44
+- TriviaButton: button "Trivia"; x: 140; y: 64; width: 110; height: 44
+- RelayButton: button "Relay"; x: 260; y: 64; width: 110; height: 44
 - StatusText: text "Votes: 0"; x: 20; y: 130; width: 340; height: 44
-- ResetBtn: button "Reset"; x: 20; y: 190; width: 120; height: 42
+- ResetButton: button "Reset"; x: 20; y: 190; width: 120; height: 42
 
-## VoteBtns clicked
-- Votes += 1
-- LastPick = VoteBtns.text
-- StatusText.text = "Votes: {Votes} (last: {LastPick})"
+## VoteButtons clicked
+- votes += 1
+- lastPick = VoteButtons.text
+- StatusText.text = "Votes: {votes} (last: {lastPick})"
 
-## ResetBtn clicked
-- Votes = 0
-- LastPick = ""
+## ResetButton clicked
+- votes = 0
+- lastPick = ""
 - StatusText.text = "Votes: 0"
 
-## Votes >= 5 or LastPick == "Trivia"
-- StatusText.text = "Popular choice! Votes: {Votes}"
+## votes >= 5 or lastPick == "Trivia"
+- StatusText.text = "Popular choice! Votes: {votes}"
 `, 'groups-or#sol-step-3');
 
 // ============================================================================
@@ -411,58 +411,58 @@ const goSol3 = parse(`# App Quick Poll
 // ============================================================================
 const cgStart = parse(`# App Tile Studio
 - level: 4
-- variable Popped = 0
-- list Board = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+- variable popped = 0
+- list board = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
 
 # Screen Home
 - Title: text "Tile studio"; x: 20; y: 12; width: 300; height: 32
-- SpawnBtn: button "Spawn star"; x: 20; y: 52; width: 140; height: 40
+- SpawnButton: button "Spawn star"; x: 20; y: 52; width: 140; height: 40
 - ScoreText: text "Popped: 0"; x: 175; y: 58; width: 160; height: 32
 - Star: image star; x: 20; y: 108; width: 48; height: 48
 `, 'copies-grids#start');
 
 const cgSol2 = parse(`# App Tile Studio
 - level: 4
-- variable Popped = 0
-- list Board = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+- variable popped = 0
+- list board = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
 
 # Screen Home
 - Title: text "Tile studio"; x: 20; y: 12; width: 300; height: 32
-- SpawnBtn: button "Spawn star"; x: 20; y: 52; width: 140; height: 40
+- SpawnButton: button "Spawn star"; x: 20; y: 52; width: 140; height: 40
 - ScoreText: text "Popped: 0"; x: 175; y: 58; width: 160; height: 32
 - Star: image star; x: 20; y: 108; width: 48; height: 48
 
-## SpawnBtn clicked
+## SpawnButton clicked
 - Create Star at random(80, 300), random(100, 170)
 
 ## Star clicked
 - Destroy Star
-- Popped += 1
-- ScoreText.text = "Popped: {Popped}"
+- popped += 1
+- ScoreText.text = "Popped: {popped}"
 `, 'copies-grids#sol-step-2');
 
 const cgSol3 = parse(`# App Tile Studio
 - level: 4
-- variable Popped = 0
-- list Board = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+- variable popped = 0
+- list board = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
 
 # Screen Home
 - Title: text "Tile studio"; x: 20; y: 12; width: 300; height: 32
-- SpawnBtn: button "Spawn star"; x: 20; y: 52; width: 140; height: 40
+- SpawnButton: button "Spawn star"; x: 20; y: 52; width: 140; height: 40
 - ScoreText: text "Popped: 0"; x: 175; y: 58; width: 160; height: 32
 - Star: image star; x: 20; y: 108; width: 48; height: 48
-- PadGrid: grid; shows: Board; gridStyle: toggle; x: 20; y: 196; width: 320; height: 180
+- PadGrid: grid; shows: board; gridStyle: toggle; x: 20; y: 196; width: 320; height: 180
 
-## SpawnBtn clicked
+## SpawnButton clicked
 - Create Star at random(80, 300), random(100, 170)
 
 ## Star clicked
 - Destroy Star
-- Popped += 1
-- ScoreText.text = "Popped: {Popped}"
+- popped += 1
+- ScoreText.text = "Popped: {popped}"
 
 ## PadGrid item clicked
-- Board[PadGrid.clickedRow][PadGrid.clickedCol] = 1 - Board[PadGrid.clickedRow][PadGrid.clickedCol]
+- board[PadGrid.clickedRow][PadGrid.clickedCol] = 1 - board[PadGrid.clickedRow][PadGrid.clickedCol]
 `, 'copies-grids#sol-step-3');
 
 // Sanity-run each done project headlessly in Runtime
@@ -473,7 +473,7 @@ const cgSol3 = parse(`# App Tile Studio
 // 7. charts (Level 4, extension: charts)
 const chStart = parse(`# App Rainfall Tracker
 - level: 4
-- table Rainfall: day (text), mm (number)
+- table rainfall: day (text), mm (number)
   | day | mm |
   | Mon | 4 |
   | Tue | 12 |
@@ -484,13 +484,13 @@ const chStart = parse(`# App Rainfall Tracker
 - Title: text "Rainfall tracker"; x: 20; y: 14; width: 320; height: 34
 - DayInput: text input "Fri"; x: 20; y: 58; width: 120; height: 40
 - MmInput: text input "9"; x: 150; y: 58; width: 100; height: 40
-- AddBtn: button "Add day"; x: 260; y: 58; width: 120; height: 40
+- AddButton: button "Add day"; x: 260; y: 58; width: 120; height: 40
 `, 'charts#start');
 
 const chSol2 = parse(`# App Rainfall Tracker
 - level: 4
 - extension charts
-- table Rainfall: day (text), mm (number)
+- table rainfall: day (text), mm (number)
   | day | mm |
   | Mon | 4 |
   | Tue | 12 |
@@ -501,14 +501,14 @@ const chSol2 = parse(`# App Rainfall Tracker
 - Title: text "Rainfall tracker"; x: 20; y: 14; width: 320; height: 34
 - DayInput: text input "Fri"; x: 20; y: 58; width: 120; height: 40
 - MmInput: text input "9"; x: 150; y: 58; width: 100; height: 40
-- AddBtn: button "Add day"; x: 260; y: 58; width: 120; height: 40
-- RainChart: chart; shows: Rainfall; chartType: bar; xField: "day"; yField: "mm"; x: 20; y: 114; width: 420; height: 260
+- AddButton: button "Add day"; x: 260; y: 58; width: 120; height: 40
+- RainChart: chart; shows: rainfall; chartType: bar; xField: "day"; yField: "mm"; x: 20; y: 114; width: 420; height: 260
 `, 'charts#sol-step-2');
 
 const chSol3 = parse(`# App Rainfall Tracker
 - level: 4
 - extension charts
-- table Rainfall: day (text), mm (number)
+- table rainfall: day (text), mm (number)
   | day | mm |
   | Mon | 4 |
   | Tue | 12 |
@@ -519,17 +519,17 @@ const chSol3 = parse(`# App Rainfall Tracker
 - Title: text "Rainfall tracker"; x: 20; y: 14; width: 320; height: 34
 - DayInput: text input "Fri"; x: 20; y: 58; width: 120; height: 40
 - MmInput: text input "9"; x: 150; y: 58; width: 100; height: 40
-- AddBtn: button "Add day"; x: 260; y: 58; width: 120; height: 40
-- RainChart: chart; shows: Rainfall; chartType: bar; xField: "day"; yField: "mm"; x: 20; y: 114; width: 420; height: 260
+- AddButton: button "Add day"; x: 260; y: 58; width: 120; height: 40
+- RainChart: chart; shows: rainfall; chartType: bar; xField: "day"; yField: "mm"; x: 20; y: 114; width: 420; height: 260
 
-## AddBtn clicked
-- Add row to Rainfall: day = DayInput.text, mm = float(MmInput.text)
+## AddButton clicked
+- Add row to rainfall: day = DayInput.text, mm = float(MmInput.text)
 `, 'charts#sol-step-3');
 
 const chMake = parse(`# App Rainfall Tracker
 - level: 4
 - extension charts
-- table Rainfall: day (text), mm (number)
+- table rainfall: day (text), mm (number)
   | day | mm |
   | Mon | 4 |
   | Tue | 12 |
@@ -540,11 +540,11 @@ const chMake = parse(`# App Rainfall Tracker
 - Title: text "Rainfall tracker"; x: 20; y: 14; width: 320; height: 34
 - DayInput: text input "Fri"; x: 20; y: 58; width: 120; height: 40
 - MmInput: text input "9"; x: 150; y: 58; width: 100; height: 40
-- AddBtn: button "Add day"; x: 260; y: 58; width: 120; height: 40
-- RainChart: chart; shows: Rainfall; chartType: line; xField: "day"; yField: "mm"; x: 20; y: 114; width: 420; height: 260
+- AddButton: button "Add day"; x: 260; y: 58; width: 120; height: 40
+- RainChart: chart; shows: rainfall; chartType: line; xField: "day"; yField: "mm"; x: 20; y: 114; width: 420; height: 260
 
-## AddBtn clicked
-- Add row to Rainfall: day = DayInput.text, mm = float(MmInput.text)
+## AddButton clicked
+- Add row to rainfall: day = DayInput.text, mm = float(MmInput.text)
 `, 'charts#sol-make');
 
 // 8. synth-midi (Level 4, extensions: synth, midi)
@@ -554,10 +554,10 @@ const smStart = parse(`# App Mini Beat Box
 # Screen Home
 - Title: text "Mini beat box"; x: 20; y: 14; width: 320; height: 34
 - WavePicker: dropdown; options: "triangle, sine, square, sawtooth"; x: 20; y: 58; width: 200; height: 40
-- NoteCBtn: button "Play C (60)"; x: 20; y: 114; width: 140; height: 44
-- NoteGBtn: button "Play G (67)"; x: 175; y: 114; width: 140; height: 44
-- KickBtn: button "Kick"; x: 20; y: 174; width: 140; height: 44
-- SnareBtn: button "Snare"; x: 175; y: 174; width: 140; height: 44
+- NoteCButton: button "Play C (60)"; x: 20; y: 114; width: 140; height: 44
+- NoteGButton: button "Play G (67)"; x: 175; y: 114; width: 140; height: 44
+- KickButton: button "Kick"; x: 20; y: 174; width: 140; height: 44
+- SnareButton: button "Snare"; x: 175; y: 174; width: 140; height: 44
 - MidiText: text "MIDI note: none yet"; x: 20; y: 236; width: 320; height: 34
 `, 'synth-midi#start');
 
@@ -568,22 +568,22 @@ const smSol2 = parse(`# App Mini Beat Box
 # Screen Home
 - Title: text "Mini beat box"; x: 20; y: 14; width: 320; height: 34
 - WavePicker: dropdown; options: "triangle, sine, square, sawtooth"; x: 20; y: 58; width: 200; height: 40
-- NoteCBtn: button "Play C (60)"; x: 20; y: 114; width: 140; height: 44
-- NoteGBtn: button "Play G (67)"; x: 175; y: 114; width: 140; height: 44
-- KickBtn: button "Kick"; x: 20; y: 174; width: 140; height: 44
-- SnareBtn: button "Snare"; x: 175; y: 174; width: 140; height: 44
+- NoteCButton: button "Play C (60)"; x: 20; y: 114; width: 140; height: 44
+- NoteGButton: button "Play G (67)"; x: 175; y: 114; width: 140; height: 44
+- KickButton: button "Kick"; x: 20; y: 174; width: 140; height: 44
+- SnareButton: button "Snare"; x: 175; y: 174; width: 140; height: 44
 - MidiText: text "MIDI note: none yet"; x: 20; y: 236; width: 320; height: 34
 
-## NoteCBtn clicked
+## NoteCButton clicked
 - Play note 60 for 0.4
 
-## NoteGBtn clicked
+## NoteGButton clicked
 - Play note 67 for 0.4
 
-## KickBtn clicked
+## KickButton clicked
 - Play drum "kick"
 
-## SnareBtn clicked
+## SnareButton clicked
 - Play drum "snare"
 
 ## WavePicker changed
@@ -598,22 +598,22 @@ const smSol3 = parse(`# App Mini Beat Box
 # Screen Home
 - Title: text "Mini beat box"; x: 20; y: 14; width: 320; height: 34
 - WavePicker: dropdown; options: "triangle, sine, square, sawtooth"; x: 20; y: 58; width: 200; height: 40
-- NoteCBtn: button "Play C (60)"; x: 20; y: 114; width: 140; height: 44
-- NoteGBtn: button "Play G (67)"; x: 175; y: 114; width: 140; height: 44
-- KickBtn: button "Kick"; x: 20; y: 174; width: 140; height: 44
-- SnareBtn: button "Snare"; x: 175; y: 174; width: 140; height: 44
+- NoteCButton: button "Play C (60)"; x: 20; y: 114; width: 140; height: 44
+- NoteGButton: button "Play G (67)"; x: 175; y: 114; width: 140; height: 44
+- KickButton: button "Kick"; x: 20; y: 174; width: 140; height: 44
+- SnareButton: button "Snare"; x: 175; y: 174; width: 140; height: 44
 - MidiText: text "MIDI note: none yet"; x: 20; y: 236; width: 320; height: 34
 
-## NoteCBtn clicked
+## NoteCButton clicked
 - Play note 60 for 0.4
 
-## NoteGBtn clicked
+## NoteGButton clicked
 - Play note 67 for 0.4
 
-## KickBtn clicked
+## KickButton clicked
 - Play drum "kick"
 
-## SnareBtn clicked
+## SnareButton clicked
 - Play drum "snare"
 
 ## WavePicker changed
@@ -631,8 +631,8 @@ const aiStart = parse(`# App Sketch Guesser
 # Screen Home
 - Title: text "Sketch guesser"; x: 20; y: 14; width: 320; height: 34
 - Pad: drawing; x: 20; y: 56; width: 280; height: 240
-- GuessBtn: button "Guess"; x: 20; y: 310; width: 130; height: 42
-- ClearBtn: button "Clear"; x: 165; y: 310; width: 130; height: 42
+- GuessButton: button "Guess"; x: 20; y: 310; width: 130; height: 42
+- ClearButton: button "Clear"; x: 165; y: 310; width: 130; height: 42
 - ResultText: text "Draw something, then click Guess."; x: 20; y: 366; width: 340; height: 40
 `, 'ai-model#start');
 
@@ -643,14 +643,14 @@ const aiSol2 = parse(`# App Sketch Guesser
 # Screen Home
 - Title: text "Sketch guesser"; x: 20; y: 14; width: 320; height: 34
 - Pad: drawing; x: 20; y: 56; width: 280; height: 240
-- GuessBtn: button "Guess"; x: 20; y: 310; width: 130; height: 42
-- ClearBtn: button "Clear"; x: 165; y: 310; width: 130; height: 42
+- GuessButton: button "Guess"; x: 20; y: 310; width: 130; height: 42
+- ClearButton: button "Clear"; x: 165; y: 310; width: 130; height: 42
 - ResultText: text "Draw something, then click Guess."; x: 20; y: 366; width: 340; height: 40
 
-## GuessBtn clicked
+## GuessButton clicked
 - Classify Pad.picture
 
-## ClearBtn clicked
+## ClearButton clicked
 - Clear Pad
 - ResultText.text = "Draw something, then click Guess."
 `, 'ai-model#sol-step-2');
@@ -662,14 +662,14 @@ const aiSol3 = parse(`# App Sketch Guesser
 # Screen Home
 - Title: text "Sketch guesser"; x: 20; y: 14; width: 320; height: 34
 - Pad: drawing; x: 20; y: 56; width: 280; height: 240
-- GuessBtn: button "Guess"; x: 20; y: 310; width: 130; height: 42
-- ClearBtn: button "Clear"; x: 165; y: 310; width: 130; height: 42
+- GuessButton: button "Guess"; x: 20; y: 310; width: 130; height: 42
+- ClearButton: button "Clear"; x: 165; y: 310; width: 130; height: 42
 - ResultText: text "Draw something, then click Guess."; x: 20; y: 366; width: 340; height: 40
 
-## GuessBtn clicked
+## GuessButton clicked
 - Classify Pad.picture
 
-## ClearBtn clicked
+## ClearButton clicked
 - Clear Pad
 - ResultText.text = "Draw something, then click Guess."
 
@@ -680,81 +680,81 @@ const aiSol3 = parse(`# App Sketch Guesser
 // 10. export-backup (Level 4, extension: export)
 const exStart = parse(`# App Lab Log
 - level: 4
-- table Readings: sample (text), temp (number) (remembered)
+- table readings: sample (text), temp (number) (remembered)
   | sample | temp |
   | Beaker A | 22 |
   | Beaker B | 35 |
 
 # Screen Home
 - Title: text "Lab log"; x: 20; y: 14; width: 320; height: 34
-- CsvBtn: button "CSV"; x: 20; y: 56; width: 95; height: 40
-- ExcelBtn: button "Excel"; x: 125; y: 56; width: 95; height: 40
-- PrintBtn: button "Print"; x: 230; y: 56; width: 95; height: 40
-- BackupBtn: button "Backup"; x: 20; y: 106; width: 145; height: 40
-- RestoreBtn: button "Restore"; x: 180; y: 106; width: 145; height: 40
-- LogTable: table; shows: Readings; x: 20; y: 160; width: 380; height: 160
+- CsvButton: button "CSV"; x: 20; y: 56; width: 95; height: 40
+- ExcelButton: button "Excel"; x: 125; y: 56; width: 95; height: 40
+- PrintButton: button "Print"; x: 230; y: 56; width: 95; height: 40
+- BackupButton: button "Backup"; x: 20; y: 106; width: 145; height: 40
+- RestoreButton: button "Restore"; x: 180; y: 106; width: 145; height: 40
+- LogTable: table; shows: readings; x: 20; y: 160; width: 380; height: 160
 - StatusText: text "Ready to export"; x: 20; y: 324; width: 380; height: 40
 `, 'export-backup#start');
 
 const exSol2 = parse(`# App Lab Log
 - level: 4
 - extension export
-- table Readings: sample (text), temp (number) (remembered)
+- table readings: sample (text), temp (number) (remembered)
   | sample | temp |
   | Beaker A | 22 |
   | Beaker B | 35 |
 
 # Screen Home
 - Title: text "Lab log"; x: 20; y: 14; width: 320; height: 34
-- CsvBtn: button "CSV"; x: 20; y: 56; width: 95; height: 40
-- ExcelBtn: button "Excel"; x: 125; y: 56; width: 95; height: 40
-- PrintBtn: button "Print"; x: 230; y: 56; width: 95; height: 40
-- BackupBtn: button "Backup"; x: 20; y: 106; width: 145; height: 40
-- RestoreBtn: button "Restore"; x: 180; y: 106; width: 145; height: 40
-- LogTable: table; shows: Readings; x: 20; y: 160; width: 380; height: 160
+- CsvButton: button "CSV"; x: 20; y: 56; width: 95; height: 40
+- ExcelButton: button "Excel"; x: 125; y: 56; width: 95; height: 40
+- PrintButton: button "Print"; x: 230; y: 56; width: 95; height: 40
+- BackupButton: button "Backup"; x: 20; y: 106; width: 145; height: 40
+- RestoreButton: button "Restore"; x: 180; y: 106; width: 145; height: 40
+- LogTable: table; shows: readings; x: 20; y: 160; width: 380; height: 160
 - StatusText: text "Ready to export"; x: 20; y: 324; width: 380; height: 40
 
-## CsvBtn clicked
-- Export CSV Readings
+## CsvButton clicked
+- Export CSV readings
 
-## ExcelBtn clicked
-- Export Excel "Readings"
+## ExcelButton clicked
+- Export Excel "readings"
 
-## PrintBtn clicked
-- Print Readings
+## PrintButton clicked
+- Print readings
 `, 'export-backup#sol-step-2');
 
 const exSol3 = parse(`# App Lab Log
 - level: 4
 - extension export
-- table Readings: sample (text), temp (number) (remembered)
+- table readings: sample (text), temp (number) (remembered)
   | sample | temp |
   | Beaker A | 22 |
   | Beaker B | 35 |
 
 # Screen Home
 - Title: text "Lab log"; x: 20; y: 14; width: 320; height: 34
-- CsvBtn: button "CSV"; x: 20; y: 56; width: 95; height: 40
-- ExcelBtn: button "Excel"; x: 125; y: 56; width: 95; height: 40
-- PrintBtn: button "Print"; x: 230; y: 56; width: 95; height: 40
-- BackupBtn: button "Backup"; x: 20; y: 106; width: 145; height: 40
-- RestoreBtn: button "Restore"; x: 180; y: 106; width: 145; height: 40
-- LogTable: table; shows: Readings; x: 20; y: 160; width: 380; height: 160
+- CsvButton: button "CSV"; x: 20; y: 56; width: 95; height: 40
+- ExcelButton: button "Excel"; x: 125; y: 56; width: 95; height: 40
+- PrintButton: button "Print"; x: 230; y: 56; width: 95; height: 40
+- BackupButton: button "Backup"; x: 20; y: 106; width: 145; height: 40
+- RestoreButton: button "Restore"; x: 180; y: 106; width: 145; height: 40
+- LogTable: table; shows: readings; x: 20; y: 160; width: 380; height: 160
 - StatusText: text "Ready to export"; x: 20; y: 324; width: 380; height: 40
 
-## CsvBtn clicked
-- Export CSV Readings
+## CsvButton clicked
+- Export CSV readings
 
-## ExcelBtn clicked
-- Export Excel "Readings"
+## ExcelButton clicked
+- Export Excel "readings"
 
-## PrintBtn clicked
-- Print Readings
+## PrintButton clicked
+- Print readings
 
-## BackupBtn clicked
+## BackupButton clicked
 - Export backup
 
-## RestoreBtn clicked
+## RestoreButton clicked
 - Import backup
 
 ## Backup restored
@@ -764,68 +764,68 @@ const exSol3 = parse(`# App Lab Log
 // 11. event-text (Level 4, Editable Event Text)
 const etStart = parse(`# App Score Counter
 - level: 4
-- variable Score = 0
+- variable score = 0
 
 # Screen Home
 - Title: text "Score counter"; x: 20; y: 14; width: 320; height: 34
-- PlusBtn: button "+1"; x: 20; y: 60; width: 100; height: 44
-- BonusBtn: button "+5"; x: 135; y: 60; width: 100; height: 44
-- ResetBtn: button "Reset"; x: 250; y: 60; width: 100; height: 44
+- PlusButton: button "+1"; x: 20; y: 60; width: 100; height: 44
+- BonusButton: button "+5"; x: 135; y: 60; width: 100; height: 44
+- ResetButton: button "Reset"; x: 250; y: 60; width: 100; height: 44
 - ScoreText: text "Score: 0"; x: 20; y: 124; width: 320; height: 40
 - BadgeText: text "Keep playing"; x: 20; y: 174; width: 320; height: 36
 
-## PlusBtn clicked
-- Score += 1
-- ScoreText.text = "Score: Score"
+## PlusButton clicked
+- score += 1
+- ScoreText.text = "Score: score"
 `, 'event-text#start');
 
 const etSol2 = parse(`# App Score Counter
 - level: 4
-- variable Score = 0
+- variable score = 0
 
 # Screen Home
 - Title: text "Score counter"; x: 20; y: 14; width: 320; height: 34
-- PlusBtn: button "+1"; x: 20; y: 60; width: 100; height: 44
-- BonusBtn: button "+5"; x: 135; y: 60; width: 100; height: 44
-- ResetBtn: button "Reset"; x: 250; y: 60; width: 100; height: 44
+- PlusButton: button "+1"; x: 20; y: 60; width: 100; height: 44
+- BonusButton: button "+5"; x: 135; y: 60; width: 100; height: 44
+- ResetButton: button "Reset"; x: 250; y: 60; width: 100; height: 44
 - ScoreText: text "Score: 0"; x: 20; y: 124; width: 320; height: 40
 - BadgeText: text "Keep playing"; x: 20; y: 174; width: 320; height: 36
 
-## PlusBtn clicked
-- Score += 1
-- ScoreText.text = "Score: {Score}"
+## PlusButton clicked
+- score += 1
+- ScoreText.text = "Score: {score}"
 
-## BonusBtn clicked
-- Score += 5
-- ScoreText.text = "Score: {Score}"
+## BonusButton clicked
+- score += 5
+- ScoreText.text = "Score: {score}"
 `, 'event-text#sol-step-2');
 
 const etSol3 = parse(`# App Score Counter
 - level: 4
-- variable Score = 0
+- variable score = 0
 
 # Screen Home
 - Title: text "Score counter"; x: 20; y: 14; width: 320; height: 34
-- PlusBtn: button "+1"; x: 20; y: 60; width: 100; height: 44
-- BonusBtn: button "+5"; x: 135; y: 60; width: 100; height: 44
-- ResetBtn: button "Reset"; x: 250; y: 60; width: 100; height: 44
+- PlusButton: button "+1"; x: 20; y: 60; width: 100; height: 44
+- BonusButton: button "+5"; x: 135; y: 60; width: 100; height: 44
+- ResetButton: button "Reset"; x: 250; y: 60; width: 100; height: 44
 - ScoreText: text "Score: 0"; x: 20; y: 124; width: 320; height: 40
 - BadgeText: text "Keep playing"; x: 20; y: 174; width: 320; height: 36
 
-## PlusBtn clicked
-- Score += 1
-- ScoreText.text = "Score: {Score}"
+## PlusButton clicked
+- score += 1
+- ScoreText.text = "Score: {score}"
 
-## BonusBtn clicked
-- Score += 5
-- ScoreText.text = "Score: {Score}"
+## BonusButton clicked
+- score += 5
+- ScoreText.text = "Score: {score}"
 
-## ResetBtn clicked
-- Score = 0
+## ResetButton clicked
+- score = 0
 - ScoreText.text = "Score: 0"
 - BadgeText.text = "Keep playing"
 
-## Score >= 10
+## score >= 10
 - BadgeText.text = "Double digits!"
 `, 'event-text#sol-step-3');
 
@@ -871,7 +871,7 @@ const ceStart = withEmbedPages(parse(`# App Gauge and Word Counter
 - Gauge: embed; x: 20; y: 50; width: 220; height: 140; page: "gauge"; listens: "value"
 - LevelSlider: slider; x: 20; y: 202; width: 220; height: 32; min: 0; max: 100; value: 50
 - NoteInput: text input "rain on Friday"; x: 20; y: 256; width: 220; height: 40
-- CountBtn: button "Count words"; x: 252; y: 256; width: 130; height: 40
+- CountButton: button "Count words"; x: 252; y: 256; width: 130; height: 40
 - WordText: text "Words: 0"; x: 20; y: 310; width: 320; height: 34
 - WordHelper: embed; x: 260; y: 50; width: 120; height: 60; page: "counter"; sends: "words"; listens: "phrase"; show box: no
 `, 'custom-embed#start'));
@@ -884,7 +884,7 @@ const ceSol2 = withEmbedPages(parse(`# App Gauge and Word Counter
 - Gauge: embed; x: 20; y: 50; width: 220; height: 140; page: "gauge"; listens: "value"
 - LevelSlider: slider; x: 20; y: 202; width: 220; height: 32; min: 0; max: 100; value: 50
 - NoteInput: text input "rain on Friday"; x: 20; y: 256; width: 220; height: 40
-- CountBtn: button "Count words"; x: 252; y: 256; width: 130; height: 40
+- CountButton: button "Count words"; x: 252; y: 256; width: 130; height: 40
 - WordText: text "Words: 0"; x: 20; y: 310; width: 320; height: 34
 - WordHelper: embed; x: 260; y: 50; width: 120; height: 60; page: "counter"; sends: "words"; listens: "phrase"; show box: no
 
@@ -900,14 +900,14 @@ const ceSol3 = withEmbedPages(parse(`# App Gauge and Word Counter
 - Gauge: embed; x: 20; y: 50; width: 220; height: 140; page: "gauge"; listens: "value"
 - LevelSlider: slider; x: 20; y: 202; width: 220; height: 32; min: 0; max: 100; value: 50
 - NoteInput: text input "rain on Friday"; x: 20; y: 256; width: 220; height: 40
-- CountBtn: button "Count words"; x: 252; y: 256; width: 130; height: 40
+- CountButton: button "Count words"; x: 252; y: 256; width: 130; height: 40
 - WordText: text "Words: 0"; x: 20; y: 310; width: 320; height: 34
 - WordHelper: embed; x: 260; y: 50; width: 120; height: 60; page: "counter"; sends: "words"; listens: "phrase"; show box: no
 
 ## LevelSlider moved
 - Send value = LevelSlider.value to Gauge
 
-## CountBtn clicked
+## CountButton clicked
 - Send phrase = NoteInput.text to WordHelper
 
 ## WordHelper sends words

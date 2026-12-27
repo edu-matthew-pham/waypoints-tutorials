@@ -51,7 +51,7 @@
           ]
         },
         {
-          "name": "GuessBtn",
+          "name": "GuessButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -69,7 +69,7 @@
           ]
         },
         {
-          "name": "ClearBtn",
+          "name": "ClearButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -112,7 +112,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "GuessBtn"
+              "target": "GuessButton"
             }
           ],
           "actions": [
@@ -129,7 +129,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "ClearBtn"
+              "target": "ClearButton"
             }
           ],
           "actions": [
@@ -230,7 +230,7 @@
           ]
         },
         {
-          "name": "GuessBtn",
+          "name": "GuessButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -248,7 +248,7 @@
           ]
         },
         {
-          "name": "ClearBtn",
+          "name": "ClearButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -349,7 +349,7 @@
           ]
         },
         {
-          "name": "GuessBtn",
+          "name": "GuessButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -367,7 +367,7 @@
           ]
         },
         {
-          "name": "ClearBtn",
+          "name": "ClearButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -410,7 +410,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "GuessBtn"
+              "target": "GuessButton"
             }
           ],
           "actions": [
@@ -427,7 +427,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "ClearBtn"
+              "target": "ClearButton"
             }
           ],
           "actions": [
@@ -511,7 +511,7 @@
           ]
         },
         {
-          "name": "GuessBtn",
+          "name": "GuessButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -529,7 +529,7 @@
           ]
         },
         {
-          "name": "ClearBtn",
+          "name": "ClearButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -572,7 +572,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "GuessBtn"
+              "target": "GuessButton"
             }
           ],
           "actions": [
@@ -589,7 +589,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "ClearBtn"
+              "target": "ClearButton"
             }
           ],
           "actions": [

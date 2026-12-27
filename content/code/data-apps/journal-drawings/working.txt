@@ -1,8 +1,8 @@
 # Nib's working for the "find the slip" task. Plain text: students click the line, nothing runs.
 
 # region: nib
-Add is clicked: add a row to Entries with value Chosen, note NoteInput.text, drawing Drawing.picture.
-Add also still sets LastDrawing to Drawing.picture.
-An item in EntriesTable is clicked: Set LastImage picture to the one in LastDrawing.
+Add is clicked: add a row to entries with value chosen, note NoteInput.text, drawing Drawing.picture.
+Add also still sets lastDrawing to Drawing.picture.
+An item in EntriesTable is clicked: Set LastImage picture to the one in lastDrawing.
 Nib clicks the first row, then the second. Both show the same drawing: the newest.
 # endregion

@@ -52,7 +52,7 @@
           ]
         },
         {
-          "name": "NoteCBtn",
+          "name": "NoteCButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -70,7 +70,7 @@
           ]
         },
         {
-          "name": "NoteGBtn",
+          "name": "NoteGButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -88,7 +88,7 @@
           ]
         },
         {
-          "name": "KickBtn",
+          "name": "KickButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -106,7 +106,7 @@
           ]
         },
         {
-          "name": "SnareBtn",
+          "name": "SnareButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -149,7 +149,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "NoteCBtn"
+              "target": "NoteCButton"
             }
           ],
           "actions": [
@@ -167,7 +167,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "NoteGBtn"
+              "target": "NoteGButton"
             }
           ],
           "actions": [
@@ -185,7 +185,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "KickBtn"
+              "target": "KickButton"
             }
           ],
           "actions": [
@@ -202,7 +202,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "SnareBtn"
+              "target": "SnareButton"
             }
           ],
           "actions": [
@@ -322,7 +322,7 @@
           ]
         },
         {
-          "name": "NoteCBtn",
+          "name": "NoteCButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -340,7 +340,7 @@
           ]
         },
         {
-          "name": "NoteGBtn",
+          "name": "NoteGButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -358,7 +358,7 @@
           ]
         },
         {
-          "name": "KickBtn",
+          "name": "KickButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -376,7 +376,7 @@
           ]
         },
         {
-          "name": "SnareBtn",
+          "name": "SnareButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -478,7 +478,7 @@
           ]
         },
         {
-          "name": "NoteCBtn",
+          "name": "NoteCButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -496,7 +496,7 @@
           ]
         },
         {
-          "name": "NoteGBtn",
+          "name": "NoteGButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -514,7 +514,7 @@
           ]
         },
         {
-          "name": "KickBtn",
+          "name": "KickButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -532,7 +532,7 @@
           ]
         },
         {
-          "name": "SnareBtn",
+          "name": "SnareButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -575,7 +575,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "NoteCBtn"
+              "target": "NoteCButton"
             }
           ],
           "actions": [
@@ -593,7 +593,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "NoteGBtn"
+              "target": "NoteGButton"
             }
           ],
           "actions": [
@@ -611,7 +611,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "KickBtn"
+              "target": "KickButton"
             }
           ],
           "actions": [
@@ -628,7 +628,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "SnareBtn"
+              "target": "SnareButton"
             }
           ],
           "actions": [
@@ -725,7 +725,7 @@
           ]
         },
         {
-          "name": "NoteCBtn",
+          "name": "NoteCButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -743,7 +743,7 @@
           ]
         },
         {
-          "name": "NoteGBtn",
+          "name": "NoteGButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -761,7 +761,7 @@
           ]
         },
         {
-          "name": "KickBtn",
+          "name": "KickButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -779,7 +779,7 @@
           ]
         },
         {
-          "name": "SnareBtn",
+          "name": "SnareButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -822,7 +822,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "NoteCBtn"
+              "target": "NoteCButton"
             }
           ],
           "actions": [
@@ -840,7 +840,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "NoteGBtn"
+              "target": "NoteGButton"
             }
           ],
           "actions": [
@@ -858,7 +858,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "KickBtn"
+              "target": "KickButton"
             }
           ],
           "actions": [
@@ -875,7 +875,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "SnareBtn"
+              "target": "SnareButton"
             }
           ],
           "actions": [

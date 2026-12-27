@@ -10,5 +10,5 @@ activities:
     title: "Two columns on the board"
     minutes: 5
     do: |
-      Write Titles and Artists as two columns. Cross out Arc in Titles only, close the gap, and draw an arrow from each title to the artist beside it now.
+      Write titles and artists as two columns. Cross out Arc in titles only, close the gap, and draw an arrow from each title to the artist beside it now.
     notes: "Every arrow below the removed song points to the wrong artist. Each list is fine on its own: the mistake is in how they line up."

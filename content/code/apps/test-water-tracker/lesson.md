@@ -46,7 +46,7 @@ check:
   rules: { contains: ["test: Adding stops at the goal (passes)"] }
 hint:
   - "Press **● Record a test**, then click **Add a glass** 9 times in the app that opens beside your tests."
-  - "Press **■ Stop**, pick *Adding stops at the goal*, tick *Glasses == 8*, then **Add this test**."
+  - "Press **■ Stop**, pick *Adding stops at the goal*, tick *glasses == 8*, then **Add this test**."
 ```
 
 1. Press **● Record a test**.
@@ -55,7 +55,7 @@ hint:
 4. Pick *Adding stops at the goal*, and tick what **should** happen.
 5. Press **Add this test**.
 
-![The recording panel after Stop: the steps "Click AddButton 9 times", the sketch picked, and Glasses == 8 and "Glasses: 8 of 8" ticked.](tests-recording.png)
+![The recording panel after Stop: the steps "Click AddButton 9 times", the sketch picked, and glasses == 8 and "Glasses: 8 of 8" ticked.](tests-recording.png)
 
 Nothing is ticked for you. If the app had a bug, the recording would have it too, so you decide what's right.
 
@@ -68,10 +68,10 @@ try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, tab:
 tasks:
   - check:
       type: question
-      q: "With ≤, press Table under your test. What happened to Glasses?"
+      q: "With ≤, press Table under your test. What happened to glasses?"
       options: ["0 → 9", "0 → 8", "0 → 7", "8 → 0"]
       answer: 0
-      feedback: [null, "That's what it did before you broke it. Look again at the Data column.", "Glasses is allowed to reach the goal: count the clicks it gets.", "That's what Reset does, and this test doesn't press Reset."]
+      feedback: [null, "That's what it did before you broke it. Look again at the Data column.", "glasses is allowed to reach the goal: count the clicks it gets.", "That's what Reset does, and this test doesn't press Reset."]
       explain: "With ≤, 8 still counts as 'not past the goal', so the 9th click adds one more. The test catches it straight away."
   - check:
       type: reflect
@@ -82,7 +82,7 @@ tasks:
 
 On the **Events** tab, change the cap from **<** to **≤** (*is at most*):
 
-![Event 2: when AddButton is clicked, a sub-event "Variable Glasses < Goal" adds 1 to Glasses.](events-cap.png)
+![Event 2: when AddButton is clicked, a sub-event "Variable glasses < goal" adds 1 to glasses.](events-cap.png)
 
 Now open **Tests**. What does your test say?
 
@@ -111,7 +111,7 @@ hint:
 ```
 - Click AddButton {clicks} times
 Expect:
-- Glasses == {glasses}
+- glasses == {glasses}
 Test data:
 | clicks | glasses | kind |
 |---|---|---|
@@ -139,7 +139,7 @@ tasks:
   - check:
       type: question
       q: "Press In the whole app →. Which event is dashed?"
-      options: ["ResetButton clicked", "AddButton clicked", "every tick", "Glasses = Goal"]
+      options: ["ResetButton clicked", "AddButton clicked", "every tick", "glasses = goal"]
       answer: 0
       feedback: [null, "Your adding test clicks AddButton, so it's solid.", "Every tick runs all the time, including while your tests run.", "Your tests reach the goal, so this one runs."]
       explain: "Dashed means no test runs it yet. Your Reset test is still a sketch, so nothing has checked Reset."
@@ -153,7 +153,7 @@ Under each test there are three buttons:
 - **Flow:** the same steps as a picture.
 - **In the whole app →:** how data moves through the whole app (a *data flow diagram*).
 
-![The Flow for 7 clicks: the user clicks AddButton 7 times, the event runs, Glasses goes from 0 to 7, and the screen shows "Glasses: 7 of 8".](tests-flow.png)
+![The Flow for 7 clicks: the user clicks AddButton 7 times, the event runs, glasses goes from 0 to 7, and the screen shows "Glasses: 7 of 8".](tests-flow.png)
 
 ### What's not tested?
 
@@ -172,7 +172,7 @@ check:
   rules: { contains: ["test: Reset starts the day again (passes)"], lacks: ["(planned)", "(fails)"] }
 hint:
   - "Record it: add a few glasses, press **Reset**, then **■ Stop** and pick the Reset sketch."
-  - "Or type it under the sentence: `- Click AddButton 3 times`, `- Click ResetButton`, `Expect:`, `- Glasses == 0`."
+  - "Or type it under the sentence: `- Click AddButton 3 times`, `- Click ResetButton`, `Expect:`, `- glasses == 0`."
 ```
 
 Make *Reset starts the day again* a real test: record it, or type the steps under its sentence. Then open **In the whole app →**: nothing should be dashed.

@@ -46,11 +46,11 @@ cards:
     steps:
       - "Add the action: your Text object, Set text."
       - "Put words to show in quote marks: \"Total: \"."
-      - "Put a variable inside the quotes in curly brackets: \"Total: {Minutes}\"."
+      - "Put a variable inside the quotes in curly brackets: \"Total: {minutes}\"."
       - "Put it in the same event that changes the variable, or in Every tick."
     watch: "A Text input always holds text: use int(MinutesInput.text) (with your input's name) to add what was typed."
     apps:
-      "App Builder": "If the screen shows the word Minutes, it's inside the quote marks by mistake. Find expressions lists everything you can type."
+      "App Builder": "If the screen shows the word minutes, it's inside the quote marks by mistake. Find expressions lists everything you can type."
   - id: toggle
     title: "On and off: sub-event and Else"
     unit: respond
@@ -80,7 +80,7 @@ cards:
     title: "Check a value"
     unit: track
     lesson: water-tracker
-    idea: "A Variable condition is true while a variable meets a test, such as Glasses < Goal. Without ⚡ it's checked every time the event runs."
+    idea: "A Variable condition is true while a variable meets a test, such as glasses < goal. Without ⚡ it's checked every time the event runs."
     steps:
       - "Add a condition: Variables, then the variable, a comparison (=, <, ≥ …) and a value."
       - "Add actions; ⋯, Add an Else below for when it's false."
@@ -127,11 +127,11 @@ cards:
     lesson: values-journal
     idea: "A list variable keeps many values in order; a List object shows one on screen."
     steps:
-      - "In the sidebar under Lists, add a list, such as Journal."
+      - "In the sidebar under Lists, add a list, such as journal."
       - "Add an entry: Lists, Add … to the end of list."
       - "Add a List object and set its Shows property to the list."
-      - "count(Journal) is how many; Journal[0] is the first."
-    watch: "Positions count from 0: Journal[0] is the first, Journal[count(Journal) - 1] the last. For each item in list runs once per item, with item and index."
+      - "count(journal) is how many; journal[0] is the first."
+    watch: "Positions count from 0: journal[0] is the first, journal[count(journal) - 1] the last. For each item in list runs once per item, with item and index."
     apps:
       "App Builder": "A list can start with items: type them in the sidebar, separated by commas."
   - id: object-variables

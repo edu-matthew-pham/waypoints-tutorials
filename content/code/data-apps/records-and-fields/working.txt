@@ -2,7 +2,7 @@
 
 # region: nib
 Nib's event: when TotalButton is clicked.
-Its sub-event: For each row in table Songs.
+Its sub-event: For each row in table songs.
 The sub-event's first action: Set variable total to 0.
 Its second action: Add row.length to variable total.
 After the loop, Nib shows total. With lengths 3, 5, 4, 2 it says 2.

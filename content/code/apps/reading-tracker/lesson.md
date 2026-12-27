@@ -61,17 +61,17 @@ try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, leve
 guide: open
 check:
   type: code
-  text: "Variables Pages (starting at 0) and Goal (100); clicking AddButton adds the number typed in PagesInput to Pages."
-  rules: { contains: ["variable Pages = 0", "variable Goal = 100"], event: [["when AddButton is clicked", "int(PagesInput.text)", "variable Pages"]] }
+  text: "Variables pages (starting at 0) and goal (100); clicking AddButton adds the number typed in PagesInput to pages."
+  rules: { contains: ["variable pages = 0", "variable goal = 100"], event: [["when AddButton is clicked", "int(PagesInput.text)", "variable pages"]] }
 hint:
   - "The app has to remember the total, and clicking **Add pages** should add the typed number to it."
   - "You did this in [the practice tracker, Build 4](../practice-tracker/#step-5): Save added the typed minutes to a total. There's a video there if you'd like to watch it again."
-  - "The event is **AddButton is clicked**, and its action starts **Add … to variable** Pages. What's typed is text, so the value needs `int(...)` round it."
+  - "The event is **AddButton is clicked**, and its action starts **Add … to variable** pages. What's typed is text, so the value needs `int(...)` round it."
 ```
 
-Make two variables: *Pages*, starting at 0, and *Goal*, starting at 100. Then make **Add pages** add the number typed in the box to *Pages*.
+Make two variables: *pages*, starting at 0, and *goal*, starting at 100. Then make **Add pages** add the number typed in the box to *pages*.
 
-You can't see it working yet: watch *Pages* in the sidebar while you run it.
+You can't see it working yet: watch *pages* in the sidebar while you run it.
 
 ```test
 Test: Adding pages adds them up
@@ -80,8 +80,8 @@ Test: Adding pages adds them up
 - Type "15" in PagesInput
 - Click AddButton
 Expect:
-- Pages == 45
-- Goal == 100
+- pages == 45
+- goal == 100
 ```
 
 ## Goal 2: always show the total
@@ -94,15 +94,15 @@ try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, leve
 guide: open
 check:
   type: code
-  text: "TotalText shows the pages read (Pages: 30 of 100), and Reset sets Pages back to 0 so the screen shows 0 again."
-  rules: { event: [["Set TotalText text to", "{Pages}"], ["when ResetButton is clicked", "Set variable Pages to 0"]] }
+  text: "TotalText shows the pages read (Pages: 30 of 100), and Reset sets pages back to 0 so the screen shows 0 again."
+  rules: { event: [["Set TotalText text to", "{pages}"], ["when ResetButton is clicked", "Set variable pages to 0"]] }
 hint:
   - "TotalText should say something like *Pages: 30 of 100*, and still be right after you press **Reset**."
   - "You did this in [the water tracker, Build 1](../water-tracker/#step-2): one Every tick event kept the text right, whichever button changed the number. There's a video there too."
-  - "In an **Every tick** event: **Set TotalText text to** `\"Pages: {Pages} of {Goal}\"`. Reset only needs **Set variable Pages to 0**."
+  - "In an **Every tick** event: **Set TotalText text to** `\"Pages: {pages} of {goal}\"`. Reset only needs **Set variable pages to 0**."
 ```
 
-TotalText should always show how many pages you've read, such as *Pages: 30 of 100*. Make **Reset** set *Pages* back to 0, and check the screen says 0 again after you press it.
+TotalText should always show how many pages you've read, such as *Pages: 30 of 100*. Make **Reset** set *pages* back to 0, and check the screen says 0 again after you press it.
 
 ```test
 Test: The screen shows the pages read
@@ -116,7 +116,7 @@ Test: Reset goes back to 0, on the screen too
 - Click AddButton
 - Click ResetButton
 Expect:
-- Pages == 0
+- pages == 0
 - The screen shows "0 of 100"
 - The screen doesn't show "30"
 ```
@@ -131,23 +131,23 @@ try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, leve
 guide: open
 check:
   type: code
-  text: "BarFill's width follows Pages, and Message says \"Goal reached!\" once Pages is 100 or more (\"Keep going\" before that)."
-  rules: { event: [["Set BarFill width to", "Pages"], ["Pages ≥", "Set Message text to \"Goal reached!\""], ["else", "Set Message text to \"Keep going\""]] }
+  text: "BarFill's width follows pages, and Message says \"Goal reached!\" once pages is 100 or more (\"Keep going\" before that)."
+  rules: { event: [["Set BarFill width to", "pages"], ["pages ≥", "Set Message text to \"Goal reached!\""], ["else", "Set Message text to \"Keep going\""]] }
 smaller:
   check:
     type: question
     q: "You've read 90 pages, then you add 25. Which condition is true now?"
-    options: ["Pages ≥ Goal", "Pages = Goal", "Both of them", "Neither of them"]
+    options: ["pages ≥ goal", "pages = goal", "Both of them", "Neither of them"]
     answer: 0
     feedback: [null, "115 isn't 100, so = is false. The pages jumped straight past it.", "115 is more than 100, but it isn't equal to it.", "115 is at least 100, so one of them is true."]
-    explain: "115 is more than 100, so Pages ≥ Goal is true, but Pages = Goal never was: the count went from 90 to 115. In the water tracker you added one glass at a time, so = worked there."
+    explain: "115 is more than 100, so pages ≥ goal is true, but pages = goal never was: the count went from 90 to 115. In the water tracker you added one glass at a time, so = worked there."
 hint:
-  - "The bar is a box that gets wider as *Pages* grows. The message changes once you've reached the goal, even if you go past it."
-  - "You did both in [the water tracker, Make it yours](../water-tracker/#step-7): a bar from `Glasses / Goal * 300`, and a message with an Else. Here pages come in jumps, so think about which comparison to use."
-  - "Add `Set BarFill width to Pages / Goal * 300` to Every tick. The message event's condition is **Variable** Pages **≥** Goal, with an Else below it for *Keep going*."
+  - "The bar is a box that gets wider as *pages* grows. The message changes once you've reached the goal, even if you go past it."
+  - "You did both in [the water tracker, Make it yours](../water-tracker/#step-7): a bar from `Glasses / goal * 300`, and a message with an Else. Here pages come in jumps, so think about which comparison to use."
+  - "Add `Set BarFill width to pages / goal * 300` to Every tick. The message event's condition is **Variable** pages **≥** goal, with an Else below it for *Keep going*."
 ```
 
-**BarBack** is grey and 300 wide; **BarFill** sits on top of it with no width yet. Make BarFill's width follow *Pages*, so it's full at 100.
+**BarBack** is grey and 300 wide; **BarFill** sits on top of it with no width yet. Make BarFill's width follow *pages*, so it's full at 100.
 
 Then make **Message** say *Goal reached!* once you've read 100 pages or more, and *Keep going* before that. Test it by adding 90, then 25.
 
@@ -187,12 +187,12 @@ try: { playground: appbuilder, starter: "app.json#sol-step-5", keep: build, leve
 guide: open
 check:
   type: code
-  text: "Cheer plays once when Pages reaches the goal, and again after Reset and reaching it a second time."
-  rules: { event: [["Pages ≥", "Trigger once while true", "Play Cheer"]] }
+  text: "Cheer plays once when pages reaches the goal, and again after Reset and reaching it a second time."
+  rules: { event: [["pages ≥", "Trigger once while true", "Play Cheer"]] }
 hint:
   - "The goal condition stays true every tick after you reach it. Playing the cheer from it plays it over and over."
   - "You did this in [Goal reached: sound and video, Build 2](../water-sound/#step-5): one more condition made the cheer play once."
-  - "An event with the condition Pages **≥** Goal, then **System**, **Trigger once while true**, and the action **Play Cheer**."
+  - "An event with the condition pages **≥** goal, then **System**, **Trigger once while true**, and the action **Play Cheer**."
 ```
 
 **Cheer** is a sound object, already on the screen. Make it play once when you reach the goal: not again on every tick, and not again when you add more pages. After **Reset**, reaching 100 again should cheer again.
@@ -244,7 +244,7 @@ smaller:
 hint:
   - "The same click has to do one thing when the screen is light and the other when it's dark, so the app needs to remember which it is now."
   - "You built this in [the chores checklist, Builds 3 to 5](../chores-checklist/#step-4): two events cancelled out, then a sub-event and an Else fixed it."
-  - "A variable *Dark* (false). One event, **ThemeButton is clicked**, with a sub-event **Variable** Dark = false that goes dark and sets Dark to true, and an Else below it that does the opposite."
+  - "A variable *dark* (false). One event, **ThemeButton is clicked**, with a sub-event **Variable** dark = false that goes dark and sets dark to true, and an Else below it that does the opposite."
 ```
 
 Make **🌙 Dark** switch the screen to a dark background and change the button to *☀️ Light*. The next click switches it back. Changing the Title's colour to white (and back) keeps it readable.

@@ -1,4 +1,4 @@
-summary: "Students build a playlist kept in two parallel lists, Titles and Artists, where a song's title and artist sit at the same place in each. Add puts a value on the end of both lists; clicking a title removes TitleList.clickedIndex from both. The Check shows what happens when only one list changes: every later song gets the wrong artist. This is the problem the next lesson's table solves."
+summary: "Students build a playlist kept in two parallel lists, titles and artists, where a song's title and artist sit at the same place in each. Add puts a value on the end of both lists; clicking a title removes TitleList.clickedIndex from both. The Check shows what happens when only one list changes: every later song gets the wrong artist. This is the problem the next lesson's table solves."
 time: 50
 timing: "Try 5 min · Build 1–2 15 min · Check 10 min · Make it yours 15 min"
 goals:
@@ -11,9 +11,9 @@ before: |
 
   Songs and artists are made up. Students can use their own made-up songs; keep real song lyrics out.
 
-  Lists count from 0 in App Builder, as in Python and JavaScript: `Titles[0]` is the first item, and TitleList.clickedIndex is 0 when the first title is clicked. A place is how far from the start. The last item is `Titles[count(Titles) - 1]`; three items have places 0, 1 and 2.
+  Lists count from 0 in App Builder, as in Python and JavaScript: `titles[0]` is the first item, and TitleList.clickedIndex is 0 when the first title is clicked. A place is how far from the start. The last item is `titles[count(titles) - 1]`; three items have places 0, 1 and 2.
 running:
-  - "Before Build 2 (whole class, on the deck): if we remove Arc from Titles only, who sang Cove? Vote, then try it."
+  - "Before Build 2 (whole class, on the deck): if we remove Arc from titles only, who sang Cove? Vote, then try it."
   - "Check: draw the two lists as columns on the board, cross out one item in one column, and draw the arrows that are now wrong."
   - "Make it yours: ask what a Sort button would need to do with three lists."
 stuck:
@@ -33,7 +33,7 @@ exit:
   q: "Two lists: Names (Ana, Ben, Cy) and Scores (7, 4, 9). Ben is removed from Names only. What score does the app now show for Cy?"
   a: "4: Cy moved up to place 1 in Names, and place 1 in Scores is still Ben's 4."
 explain: |
-  **Parallel lists** describe the same things: item 0 of Titles goes with item 0 of Artists (places count from 0), and so on. The place number is the only link between them.
+  **Parallel lists** describe the same things: item 0 of titles goes with item 0 of artists (places count from 0), and so on. The place number is the only link between them.
 
   So every change has to happen to both lists, at the same place: add to the end of both, remove the same item from both. Change one and every item after it lines up with the wrong partner.
 solutions:

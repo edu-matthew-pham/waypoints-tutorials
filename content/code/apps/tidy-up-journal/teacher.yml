@@ -6,7 +6,7 @@ goals:
   - I can make a function with a parameter and call it from several events.
   - I can use one All screens event in place of the same event on several screens.
   - I can check that a change didn't break anything by running the same test before and after.
-struggle: "The hard part is the parameter. Students often type \"value\" with quote marks inside Pick, which sets Chosen to the word value. Ask what Chosen shows on the left when they Run; a parameter is a plain name, like a variable."
+struggle: "The hard part is the parameter. Students often type \"value\" with quote marks inside Pick, which sets chosen to the word value. Ask what chosen shows on the left when they Run; a parameter is a plain name, like a variable."
 before: |
   This lesson starts from the finished values journal, so students who did that lesson will recognise it. Students who missed it can still do this one: the first step has them use the app before changing it.
 
@@ -27,10 +27,10 @@ running:
 stuck:
   - see: "Clicking a value does nothing."
     ask: "What did the old events do that Pick doesn't?"
-    fix: "Add Go to screen Describe to Pick, after Set variable Chosen to value."
+    fix: "Add Go to screen Describe to Pick, after Set variable chosen to value."
   - see: "The question says 'What did you do to show value?'"
     ask: "In Pick, is value inside quote marks?"
-    fix: "Remove the quote marks: Set variable Chosen to value, with value as a plain name."
+    fix: "Remove the quote marks: Set variable chosen to value, with value as a plain name."
   - see: "Home works on Describe but not on Journal."
     ask: "What is the Journal screen's button called now?"
     fix: "Rename AnotherButton to HomeButton; the All screens event looks for that name."
@@ -46,7 +46,7 @@ exit:
 explain: |
   **Refactoring** means changing how an app is built without changing what it does.
 
-  When several events do almost the same thing, put the same part in a **function** once. The part that changes becomes a **parameter**: Pick(value) sets Chosen to value, and each button calls it with its own value, such as `Call Pick with value = "Courage"`.
+  When several events do almost the same thing, put the same part in a **function** once. The part that changes becomes a **parameter**: Pick(value) sets chosen to value, and each button calls it with its own value, such as `Call Pick with value = "Courage"`.
 
   When the same event is on several screens, write it once on **All screens**. It runs on every screen that has an object with that name.
 

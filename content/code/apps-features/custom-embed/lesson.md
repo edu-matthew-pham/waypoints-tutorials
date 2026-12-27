@@ -39,21 +39,21 @@ Select `Gauge` in Design and find **Listens for**. Its page listens for `value`.
 ## Send a phrase and display the reply
 
 ```step
-appPicture: [{ click: CountBtn }, { wait: 800 }]
+appPicture: [{ click: CountButton }, { wait: 800 }]
 stage: run
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }
 guide: open
 check:
   type: code
-  text: "CountBtn sends the phrase to WordHelper, and the reply updates WordText."
-  rules: {"event": [["when CountBtn is clicked", "Send phrase = NoteInput.text to WordHelper"], ["when WordHelper sends words", "Set WordText text to", "{WordHelper.words}"]]}
+  text: "CountButton sends the phrase to WordHelper, and the reply updates WordText."
+  rules: {"event": [["when CountButton is clicked", "Send phrase = NoteInput.text to WordHelper"], ["when WordHelper sends words", "Set WordText text to", "{WordHelper.words}"]]}
 hint:
   - "Check the two message names in WordHelper’s properties. One comes in, one goes out."
-  - "When CountBtn is clicked, send NoteInput.text using the name WordHelper listens for."
+  - "When CountButton is clicked, send NoteInput.text using the name WordHelper listens for."
   - "Use WordHelper sends words for the reply. Put {WordHelper.words} inside the display message."
 ```
 
-When `CountBtn` is clicked, send `NoteInput.text` to `WordHelper` under the name `phrase`. The page counts the words and sends a number back under the name `words`. When **WordHelper sends words**, set `WordText` to `"Words: {WordHelper.words}"`. Try two words with several spaces between them. The result should still be 2.
+When `CountButton` is clicked, send `NoteInput.text` to `WordHelper` under the name `phrase`. The page counts the words and sends a number back under the name `words`. When **WordHelper sends words**, set `WordText` to `"Words: {WordHelper.words}"`. Try two words with several spaces between them. The result should still be 2.
 
 ## Check the names on each side
 

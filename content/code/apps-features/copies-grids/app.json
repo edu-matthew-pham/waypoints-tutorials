@@ -8,11 +8,11 @@
   },
   "variables": [
     {
-      "name": "Popped",
+      "name": "popped",
       "value": 0
     },
     {
-      "name": "Board",
+      "name": "board",
       "value": [
         [
           0,
@@ -56,7 +56,7 @@
           ]
         },
         {
-          "name": "SpawnBtn",
+          "name": "SpawnButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -119,7 +119,7 @@
               "text": "",
               "visible": true,
               "vars": {},
-              "source": "Board",
+              "source": "board",
               "gridStyle": "toggle",
               "color": "",
               "x": 20,
@@ -137,7 +137,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "SpawnBtn"
+              "target": "SpawnButton"
             }
           ],
           "actions": [
@@ -167,12 +167,12 @@
             {
               "type": "addTo",
               "value": "1",
-              "var": "Popped"
+              "var": "popped"
             },
             {
               "type": "setText",
               "target": "ScoreText",
-              "value": "\"Popped: {Popped}\""
+              "value": "\"Popped: {popped}\""
             }
           ],
           "children": []
@@ -191,8 +191,8 @@
               "type": "listSet2D",
               "row": "PadGrid.clickedRow",
               "col": "PadGrid.clickedCol",
-              "list": "Board",
-              "value": "1 - Board[PadGrid.clickedRow][PadGrid.clickedCol]"
+              "list": "board",
+              "value": "1 - board[PadGrid.clickedRow][PadGrid.clickedCol]"
             }
           ],
           "children": []
@@ -219,11 +219,11 @@
   },
   "variables": [
     {
-      "name": "Popped",
+      "name": "popped",
       "value": 0
     },
     {
-      "name": "Board",
+      "name": "board",
       "value": [
         [
           0,
@@ -267,7 +267,7 @@
           ]
         },
         {
-          "name": "SpawnBtn",
+          "name": "SpawnButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -343,11 +343,11 @@
   },
   "variables": [
     {
-      "name": "Popped",
+      "name": "popped",
       "value": 0
     },
     {
-      "name": "Board",
+      "name": "board",
       "value": [
         [
           0,
@@ -391,7 +391,7 @@
           ]
         },
         {
-          "name": "SpawnBtn",
+          "name": "SpawnButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -452,7 +452,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "SpawnBtn"
+              "target": "SpawnButton"
             }
           ],
           "actions": [
@@ -482,12 +482,12 @@
             {
               "type": "addTo",
               "value": "1",
-              "var": "Popped"
+              "var": "popped"
             },
             {
               "type": "setText",
               "target": "ScoreText",
-              "value": "\"Popped: {Popped}\""
+              "value": "\"Popped: {popped}\""
             }
           ],
           "children": []
@@ -514,11 +514,11 @@
   },
   "variables": [
     {
-      "name": "Popped",
+      "name": "popped",
       "value": 0
     },
     {
-      "name": "Board",
+      "name": "board",
       "value": [
         [
           0,
@@ -562,7 +562,7 @@
           ]
         },
         {
-          "name": "SpawnBtn",
+          "name": "SpawnButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -625,7 +625,7 @@
               "text": "",
               "visible": true,
               "vars": {},
-              "source": "Board",
+              "source": "board",
               "gridStyle": "toggle",
               "color": "",
               "x": 20,
@@ -643,7 +643,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "SpawnBtn"
+              "target": "SpawnButton"
             }
           ],
           "actions": [
@@ -673,12 +673,12 @@
             {
               "type": "addTo",
               "value": "1",
-              "var": "Popped"
+              "var": "popped"
             },
             {
               "type": "setText",
               "target": "ScoreText",
-              "value": "\"Popped: {Popped}\""
+              "value": "\"Popped: {popped}\""
             }
           ],
           "children": []
@@ -697,8 +697,8 @@
               "type": "listSet2D",
               "row": "PadGrid.clickedRow",
               "col": "PadGrid.clickedCol",
-              "list": "Board",
-              "value": "1 - Board[PadGrid.clickedRow][PadGrid.clickedCol]"
+              "list": "board",
+              "value": "1 - board[PadGrid.clickedRow][PadGrid.clickedCol]"
             }
           ],
           "children": []

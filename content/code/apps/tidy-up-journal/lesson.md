@@ -21,7 +21,7 @@ explainClip:
     - caption: { text: "Each value button calls one function, Pick, with its value.", say: "Each value button calls one function, Pick, and gives it its value." }
     - wait: 600
     - click: { selector: ".view-run [data-ab='widget:CourageButton']" }
-    - caption: { text: "Pick set Chosen to Courage and went to Describe, as before.", say: "Pick set Chosen to Courage and went to Describe, just as before." }
+    - caption: { text: "Pick set chosen to Courage and went to Describe, as before.", say: "Pick set chosen to Courage and went to Describe, just as before." }
     - wait: 900
     - click: { selector: ".view-run [data-ab='widget:HomeButton']" }
     - caption: { text: "Home is one All screens event, so it works on every screen with a HomeButton.", say: "Home is one All screens event. It works on every screen with a HomeButton." }
@@ -60,10 +60,10 @@ insight: "Naming what's the same and what's different in the four events is what
 check:
   type: question
   q: "Open the Choose screen's Events tab. The four value buttons each have an event. What is different between them?"
-  options: ["Only the value they set Chosen to", "The screen each one goes to next", "The variable each one sets", "Nothing: all four are the same"]
+  options: ["Only the value they set chosen to", "The screen each one goes to next", "The variable each one sets", "Nothing: all four are the same"]
   answer: 0
-  feedback: [null, "Look at the second action of each one: all four go to Describe.", "All four set Chosen.", "Each one sets Chosen to a different value."]
-  explain: "All four set Chosen and go to Describe. Only the value changes. The same part becomes the function's actions; the part that changes becomes its parameter."
+  feedback: [null, "Look at the second action of each one: all four go to Describe.", "All four set chosen.", "Each one sets chosen to a different value."]
+  explain: "All four set chosen and go to Describe. Only the value changes. The same part becomes the function's actions; the part that changes becomes its parameter."
 ```
 
 Open the **Choose** screen, then the **Events** tab, and read the four button events side by side.
@@ -84,7 +84,7 @@ clip:
   - click: { selector: "[data-ab='add-param']" }
   - type: { selector: "[data-ab='param-new']", text: "value" }
   - press: Enter
-  - caption: { text: "The action the four events shared: set Chosen, but to value.", say: "Now the actions the four events shared. Set Chosen, but to value." }
+  - caption: { text: "The action the four events shared: set chosen, but to value.", say: "Now the actions the four events shared. Set chosen, but to value." }
   - click: { selector: ".view-events [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:Variables']" }
   - click: { selector: "[data-ab='entry:setVar']" }
@@ -98,15 +98,15 @@ try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4,
 guide: guided
 check:
   type: code
-  text: "A function Pick(value) sets Chosen to value and goes to Describe, and each value button just calls Pick with its value."
-  rules: { contains: ["function Pick(value)"], event: [["Set variable Chosen to value", "Go to screen Describe"], ["when KindnessButton is clicked", "Call Pick with value = \"Kindness\""], ["when CourageButton is clicked", "Call Pick with value = \"Courage\""], ["when HonestyButton is clicked", "Call Pick with value = \"Honesty\""], ["when RespectButton is clicked", "Call Pick with value = \"Respect\""]], lacks: ["Set variable Chosen to \"Kindness\"", "Set variable Chosen to \"Courage\"", "Set variable Chosen to \"Honesty\"", "Set variable Chosen to \"Respect\""] }
+  text: "A function Pick(value) sets chosen to value and goes to Describe, and each value button just calls Pick with its value."
+  rules: { contains: ["function Pick(value)"], event: [["Set variable chosen to value", "Go to screen Describe"], ["when KindnessButton is clicked", "Call Pick with value = \"Kindness\""], ["when CourageButton is clicked", "Call Pick with value = \"Courage\""], ["when HonestyButton is clicked", "Call Pick with value = \"Honesty\""], ["when RespectButton is clicked", "Call Pick with value = \"Respect\""]], lacks: ["Set variable chosen to \"Kindness\"", "Set variable chosen to \"Courage\"", "Set variable chosen to \"Honesty\"", "Set variable chosen to \"Respect\""] }
 ```
 
 Why a function? The four button events did the same two things. A function keeps them in one place, so a change is made once, and the parameter carries the one part that differs.
 
 1. In the sidebar, under **Functions**, click **+ Function** and name it *Pick*.
 2. Click **+ Parameter** and call it *value*. Inside the function, *value* is whatever the call gives it.
-3. Add the function's actions: **Variables**, **Set variable Chosen to** `value` (no quote marks: it's the parameter's name, not the word "value"), then **Screen**, **Go to screen** Describe.
+3. Add the function's actions: **Variables**, **Set variable chosen to** `value` (no quote marks: it's the parameter's name, not the word "value"), then **Screen**, **Go to screen** Describe.
 4. Open the **Choose** screen's events. In **KindnessButton is clicked**, delete both actions and add **Functions**, **Call Pick** with value `"Kindness"`.
 5. Do the same for the other three buttons, each with its own value.
 6. Run it and click each button. Does each one still go to Describe with the right question?
@@ -125,7 +125,7 @@ check:
   answer: 2
   fault: logic
   misconception: refactor-drops-action
-  explain: "Line 2: Pick only sets Chosen. The old events also went to Describe, and that action didn't make it into the function, so the app quietly stays on Choose. A refactor must keep everything the old events did."
+  explain: "Line 2: Pick only sets chosen. The old events also went to Describe, and that action didn't make it into the function, so the app quietly stays on Choose. A refactor must keep everything the old events did."
 ```
 
 ## Tidy 2: one Home event for every screen
@@ -145,7 +145,7 @@ tasks:
     check:
       type: code
       text: "AnotherButton is now called HomeButton, and one All screens event, HomeButton is clicked, goes to Choose (with no Home events left on the screens)."
-      rules: { contains: ["all screens event: when HomeButton is clicked | do: Go to screen Choose"], lacks: ["AnotherButton", "Go to screen Journal event: when HomeButton is clicked", "count(Journal) event: when HomeButton is clicked"] }
+      rules: { contains: ["all screens event: when HomeButton is clicked | do: Go to screen Choose"], lacks: ["AnotherButton", "Go to screen Journal event: when HomeButton is clicked", "count(journal) event: when HomeButton is clicked"] }
       how: { contains: ["all screens"] }
 ```
 

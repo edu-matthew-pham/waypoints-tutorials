@@ -26,44 +26,44 @@ try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4,
 guide: open
 check:
   type: code
-  text: "RainChart shows the Rainfall table as a bar chart."
-  rules: {"contains": ["extension charts", "object RainChart (chart) text \"\" shows Rainfall chart bar"]}
+  text: "RainChart shows the rainfall table as a bar chart."
+  rules: {"contains": ["extension charts", "object RainChart (chart) text \"\" shows rainfall chart bar"]}
 hint:
   - "Which column names the bars? Which column tells you their height?"
   - "Turn on Charts under Options › Extensions, then look for Chart in the Data category."
   - "In RainChart’s properties, start with Shows. The two field pickers use columns from the selected table."
 ```
 
-Open **Options › Extensions** and turn on **Charts**. Add a **Chart** from **Data**, name it `RainChart` and set **Shows** to `Rainfall`. Choose a bar chart. Choose `day` for **Label field** and `mm` for **Value field** so each day gets a bar as tall as its rainfall. Run the app and look for Thursday’s 15 mm bar.
+Open **Options › Extensions** and turn on **Charts**. Add a **Chart** from **Data**, name it `RainChart` and set **Shows** to `rainfall`. Choose a bar chart. Choose `day` for **Label field** and `mm` for **Value field** so each day gets a bar as tall as its rainfall. Run the app and look for Thursday’s 15 mm bar.
 
 ## Add a reading from the text boxes
 
 ```step
-appPicture: [{ type: [DayInput, Sat] }, { type: [MmInput, "12"] }, { click: AddBtn }]
+appPicture: [{ type: [DayInput, Sat] }, { type: [MmInput, "12"] }, { click: AddButton }]
 stage: run
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }
 guide: open
 check:
   type: code
-  text: "AddBtn adds the typed day and a numeric rainfall reading to Rainfall."
-  rules: {"event": [["when AddBtn is clicked", "Add a row to table Rainfall", "day = DayInput.text", "mm = float(MmInput.text)"]]}
+  text: "AddButton adds the typed day and a numeric rainfall reading to rainfall."
+  rules: {"event": [["when AddButton is clicked", "Add a row to table rainfall", "day = DayInput.text", "mm = float(MmInput.text)"]]}
 hint:
   - "The chart already reads the table. Which action adds a new reading to that table?"
-  - "Use Add a row to table Rainfall when AddBtn is clicked. Read each box through its .text property."
+  - "Use Add a row to table rainfall when AddButton is clicked. Read each box through its .text property."
   - "Use float(…) around the rainfall input to keep decimal readings. Leave the day as text."
 ```
 
-When `AddBtn` is clicked, add a row to `Rainfall`. Set `day` to `DayInput.text` and `mm` to `float(MmInput.text)`. The rainfall box holds text even when it looks like a number. `float(...)` converts it and keeps decimals. Try **Fri** and **9.5** and check that the new bar sits between Wednesday and Tuesday.
+When `AddButton` is clicked, add a row to `rainfall`. Set `day` to `DayInput.text` and `mm` to `float(MmInput.text)`. The rainfall box holds text even when it looks like a number. `float(...)` converts it and keeps decimals. Try **Fri** and **9.5** and check that the new bar sits between Wednesday and Tuesday.
 
 ```test
-Test: Add puts the day and a number in Rainfall
+Test: Add puts the day and a number in rainfall
 - Type "Sat" in DayInput
 - Type "12" in MmInput
-- Click AddBtn
+- Click AddButton
 Expect:
-- count(Rainfall) == 5
-- Rainfall[4].day == "Sat"
-- Rainfall[4].mm == 12
+- count(rainfall) == 5
+- rainfall[4].day == "Sat"
+- rainfall[4].mm == 12
 ```
 
 ## Check the flow of data
@@ -78,7 +78,7 @@ check:
     - "From the new row after the event adds it"
     - "From the old row when the chart starts"
   answer: 1
-  feedback: ["Typing alone leaves the Rainfall table unchanged.", null, "The chart reads the current rows, including the one just added."]
+  feedback: ["Typing alone leaves the rainfall table unchanged.", null, "The chart reads the current rows, including the one just added."]
   explain: "The event reads the boxes and adds a row. The chart draws its bars from the table."
 ```
 
@@ -90,10 +90,10 @@ try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, leve
 guide: open
 check:
   type: code
-  text: "RainChart shows Rainfall as a line chart."
-  rules: {"contains": ["object RainChart (chart) text \"\" shows Rainfall chart line"]}
+  text: "RainChart shows rainfall as a line chart."
+  rules: {"contains": ["object RainChart (chart) text \"\" shows rainfall chart line"]}
 hint:
-  - "Keep the Rainfall table as your source."
+  - "Keep the rainfall table as your source."
   - "Look for the chart type in RainChart’s properties."
   - "Run it again with the same fields and compare the two displays."
 ```

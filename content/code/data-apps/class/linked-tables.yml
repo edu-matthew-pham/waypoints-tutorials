@@ -10,5 +10,5 @@ activities:
     title: "Rename a playlist"
     minutes: 3
     do: |
-      Rename Gym to Workout in Playlists only, then click it. Why are its songs gone? How could a database avoid this?
+      Rename Gym to Workout in playlists only, then click it. Why are its songs gone? How could a database avoid this?
     notes: "Link by an id number that never changes, not by a name."

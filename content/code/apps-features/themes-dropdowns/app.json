@@ -70,7 +70,7 @@
           ]
         },
         {
-          "name": "ResetBtn",
+          "name": "ResetButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -171,7 +171,7 @@
           ]
         },
         {
-          "name": "ResetBtn",
+          "name": "ResetButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -273,7 +273,7 @@
           ]
         },
         {
-          "name": "ResetBtn",
+          "name": "ResetButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -376,7 +376,7 @@
           ]
         },
         {
-          "name": "ResetBtn",
+          "name": "ResetButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -498,7 +498,7 @@
           ]
         },
         {
-          "name": "ResetBtn",
+          "name": "ResetButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -541,7 +541,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "ResetBtn"
+              "target": "ResetButton"
             }
           ],
           "actions": [
