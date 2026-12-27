@@ -1,0 +1,39 @@
+summary: "A short, self-contained build (no videos) on behaviours: Counts down, One chosen and Draggable, in a speaking timer for class talks."
+time: 20
+timing: "Try 2 min · Countdown with events 2 min · Goal 1 5 min · Check 1 min · Goal 2 3 min · Goal 3 4 min · Match 1 min · Make 2 min or more"
+goals:
+  - I can add a behaviour to an object and change its settings.
+  - I can write events that decide what happens when a behaviour does its job.
+  - I can switch a behaviour off for one copy of an object.
+struggle: "Seeing which part is the behaviour's job and which part is the events' job. The behaviour counts, or lets a button be dragged. The events say what that means for this app."
+before: |
+  Level 4, no videos. Students need events, sub-events, variables, object copies and `{ }` in text from App Builder apps.
+
+  The lesson shows a countdown made with events before it shows the behaviour, so students know what the shortcut is short for. **Show the events** opens up Counts down and One chosen in the same way. Draggable doesn't have that button, because it also handles tapping and the keyboard.
+
+  Core Digital Technologies skill (T23): splitting a task into parts, and deciding which part does each job.
+running:
+  - "After Goal 1, open Show the events together and find the three jobs: take 1 away, show the number, and notice when it gets to 0."
+  - "The timer is 10 seconds so students can test it quickly. A real talk needs longer, which is one of the ideas at the end."
+  - "On a touch screen, students can drag a name, or tap it and then tap the box."
+stuck:
+  - see: "The timer starts as soon as the app opens."
+    ask: "Which setting says when it starts?"
+    fix: "Click TimerText in Design and untick Start when the screen opens."
+  - see: "Pressing Start does nothing."
+    ask: "Is the countdown switched on?"
+    fix: "Check the second action in the StartButton is clicked event. The menu starts on Disable, so it has to be changed to Enable."
+  - see: "Is chosen, or finishes counting down, isn't in the list of conditions."
+    ask: "Does that object have the behaviour yet?"
+    fix: "Add the behaviour in Design first. Its conditions and actions then work for that object."
+  - see: "A name goes back to where it was when it's dropped."
+    ask: "What is Drop on set to, and did the name land on the box?"
+    fix: "Set Drop on to FinishedBox, and let go when the name is over the box."
+stretch: "Build the countdown with events instead, using Show the events as a guide, and compare the two."
+support: "Point students to 💡 Hint. For Goal 3, open the smaller question first."
+leads: "Pairs well with Spawning copies and grids. The other three behaviours suit a room plan or a weekly planner."
+exit:
+  q: "A button has the Draggable behaviour. What do you still need an event for?"
+  a: "To say what happens when it's dropped, such as adding 1 to a total."
+explain: |
+  A **behaviour** is a ready-made ability you add to an object, such as counting down or being dragged. It does one job. Your **events** decide what happens next, such as showing a message when the countdown gets to 0. You can switch a behaviour off and on with **Disable** and **Enable**.
