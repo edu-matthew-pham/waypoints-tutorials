@@ -1,5 +1,5 @@
 ---
-order: 12
+order: 13
 unit: text-code
 title: "Code your own Embed"
 summary: "Use messages to connect App Builder events to small HTML and JavaScript widgets."

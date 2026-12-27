@@ -1,5 +1,5 @@
 ---
-order: 8
+order: 9
 unit: extensions
 title: "Synth, drums and MIDI"
 summary: "Play notes and drum sounds from buttons, then use the same synth with MIDI input."
