@@ -34,7 +34,7 @@ struggle: "Students often think the click itself makes the colour. Seeing the cl
 stuck:
   - see: "The new colour doesn't show in step 4."
     ask: "Has anyone clicked the button since you changed it?"
-    fix: "Open **Events** and press **What do I bring?** If it still looks plain, check that `background:` ends with a `;`."
+    fix: "Open **Events** and press **Highlight what to bring**. If it still looks plain, check that `background:` ends with a `;`."
   - see: "The window says to choose what to change."
     ask: "Which part should get the class?"
     fix: "Under **What to change**, choose **Where to meet (heading)**. The actions show after that."
