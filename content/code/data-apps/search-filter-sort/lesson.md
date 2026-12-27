@@ -53,7 +53,7 @@ clip:
   - click: { selector: "[data-ab='group:Tables']" }
   - click: { selector: "[data-ab='entry:tableSort']" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - expect: { selector: ".view-events event-sheet", contains: "Sort table songs by title" }
+  - expect: { selector: ".view-events event-sheet", contains: "songs Sort by title" }
   - wait: 900
 insight: "Sort by a field moves whole rows; a number field sorts by size, which is why length was made a number."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 640 }
@@ -114,7 +114,7 @@ clip:
   - type: { selector: "dialog[open] [data-ab='value:artist']", text: "row.artist" }
   - type: { selector: "dialog[open] [data-ab='value:length']", text: "row.length" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - expect: { selector: ".view-events event-sheet", contains: "Add a row to table results" }
+  - expect: { selector: ".view-events event-sheet", contains: "results Add a row" }
   - wait: 900
 insight: "Clearing results, then copying every row whose title contains the search text, is the linear search: one test per row, the matches kept."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }

@@ -1,4 +1,4 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ f1a191c (App Builder 2.19.7): behaviour tests for App Builder steps, and checkText (sheet text + the student's own tests), run by tools/check-appbuilder.mjs
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ f4f2e41 (App Builder 2.29.0): behaviour tests for App Builder steps, and checkText (sheet text + the student's own tests), run by tools/check-appbuilder.mjs
 // ../event-core/names.js
 function distance(a, b) {
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
@@ -42,7 +42,9 @@ var ExprError = class extends Error {
     this.name = "ExprError";
   }
 };
+var besideBlank = (v, other) => v !== null ? v : typeof other === "number" ? 0 : "";
 function compare(a, op, b) {
+  if (a === null || b === null) [a, b] = [besideBlank(a, b), besideBlank(b, a)];
   if (op === "=" || op === "\u2260") {
     const eq = typeof a === typeof b ? a === b : String(a) === String(b);
     return op === "=" ? eq : !eq;
@@ -64,6 +66,18 @@ function compare(a, op, b) {
 }
 var CMP = { "=": "=", "==": "=", "!=": "\u2260", "\u2260": "\u2260", "<": "<", "<=": "\u2264", "\u2264": "\u2264", ">": ">", ">=": "\u2265", "\u2265": "\u2265" };
 var QUOTES = /* @__PURE__ */ new Set(['"', "\u201C", "\u201D"]);
+function afterBrace(src, i) {
+  let k = i + 1, depth = 1;
+  while (k < src.length && depth) {
+    if (QUOTES.has(src[k])) {
+      k++;
+      while (k < src.length && !QUOTES.has(src[k])) k++;
+    } else if (src[k] === "{") depth++;
+    else if (src[k] === "}") depth--;
+    k++;
+  }
+  return depth ? -1 : k;
+}
 function tokenize(src) {
   const toks = [];
   let i = 0;
@@ -96,18 +110,10 @@ function tokenize(src) {
         }
         if (ch === "}") throw new ExprError("A } in text needs a { before it (type }} for a } in the text)");
         if (ch === "{") {
-          let k = j + 1, depth = 1;
-          while (k < src.length && depth) {
-            if (QUOTES.has(src[k])) {
-              k++;
-              while (k < src.length && !QUOTES.has(src[k])) k++;
-            } else if (src[k] === "{") depth++;
-            else if (src[k] === "}") depth--;
-            k++;
-          }
-          if (depth) throw new ExprError("A { in text needs a } to close it (type {{ for a { in the text)");
+          const k = afterBrace(src, j);
+          if (k < 0) throw new ExprError("A { in text needs a } to close it (type {{ for a { in the text)");
           const inner = src.slice(j + 1, k - 1);
-          if (!inner.trim()) throw new ExprError("Put a name or a sum inside { }, like {Minutes}");
+          if (!inner.trim()) throw new ExprError("Put a name or a sum inside { }, like {minutes}");
           if (buf) parts.push(buf);
           parts.push({ src: inner });
           buf = "";
@@ -300,17 +306,17 @@ function parse(src) {
         e = { k: "field", e, name: pr.v };
       } else if (isOp("[")) {
         p++;
-        if (isOp("]")) throw new ExprError("Put a position inside [ ], like Songs[0] (0 is the first)");
+        if (isOp("]")) throw new ExprError("Put a position inside [ ], like songs[0] (0 is the first)");
         const i = concat();
-        if (peek()?.t === "cmp") throw new ExprError("Put a position inside [ ], like Songs[0], not a comparison");
-        if (!isOp("]")) throw new ExprError("A [ needs a ] to close it, like Songs[0]");
+        if (peek()?.t === "cmp") throw new ExprError("Put a position inside [ ], like songs[0], not a comparison");
+        if (!isOp("]")) throw new ExprError("A [ needs a ] to close it, like songs[0]");
         p++;
         e = { k: "index", e, i };
       } else return e;
     }
   }
   const ast = concat();
-  if (p < toks.length && isOp("]")) throw new ExprError("A ] needs a [ before it, like Songs[0]");
+  if (p < toks.length && isOp("]")) throw new ExprError("A ] needs a [ before it, like songs[0]");
   if (p < toks.length) throw new ExprError(toks[p].t === "cmp" ? "Comparisons like " + toks[p].v + " only work inside if(...)" : `Unexpected "${toks[p].v}"`);
   cache.set(src, ast);
   return ast;
@@ -325,12 +331,14 @@ function fieldOf(rec, name2, what = "This") {
   return rec[name2];
 }
 function fmt(v) {
+  if (v === null) return "";
   if (Array.isArray(v)) return v.map(fmt).join(", ");
   if (isRecord(v)) return Object.values(v).map(fmt).join(", ");
   if (typeof v === "number") return Number.isInteger(v) ? String(v) : String(Math.round(v * 1e6) / 1e6);
   return String(v);
 }
 function needNum(v, joining = false) {
+  if (v === null) return 0;
   if (typeof v !== "number") {
     const words = joining && typeof v === "string" && v.trim() !== "" && Number.isNaN(Number(v));
     throw new ExprError(`Maths needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. ${words ? 'To put a value into words, use { } inside the quotes, like "Total: {total}".' : "Turn text into a number first: int(...) for whole numbers, float(...) for decimals like 2.50."}`);
@@ -348,15 +356,12 @@ var FUNCS = {
     const n = parseFloat(String(v).trim());
     return Number.isNaN(n) ? 0 : n;
   } },
-  round: { n: 1, f: (v) => Math.round(needNum(v)) },
   floor: { n: 1, f: (v) => Math.floor(needNum(v)) },
   ceil: { n: 1, f: (v) => Math.ceil(needNum(v)) },
   abs: { n: 1, f: (v) => Math.abs(needNum(v)) },
-  min: { n: 2, f: (a, b) => Math.min(needNum(a), needNum(b)) },
-  max: { n: 2, f: (a, b) => Math.max(needNum(a), needNum(b)) },
-  len: { n: 1, f: (v) => String(v).length },
-  upper: { n: 1, f: (v) => String(v).toUpperCase() },
-  lower: { n: 1, f: (v) => String(v).toLowerCase() },
+  len: { n: 1, f: (v) => fmt(v).length },
+  upper: { n: 1, f: (v) => fmt(v).toUpperCase() },
+  lower: { n: 1, f: (v) => fmt(v).toLowerCase() },
   str: { n: 1, f: (v) => fmt(v) }
 };
 var needList = (v, fn) => {
@@ -398,6 +403,35 @@ FUNCS.filter = { n: 3, f: (rows, field, val) => {
     return key in r && targets.some((t) => compare(r[key], "=", t));
   });
 } };
+var EACH = { max: ["biggest", "(lives - 1, 0)"], min: ["smallest", "(score, 100)"], average: ["average", null] };
+function numbersOf(fn, args, name2) {
+  const [list, field] = args, [what, two] = EACH[fn], called = name2 || "The list";
+  const forms = `${fn}(scores), or a table and a field: ${fn}(trials, "time")`;
+  if (!Array.isArray(list)) {
+    if (two && args.length > 1) return args.map((v) => needNum(v));
+    throw new ExprError(`${fn}() needs a list, like ${forms}${two ? `. Or numbers to choose from: ${fn}${two}` : ""}`);
+  }
+  if (args.length > 2) throw new ExprError(`${fn}() takes one list, like ${forms}`);
+  const table = list.some(isRecord);
+  if (table && args.length === 1) throw new ExprError(`${called} is a table, so say which field to use: ${fn}(${name2 || "trials"}, "${Object.keys(list.find(isRecord))[0]}")`);
+  if (!table && list.length && args.length === 2) throw new ExprError(`${called} is a list, so it has no fields. Use ${fn}(${name2 || "scores"})`);
+  const values = table ? list.map((r) => fieldOf(r, fmt(field), "This")) : list;
+  const numbers = values.filter((v) => v !== null && (typeof v !== "string" || v.trim() !== "")).map((v) => {
+    const n = typeof v === "number" || typeof v === "string" ? Number(v) : NaN;
+    if (!Number.isFinite(n)) throw new ExprError(`${fn}() needs numbers, but ${called} has ${typeof v === "string" ? `"${v}"` : "something else"} in it`);
+    return n;
+  });
+  if (!numbers.length && list.length) throw new ExprError(`${called} has only blanks${table ? ` in ${fmt(field)}` : ""}, so it has no ${what}${fn === "average" ? "" : " number"}.`);
+  if (!numbers.length) throw new ExprError(`${called} is empty, so it has no ${what}${fn === "average" ? "" : " number"}.${name2 ? ` Check that count(${name2}) > 0 first.` : ""}`);
+  return numbers;
+}
+function roundTo(x, places = 0) {
+  if (!Number.isInteger(needNum(places)) || places < 0 || places > 10) throw new ExprError("round() keeps 0 to 10 decimal places, like round(price, 2)");
+  const text = String(needNum(x));
+  if (!places || text.includes("e")) return Math.round(x * 10 ** places) / 10 ** places;
+  return Number(`${Math.round(Number(`${text}e${places}`))}e-${places}`);
+}
+var NEW_NAMES = /* @__PURE__ */ new Set(["average"]);
 FUNCS.uppercase = FUNCS.upper;
 FUNCS.lowercase = FUNCS.lower;
 var LOOP_WORDS = ["item", "row", "index"];
@@ -413,7 +447,7 @@ function atPosition(list, i, what = "the list") {
   }
   return list[i];
 }
-var FUNCTION_NAMES = () => [...Object.keys(FUNCS), "random", "sum", "today", "time", "minutesBetween", "daysAgo", "weekday", "if"];
+var FUNCTION_NAMES = () => [...Object.keys(FUNCS), "round", "min", "max", "random", "sum", "average", "today", "time", "minutesBetween", "daysAgo", "weekday", "if"];
 function evaluate(n, env) {
   const ev = (x) => evaluate(x, env);
   const owns = env.owns || (() => false);
@@ -468,6 +502,16 @@ function evaluate(n, env) {
       break;
     }
     case "call": {
+      if (NEW_NAMES.has(n.name) && env.hasFunction?.(n.name)) return env.call(n.name, n.args.map(ev));
+      if (Object.hasOwn(EACH, n.name)) {
+        const numbers = numbersOf(n.name, n.args.map(ev), n.args[0]?.k === "var" ? n.args[0].name : "");
+        if (n.name === "average") return numbers.reduce((a, x) => a + x, 0) / numbers.length;
+        return numbers.reduce((a, x) => (n.name === "max" ? x > a : x < a) ? x : a);
+      }
+      if (n.name === "round") {
+        if (n.args.length !== 1 && n.args.length !== 2) throw new ExprError("round() needs a number, or a number and how many decimal places: round(2.6) or round(price, 2)");
+        return roundTo(...n.args.map(ev));
+      }
       if (n.name === "random") {
         if (n.args.length === 1) return Math.floor(env.random() * needNum(ev(n.args[0])));
         if (n.args.length !== 2) throw new ExprError("random() needs 1 or 2 values: random(6) or random(1, 6)");
@@ -476,7 +520,7 @@ function evaluate(n, env) {
         return lo + Math.floor(env.random() * (hi - lo + 1));
       }
       if (n.name === "sum") {
-        if (n.args.length !== 1 && n.args.length !== 2) throw new ExprError('sum() needs a list, or a table and a field name: sum(Scores) or sum(Expenses, "amount")');
+        if (n.args.length !== 1 && n.args.length !== 2) throw new ExprError('sum() needs a list, or a table and a field name: sum(scores) or sum(expenses, "amount")');
         const list = needList(ev(n.args[0]), "sum");
         if (n.args.length === 1) return list.reduce((a, x) => a + (Number(x) || 0), 0);
         const key = fmt(ev(n.args[1]));
@@ -549,7 +593,7 @@ function check(src, scope) {
             walk(n.i);
             break;
           }
-          if (n.i.k === "str") throw new ExprError("Put a position number inside [ ], like Songs[0] (0 is the first)");
+          if (n.i.k === "str") throw new ExprError("Put a position number inside [ ], like songs[0] (0 is the first)");
           walk(n.e);
           walk(n.i);
           break;
@@ -576,6 +620,10 @@ function check(src, scope) {
             if (n.prop !== "last") throw new ExprError("Key has one property a formula can read: Key.last");
             break;
           }
+          if (n.obj === "Pointer" && !owns("Pointer")) {
+            if (n.prop !== "x" && n.prop !== "y") throw new ExprError("Pointer has: Pointer.x and Pointer.y");
+            break;
+          }
           if (n.obj === "Dialog" && !owns("Dialog")) {
             if (n.prop !== "value" && n.prop !== "tag") throw new ExprError("Dialog has: Dialog.value and Dialog.tag");
             break;
@@ -588,8 +636,9 @@ function check(src, scope) {
           if (!props) throw new ExprError(`There's no object called "${n.obj}" on this screen.${meant(n.obj, [...scope.objects.keys(), ...scope.vars])}`);
           if (!props.has(n.prop)) {
             const lower = [...props].find((p) => p.toLowerCase() === n.prop.toLowerCase());
-            throw new ExprError(lower ? `Use ${n.obj}.${lower} (small letters), not ${n.obj}.${n.prop}` : `${n.obj} has no property "${n.prop}".${meant(n.prop, props)}`);
+            throw new ExprError(lower ? `Use ${n.obj}.${lower}${/^[a-z]/.test(lower) ? " (small letters)" : ""}, not ${n.obj}.${n.prop}` : `${n.obj} has no property "${n.prop}".${meant(n.prop, props)}`);
           }
+          if (scope.inside?.[n.prop]) throw new ExprError(`${n.obj}.${n.prop} is a behaviour: use one of its values, like ${n.obj}.${n.prop}.${scope.inside[n.prop][0]}`);
           break;
         }
         case "neg":
@@ -614,6 +663,11 @@ function check(src, scope) {
           walk(n.r);
           break;
         case "field":
+          if (n.e.k === "prop" && scope.inside?.[n.e.prop] && scope.objects.get(n.e.obj)?.has(n.e.prop)) {
+            const has = scope.inside[n.e.prop];
+            if (!has.includes(n.name)) throw new ExprError(`${n.e.obj}.${n.e.prop} has no "${n.name}". It has: ${has.join(", ")}`);
+            break;
+          }
           walk(n.e);
           if (!(n.e.k === "prop" && n.e.obj === "Model" && n.e.prop === "scores")) checkField(n.name);
           break;
@@ -644,7 +698,7 @@ function strPieces(t) {
       continue;
     }
     if (ch === "{") {
-      const end = t.indexOf("}", i + 1);
+      const after = afterBrace(t, i), end = after < 0 ? t.indexOf("}", i + 1) : after - 1;
       if (end < 0) {
         buf += t.slice(i);
         break;
@@ -661,13 +715,27 @@ function strPieces(t) {
   if (buf) out.push(["str", buf]);
   return out;
 }
+function textEnd(src, i) {
+  let j = i + 1;
+  while (j < src.length && !QUOTES.has(src[j])) {
+    if ((src[j] === "{" || src[j] === "}") && src[j + 1] === src[j]) j += 2;
+    else if (src[j] === "{") {
+      j = afterBrace(src, j);
+      if (j < 0) return -1;
+    } else j++;
+  }
+  return j < src.length ? j + 1 : -1;
+}
 function highlight(src) {
   const out = [];
   const re = /("[^"“”]*["“”]?|[“”][^"“”]*["“”]?)|(\d+(?:\.\d+)?)|([A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)?)|(==|!=|<=|>=|[&+\-*/%=<>≠≤≥(),[\]])|(\s+|.)/gu;
   let m;
   while (m = re.exec(src)) {
-    if (m[1] !== void 0) out.push(...strPieces(m[1]));
-    else if (m[2] !== void 0) out.push(["num", m[2]]);
+    if (m[1] !== void 0) {
+      const end = textEnd(src, m.index);
+      out.push(...strPieces(end < 0 ? m[1] : src.slice(m.index, end)));
+      if (end > 0) re.lastIndex = end;
+    } else if (m[2] !== void 0) out.push(["num", m[2]]);
     else if (m[3] !== void 0) out.push([/^\s*\(/.test(src.slice(re.lastIndex)) ? "fn" : m[3] === "true" || m[3] === "false" ? "num" : m[3] === "and" || m[3] === "or" ? "op" : "name", m[3]]);
     else if (m[4] !== void 0) out.push(["op", m[4]]);
     else out.push(["plain", m[5]]);
@@ -686,7 +754,7 @@ var NOT_ONCE = "This would start a new wait many times a second. Put After under
 var EVERY_INSIDE = "Every can't go in a sub-event: each time the event above ran, it would add another that never stops. Use After, or give Every an event of its own.";
 var WAIT_IN_FUNCTION = "A function can't wait. Put After under the event that calls it.";
 var canBeNot = (entry) => !!entry && !entry.trigger && !entry.loop && !entry.once && !entry.always;
-var NOT_A_CHECK = "not can only go in front of a check. This isn't one: it says when or how often the event runs.";
+var NOT_A_CHECK = "not can only go in front of a plain condition. This isn't one: it says when or how often the event runs.";
 function* allEvents(events) {
   for (const ev of events || []) {
     yield ev;
@@ -778,7 +846,7 @@ function fieldValue(type, v) {
   if (type !== "number") return { value: typeof v === "string" ? v : v == null ? "" : String(v) };
   if (typeof v === "number") return { value: v };
   const t = String(v ?? "").trim();
-  if (t === "") return { value: 0 };
+  if (t === "") return { value: null };
   const n = Number(t);
   return Number.isFinite(n) ? { value: n } : { error: `"${v}" isn't a number` };
 }
@@ -819,6 +887,7 @@ var EventRuntime = class {
     this.ticks = 0;
     this.keysDown = /* @__PURE__ */ new Set();
     this.lastKey = "";
+    this.pointer = { x: 0, y: 0 };
     this.time = 0;
     this.timers = [];
     this.at = null;
@@ -850,6 +919,7 @@ var EventRuntime = class {
     this.depth = 0;
     this.keysDown = /* @__PURE__ */ new Set();
     this.lastKey = "";
+    this.pointer = { x: 0, y: 0 };
     this.time = 0;
     this.queue = [{ name: "start" }];
     this.pendingScreen = null;
@@ -863,7 +933,7 @@ var EventRuntime = class {
   advance(ms) {
     if (!this.screen || this.busy || !this.hasTimers) return;
     this.time += ms;
-    this.clockMoved();
+    this.clockMoved(ms);
     const list = this.timers, runs = /* @__PURE__ */ new Map();
     try {
       for (; ; ) {
@@ -886,8 +956,8 @@ var EventRuntime = class {
       this.at = null;
     }
   }
-  // the app clock moved on (before timers run): a tool's own timed things
-  clockMoved() {
+  // the app clock moved on by ms (before timers run): a tool's own timed things
+  clockMoved(ms) {
   }
   #timerGap(ev, ctx = null) {
     const trig = this.triggerOf(ev);
@@ -994,6 +1064,10 @@ var EventRuntime = class {
   releaseKeys() {
     this.keysDown.clear();
   }
+  // Where the finger or mouse is, in the app's own pixels: a renderer says so as it moves. Not an event.
+  pointAt(x, y) {
+    this.pointer = { x: Math.round(x), y: Math.round(y) };
+  }
   fire(name2, occ = {}) {
     this.queue.push({ name: name2, ...occ });
     if (!this.busy) this.#pump();
@@ -1042,6 +1116,7 @@ var EventRuntime = class {
     if (this.tables.has(name2)) throw new ExprError(`${name2} is a table: use the table actions (Add a row, Set a field ...)`);
     if (Array.isArray(this.globals.get(name2))) throw new ExprError(`${name2} is a list: use the list actions (Add to list, Clear list ...)`);
     if (Array.isArray(value)) throw new ExprError(`A variable can't hold a whole list or table. Use one item, like ${name2}[0]`);
+    if (value === null) value = 0;
     this.hooks.onWrite?.(name2);
     if (this.globals.get(name2) !== value) {
       this.globals.set(name2, isRecord(value) ? { ...value } : value);
@@ -1098,7 +1173,8 @@ var EventRuntime = class {
     if (type !== "number") return typeof v === "string" ? v : String(v ?? "");
     if (typeof v === "number") return v;
     const t = String(v ?? "").trim();
-    const n = t === "" ? 0 : Number(t);
+    if (t === "") return null;
+    const n = Number(t);
     if (!Number.isFinite(n)) throw new ExprError(`${field} is a number field, but this is text: "${v}". Use int(...) to turn text into a number.`);
     return n;
   }
@@ -1137,6 +1213,7 @@ var EventRuntime = class {
     return inst.vars[name2];
   }
   setInstVar(inst, name2, value) {
+    if (value === null) value = 0;
     if (!(name2 in inst.vars)) throw new ExprError(`${inst.object} has no variable called "${name2}"`);
     if (inst.vars[name2] !== value) {
       inst.vars[name2] = isRecord(value) ? { ...value } : value;
@@ -1259,8 +1336,9 @@ var EventRuntime = class {
       },
       owns: (n) => this.globals.has(n) || this.objects.has(n) || this.groups.has(n) || !!ctx.fn?.args.has(n),
       getProp: (o, p) => this.readProp(o, p, ctx, env),
-      call: (name2, values) => this.callFunction(name2, values, ctx, true)
+      call: (name2, values) => this.callFunction(name2, values, ctx, true),
       // Total(price, qty)
+      hasFunction: (name2) => !!findFunction(this.project, name2)
     };
     return env;
   }
@@ -1279,11 +1357,15 @@ var EventRuntime = class {
     this.hooks.onRead?.(o, p);
     return this.readObject(o, p, inst, kind, ctx);
   }
-  // a name that isn't an object here (the engine's: Key.last)
+  // a name that isn't an object here (the engine's: Key.last, Pointer.x)
   readSystem(o, p) {
     if (o === "Key") {
       if (p !== "last") throw new ExprError("Key has one property a formula can read: Key.last");
       return this.lastKey;
+    }
+    if (o === "Pointer") {
+      if (p !== "x" && p !== "y") throw new ExprError("Pointer has: Pointer.x and Pointer.y");
+      return this.pointer[p];
     }
     return NOT_SYSTEM;
   }
@@ -1476,6 +1558,7 @@ var EventRuntime = class {
   }
   #matches(trig, occ, ctx, ev) {
     const entry = this.catalog.conditions[trig.type];
+    let target;
     if (!entry || entry.trigger !== occ.name) return false;
     if (entry.keyed && trig.key !== "any" && trig.key !== occ.key) return false;
     if (entry.timer && occ.eventId !== ev.id) return false;
@@ -1483,12 +1566,17 @@ var EventRuntime = class {
     if (entry.table && trig[entry.table] !== occ.table) return false;
     if (entry.tag && fmt(this.evalExpr(trig[entry.tag], ctx)) !== occ.tag) return false;
     if (entry.object) {
-      const target = trig[entry.object];
+      target = trig[entry.object];
       const match = target === occ.object || (this.groups.get(target)?.has(occ.object) ?? false);
       if (!match) return false;
       if (occ.clicked) ctx.clicked = occ.clicked;
       ctx.picked.set(target, [occ.instance]);
       if (target !== occ.object) ctx.picked.set(occ.object, [occ.instance]);
+    }
+    if (entry.onto) {
+      const other = trig[entry.onto], met = occ.onto;
+      if (!met || !(other === met.object || this.groups.get(other)?.has(met.object))) return false;
+      for (const name2 of [other, met.object]) if (name2 !== target && name2 !== occ.object) ctx.picked.set(name2, [met]);
     }
     return true;
   }
@@ -1564,7 +1652,7 @@ var EventRuntime = class {
       throw e;
     }
   }
-  // Does this check pass? With not, it passes when the check doesn't. A check that picks copies keeps the others instead,
+  // Does this condition pass? With not, it passes when the condition doesn't. A condition that picks copies keeps the others instead,
   // so "not Star.x == 40" is every star that isn't at 40, and it's false when all of them are (or there are none).
   passes(entry, ctx, c) {
     if (!c.not) return entry.test(this, ctx, c);
@@ -1581,17 +1669,17 @@ var EventRuntime = class {
       const basePicked = new Map(ctx.picked);
       const union = /* @__PURE__ */ new Map();
       let anyPassed = false;
-      const looped = !!CONDITIONS2[ev.conds[0].type]?.loop;
-      if (looped && ev.conds.length === 1) return true;
+      const led = !!CONDITIONS2[ev.conds[0].type]?.loop || ev.conds[0] === matchedTrigger;
+      if (led && ev.conds.length === 1) return true;
       for (const [ci, c] of ev.conds.entries()) {
-        if (looped && ci === 0) continue;
+        if (led && ci === 0) continue;
         const entry = CONDITIONS2[c.type];
         if (!entry) {
           this.reportError(ev.id, `Unknown condition "${c.type}"`);
           continue;
         }
         if (entry.trigger) {
-          this.reportError(ev.id, "An OR event can't contain a trigger.");
+          this.reportError(ev.id, "In an OR event a trigger has to come first.");
           return false;
         }
         if (entry.loop) {
@@ -1626,7 +1714,7 @@ var EventRuntime = class {
         }
       }
       if (!anyPassed) {
-        if (this.current) this.hooks.onCondFalse?.(ev.id, looped ? 1 : 0, ev.conds[looped ? 1 : 0], this.current);
+        if (this.current) this.hooks.onCondFalse?.(ev.id, led ? 1 : 0, ev.conds[led ? 1 : 0], this.current);
         return false;
       }
       for (const [k, bucket] of union) ctx.picked.set(k, [...bucket.values()]);
@@ -1933,6 +2021,7 @@ var READABLE_PROPS = {
 };
 var storedProp = (kind, name2) => (READABLE_PROPS[kind] || PLACE)[name2] ?? name2;
 var readableProps = (kind) => Object.keys(READABLE_PROPS[kind] || PLACE);
+var isContainerKind = (kind) => kind === "container" || kind === "tabs";
 var tabNames = (tabs) => String(tabs ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 var COMPONENTS = {
   button: { id: "button", label: "Button", category: "Basics", hint: "Something to tap or click.", base: "Button", props: { text: "Button", w: 150, h: 46 }, extra: { color: "" }, exposes: ["enabled"] },
@@ -1961,6 +2050,135 @@ var COMPONENTS = {
   container: { id: "container", label: "Container", category: "Layout", hint: "Arranges objects in a column, row, or scrollable box.", base: "Container", props: { text: "", w: 360, h: 180 }, extra: { layout: "column", gap: 10, padding: 12, align: "stretch", justify: "start", wrap: false, scroll: false, color: "", border: true } },
   tabs: { id: "tabs", label: "Tabs", category: "Layout", hint: "Switch between views without resetting the screen.", base: "Tabs", props: { text: "", w: 380, h: 44 }, extra: { tabs: "Overview, Details, Settings", value: "Overview", index: 0, layout: "free", gap: 10, padding: 12, align: "stretch", scroll: false }, exposes: ["value", "index"] }
 };
+
+// src/core/behaviours.js
+var DRAG_KINDS = ["shape", "image", "text", "button", "container"];
+var BEHAVIOURS = {
+  draggable: {
+    id: "draggable",
+    name: "Draggable",
+    title: "Draggable",
+    hint: "People can pick it up and drop it somewhere.",
+    suits: DRAG_KINDS,
+    settings: [
+      { name: "dropOn", label: "Drop on", type: "target", default: "", empty: ["anywhere", "Anywhere"], missing: "to drop it on" },
+      {
+        name: "missed",
+        label: "If it misses",
+        type: "choice",
+        default: "back",
+        options: [["back", "Goes back to where it was"], ["stay", "Stays where it\u2019s dropped"]],
+        when: (b) => !!b.dropOn
+      },
+      { name: "lineUp", label: "Line up neatly where it lands", type: "yesno", default: true, when: (b) => !!b.dropOn }
+    ],
+    gives: ["enabled"],
+    blocks: { cond: ["onDragged", "onDropped", "onDroppedOn"], act: ["setDraggable"] },
+    reads: ["Pointer.x", "Pointer.y"],
+    help: "People can drag it, or tap it and then tap where it goes. With a keyboard: Tab to it, Enter to pick it up, Tab to a place, Enter to drop, Escape to put it back.",
+    forAi: "It moves the object itself, by mouse, touch and keyboard, so events only say what a drop means. A container takes what is dropped on it inside, and lines it up."
+  },
+  countsDown: {
+    id: "countsDown",
+    name: "CountsDown",
+    title: "Counts down",
+    hint: "Counts seconds down to 0, then tells your events.",
+    suits: ["text", "shape", "button"],
+    settings: [
+      { name: "from", label: "Seconds to count down from", type: "number", default: 30, min: 1, max: 3600 },
+      { name: "autoStart", label: "Start when the screen opens", type: "yesno", default: true },
+      { name: "show", label: "Show the number in its text", type: "yesno", default: true }
+    ],
+    gives: ["enabled", "secondsRemaining"],
+    starts: (b) => ({ enabled: b.autoStart, secondsRemaining: b.from }),
+    blocks: { cond: ["onCountedDown"], act: ["setSecondsRemaining", "setCountsDown"] },
+    reads: [],
+    help: "When it reaches 0, the event \u201Cfinishes counting down\u201D runs.",
+    forAi: "It does the counting and shows the number, so don\u2019t also write Every 1 seconds. Use `## Card.CountsDown finished` for when the time is up, and `Card.CountsDown.secondsRemaining = 30` to start again. Switching it off stops the time, and on lets it go on. For words round the number, use show: no and set another Text on every tick."
+  },
+  oneChosen: {
+    id: "oneChosen",
+    name: "OneChosen",
+    title: "One chosen",
+    hint: "People choose one at a time, like the answers in a quiz.",
+    suits: ["button", "shape", "text", "image"],
+    settings: [
+      { name: "among", label: "Choose one from", type: "target", default: "", takes: "group", empty: ["copies", "Its own copies"], missing: "to choose from" },
+      { name: "firstChosen", label: "Start with the first one chosen", type: "yesno", default: false }
+    ],
+    gives: ["enabled", "chosen"],
+    starts: () => ({ chosen: false }),
+    blocks: { cond: ["isChosen"], act: ["setChosen", "setOneChosen"] },
+    reads: [],
+    help: "The chosen one gets an outline and a tick. Buttons are drawn as choices, so they look different from a button that does something. With a keyboard: Tab to one, then Enter.",
+    forAi: "It marks the chosen one itself, and draws a Button as a choice. For quiz answers use one object with a copy for each answer. To check it: `### Card.OneChosen.chosen == true`, which picks the chosen one, then `#### Card.text == Answer`. Before the next question: `Card.OneChosen.chosen = false`. Separate objects need a group, with among naming it on every one."
+  },
+  movesWithKeys: {
+    id: "movesWithKeys",
+    name: "MovesWithKeys",
+    title: "Moves with keys",
+    hint: "The arrow keys move it, such as a table on a room plan.",
+    suits: DRAG_KINDS,
+    settings: [
+      { name: "keys", label: "Keys", type: "choice", default: "both", options: [["both", "Arrows, or W A S D"], ["arrows", "Arrows"], ["wasd", "W A S D"]] },
+      { name: "directions", label: "It can go", type: "choice", default: "all", options: [["all", "Every way"], ["across", "Left and right"], ["upDown", "Up and down"]] },
+      { name: "speed", label: "Speed, in pixels a second", type: "number", default: 200, min: 10, max: 2e3 },
+      { name: "showArrows", label: "Show arrows on the screen to press", type: "yesno", default: true }
+    ],
+    gives: ["enabled"],
+    uses: () => true,
+    blocks: { cond: [], act: ["setMovesWithKeys"] },
+    reads: [],
+    help: "Hold a key down to move it. It can leave the screen unless you add Stays inside. The arrows on the screen do the same job, and cover the bottom left corner.",
+    forAi: "It moves the object itself, and shows arrows on the screen to press, so don\u2019t also write Key held events. Not for an object in a row or column container. Leave the bottom left 190 by 190 pixels free for the arrows, or use showArrows: no. When there are several to move, use OneChosen too: switch it off for every copy in a function, then on for the chosen one. Add StaysInside as well to keep it on the screen."
+  },
+  staysInside: {
+    id: "staysInside",
+    name: "StaysInside",
+    title: "Stays inside",
+    hint: "It can\u2019t go past the edges of the screen, or of a box you choose.",
+    suits: DRAG_KINDS,
+    settings: [
+      { name: "within", label: "Stay inside", type: "target", default: "", takes: "object", empty: ["screen", "The screen"], missing: "to stay inside" }
+    ],
+    gives: ["enabled"],
+    blocks: { cond: [], act: ["setStaysInside"] },
+    reads: [],
+    help: "It works however the object moves: keys, dragging or your events.",
+    forAi: "It works with the other behaviours and with events that set x or y."
+  },
+  snapsToGrid: {
+    id: "snapsToGrid",
+    name: "SnapsToGrid",
+    title: "Snaps to grid",
+    hint: "It lands on the squares of a grid, such as a day on a planner.",
+    suits: DRAG_KINDS,
+    settings: [
+      { name: "within", label: "The grid is on", type: "target", default: "", takes: "object", empty: ["screen", "The screen"], missing: "to put the grid on" },
+      { name: "width", label: "How wide each square is", type: "number", default: 40, min: 8, max: 1e3 },
+      { name: "height", label: "How high each square is", type: "number", default: 40, min: 8, max: 1e3 }
+    ],
+    gives: ["enabled", "column", "row"],
+    starts: () => ({ column: 0, row: 0 }),
+    blocks: { cond: [], act: ["setSnapsToGrid"] },
+    reads: [],
+    help: "Add Draggable, Moves with keys or both. A drop lands on the nearest square, and one press of a key moves one square. Select it to see the squares here.",
+    forAi: "It only decides where the object lands, so add Draggable, MovesWithKeys or both to move it. The squares start at the top left of within, and an object smaller than a square sits in its middle. `Card.SnapsToGrid.column` and `Card.SnapsToGrid.row` say which square it is on: the first is 0, and both are -1 when it is off the grid. So a list can name them: `Days[Card.SnapsToGrid.row]`. Check `Card.SnapsToGrid.column >= 0` first."
+  }
+};
+var BEHAVIOUR_LIST = Object.values(BEHAVIOURS);
+var behaviourOf = (obj2, id) => (obj2?.behaviours || []).find((b) => b.id === id) || null;
+var behaviourNames = (obj2) => (obj2?.behaviours || []).map((b) => BEHAVIOURS[b.id]?.name).filter(Boolean);
+var BEHAVIOUR_VALUES = Object.fromEntries(BEHAVIOUR_LIST.map((b) => [b.name, b.gives]));
+var startValues = (b) => ({ enabled: true, ...BEHAVIOURS[b.id]?.starts?.(b) });
+function behaviourText(b) {
+  const def = BEHAVIOURS[b.id];
+  const words = def.settings.filter((s) => !s.when || s.when(b)).map((s) => {
+    const v = b[s.name];
+    return `${s.name}: ${s.type === "target" ? v || s.empty[0] : s.type === "yesno" ? v ? "yes" : "no" : JSON.stringify(v)}`;
+  });
+  return [`behaviour ${def.name}`, ...words].join("; ");
+}
 
 // src/core/instruments.js
 var INSTRUMENT_PRESETS = {
@@ -2045,8 +2263,8 @@ function messageFacts(project) {
 
 // ../event-core/dictionary.js
 var DICTIONARY = {
-  clicked: { event: true, slots: { target: "target" }, text: "{target} clicked", label: "{target} clicked" },
-  sends: { event: true, slots: { target: "name", param: "name" }, text: "{target} sends param {param}", label: "{target} sends param {param}", was: ["{target} sends {param}"] },
+  clicked: { trigger: true, slots: { target: "target" }, text: "{target} clicked", label: "{target} clicked" },
+  sends: { trigger: true, slots: { target: "name", param: "name" }, text: "{target} sends param {param}", label: "{target} sends param {param}", was: ["{target} sends {param}"] },
   send: { slots: { target: "name", param: "name", value: "value" }, text: "Send to {target}: param {param} = {value}", label: "Send to {target} param {param} value {value}", was: ["Send {param} = {value} to {target}"] },
   // Only Site Builder has these today. App Builder uses the same words if it ever gets classes
   addClass: { slots: { classes: "classes", target: "target" }, text: "Add class {classes} to {target}", label: "Add class {classes} to {target}" },
@@ -2065,6 +2283,11 @@ function wordsFor(id, names = {}) {
 
 // src/core/catalog.js
 var OBJECT_KINDS = COMPONENTS;
+function objectFits(o, prm) {
+  const kindOk = (k) => !prm.kinds || prm.kinds.includes(k);
+  if (o.kind === "group") return (!prm.kinds || (o.memberKinds?.length || 0) > 0 && o.memberKinds.every(kindOk)) && (!prm.behaviour || !!o.behaviours?.includes(prm.behaviour));
+  return kindOk(o.kind) && (!prm.behaviour || !!o.behaviours?.includes(prm.behaviour));
+}
 var KEYS = [
   ["any", "Any key"],
   ["Enter", "Enter"],
@@ -2081,6 +2304,15 @@ var CONTROLS = Object.values(COMPONENTS).filter((c) => c.exposes?.includes("enab
 var obj = (extra = {}) => ({ name: "target", type: "object", ...extra });
 var expr = (name2 = "value", def = "") => ({ name: name2, type: "expr", default: def });
 var clickedDefault = (name2, field, fallback) => ({ ...expr(name2, `LIST.clickedItem.${field}`), fallback });
+var switchFor = (id, label, off) => ({
+  category: "Object",
+  label: `{enabled} ${label}`,
+  text: `{target}.${BEHAVIOURS[id].name}.enabled = {enabled}`,
+  params: [{ name: "enabled", type: "enable" }, obj({ kinds: BEHAVIOURS[id].suits, behaviour: id })],
+  help: `Disable switches its ${BEHAVIOURS[id].name} behaviour off: ${off} Enable switches it on again.`,
+  run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.switchBehaviour(inst, id, p.enabled !== "disable"))
+});
+var CHOSEN = { name: "state", type: "onoff", words: { on: "chosen", off: "not chosen" } };
 var CONDITIONS = {
   onStart: {
     category: "Screen",
@@ -2121,6 +2353,56 @@ var CONDITIONS = {
     trigger: "released",
     object: "target",
     params: [obj()]
+  },
+  onDragged: {
+    category: "Object",
+    label: "{target} is dragged",
+    text: "{target} dragged",
+    trigger: "dragged",
+    object: "target",
+    params: [obj({ kinds: DRAG_KINDS })],
+    help: "Runs again and again while someone drags it. Pointer.x and Pointer.y are where the finger or mouse is. The Draggable behaviour moves it for you; without one, move it here."
+  },
+  onDropped: {
+    category: "Object",
+    label: "{target} is dropped",
+    text: "{target} dropped",
+    trigger: "dropped",
+    object: "target",
+    params: [obj({ kinds: DRAG_KINDS })],
+    help: "Runs when someone lets go after dragging it, wherever it lands, even if it goes back."
+  },
+  onDroppedOn: {
+    category: "Object",
+    label: "{target} is dropped on {onto}",
+    text: "{target} dropped on {onto}",
+    trigger: "dropped",
+    object: "target",
+    onto: "onto",
+    params: [obj({ kinds: DRAG_KINDS }), { name: "onto", type: "object", not: "target" }],
+    help: "Runs when it is dropped on the other object. Only the two that met are picked, so Card.group == Bin.group compares that card with that bin."
+  },
+  onCountedDown: {
+    category: "Object",
+    label: "{target} finishes counting down",
+    text: "{target}.CountsDown finished",
+    trigger: "countedDown",
+    object: "target",
+    params: [obj({ kinds: BEHAVIOURS.countsDown.suits, behaviour: "countsDown" })],
+    help: "Runs once when its CountsDown behaviour reaches 0. Set its seconds remaining to count again."
+  },
+  isChosen: {
+    category: "Object",
+    label: "{target} is {state}",
+    text: "{target}.OneChosen.chosen == {state}",
+    params: [obj({ kinds: BEHAVIOURS.oneChosen.suits, behaviour: "oneChosen" }), CHOSEN],
+    help: "Picks the one that\u2019s chosen, so Answer.text is the words on that one, or picks the ones that aren\u2019t.",
+    // Picking: keeps only the chosen one, or only the others.
+    test: (rt, ctx, p) => {
+      const keep = rt.pickList(ctx, p.target).filter((inst) => rt.behaviourValue(inst, "oneChosen", "chosen") === (p.state !== "off"));
+      ctx.picked.set(p.target, keep);
+      return keep.length > 0;
+    }
   },
   onToggled: {
     category: "Object",
@@ -2659,7 +2941,7 @@ var ACTIONS = {
     run: (rt, ctx, p) => {
       if (!p.message) throw new ExprError("Choose what to send (list the names the Embed listens for in its Properties)");
       rt.each(ctx, p.target, (inst, c) => {
-        const v = plainValue(rt.evalExpr(p.value, c));
+        const v = plainValue(rt.evalExpr(p.value, c) ?? 0);
         if (v === void 0) throw new ExprError("Send one value: a number, some text (up to 1000 letters), true or false");
         rt.sendToEmbed(inst, p.message, v);
       });
@@ -2681,8 +2963,8 @@ var ACTIONS = {
     category: "System",
     label: "Classify picture {picture} with model",
     text: "Classify {picture}",
-    params: [expr("picture", "Cam.picture")],
-    help: 'Runs the loaded Pattern Trainer model on a picture (Cam.picture, Pad.picture, or Pictures.cat). Fires "Model predicts" when done.',
+    params: [expr("picture", "Camera.picture")],
+    help: 'Runs the loaded Pattern Trainer model on a picture (Camera.picture, Pad.picture, or Pictures.cat). Fires "Model predicts" when done.',
     run: (rt, ctx, p) => rt.classifyPicture(rt.pictureValue(rt.evalExpr(p.picture, ctx)))
   },
   setSize: {
@@ -2768,6 +3050,28 @@ var ACTIONS = {
     help: "Disable stops people using it: it stays on the screen, faded. Enable lets them again. Events can still change it. In an event where one of a group or its copies was clicked, this is only that one: to change them all, do it in a function.",
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.setProp(inst, "disabled", p.enabled === "disable"))
   },
+  setDraggable: switchFor("draggable", "dragging {target}", "it stays where it is, looks the same, and can\u2019t be dragged."),
+  setSecondsRemaining: {
+    category: "Object",
+    label: "Set {target} seconds remaining to {value}",
+    text: "{target}.CountsDown.secondsRemaining = {value}",
+    params: [obj({ kinds: BEHAVIOURS.countsDown.suits, behaviour: "countsDown" }), expr("value", "30")],
+    help: "Changes how long its CountsDown behaviour has to go. At 0 it finishes. Above 0 it counts again, if it\u2019s switched on.",
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setSecondsRemaining(inst, num(rt.evalExpr(p.value, c))))
+  },
+  setCountsDown: switchFor("countsDown", "counting down {target}", "the time stops where it is."),
+  setChosen: {
+    category: "Object",
+    label: "Make {target} {state}",
+    text: "{target}.OneChosen.chosen = {state}",
+    params: [obj({ kinds: BEHAVIOURS.oneChosen.suits, behaviour: "oneChosen" }), CHOSEN],
+    help: "Chooses one for the person, or clears their choice, such as for the next question. Its clicked event doesn\u2019t run.",
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.choose(inst, p.state !== "off"))
+  },
+  setOneChosen: switchFor("oneChosen", "choosing {target}", "what\u2019s chosen stays chosen, and people can\u2019t change it."),
+  setMovesWithKeys: switchFor("movesWithKeys", "moving {target} with keys", "the keys don\u2019t move it."),
+  setStaysInside: switchFor("staysInside", "keeping {target} inside", "it can go past the edges."),
+  setSnapsToGrid: switchFor("snapsToGrid", "snapping {target}", "it can land anywhere, and keys move it smoothly."),
   createCopy: {
     category: "Object",
     label: "Create copy of {target} at {x}, {y}",
@@ -3144,6 +3448,7 @@ var ACTIONS = {
 };
 var clampTo = (inst, n) => inst.kind === "lineargraph" ? Number.isFinite(n) ? Math.max(-5, Math.min(5, n)) : inst.props.value : Math.max(inst.props.min, Math.min(inst.props.max, n));
 function num(v) {
+  if (v === null) return 0;
   if (typeof v !== "number") throw new ExprError(`Adding needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. Turn text into a number first: int(...) for whole numbers, float(...) for decimals like 2.50.`);
   return v;
 }
@@ -3192,7 +3497,7 @@ var PARAM_HELP = {
   "askConfirm.message": "The question shown in the dialog.",
   "askInput.tag": 'A short name for this dialog, e.g. "other" (matched by Dialog ... is confirmed).',
   "askInput.message": "The prompt shown above the text box.",
-  "exportXlsx.tables": 'One table name or comma-separated names, e.g. "Loans, Faults".'
+  "exportXlsx.tables": 'One table name or comma-separated names, e.g. "loans, faults".'
 };
 for (const table of [CONDITIONS, ACTIONS]) {
   for (const [id, e] of Object.entries(table)) {
@@ -3204,6 +3509,42 @@ for (const table of [CONDITIONS, ACTIONS]) {
 
 // ../shared/app-size.js
 var SIZES = { web: { w: 800, h: 600 }, wide: { w: 1200, h: 720 }, phone: { w: 390, h: 700 } };
+var SPACE = 16;
+var LEAST = 80;
+var LINE = 26;
+var KEYED = /* @__PURE__ */ new Set(["onKey", "onKeyUp", "keyHeld"]);
+var num2 = (v) => Number.isFinite(Number(v)) ? Number(v) : 0;
+var noRoom = (kind, i) => kind === "sound" && i.player === false || kind === "embed" && i.showBox === false;
+var lowest = (screen) => Math.max(0, ...(screen?.objects || []).flatMap((o) => (o.instances || []).filter((i) => !i.parent && !noRoom(o.kind, i)).map((i) => num2(i.y) + num2(i.h))));
+var baseOf = (project) => SIZES[project?.device] || SIZES.web;
+var isTall = (project, screen) => num2(screen?.height) > baseOf(project).h;
+function usesKeyboard(node) {
+  if (Array.isArray(node)) return node.some(usesKeyboard);
+  if (!node || typeof node !== "object") return false;
+  if ((node.conds || []).some((c) => KEYED.has(c?.type))) return true;
+  if ((node.objects || []).some((o) => (o?.behaviours || []).some((b) => b?.id === "movesWithKeys"))) return true;
+  return usesKeyboard(node.children || []) || usesKeyboard(node.events || []);
+}
+function footOf(project) {
+  const screens = project.screens || [];
+  const credits = (project.extensions || []).includes("instruments") || screens.some((s) => (s.objects || []).some((o) => o.kind === "sound" && (o.instances || []).some((i) => i.player === false)));
+  const keys = usesKeyboard(screens) || usesKeyboard(project.allScreens?.events || []);
+  return (credits ? LINE : 0) + (keys ? LINE : 0);
+}
+function fittedSize(project, space = project.fit ?? SPACE) {
+  const { w, h: full } = baseOf(project), screens = project.screens || [];
+  const heights = screens.map((s) => isTall(project, s) ? full : lowest(s) + num2(space));
+  const h = Math.min(full, Math.max(LEAST, ...heights));
+  return { w, h, full, foot: footOf(project), tallest: screens[heights.indexOf(Math.max(...heights))] };
+}
+function playSize(project, screen, sizeNow) {
+  if (project.fit == null || isTall(project, screen)) return sizeNow;
+  const { w, h } = fittedSize(project);
+  return { w, h, label: sizeNow.label };
+}
+
+// src/core/rename.js
+var RESERVED2 = /* @__PURE__ */ new Set([...FUNCTION_NAMES(), ...LOOP_WORDS, "Pictures", "Sounds", "Screen", "true", "false", "and", "or", "not"]);
 
 // src/core/extensions.js
 var EXTENSIONS = {
@@ -3296,6 +3637,20 @@ function hasExtension(project, id) {
   return enabledExtensions(project).includes(id);
 }
 
+// src/core/online-source.js
+var isOnline = (v) => !!v?.table && !!v.source?.kind;
+var isConnected = (v) => isOnline(v) && !!v.source.id;
+function readFormLink(text) {
+  let url;
+  try {
+    url = new URL(String(text ?? "").trim());
+  } catch {
+    url = null;
+  }
+  const ok = url?.protocol === "https:" && (url.hostname === "forms.gle" && url.pathname.length > 1 || url.hostname === "docs.google.com" && /^\/forms\/(?:u\/\d+\/)?d\/.+\/viewform$/.test(url.pathname));
+  return ok ? url.href : null;
+}
+
 // src/core/web-page.js
 var WEB_PAGE = "WebPage";
 var WEB_ID = "web-page";
@@ -3333,6 +3688,11 @@ var DEVICES = {
   wide: { ...SIZES.wide, label: "Widescreen" },
   phone: { ...SIZES.phone, label: "Phone" }
 };
+function sizeOf(project, scr) {
+  const base = DEVICES[project?.device] || DEVICES.web;
+  const h = scr?.height && Number(scr.height) > base.h ? Math.min(3e3, Math.round(Number(scr.height))) : base.h;
+  return h === base.h ? base : { w: base.w, h, viewH: base.h, label: base.label };
+}
 var PROP_NAMES = ["text", "x", "y", "w", "h", "visible"];
 var isTable = (v) => !!v?.table;
 var isList = (v) => Array.isArray(v?.value) && !v.table;
@@ -3355,7 +3715,8 @@ function groupInfo(project, screen, g) {
   }
   const memberKinds = [...new Set(present.map((o) => o.kind))];
   const vars = present.length ? present[0].instanceVars.map((v) => v.name).filter((n) => present.every((o) => o.instanceVars.some((v) => v.name === n))) : [];
-  return { present, memberKinds, vars };
+  const behaviours = present.length ? (present[0].behaviours || []).map((b) => b.id).filter((id) => present.every((o) => o.behaviours?.some((b) => b.id === id))) : [];
+  return { present, memberKinds, vars, behaviours };
 }
 function scopeFor(project, screen) {
   screen = withWebPage(project, screen);
@@ -3364,11 +3725,12 @@ function scopeFor(project, screen) {
     kind: o.kind,
     ...o.virtualPage ? { virtualPage: true } : {},
     vars: o.instanceVars.map((v) => v.name),
+    ...o.behaviours?.length ? { behaviours: o.behaviours.map((b) => b.id), dropOn: behaviourOf(o, "draggable")?.dropOn } : {},
     ...o.kind === "embed" ? { sends: messageNames(o.instances[0]?.sends), listens: messageNames(o.instances[0]?.listens) } : {}
   }));
   const groups = groupsOf(project).map((g) => {
-    const { memberKinds, vars } = groupInfo(project, screen, g);
-    return { name: g.name, kind: "group", members: [...g.members], memberKinds, vars };
+    const { memberKinds, vars, behaviours } = groupInfo(project, screen, g);
+    return { name: g.name, kind: "group", members: [...g.members], memberKinds, vars, ...behaviours.length ? { behaviours } : {} };
   });
   return {
     objects: [...objs, ...groups],
@@ -3394,6 +3756,7 @@ function exprScopeFor(project, screen, fn) {
     for (const name2 of readableProps(o.kind)) if (!(name2 in vals) && storedProp(o.kind, name2) in vals) vals[name2] = vals[storedProp(o.kind, name2)];
     if (k.exposes?.includes("playing")) vals.playing = false;
     if (k.exposes?.includes("enabled")) vals.enabled = true;
+    for (const b of o.behaviours || []) if (BEHAVIOURS[b.id]) vals[BEHAVIOURS[b.id].name] = startValues(b);
     for (const iv of o.instanceVars) vals[iv.name] = i.vars && iv.name in i.vars ? i.vars[iv.name] : iv.value;
     return [o.name, vals];
   }));
@@ -3402,6 +3765,7 @@ function exprScopeFor(project, screen, fn) {
     if (present.length && objStarts[present[0].name]) objStarts[g.name] = { ...objStarts[present[0].name] };
     const props = /* @__PURE__ */ new Set([...PROP_NAMES, ...vars]);
     if (present.length) {
+      for (const p of behaviourNames(present[0])) if (present.every((o) => behaviourNames(o).includes(p))) props.add(p);
       const firstReadable = [...readableProps(present[0].kind), ...OBJECT_KINDS[present[0].kind]?.exposes || []];
       for (const p of firstReadable) {
         if (present.every((o) => readableProps(o.kind).includes(p) || (OBJECT_KINDS[o.kind]?.exposes || []).includes(p))) props.add(p);
@@ -3421,12 +3785,15 @@ function exprScopeFor(project, screen, fn) {
     pictures: imageNames(project),
     sounds: soundNames(project),
     functions: new Map((project.functions || []).map((f) => [f.name, f.params])),
+    inside: BEHAVIOUR_VALUES,
+    // what comes after a behaviour's name: Card.Draggable.enabled
     // an Embed's values are the names it sends (Sim.period)
     objects: new Map([
       ...(screen?.objects || []).map((o) => [o.name, /* @__PURE__ */ new Set([
         ...PROP_NAMES,
         ...readableProps(o.kind),
         ...OBJECT_KINDS[o.kind]?.exposes || [],
+        ...behaviourNames(o),
         ...o.instanceVars.map((v) => v.name),
         ...o.kind === "embed" ? messageNames(o.instances[0]?.sends) : []
       ])]),
@@ -3437,27 +3804,13 @@ function exprScopeFor(project, screen, fn) {
   };
 }
 
-// src/core/rename.js
-var RESERVED2 = /* @__PURE__ */ new Set([...FUNCTION_NAMES(), ...LOOP_WORDS, "Pictures", "Sounds", "Screen", "true", "false", "and", "or", "not"]);
-
-// src/core/online-source.js
-var isOnline = (v) => !!v?.table && !!v.source?.kind;
-var isConnected = (v) => isOnline(v) && !!v.source.id;
-function readFormLink(text) {
-  let url;
-  try {
-    url = new URL(String(text ?? "").trim());
-  } catch {
-    url = null;
-  }
-  const ok = url?.protocol === "https:" && (url.hostname === "forms.gle" && url.pathname.length > 1 || url.hostname === "docs.google.com" && /^\/forms\/(?:u\/\d+\/)?d\/.+\/viewform$/.test(url.pathname));
-  return ok ? url.href : null;
-}
-
 // src/core/runtime.js
+var HELD = 350;
+var triggerOf = (ev) => triggerIn(CATALOG, ev);
+var isBlank = (v) => v === null || v === "";
 var inOrder = (numbers, dir) => {
   const sign = dir === "down" ? -1 : 1;
-  return numbers ? (a, b) => sign * ((Number(a) || 0) - (Number(b) || 0)) : (a, b) => sign * String(a).localeCompare(String(b), void 0, { sensitivity: "base", numeric: true });
+  return numbers ? (a, b) => isBlank(a) || isBlank(b) ? isBlank(a) - isBlank(b) : sign * ((Number(a) || 0) - (Number(b) || 0)) : (a, b) => sign * String(a).localeCompare(String(b), void 0, { sensitivity: "base", numeric: true });
 };
 var Runtime = class extends EventRuntime {
   constructor(project, opts = {}) {
@@ -3524,7 +3877,7 @@ var Runtime = class extends EventRuntime {
   // a list has no field type, so it sorts by size when every item is a number (typed ones, "10", count)
   sortList(name2, dir) {
     this.listChange(name2, (l) => {
-      l.sort(inOrder(l.every((v) => String(v).trim() !== "" && Number.isFinite(Number(v))), dir));
+      l.sort(inOrder(l.every((v) => v === null || String(v).trim() !== "" && Number.isFinite(Number(v))), dir));
     });
   }
   #order(name2, field, dir) {
@@ -3537,9 +3890,11 @@ var Runtime = class extends EventRuntime {
   }
   // ---------- the engine's places for App Builder's objects ----------
   get hasTimers() {
-    return super.hasTimers || this.gridHighlights.size > 0;
+    return super.hasTimers || this.gridHighlights.size > 0 || this.keysDown.size > 0 || this.having("countsDown").some((i) => this.#counts(i));
   }
-  clockMoved() {
+  clockMoved(ms) {
+    this.#moveWithKeys(ms);
+    this.#countDown(ms);
     for (const [id, due] of this.gridHighlights) {
       if (due > this.time) continue;
       this.gridHighlights.delete(id);
@@ -3552,9 +3907,12 @@ var Runtime = class extends EventRuntime {
   }
   leavingScreen() {
     this.gridHighlights.clear();
+    this.dragging = null;
+    this.dragHeard = null;
   }
   dropped(instanceId) {
     this.gridHighlights.delete(instanceId);
+    if (this.dragging?.id === instanceId) this.dragging = null;
   }
   // a list, table or grid showing a variable that changed: its clicked row can't stay picked
   changed(name2) {
@@ -3563,9 +3921,9 @@ var Runtime = class extends EventRuntime {
     }
     super.changed(name2);
   }
-  // only a button clicked with no event listening is worth a note ("Nothing happens when …")
+  // only a button clicked with no event listening is worth a note ("Nothing happens when …"). One that's dragged was picked up by the tap
   reportsUnheard(occ) {
-    return occ.name === "clicked" && occ.instance?.kind === "button";
+    return occ.name === "clicked" && occ.instance?.kind === "button" && !this.dragMode(occ.instance) && !this.ruleOf(occ.instance, "oneChosen");
   }
   // inside Tabs, only the open tab's objects are shown
   shownIn(p, cur) {
@@ -3594,6 +3952,7 @@ var Runtime = class extends EventRuntime {
       props.ready = false;
       props.picture = "";
     }
+    for (const b of od.behaviours || []) this.#begin(props, b, od, d);
     return props;
   }
   exprEnv(ctx) {
@@ -3636,6 +3995,8 @@ var Runtime = class extends EventRuntime {
       return p === "clickedIndex" ? ctx.clicked.index : ctx.clicked.item;
     }
     if (!inst) throw new ExprError(`There's no ${o} to read "${p}" from`);
+    const b = !(p in inst.vars) && (this.objects.get(inst.object)?.def.behaviours || []).find((x) => BEHAVIOURS[x.id]?.name === p);
+    if (b) return Object.fromEntries(BEHAVIOURS[b.id].gives.map((v) => [v, this.behaviourValue(inst, b.id, v)]));
     if (p === "enabled" && !(p in inst.vars) && OBJECT_KINDS[inst.kind]?.exposes?.includes(p)) return !inst.props.disabled;
     p = storedProp(kind, p);
     if (p in inst.vars) return inst.vars[p];
@@ -3648,13 +4009,342 @@ var Runtime = class extends EventRuntime {
     }
     throw new ExprError(`${o} has no property "${p}".${meant(p, [...Object.keys(inst.props), ...Object.keys(inst.vars)])}`);
   }
+  // ---------- behaviours (core/behaviours.js) ----------
+  // A copy keeps a behaviour's values with its other properties, under the behaviour's name ('CountsDown.secondsRemaining').
+  // One that hasn't been changed yet has the value it starts with.
+  ruleOf(inst, id) {
+    return behaviourOf(this.objects.get(inst.object)?.def, id);
+  }
+  behaviourValue(inst, id, value) {
+    if (id === "snapsToGrid" && value !== "enabled") return this.#squareOf(inst)?.[value] ?? -1;
+    return inst.props[`${BEHAVIOURS[id].name}.${value}`] ?? startValues(this.ruleOf(inst, id) || { id })[value];
+  }
+  // its settings, if it has the behaviour and it's switched on
+  working(inst, id) {
+    const b = this.ruleOf(inst, id);
+    return b && this.behaviourValue(inst, id, "enabled") ? b : null;
+  }
+  // every copy on the screen that has it
+  having(id) {
+    return [...this.objects.values()].filter((o) => behaviourOf(o.def, id)).flatMap((o) => o.instances);
+  }
+  switchBehaviour(inst, id, on) {
+    if (!this.ruleOf(inst, id)) throw new ExprError(`${inst.object} doesn't have the ${BEHAVIOURS[id].name} behaviour. Add it in the Design tab.`);
+    this.setProp(inst, `${BEHAVIOURS[id].name}.enabled`, on);
+    if (id === "staysInside") this.#keepInside(inst);
+    if (id === "snapsToGrid") this.#snap(inst);
+  }
+  // a copy as its screen opens
+  #begin(props, b, od, d) {
+    if (b.id === "countsDown" && b.show) props.text = String(b.from);
+    if (b.id === "oneChosen" && b.firstChosen && od.instances[0] === d) {
+      const objects = this.screen.objects, mates = objects.filter((o) => behaviourOf(o, "oneChosen")?.among === b.among);
+      if (!b.among || mates[0] === od) props["OneChosen.chosen"] = true;
+    }
+  }
+  // a copy an event made begins the same way, but isn't the chosen one
+  createCopy(ctx, objName, ...rest) {
+    super.createCopy(ctx, objName, ...rest);
+    for (const inst of ctx.picked.get(objName) || []) {
+      const count = this.ruleOf(inst, "countsDown");
+      if (count?.show) inst.props.text = String(count.from);
+      this.#keepInside(inst);
+      this.#snap(inst);
+    }
+  }
+  setProp(inst, name2, value) {
+    super.setProp(inst, name2, value);
+    if (name2 !== "x" && name2 !== "y" && name2 !== "w" && name2 !== "h") return;
+    this.#keepInside(inst);
+    for (const i of this.having("staysInside")) if (i !== inst && this.ruleOf(i, "staysInside").within === inst.object) this.#keepInside(i);
+  }
+  // Counts down: a second at a time, in the app's own time, as Every 1 seconds would
+  #counts(inst) {
+    return this.behaviourValue(inst, "countsDown", "secondsRemaining") > 0 && !!this.working(inst, "countsDown");
+  }
+  #countDown(ms) {
+    while (ms > 0) {
+      const going = this.having("countsDown").filter((i) => this.#counts(i));
+      if (!going.length) return;
+      const step = Math.min(ms, ...going.map((i) => i.untilNext ?? 1e3)), screen = this.screen;
+      ms -= step;
+      for (const inst of going) inst.untilNext = (inst.untilNext ?? 1e3) - step;
+      this.at = this.time - ms;
+      try {
+        for (const inst of going) {
+          if (inst.untilNext > 1e-6 || !this.byId.has(inst.id) || !this.#counts(inst)) continue;
+          inst.untilNext = 1e3;
+          this.setSecondsRemaining(inst, this.behaviourValue(inst, "countsDown", "secondsRemaining") - 1);
+          if (this.screen !== screen) return;
+        }
+      } finally {
+        this.at = null;
+      }
+    }
+  }
+  // Reaching 0 is finishing, whether the time ran out or an event took the last of it away
+  setSecondsRemaining(inst, seconds) {
+    const rule = this.ruleOf(inst, "countsDown");
+    if (!rule) throw new ExprError(`${inst.object} doesn't have the CountsDown behaviour. Add it in the Design tab.`);
+    const was = this.behaviourValue(inst, "countsDown", "secondsRemaining"), now = Math.max(0, Math.ceil(seconds));
+    if (!was) inst.untilNext = 1e3;
+    this.setProp(inst, "CountsDown.secondsRemaining", now);
+    if (rule.show) this.setProp(inst, "text", String(now));
+    if (was > 0 && now === 0) this.fire("countedDown", { object: inst.object, instance: inst });
+  }
+  // One chosen: from its own copies, or from every object that names the same group
+  choose(inst, on = true) {
+    const rule = this.ruleOf(inst, "oneChosen");
+    if (!rule) throw new ExprError(`${inst.object} doesn't have the OneChosen behaviour. Add it in the Design tab.`);
+    const others = this.having("oneChosen").filter((i) => i !== inst && (rule.among ? this.ruleOf(i, "oneChosen").among === rule.among : i.object === inst.object));
+    if (on) {
+      for (const i of others) if (this.behaviourValue(i, "oneChosen", "chosen")) this.setProp(i, "OneChosen.chosen", false);
+    }
+    this.setProp(inst, "OneChosen.chosen", on);
+  }
+  // Moves with keys: as far as its speed takes it in this time. Two keys at once go diagonally, at the same speed
+  movers() {
+    return this.having("movesWithKeys").filter((i) => this.working(i, "movesWithKeys") && this.isEffectivelyVisible(i));
+  }
+  // the arrows on the screen for them: { across, upDown, keys: 'arrows' | 'wasd' | 'both' }, or null for none
+  screenArrows() {
+    const rules = this.movers().map((i) => this.ruleOf(i, "movesWithKeys")).filter((b) => b.showArrows);
+    if (!rules.length) return null;
+    return { across: rules.some((b) => b.directions !== "upDown"), upDown: rules.some((b) => b.directions !== "across"), keys: rules.every((b) => b.keys === rules[0].keys) ? rules[0].keys : "both" };
+  }
+  // which way these keys send it: { dx, dy }, each -1, 0 or 1
+  #way({ keys, directions }, down) {
+    const held = (arrow, letter) => Number(keys !== "wasd" && down.has(arrow) || keys !== "arrows" && down.has(letter));
+    return { dx: directions === "upDown" ? 0 : held("ArrowRight", "D") - held("ArrowLeft", "A"), dy: directions === "across" ? 0 : held("ArrowDown", "S") - held("ArrowUp", "W") };
+  }
+  // With Snaps to grid, a press moves it one square straight away, so an event for that key finds it there
+  key(name2, down) {
+    const k = normaliseKey(name2);
+    if (down && !this.keysDown.has(k)) {
+      for (const inst of this.movers()) {
+        const way = this.#way(this.working(inst, "movesWithKeys"), /* @__PURE__ */ new Set([k]));
+        if ((way.dx || way.dy) && this.dragging?.id !== inst.id && this.working(inst, "snapsToGrid")) {
+          this.#stepOne(inst, way);
+          inst.wait = HELD;
+        }
+      }
+    }
+    super.key(name2, down);
+  }
+  #moveWithKeys(ms) {
+    if (!this.keysDown.size) return;
+    for (const inst of this.movers()) {
+      if (this.dragging?.id === inst.id) continue;
+      const rule = this.working(inst, "movesWithKeys"), { speed } = rule, { dx, dy } = this.#way(rule, this.keysDown);
+      if (!dx && !dy) continue;
+      const grid = this.working(inst, "snapsToGrid");
+      if (grid) {
+        inst.wait = (inst.wait ?? HELD) - ms;
+        for (let n = 0; inst.wait <= 0 && n < 20; n++) {
+          this.#stepOne(inst, { dx, dy });
+          inst.wait += Math.max(80, 1e3 * (dx ? grid.width : grid.height) / speed);
+        }
+        continue;
+      }
+      const far = speed * ms / 1e3 / Math.hypot(dx, dy), { x, y } = inst.props;
+      const from = (at, now) => inst.exact && Math.round(inst.exact[at]) === now ? inst.exact[at] : now;
+      inst.exact = { x: from("x", x) + dx * far, y: from("y", y) + dy * far };
+      this.setProp(inst, "x", Math.round(inst.exact.x));
+      this.setProp(inst, "y", Math.round(inst.exact.y));
+    }
+  }
+  // Stays inside: the edges of the screen or of the first copy of the object it names. One that's too big keeps its top left corner in.
+  #keepInside(inst) {
+    const rule = this.working(inst, "staysInside"), room = rule && this.#roomOf(inst, rule.within);
+    if (!room) return;
+    for (const [at, length] of [["x", "w"], ["y", "h"]]) {
+      const least = room[at], most = Math.max(least, least + room[length] - inst.props[length]);
+      super.setProp(inst, at, Math.max(least, Math.min(most, inst.props[at])));
+    }
+  }
+  // The screen, or the first copy of the object a setting names, as { x, y, w, h } in the numbers this copy's own x and y use.
+  // null in a row or column, which places it.
+  #roomOf(inst, within) {
+    const parent2 = this.byId.get(inst.props.parent), box = within && this.instancesOf(within).find((i) => i !== inst);
+    if (parent2 && (parent2.props.layout || (parent2.kind === "tabs" ? "free" : "column")) !== "free") return null;
+    const room = box ? { ...box === parent2 ? { x: 0, y: 0 } : this.placeOf(box), w: box.props.w, h: box.props.h } : { x: 0, y: 0, ...this.size };
+    const from = parent2 && box !== parent2 ? this.placeOf(parent2) : { x: 0, y: 0 };
+    return { x: room.x - from.x, y: room.y - from.y, w: room.w, h: room.h };
+  }
+  // Snaps to grid: the square it's on, as { column, row, x, y } with where it sits in that square, or null when its middle is off the grid.
+  // Only whole squares count. One smaller than a square sits in the middle of it.
+  #squareOf(inst) {
+    const rule = this.ruleOf(inst, "snapsToGrid"), room = rule && this.#roomOf(inst, rule.within);
+    if (!room) return null;
+    const along = (at, length, size) => {
+      const own = inst.props[length], from = room[at] + Math.max(0, (size - own) / 2), middle = inst.props[at] + own / 2 - room[at];
+      if (middle < 0 || middle > room[length]) return null;
+      const last = Math.max(0, Math.min(Math.floor(room[length] / size) - 1, Math.floor((room[length] - own) / size)));
+      const n = Math.max(0, Math.min(last, Math.round((inst.props[at] - from) / size)));
+      return { n, at: from + n * size };
+    };
+    const x = along("x", "w", rule.width), y = along("y", "h", rule.height);
+    return x && y && { column: x.n, row: y.n, x: x.at, y: y.at };
+  }
+  #snap(inst) {
+    const to = this.working(inst, "snapsToGrid") && this.#squareOf(inst);
+    if (to) this.#place(inst, to);
+  }
+  #stepOne(inst, { dx, dy }) {
+    const { width, height } = this.working(inst, "snapsToGrid"), from = this.#squareOf(inst) || inst.props;
+    this.#place(inst, { x: from.x + dx * width, y: from.y + dy * height });
+    this.#snap(inst);
+  }
+  // the screen as it's played, in the app's own pixels
+  get size() {
+    const { w, h } = playSize(this.project, this.screen, sizeOf(this.project, this.screen));
+    return { w, h };
+  }
+  // ---------- dragging (the Draggable behaviour, core/behaviours.js, and the blocks that go with it) ----------
+  // The stage finds what's under the pointer, as only it knows where things are drawn; what a drag does is all here.
+  // A drag: pickUp, dragTo as it moves, then letGo, or cancelDrag to put it back. A tap or the keyboard does the same
+  // steps. A dragged copy comes out of its container until it lands. Places are in the app's own pixels.
+  //
+  // What dragging this copy does: 'move' (it has the behaviour), 'tell' (only events hear of it), or null (nothing)
+  dragMode(inst) {
+    if (inst.props.disabled) return null;
+    if (this.dragRule(inst)) return "move";
+    if (this.ruleOf(inst, "draggable")) return null;
+    this.dragHeard ||= this.#hearsDrag();
+    return this.dragHeard.has(inst.object) ? "tell" : null;
+  }
+  dragRule(inst) {
+    return this.working(inst, "draggable");
+  }
+  // the objects with a "dragged" or "dropped" event; a group stands for its members
+  #hearsDrag() {
+    const out = /* @__PURE__ */ new Set();
+    for (const ev of this.events) {
+      const t = triggerOf(ev);
+      if (t?.type === "onDragged" || t?.type === "onDropped" || t?.type === "onDroppedOn") for (const n of this.groups.get(t.target) || [t.target]) out.add(n);
+    }
+    return out;
+  }
+  // The copies this one can be dropped on: what the behaviour says, or (for anywhere) what the events ask about
+  dropTargets(instanceId) {
+    const inst = this.byId.get(instanceId);
+    if (!inst) return [];
+    const rule = this.dragRule(inst), names = /* @__PURE__ */ new Set();
+    if (rule?.dropOn) names.add(rule.dropOn);
+    else for (const ev of this.events) {
+      const t = triggerOf(ev);
+      if (t?.type === "onDroppedOn" && (t.target === inst.object || this.groups.get(t.target)?.has(inst.object))) names.add(t.onto);
+    }
+    const inside = (i) => {
+      for (let at = i, n = 0; at && n < 50; at = this.byId.get(at.props.parent), n++) if (at === inst) return true;
+      return false;
+    };
+    return [...new Set([...names].flatMap((n) => this.objects.has(n) || this.groups.has(n) ? this.instancesOf(n) : []))].filter((i) => !inside(i) && this.isEffectivelyVisible(i));
+  }
+  // Can it be left where there's nothing to drop it on?
+  dropsAnywhere(instanceId) {
+    const inst = this.byId.get(instanceId), rule = inst && this.dragRule(inst);
+    return !!rule && (!rule.dropOn || rule.missed === "stay");
+  }
+  pickUp(instanceId, at) {
+    const inst = this.byId.get(instanceId), mode = inst && this.dragMode(inst);
+    if (!mode) return false;
+    const { x, y, parent: parent2, tab } = inst.props;
+    this.dragging = { id: instanceId, mode, home: { x, y, parent: parent2, tab } };
+    if (mode === "move") {
+      inst.props.parent = void 0;
+      inst.props.tab = void 0;
+      this.#place(inst, at || this.placeOf(inst, this.dragging.home));
+    }
+    return true;
+  }
+  dragTo(instanceId, at) {
+    const inst = this.byId.get(instanceId), d = this.dragging;
+    if (!inst || d?.id !== instanceId) return;
+    if (d.mode === "move") this.#place(inst, at);
+    this.fire("dragged", { object: inst.object, instance: inst });
+  }
+  // onto: the id of the copy it landed on, or null. rect: where that copy is, and inner: where its inside starts.
+  letGo(instanceId, { onto = null, rect = null, inner = null } = {}) {
+    const inst = this.byId.get(instanceId), d = this.dragging;
+    if (!inst || d?.id !== instanceId) return;
+    this.dragging = null;
+    const met = this.dropTargets(instanceId).find((i) => i.id === onto) || null;
+    const rule = d.mode === "move" ? this.dragRule(inst) : null;
+    if (d.mode === "move") {
+      if (!rule || !met && rule.dropOn && rule.missed === "back") this.#goHome(inst, d.home);
+      else {
+        inst.dropped = this.drops = (this.drops || 0) + 1;
+        const was = inst.on;
+        inst.on = null;
+        if (met) this.#land(inst, met, rule, rect || { ...this.placeOf(met), w: met.props.w, h: met.props.h }, inner, was);
+        this.#snap(inst);
+      }
+      this.changed();
+    }
+    this.fire("dropped", { object: inst.object, instance: inst, onto: met });
+  }
+  cancelDrag(instanceId) {
+    const inst = this.byId.get(instanceId), d = this.dragging;
+    if (!inst || d?.id !== instanceId) return;
+    this.dragging = null;
+    if (d.mode === "move") this.#goHome(inst, d.home);
+  }
+  // One whole drag, for a tap, the keyboard, a test or a check: onto a copy, or to a place
+  dropOnto(instanceId, ontoId, seen = {}) {
+    if (!this.pickUp(instanceId, seen.from)) return false;
+    const inst = this.byId.get(instanceId), t = this.byId.get(ontoId);
+    const rect = seen.rect || t && { ...this.placeOf(t), w: t.props.w, h: t.props.h };
+    if (rect) this.dragTo(instanceId, { x: rect.x + (rect.w - inst.props.w) / 2, y: rect.y + (rect.h - inst.props.h) / 2 });
+    this.letGo(instanceId, { onto: ontoId, rect, inner: seen.inner });
+    return true;
+  }
+  // where a copy is on the screen when only its numbers are known (one in a row or column has no place of its own)
+  placeOf(inst, at = inst.props) {
+    let { x = 0, y = 0 } = at;
+    for (let p = this.byId.get(at.parent), n = 0; p && n < 50; p = this.byId.get(p.props.parent), n++) {
+      x += p.props.x;
+      y += p.props.y;
+    }
+    return { x, y };
+  }
+  #place(inst, { x, y }) {
+    this.setProp(inst, "x", Math.round(x));
+    this.setProp(inst, "y", Math.round(y));
+  }
+  #goHome(inst, home) {
+    Object.assign(inst.props, home);
+    this.changed();
+  }
+  // It landed. A Container or Tabs takes it inside, and a row or column lines it up. On anything else it sits on top.
+  #land(inst, met, rule, rect, inner, was) {
+    if (isContainerKind(met.kind)) {
+      inst.props.parent = met.id;
+      if (met.kind === "tabs") inst.props.tab = met.props.value || tabNames(met.props.tabs)[0] || "";
+      if ((met.props.layout || (met.kind === "tabs" ? "free" : "column")) !== "free") return;
+      rect = { x: 0, y: 0, w: rect.w, h: rect.h, from: inner || rect };
+      this.#place(inst, { x: inst.props.x - rect.from.x, y: inst.props.y - rect.from.y });
+    }
+    if (!rule.lineUp || this.working(inst, "snapsToGrid")) return;
+    const GAP = 8, { w, h } = inst.props, taken = new Set(this.allInstances.filter((i) => i !== inst && i.on?.id === met.id).map((i) => i.on.slot));
+    let slot = was?.id === met.id ? was.slot : 0;
+    while (taken.has(slot)) slot++;
+    inst.on = { id: met.id, slot };
+    const across = Math.max(1, Math.floor((rect.w - GAP) / (w + GAP))), down = Math.max(1, Math.floor((rect.h - GAP) / (h + GAP)));
+    const left = (rect.w - across * (w + GAP) + GAP) / 2, top = down === 1 ? (rect.h - h) / 2 : GAP;
+    const over = Math.floor(slot / (across * down)), at = slot % (across * down);
+    this.#place(inst, { x: rect.x + left + at % across * (w + GAP) + over * 6, y: rect.y + top + Math.floor(at / across) * (h + GAP) + over * 6 });
+  }
   // ---------- input from the stage ----------
   // A control an event turned off ignores the user. Letting go still counts, so a note or a move that began can end.
   isOff(instanceId) {
     return !!this.byId.get(instanceId)?.props.disabled;
   }
   click(id) {
-    if (!this.isOff(id)) super.click(id);
+    if (this.isOff(id)) return;
+    const inst = this.byId.get(id);
+    if (inst && this.working(inst, "oneChosen")) this.choose(inst);
+    super.click(id);
   }
   press(id) {
     if (!this.isOff(id)) super.press(id);
@@ -4048,12 +4738,14 @@ function paramWords(prm, v, screens) {
     const set = Object.entries(v || {}).filter(([, x]) => String(x).trim() !== "");
     return set.length ? "with " + set.map(([a, x]) => `${a} = ${x}`).join(", ") : "";
   }
+  if (prm.words) return prm.words[v] ?? v;
   if (SHOW[prm.type]) return SHOW[prm.type][v] ?? v;
   return String(v);
 }
 function joinWhens(ev, whens) {
   if (!ev.or) return whens.join(" and ");
-  if (entryFor("cond", ev.conds[0]?.type)?.loop && whens.length > 1) return `${whens[0]} where ${whens.slice(1).join(" or ")}`;
+  const lead = entryFor("cond", ev.conds[0]?.type);
+  if ((lead?.loop || lead?.trigger) && whens.length > 1) return `${whens[0]} where ${whens.slice(1).join(" or ")}`;
   return whens.join(" or ");
 }
 function sheetText(project) {
@@ -4093,6 +4785,7 @@ function sheetText(project) {
       const parentObj = i.parent ? (s.objects || []).find((x) => x.instances.some((inst) => inst.id === i.parent)) : null;
       const inNote = parentObj ? ` in ${parentObj.name}${i.tab ? ` tab ${val(i.tab)}` : ""}` : "";
       out.push(`object ${o.name} (${COMPONENTS[o.kind]?.label.toLowerCase() ?? o.kind}) text ${val(i.text ?? "")}${(o.kind === "list" || o.kind === "table" || o.kind === "dropdown" || o.kind === "repeater" || o.kind === "grid" || o.kind === "chart") && i.source ? ` shows ${i.source}` : ""}${o.kind === "container" && i.layout ? ` layout ${i.layout}` : ""}${o.kind === "tabs" && i.tabs ? ` tabs ${val(i.tabs)}` : ""}${o.kind === "chart" && i.chartType ? ` chart ${i.chartType}` : ""}${o.kind === "sound" ? ` sound ${i.sound ?? ""}${i.player === false ? " (no player)" : ""}` : ""}${o.kind === "toggle" && i.look === "tick" ? " (tick box)" : ""}${o.kind === "video" && i.link ? ` link ${val(i.link)}` : ""}${o.kind === "embed" && i.page ? ` page ${val(i.page)}` : ""}${o.kind === "embed" && i.showBox === false ? " (no box)" : ""}${o.kind === "embed" && messageNames(i.sends).length ? ` sends ${messageNames(i.sends).join(", ")}` : ""}${o.kind === "embed" && messageNames(i.listens).length ? ` listens ${messageNames(i.listens).join(", ")}` : ""}${inNote}${o.instances.length > 1 ? ` copies ${o.instances.length}` : ""}`);
+      for (const b of o.behaviours || []) out.push(`object ${o.name} ${behaviourText(b)}`);
       for (const iv of o.instanceVars || []) out.push(`object variable ${o.name}.${iv.name} = ${val(iv.value)}`);
     }
     walk(s.events, []);
@@ -4334,6 +5027,7 @@ function readPiece(prm, piece, item, names, { old } = {}) {
         if (o.kind === "group") return { error: `${piece} is a group whose objects don't all match: this needs ${kindList(prm.kinds)}.`, name: true };
         return { error: `${piece} is ${kindList([o.kind])}: this needs ${kindList(prm.kinds)}.`, name: true };
       }
+      if (!objectFits(o, prm)) return { error: `${piece} doesn't have the behaviour ${BEHAVIOURS[prm.behaviour].name}. Under it, write: - behaviour ${BEHAVIOURS[prm.behaviour].name}`, name: true };
       return { value: piece };
     }
     case "variable":
@@ -4379,7 +5073,7 @@ function readPiece(prm, piece, item, names, { old } = {}) {
     case "filterOp":
       return { value: /^contains\s*all$/i.test(piece) ? "containsAll" : /^contains$/i.test(piece) ? "contains" : OPS[piece] ?? "=" };
     case "onoff":
-      return { value: /^(true|on)$/i.test(piece) ? "on" : "off" };
+      return { value: wordKey(prm, piece) ?? (/^(true|on)$/i.test(piece) ? "on" : "off") };
     case "enable":
       return { value: /^(true|enable)$/i.test(piece) ? "enable" : "disable" };
     case "showhide":
@@ -4438,20 +5132,24 @@ function matchLine(kind, line, names) {
   const plain = matchPlain(kind, line, names);
   if (kind !== "cond" || !plain.error) return plain;
   const text = line.trim(), late = text.match(/^(\S+)\s+not\s+(contains\s.+)$/i);
-  if (late) return { error: `Put not in front of the check: not ${late[1]} ${late[2]}` };
+  if (late) return { error: `Put not in front of the condition: not ${late[1]} ${late[2]}` };
   const m = text.match(/^not(?:\s+|(?=\())(.+)$/i);
   if (!m) return plain;
-  if (/^\(.*\)$/.test(m[1])) return { error: "Leave the brackets out: not goes in front of one check, like not score > 3. For more than one, put not in front of each." };
+  if (/^\(.*\)$/.test(m[1])) return { error: "Leave the brackets out: not goes in front of one condition, like not score > 3. For more than one, put not in front of each." };
   const r = matchPlain(kind, m[1], names);
   if (r.error) return r;
-  if (!canBeNot(r.entry)) return { error: `not goes in front of a check, and ${m[1]} isn't one: it says when or how often the event runs.` };
+  if (!canBeNot(r.entry)) return { error: `not goes in front of a plain condition, and ${m[1]} isn't one: it says when or how often the event runs.` };
   return { ...r, item: { ...r.item, not: true } };
 }
+var wordKey = (prm, piece) => Object.keys(prm.words || {}).find((k) => prm.words[k] === piece.trim().toLowerCase());
 function matchPlain(kind, line, names) {
   const text = line.trim();
   const tried = [];
   for (const t of templates(kind)) {
-    for (const pieces of fits(t.parts, text, (type, piece) => shape(t.entry.params.find((p) => p.name === type)?.type, piece, t.old && !t.was, t.was))) {
+    for (const pieces of fits(t.parts, text, (type, piece) => {
+      const prm = t.entry.params.find((p) => p.name === type);
+      return prm?.words && t.old && !t.was ? !!wordKey(prm, piece) : shape(prm?.type, piece, t.old && !t.was, t.was);
+    })) {
       const item = { type: t.type };
       let problem = null, nameProblems = 0, oldOp = false;
       if (t.type === "setEnabled" && names.objects.get(pieces.target)?.vars?.includes("enabled")) continue;
@@ -4495,6 +5193,7 @@ var STEP_FORMS = [
   [/^click (\w+) row (\d+)$/i, (m) => ({ op: "row", target: m[1], index: +m[2] })],
   [/^click (\w+) copy (\d+)$/i, (m) => ({ op: "click", target: m[1], times: 1, copy: +m[2] })],
   [/^click (\w+) (\d+) times?$/i, (m) => ({ op: "click", target: m[1], times: +m[2] })],
+  [/^drag (\w+)(?: copy (\d+))? to (\w+)(?: copy (\d+))?$/i, (m) => ({ op: "drag", target: m[1], copy: +(m[2] || 0), to: m[3], toCopy: +(m[4] || 0) })],
   [/^click (\w+)$/i, (m) => ({ op: "click", target: m[1], times: 1 })],
   [/^type "(.*)" in(?:to)? (\w+)$/i, (m) => ({ op: "type", target: m[2], value: m[1] })],
   [/^switch (\w+) (on|off)$/i, (m) => ({ op: "switch", target: m[1], value: m[2].toLowerCase() === "on" })],
@@ -4783,7 +5482,13 @@ function runTest(project, test, { budgetMs = 2e3, seed = 1, inspect = null } = {
       };
       try {
         if (s.op === "click") for (let n = 0; n < s.times; n++) act(() => rt.click(one().id));
-        else if (s.op === "row") act(() => rt.itemClick(one().id, s.index));
+        else if (s.op === "drag") {
+          const inst = one(), to = rt.instancesOf(s.to)[s.toCopy];
+          if (!rt.dragMode(inst)) throw new Error(`${s.target} can't be dragged: give it the Draggable behaviour`);
+          if (!to) throw new Error(`There's no ${s.to}${s.toCopy ? ` copy ${s.toCopy}` : ""} on the ${rt.screen?.name} screen`);
+          if (!rt.dropTargets(inst.id).includes(to)) throw new Error(`${s.target} can't be dropped on ${s.to}`);
+          act(() => rt.dropOnto(inst.id, to.id));
+        } else if (s.op === "row") act(() => rt.itemClick(one().id, s.index));
         else if (s.op === "type") act(() => rt.typeInto(one().id, s.value));
         else if (s.op === "switch" || s.op === "choose") act(() => rt.userChange(one().id, s.value));
         else if (s.op === "wait") for (let n = Math.round(s.seconds * 60); n > 0; n--) {
