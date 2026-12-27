@@ -25,26 +25,26 @@ To see full apps built with Containers and Tabs, open the **Calculator & Convert
 ## Goal 1: line up the buttons in a row Container
 
 ```step
-appPicture: [{ click: Add5Btn }, { click: Add15Btn }]
+appPicture: [{ click: Add5Button }, { click: Add15Button }]
 stage: run
 insight: "Nesting buttons inside a Row container replaces manual x/y placement and keeps spacing even when buttons resize or wrap."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 3, height: 640 }
 guide: open
 check:
   type: code
-  text: "A Row Container called ActionBar holding Add5Btn, Add15Btn and ResetBtn."
-  rules: { contains: ["object ActionBar (container)", "layout row", "object Add5Btn (button) text \"+5 min\" in ActionBar", "object Add15Btn (button) text \"+15 min\" in ActionBar", "object ResetBtn (button) text \"Reset\" in ActionBar"] }
+  text: "A Row Container called ActionBar holding Add5Button, Add15Button and ResetButton."
+  rules: { contains: ["object ActionBar (container)", "layout row", "object Add5Button (button) text \"+5 min\" in ActionBar", "object Add15Button (button) text \"+15 min\" in ActionBar", "object ResetButton (button) text \"Reset\" in ActionBar"] }
 hint:
   - "Add a Container object from the Layout category, name it ActionBar, and set its Layout to Row."
   - "Dragging a button over a Container won't put it inside. Select each button on the Design tab and choose ActionBar under Properties › Inside."
-  - "In Design: add a Container, rename it ActionBar, and set Layout to Row. Then select Add5Btn, Add15Btn, and ResetBtn one by one and set Inside to ActionBar (tick Fill if you want them to share the width evenly)."
+  - "In Design: add a Container, rename it ActionBar, and set Layout to Row. Then select Add5Button, Add15Button, and ResetButton one by one and set Inside to ActionBar (tick Fill if you want them to share the width evenly)."
 ```
 
-The three buttons (`Add5Btn`, `Add15Btn`, `ResetBtn`) are currently placed by hand.
+The three buttons (`Add5Button`, `Add15Button`, `ResetButton`) are currently placed by hand.
 
 1. On the **Design** tab, add a **Container** object and rename it `ActionBar`.
 2. In its Properties, set **Layout** to **Row** (with a small gap such as `10`).
-3. Select each of the three buttons (`Add5Btn`, `Add15Btn`, `ResetBtn`) and set **Inside** to `ActionBar`.
+3. Select each of the three buttons (`Add5Button`, `Add15Button`, `ResetButton`) and set **Inside** to `ActionBar`.
 
 ## Goal 2: put Notes and Progress inside Tabs
 

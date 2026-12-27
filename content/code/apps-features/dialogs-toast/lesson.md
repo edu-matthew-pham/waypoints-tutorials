@@ -31,18 +31,18 @@ try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 3,
 guide: open
 check:
   type: code
-  text: "Clicking AddBtn opens an input dialog tagged \"add\"; confirming \"add\" appends Dialog.value to Notes and shows a toast."
-  rules: { event: [["when AddBtn is clicked", "Ask input", "as \"add\""], ["when Dialog \"add\" is confirmed", "Add Dialog.value to the end of list Notes", "Show toast"]] }
+  text: "Clicking AddButton opens an input dialog tagged \"add\"; confirming \"add\" appends Dialog.value to notes and shows a toast."
+  rules: { event: [["when AddButton is clicked", "Ask input", "as \"add\""], ["when Dialog \"add\" is confirmed", "Add Dialog.value to the end of list notes", "Show toast"]] }
 hint:
-  - "This takes two events: one when `AddBtn` is clicked (opening the dialog), and one when the user clicks OK."
+  - "This takes two events: one when `AddButton` is clicked (opening the dialog), and one when the user clicks OK."
   - "Under System actions, choose **Ask input … as …** with tag `\"add\"`. Then add a new event with the System trigger **Dialog … is confirmed** matching `\"add\"`."
-  - "Inside `Dialog \"add\" is confirmed`: add `Dialog.value` to `Notes`, and **Show toast** `\"Note added\"`."
+  - "Inside `Dialog \"add\" is confirmed`: add `Dialog.value` to `notes`, and **Show toast** `\"Note added\"`."
 ```
 
 Instead of putting a Text input permanently on the screen, use a **Prompt** dialog when **Add note** is clicked:
 
-1. When `AddBtn` is clicked, **Ask input** `"New note:"` as `"add"`.
-2. Add a second event: when **Dialog `"add"` is confirmed**, add `Dialog.value` to the end of `Notes` and **Show toast** `"Note added"`.
+1. When `AddButton` is clicked, **Ask input** `"New note:"` as `"add"`.
+2. Add a second event: when **Dialog `"add"` is confirmed**, add `Dialog.value` to the end of `notes` and **Show toast** `"Note added"`.
 
 ## Goal 2: guard Clear all with a Confirm dialog
 
@@ -53,18 +53,18 @@ try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, leve
 guide: open
 check:
   type: code
-  text: "Clicking ClearBtn opens a confirm dialog tagged \"clear\"; confirming \"clear\" clears Notes and shows a toast."
-  rules: { event: [["when ClearBtn is clicked", "Ask confirm", "as \"clear\""], ["when Dialog \"clear\" is confirmed", "Clear list Notes", "Show toast"]] }
+  text: "Clicking ClearButton opens a confirm dialog tagged \"clear\"; confirming \"clear\" clears notes and shows a toast."
+  rules: { event: [["when ClearButton is clicked", "Ask confirm", "as \"clear\""], ["when Dialog \"clear\" is confirmed", "Clear list notes", "Show toast"]] }
 hint:
-  - "When `ClearBtn` is clicked, do NOT clear `Notes` right away — open **Ask confirm** with tag `\"clear\"`."
-  - "Add a `Dialog \"clear\" is confirmed` event that clears `Notes` and shows a toast (e.g. `\"All notes cleared\"`)."
+  - "When `ClearButton` is clicked, do NOT clear `notes` right away — open **Ask confirm** with tag `\"clear\"`."
+  - "Add a `Dialog \"clear\" is confirmed` event that clears `notes` and shows a toast (e.g. `\"All notes cleared\"`)."
   - "Test both Cancel (notes stay) and OK (notes clear and toast appears)."
 ```
 
 Make **Clear all** ask for confirmation first:
 
-1. When `ClearBtn` is clicked, **Ask confirm** `"Delete every note?"` as `"clear"`.
-2. When **Dialog `"clear"` is confirmed**, **Clear list** `Notes` and **Show toast** `"All notes cleared"`.
+1. When `ClearButton` is clicked, **Ask confirm** `"Delete every note?"` as `"clear"`.
+2. When **Dialog `"clear"` is confirmed**, **Clear list** `notes` and **Show toast** `"All notes cleared"`.
 
 ## Check: why do dialogs need a tag?
 
@@ -77,7 +77,7 @@ check:
   options:
     - "Nothing runs, because the confirmed event only fires when its tag matches \"clear\""
     - "Both \"add\" and \"delete\" events run at the same time as soon as OK is clicked"
-    - "The app clears the list anyway because ClearBtn was the last button clicked"
+    - "The app clears the list anyway because ClearButton was the last button clicked"
     - "App Builder renames the dialog tag automatically to match the first event"
   answer: 0
   feedback: [null, "Only events whose tag matches the dialog's tag will fire.", "The button click event already finished when it opened the dialog.", "Tags must be spelt the same in both events."]
@@ -89,9 +89,9 @@ check:
 ```step
 stage: make
 insight: "Guarding Dialog.value != \"\" prevents empty items from cluttering the list when the user presses OK without typing."
-check: { type: reflect, text: "I added a check so pressing OK on an empty Prompt dialog doesn't add a blank line to Notes (and shows a Toast instead)." }
+check: { type: reflect, text: "I added a check so pressing OK on an empty Prompt dialog doesn't add a blank line to notes (and shows a Toast instead)." }
 ```
 
-In your `Dialog "add" is confirmed` event, add a sub-event checking `Dialog.value ≠ ""` before adding to `Notes`, with an **Else** that shows a toast like `"Nothing typed"`.
+In your `Dialog "add" is confirmed` event, add a sub-event checking `Dialog.value ≠ ""` before adding to `notes`, with an **Else** that shows a toast like `"Nothing typed"`.
 
 Then try adding a **Confirm** dialog to any delete or reset button in one of your own apps.

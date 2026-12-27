@@ -8,7 +8,7 @@
   },
   "variables": [
     {
-      "name": "Readings",
+      "name": "readings",
       "table": {
         "fields": [
           {
@@ -58,7 +58,7 @@
           ]
         },
         {
-          "name": "CsvBtn",
+          "name": "CsvButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -76,7 +76,7 @@
           ]
         },
         {
-          "name": "ExcelBtn",
+          "name": "ExcelButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -94,7 +94,7 @@
           ]
         },
         {
-          "name": "PrintBtn",
+          "name": "PrintButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -112,7 +112,7 @@
           ]
         },
         {
-          "name": "BackupBtn",
+          "name": "BackupButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -130,7 +130,7 @@
           ]
         },
         {
-          "name": "RestoreBtn",
+          "name": "RestoreButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -157,7 +157,7 @@
               "text": "",
               "visible": true,
               "vars": {},
-              "source": "Readings",
+              "source": "readings",
               "columns": "",
               "colourField": "",
               "x": 20,
@@ -193,13 +193,13 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "CsvBtn"
+              "target": "CsvButton"
             }
           ],
           "actions": [
             {
               "type": "exportCsv",
-              "table": "Readings"
+              "table": "readings"
             }
           ],
           "children": []
@@ -210,13 +210,13 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "ExcelBtn"
+              "target": "ExcelButton"
             }
           ],
           "actions": [
             {
               "type": "exportXlsx",
-              "tables": "\"Readings\""
+              "tables": "\"readings\""
             }
           ],
           "children": []
@@ -227,13 +227,13 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "PrintBtn"
+              "target": "PrintButton"
             }
           ],
           "actions": [
             {
               "type": "printTable",
-              "table": "Readings"
+              "table": "readings"
             }
           ],
           "children": []
@@ -244,7 +244,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "BackupBtn"
+              "target": "BackupButton"
             }
           ],
           "actions": [
@@ -260,7 +260,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "RestoreBtn"
+              "target": "RestoreButton"
             }
           ],
           "actions": [
@@ -312,7 +312,7 @@
   },
   "variables": [
     {
-      "name": "Readings",
+      "name": "readings",
       "table": {
         "fields": [
           {
@@ -362,7 +362,7 @@
           ]
         },
         {
-          "name": "CsvBtn",
+          "name": "CsvButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -380,7 +380,7 @@
           ]
         },
         {
-          "name": "ExcelBtn",
+          "name": "ExcelButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -398,7 +398,7 @@
           ]
         },
         {
-          "name": "PrintBtn",
+          "name": "PrintButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -416,7 +416,7 @@
           ]
         },
         {
-          "name": "BackupBtn",
+          "name": "BackupButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -434,7 +434,7 @@
           ]
         },
         {
-          "name": "RestoreBtn",
+          "name": "RestoreButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -461,7 +461,7 @@
               "text": "",
               "visible": true,
               "vars": {},
-              "source": "Readings",
+              "source": "readings",
               "columns": "",
               "colourField": "",
               "x": 20,
@@ -512,7 +512,7 @@
   },
   "variables": [
     {
-      "name": "Readings",
+      "name": "readings",
       "table": {
         "fields": [
           {
@@ -562,7 +562,7 @@
           ]
         },
         {
-          "name": "CsvBtn",
+          "name": "CsvButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -580,7 +580,7 @@
           ]
         },
         {
-          "name": "ExcelBtn",
+          "name": "ExcelButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -598,7 +598,7 @@
           ]
         },
         {
-          "name": "PrintBtn",
+          "name": "PrintButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -616,7 +616,7 @@
           ]
         },
         {
-          "name": "BackupBtn",
+          "name": "BackupButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -634,7 +634,7 @@
           ]
         },
         {
-          "name": "RestoreBtn",
+          "name": "RestoreButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -661,7 +661,7 @@
               "text": "",
               "visible": true,
               "vars": {},
-              "source": "Readings",
+              "source": "readings",
               "columns": "",
               "colourField": "",
               "x": 20,
@@ -697,13 +697,13 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "CsvBtn"
+              "target": "CsvButton"
             }
           ],
           "actions": [
             {
               "type": "exportCsv",
-              "table": "Readings"
+              "table": "readings"
             }
           ],
           "children": []
@@ -714,13 +714,13 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "ExcelBtn"
+              "target": "ExcelButton"
             }
           ],
           "actions": [
             {
               "type": "exportXlsx",
-              "tables": "\"Readings\""
+              "tables": "\"readings\""
             }
           ],
           "children": []
@@ -731,13 +731,13 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "PrintBtn"
+              "target": "PrintButton"
             }
           ],
           "actions": [
             {
               "type": "printTable",
-              "table": "Readings"
+              "table": "readings"
             }
           ],
           "children": []
@@ -767,7 +767,7 @@
   },
   "variables": [
     {
-      "name": "Readings",
+      "name": "readings",
       "table": {
         "fields": [
           {
@@ -817,7 +817,7 @@
           ]
         },
         {
-          "name": "CsvBtn",
+          "name": "CsvButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -835,7 +835,7 @@
           ]
         },
         {
-          "name": "ExcelBtn",
+          "name": "ExcelButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -853,7 +853,7 @@
           ]
         },
         {
-          "name": "PrintBtn",
+          "name": "PrintButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -871,7 +871,7 @@
           ]
         },
         {
-          "name": "BackupBtn",
+          "name": "BackupButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -889,7 +889,7 @@
           ]
         },
         {
-          "name": "RestoreBtn",
+          "name": "RestoreButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -916,7 +916,7 @@
               "text": "",
               "visible": true,
               "vars": {},
-              "source": "Readings",
+              "source": "readings",
               "columns": "",
               "colourField": "",
               "x": 20,
@@ -952,13 +952,13 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "CsvBtn"
+              "target": "CsvButton"
             }
           ],
           "actions": [
             {
               "type": "exportCsv",
-              "table": "Readings"
+              "table": "readings"
             }
           ],
           "children": []
@@ -969,13 +969,13 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "ExcelBtn"
+              "target": "ExcelButton"
             }
           ],
           "actions": [
             {
               "type": "exportXlsx",
-              "tables": "\"Readings\""
+              "tables": "\"readings\""
             }
           ],
           "children": []
@@ -986,13 +986,13 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "PrintBtn"
+              "target": "PrintButton"
             }
           ],
           "actions": [
             {
               "type": "printTable",
-              "table": "Readings"
+              "table": "readings"
             }
           ],
           "children": []
@@ -1003,7 +1003,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "BackupBtn"
+              "target": "BackupButton"
             }
           ],
           "actions": [
@@ -1019,7 +1019,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "RestoreBtn"
+              "target": "RestoreButton"
             }
           ],
           "actions": [

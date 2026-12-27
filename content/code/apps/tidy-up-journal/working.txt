@@ -2,7 +2,7 @@
 
 # region: nib
 Nib makes a function, Pick(value).
-Pick's only action is Set variable Chosen to value.
+Pick's only action is Set variable chosen to value.
 Each value button's event is now just Call Pick with its value, such as "Courage".
 Nib runs the app and clicks Courage. The app stays on the Choose screen.
 # endregion

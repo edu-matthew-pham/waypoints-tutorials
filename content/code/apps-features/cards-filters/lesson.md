@@ -13,16 +13,16 @@ hook: "Tables are great for storing data, but users prefer browsing Cards — an
 
 ```step
 stage: info
-insight: "Seeing Cards update instantly when a Dropdown changes shows the separation between stored data (Snacks table) and filtered display (SnackCards)."
+insight: "Seeing Cards update instantly when a Dropdown changes shows the separation between stored data (snacks table) and filtered display (SnackCards)."
 try: { playground: appbuilder, starter: "app.json#done", tab: run, level: 4, height: 560 }
-check: { type: reflect, text: "I switched the Dropdown between Fruit, Savoury and All, and saw the Cards filter while the Snacks table kept all 4 rows." }
+check: { type: reflect, text: "I switched the Dropdown between Fruit, Savoury and All, and saw the Cards filter while the snacks table kept all 4 rows." }
 ```
 
-This is the finished **Snack finder** app. Pick **Fruit**, **Savoury**, and **All** in the Dropdown. Notice that the cards narrow down, the colour stripe matches each snack's kind, and the **Snacks** table in the sidebar still holds all 4 rows.
+This is the finished **Snack finder** app. Pick **Fruit**, **Savoury**, and **All** in the Dropdown. Notice that the cards narrow down, the colour stripe matches each snack's kind, and the **snacks** table in the sidebar still holds all 4 rows.
 
 To see full apps using Cards and live filters, open **Kanban Task Board** or **Recipe Box & Catalogue** in App Builder's **Create › Templates** gallery.
 
-## Goal 1: show the Snacks table as Cards
+## Goal 1: show the snacks table as Cards
 
 ```step
 stage: run
@@ -31,18 +31,18 @@ try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4,
 guide: open
 check:
   type: code
-  text: "A Cards object called SnackCards showing the Snacks table."
-  rules: { contains: ["object SnackCards (cards)", "shows Snacks"] }
+  text: "A Cards object called SnackCards showing the snacks table."
+  rules: { contains: ["object SnackCards (cards)", "shows snacks"] }
 hint:
   - "On the Design tab, add a **Cards** object (from the Data category) and rename it `SnackCards`."
-  - "In Properties, set **Shows** to `Snacks`, **Title field** to `name`, **Body field** to `kind`, and **Colour field** to `colour`."
+  - "In Properties, set **Shows** to `snacks`, **Title field** to `name`, **Body field** to `kind`, and **Colour field** to `colour`."
   - "Resize `SnackCards` so all four snack cards have room to display cleanly."
 ```
 
-The `Snacks` table is already filled with 4 snacks (`name`, `kind`, `cost`, `colour`).
+The `snacks` table is already filled with 4 snacks (`name`, `kind`, `cost`, `colour`).
 
 1. Add a **Cards** object (from **Data**) and rename it `SnackCards`.
-2. Set its **Shows** property to `Snacks`.
+2. Set its **Shows** property to `snacks`.
 3. Set **Title field** to `name`, **Body field** to `kind`, and **Colour field** to `colour` so each card gets its green or orange accent automatically.
 
 ## Goal 2: total the menu and filter the view
@@ -55,27 +55,27 @@ try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, leve
 guide: open
 check:
   type: code
-  text: "On start of screen totals Snacks cost with sum(); changing KindPicker filters SnackCards by kind (or clears the filter for \"All\")."
-  rules: { event: [["when On start of screen", "sum(Snacks", "Set SummaryText text to"], ["when KindPicker choice changes", "Filter SnackCards where", "\"kind\""]] }
+  text: "On start of screen totals snacks cost with sum(); changing KindPicker filters SnackCards by kind (or clears the filter for \"All\")."
+  rules: { event: [["when On start of screen", "sum(snacks", "Set SummaryText text to"], ["when KindPicker choice changes", "Filter SnackCards where", "\"kind\""]] }
 hint:
-  - "For the total: `On start of screen` → set `Total` to `sum(Snacks, \"cost\")` and set `SummaryText` to `\"Total menu cost: ${Total}\"`."
+  - "For the total: `On start of screen` → set `total` to `sum(snacks, \"cost\")` and set `SummaryText` to `\"Total menu cost: ${total}\"`."
   - "For the filter: `KindPicker choice changes`, with a sub-event checking `KindPicker.value = \"All\"` (filter where `\"kind\"` `=` `\"\"` to clear) and an `Else` filtering where `\"kind\"` `=` `KindPicker.value`."
   - "Look for **Filter SnackCards where …** under `SnackCards`'s actions. Passing `\"\"` as the value clears that field's filter."
 ```
 
-1. **On start of screen:** set `Total` to `sum(Snacks, "cost")` and show it in `SummaryText` (e.g. `Total menu cost: $10`).
+1. **On start of screen:** set `total` to `sum(snacks, "cost")` and show it in `SummaryText` (e.g. `Total menu cost: $10`).
 2. **When `KindPicker` choice changes:**
    - If `KindPicker.value` equals `"All"`, clear the filter on `SnackCards` (`Filter SnackCards where "kind" = ""`).
    - Otherwise (**Else**), filter `SnackCards` where `"kind"` `=` `KindPicker.value`.
 
-## Check: what happens to the Snacks table when you filter?
+## Check: what happens to the snacks table when you filter?
 
 ```step
 stage: investigate
 insight: "Distinguishing a view filter from mutating stored data is a core data-app misconception (see filter-the-store in Data apps)."
 check:
   type: question
-  q: "The user picks \"Fruit\" in KindPicker so only 2 cards appear. How many rows are in the Snacks table now?"
+  q: "The user picks \"Fruit\" in KindPicker so only 2 cards appear. How many rows are in the snacks table now?"
   options:
     - "Still 4 rows: Filter only changes what SnackCards displays, not the stored table"
     - "2 rows: Filter deletes the Savoury rows until the user restarts the app"
@@ -83,13 +83,13 @@ check:
     - "6 rows: Filter copies the matching rows onto the end of the same table"
   answer: 0
   feedback: [null, "If it deleted rows, switching back to All could never bring Savoury snacks back.", "Cards only reads from the table; it never empties it.", "Filter view does not duplicate rows into the table."]
-  explain: "Filter view only filters what that visual object shows. The underlying Snacks table keeps all 4 rows, so switching to Savoury or All works straight away."
+  explain: "Filter view only filters what that visual object shows. The underlying snacks table keeps all 4 rows, so switching to Savoury or All works straight away."
 ```
 
 ## Make it yours: add a price-range filter button
 
 ```step
-appPicture: [{ click: CheapBtn }]
+appPicture: [{ click: CheapButton }]
 stage: make
 insight: "Range operators (<=, >=) on Filter view let students stack numeric filters alongside category filters."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 600 }
@@ -99,7 +99,7 @@ check:
   text: "A button that filters SnackCards to snacks costing 2 or less."
   rules: { event: [["is clicked", "Filter SnackCards where \"cost\" ≤ 2"]] }
 hint:
-  - "Add a Button on the Design tab (for example `CheapBtn`, text \"Under $3\")."
+  - "Add a Button on the Design tab (for example `CheapButton`, text \"Under $3\")."
   - "When it is clicked, use `Filter SnackCards where \"cost\" ≤ 2`."
   - "Because each filter is kept separately, clicking Under $3 while Fruit is picked shows only Fruit snacks costing $2 or less."
 ```

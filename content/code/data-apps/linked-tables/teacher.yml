@@ -1,4 +1,4 @@
-summary: "Optional extension: students keep playlists and songs in two flat tables linked by a shared value (each song's playlist field names its playlist). Clicking a playlist sets Chosen and copies the songs whose playlist = Chosen into a Shown table: a join, built with the filter pattern from lesson 5. The Check shows the link breaking when a name changes in one table only. Make it yours: add a song to the open playlist."
+summary: "Optional extension: students keep playlists and songs in two flat tables linked by a shared value (each song's playlist field names its playlist). Clicking a playlist sets chosen and copies the songs whose playlist = chosen into a shown table: a join, built with the filter pattern from lesson 5. The Check shows the link breaking when a name changes in one table only. Make it yours: add a song to the open playlist."
 time: 45
 timing: "Try 5 min · Build 1–2 20 min · Check 5 min · Make it yours 15 min"
 goals:
@@ -20,9 +20,9 @@ stuck:
     ask: "What does each song's playlist field say, exactly?"
     fix: "The comparison is exact: Study and study are different. Check spelling and capitals in both tables."
   - see: "Songs from the last playlist stay."
-    ask: "Where is Shown cleared?"
-    fix: "Clear table Shown on the parent event, before the loop."
-stretch: "Add a Delete playlist button that also removes its songs. Why does that need a loop over Songs too?"
+    ask: "Where is shown cleared?"
+    fix: "Clear table shown on the parent event, before the loop."
+stretch: "Add a Delete playlist button that also removes its songs. Why does that need a loop over songs too?"
 support: "Build 1 together; pairs do the heading and Make it yours."
 leads: "Next: the SQL course, where linked tables are searched with JOIN."
 exit:
@@ -31,6 +31,6 @@ exit:
 explain: |
   Two kinds of record go in **two flat tables**, **linked** by a value they share: each song names its playlist.
 
-  To show a playlist's songs, go through Songs and copy the rows whose playlist matches: the same loop as a filter. The shared value is the only link, so it has to match exactly in both tables.
+  To show a playlist's songs, go through songs and copy the rows whose playlist matches: the same loop as a filter. The shared value is the only link, so it has to match exactly in both tables.
 solutions:
   step-6#t1: app.json#sol-add

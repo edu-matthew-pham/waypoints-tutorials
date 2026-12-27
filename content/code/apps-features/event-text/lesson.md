@@ -21,73 +21,73 @@ Press **+5** twice. Look at the score and the badge. Press **Reset**, then **+1*
 ## Fix the score and add a bonus
 
 ```step
-appPicture: [{ click: PlusBtn }, { click: BonusBtn }]
+appPicture: [{ click: PlusButton }, { click: BonusButton }]
 stage: run
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 640 }
 guide: open
 check:
   type: code
   text: "The +1 and +5 buttons both update the score and display its new value."
-  rules: {"event": [["when PlusBtn is clicked", "Add 1 to variable Score", "Set ScoreText text to \"Score: {Score}\""], ["when BonusBtn is clicked", "Add 5 to variable Score", "Set ScoreText text to \"Score: {Score}\""]]}
+  rules: {"event": [["when PlusButton is clicked", "Add 1 to variable score", "Set ScoreText text to \"Score: {score}\""], ["when BonusButton is clicked", "Add 5 to variable score", "Set ScoreText text to \"Score: {score}\""]]}
 hint:
   - "Open Events and choose Text. Find the line that writes the score label."
-  - "The word Score is inside a quoted message. Use braces around the variable to insert its current value."
-  - "Use the PlusBtn event as a model for the BonusBtn event. Change the heading and the amount added."
+  - "The word score is inside a quoted message. Use braces around the variable to insert its current value."
+  - "Use the PlusButton event as a model for the BonusButton event. Change the heading and the amount added."
 ```
 
-Open **Events → Text**. In the `## PlusBtn clicked` event, change `ScoreText.text = "Score: Score"` to `ScoreText.text = "Score: {Score}"`. Braces insert the value of `Score` into the label.
+Open **Events → Text**. In the `## PlusButton clicked` event, change `ScoreText.text = "Score: score"` to `ScoreText.text = "Score: {score}"`. Braces insert the value of `score` into the label.
 
-Below it, add `## BonusBtn clicked`, followed by `- Score += 5` and `- ScoreText.text = "Score: {Score}"` on separate lines. The heading says when the event runs. The lines beginning with dashes say what it does. Wait for the valid status. In **Blocks**, find the new event, then run the app and try **+1** followed by **+5**. You should see **Score: 6**.
+Below it, add `## BonusButton clicked`, followed by `- score += 5` and `- ScoreText.text = "Score: {score}"` on separate lines. The heading says when the event runs. The lines beginning with dashes say what it does. Wait for the valid status. In **Blocks**, find the new event, then run the app and try **+1** followed by **+5**. You should see **Score: 6**.
 
 ```test
 Test: +1 adds one and shows it
-- Click PlusBtn 3 times
+- Click PlusButton 3 times
 Expect:
-- Score == 3
+- score == 3
 - The screen shows "3"
 
 Test: +5 adds five and shows it
-- Click BonusBtn 2 times
+- Click BonusButton 2 times
 Expect:
-- Score == 10
+- score == 10
 - The screen shows "10"
 ```
 
 ## Set a threshold and reset the counter
 
 ```step
-appPicture: [{ click: BonusBtn }, { click: BonusBtn }]
+appPicture: [{ click: BonusButton }, { click: BonusButton }]
 stage: run
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }
 guide: open
 check:
   type: code
   text: "A score of 10 shows the badge, and Reset sets the score and both labels back to their starting values."
-  rules: {"event": [["when Variable Score ≥ 10", "Set BadgeText text to \"Double digits!\""], ["when ResetBtn is clicked", "Set variable Score to 0", "Set ScoreText text to \"Score: 0\"", "Set BadgeText text to \"Keep playing\""]]}
+  rules: {"event": [["when Variable score ≥ 10", "Set BadgeText text to \"Double digits!\""], ["when ResetButton is clicked", "Set variable score to 0", "Set ScoreText text to \"Score: 0\"", "Set BadgeText text to \"Keep playing\""]]}
 hint:
   - "The badge depends on the score. It should work whether +1 or +5 takes you to 10."
-  - "Write a separate comparison event for Score at or above 10. Give Reset its own click event."
+  - "Write a separate comparison event for score at or above 10. Give Reset its own click event."
   - "Reset needs three actions, one for the number and one for each label. Try Ctrl+Space in Text for suggestions."
 ```
 
-Write a new heading `## Score >= 10` and give it one action that sets `BadgeText.text` to `"Double digits!"`. Add a `## ResetBtn clicked` event that sets `Score = 0`, `ScoreText.text = "Score: 0"` and `BadgeText.text = "Keep playing"` on three action lines. Check **9**, **10** and **Reset** in Run. If Text shows a red underline, read the message and fix the line before you test.
+Write a new heading `## score >= 10` and give it one action that sets `BadgeText.text` to `"Double digits!"`. Add a `## ResetButton clicked` event that sets `score = 0`, `ScoreText.text = "Score: 0"` and `BadgeText.text = "Keep playing"` on three action lines. Check **9**, **10** and **Reset** in Run. If Text shows a red underline, read the message and fix the line before you test.
 
 ```test
 Test: A score of 10 shows the badge
-- Click BonusBtn 2 times
+- Click BonusButton 2 times
 Expect:
 - The screen shows "Double digits!"
 
 Test: Below 10 there's no badge
-- Click BonusBtn
+- Click BonusButton
 Expect:
 - The screen doesn't show "Double digits!"
 
 Test: Reset goes back to the start
-- Click BonusBtn 2 times
-- Click ResetBtn
+- Click BonusButton 2 times
+- Click ResetButton
 Expect:
-- Score == 0
+- score == 0
 - The screen shows "0"
 - The screen doesn't show "Double digits!"
 ```
@@ -98,10 +98,10 @@ Expect:
 stage: investigate
 check:
   type: question
-  q: "What does `\"Score: {Score}\"` display after the app adds 5 to a score of 1?"
+  q: "What does `\"Score: {score}\"` display after the app adds 5 to a score of 1?"
   options:
     - "Score: 5"
-    - "Score: Score"
+    - "Score: score"
     - "Score: 6"
   answer: 2
   feedback: ["Five is the amount added. The label reads the new total.", "The braces ask App Builder to look up the variable’s value.", null]

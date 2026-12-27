@@ -18,11 +18,11 @@ explainClip:
   caption: "Save, then show"
   say: "The Save event changes the variable, then sets the text."
   clip:
-    - caption: { text: "Minutes is a variable: it starts at 0.", say: "Minutes is a variable. It starts at zero." }
+    - caption: { text: "minutes is a variable: it starts at 0.", say: "minutes is a variable. It starts at zero." }
     - wait: 800
     - type: { selector: ".view-run [data-ab='widget:MinutesInput'] input", text: "15" }
     - click: { selector: ".view-run [data-ab='widget:SaveButton']" }
-    - caption: { text: "Save runs one event: add 15 to Minutes, then set the text.", say: "Clicking Save runs one event. It adds fifteen to Minutes, then sets the text." }
+    - caption: { text: "Save runs one event: add 15 to minutes, then set the text.", say: "Clicking Save runs one event. It adds fifteen to minutes, then sets the text." }
     - wait: 900
     - click: { selector: ".view-run [data-ab='widget:SaveButton']" }
     - click: { selector: ".view-run [data-ab='widget:SaveButton']" }
@@ -47,10 +47,10 @@ Today's app remembers your practice total in a **variable**: a named box that ho
 stage: info
 insight: "Using the working app first gives students the goal before anything is taken apart: every later step builds back towards it."
 try: { playground: appbuilder, starter: "app.json#done", tab: run, level: 2, height: 600 }
-check: { type: reflect, text: "I saved some minutes and watched the total and the Minutes value change." }
+check: { type: reflect, text: "I saved some minutes and watched the total and the minutes value change." }
 ```
 
-This is the app you'll build, open on the **Run** tab. Type some minutes and click **Save** a few times. On the left, beside *Minutes*, you can see its value now, next to the value it started at.
+This is the app you'll build, open on the **Run** tab. Type some minutes and click **Save** a few times. On the left, beside *minutes*, you can see its value now, next to the value it started at.
 
 ## Build 1: make the screen
 
@@ -95,8 +95,8 @@ app: true
 query: { code: "@app.json#sol-step-2", level: 2, id: build-2 }
 caption: "A variable and a click event"
 clip:
-  - caption: { text: "A variable remembers a number: Minutes, starting at 0.", say: "A variable remembers a number. Minutes, starting at zero." }
-  - type: { selector: "[data-ab='new-variable-name']", text: "Minutes" }
+  - caption: { text: "A variable remembers a number: minutes, starting at 0.", say: "A variable remembers a number. minutes, starting at zero." }
+  - type: { selector: "[data-ab='new-variable-name']", text: "minutes" }
   - press: Enter
   - click: { selector: "[data-ab='tab:events']" }
   - caption: { text: "When SaveButton is clicked…", say: "When SaveButton is clicked." }
@@ -105,36 +105,36 @@ clip:
   - click: { selector: "[data-ab='group:object:SaveButton']" }
   - click: { selector: "[data-ab='entry:onClicked']" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - caption: { text: "…add 15 to Minutes.", say: "Add fifteen to Minutes." }
+  - caption: { text: "…add 15 to minutes.", say: "Add fifteen to minutes." }
   - click: { selector: ".view-events .ev.sel [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:Variables']" }
   - click: { selector: "[data-ab='entry:addTo']" }
   - type: { selector: "dialog[open] [data-ab='param:value']", text: "15" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - expect: { selector: ".view-events event-sheet", contains: "Minutes" }
+  - expect: { selector: ".view-events event-sheet", contains: "minutes" }
   - wait: 600
-  - caption: { text: "Click Save and watch Minutes on the left…", say: "Click Save, and watch Minutes on the left." }
+  - caption: { text: "Click Save and watch minutes on the left…", say: "Click Save, and watch minutes on the left." }
   - click: { selector: ".view-events .preview-col [data-ab='widget:SaveButton']" }
-  - expect: { selector: "[data-now='Minutes']", contains: "15" }
-  - caption: { text: "…Minutes went up to 15, but the screen still says 0 minutes.", say: "Minutes went up to fifteen, but the screen still says zero minutes." }
+  - expect: { selector: "[data-now='minutes']", contains: "15" }
+  - caption: { text: "…minutes went up to 15, but the screen still says 0 minutes.", say: "minutes went up to fifteen, but the screen still says zero minutes." }
   - wait: 1200
 insight: "Students hit the lesson's idea themselves: the variable changes but the screen doesn't, because nothing sets the text."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 2, height: 640 }
 guide: locked
 check:
   type: code
-  text: "A variable called Minutes, and an event: when SaveButton is clicked, add to Minutes."
-  rules: { contains: ["variable Minutes ="], event: [["when SaveButton is clicked", "to variable Minutes"]] }
+  text: "A variable called minutes, and an event: when SaveButton is clicked, add to minutes."
+  rules: { contains: ["variable minutes ="], event: [["when SaveButton is clicked", "to variable minutes"]] }
 ```
 
 Why a variable? The app needs somewhere to keep the total between clicks. A variable is a named box that remembers a value until something changes it.
 
-1. Under **Variables** on the left, type *Minutes* in the New variable box, keep its starting value 0, and press **Enter**.
+1. Under **Variables** on the left, type *minutes* in the New variable box, keep its starting value 0, and press **Enter**.
 2. Open the **Events** tab and choose **+ Add event**.
 3. Choose **+ Condition**, then **SaveButton**, then **SaveButton is clicked**.
-4. Choose **+ Action**, then **Variables**, then **Add … to variable**. Type 15, check it says Minutes, and choose **Done**.
+4. Choose **+ Action**, then **Variables**, then **Add … to variable**. Type 15, check it says minutes, and choose **Done**.
 5. Now click **Save** in the app's preview, a few times, and watch two places:
-   - *Minutes* on the left, under **Variables**: its **now** value goes up by 15 each click.
+   - *minutes* on the left, under **Variables**: its **now** value goes up by 15 each click.
    - The app's screen: it still says *You've practised 0 minutes*.
 
 The variable changes, but the screen doesn't. Nothing has told the text to change: the screen only shows something new when an event sets the text.
@@ -148,12 +148,12 @@ query: { code: "@app.json#sol-step-3", level: 2, id: build-3 }
 caption: "Set the text"
 clip:
   - click: { selector: "[data-ab='tab:events']" }
-  - caption: { text: "The same event: set TotalText's text to show Minutes.", say: "In the same event, set TotalText's text to show Minutes." }
-  - caption: { text: "Words in quotes show as typed. {Minutes} puts in Minutes' value.", say: "Words in quotes show as typed. Minutes in curly brackets puts in its value." }
+  - caption: { text: "The same event: set TotalText's text to show minutes.", say: "In the same event, set TotalText's text to show minutes." }
+  - caption: { text: "Words in quotes show as typed. {minutes} puts in minutes' value.", say: "Words in quotes show as typed. minutes in curly brackets puts in its value." }
   - click: { selector: ".view-events .ev:has(> .ev-main > .ev-conds > [data-ab='item:onClicked'][data-ab-target='SaveButton']) > .ev-main > .ev-acts > [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:object:TotalText']" }
   - click: { selector: "[data-ab='entry:setText']" }
-  - type: { selector: "dialog[open] [data-ab='param:value']", text: "\"You've practised {Minutes} minutes\"" }
+  - type: { selector: "dialog[open] [data-ab='param:value']", text: "\"You've practised {minutes} minutes\"" }
   - click: { selector: "dialog[open] [data-ab='done']" }
   - wait: 600
   - click: { selector: ".view-events .preview-col [data-ab='widget:SaveButton']" }
@@ -165,13 +165,13 @@ try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, leve
 guide: locked
 check:
   type: code
-  text: "The Save event adds to Minutes and sets TotalText to show the total."
-  rules: { event: [["when SaveButton is clicked", "to variable Minutes", "Set TotalText text to \"You've practised {Minutes} minutes\""]] }
+  text: "The Save event adds to minutes and sets TotalText to show the total."
+  rules: { event: [["when SaveButton is clicked", "to variable minutes", "Set TotalText text to \"You've practised {minutes} minutes\""]] }
 ```
 
-Why the quotes and the curly brackets? Words in quotes are shown exactly as you type them. `{Minutes}` inside them means *put the value of Minutes here*, so the screen says 45, not the word Minutes. Earlier boxes (15, the name Minutes) had no quotes because they weren't words to show.
+Why the quotes and the curly brackets? Words in quotes are shown exactly as you type them. `{minutes}` inside them means *put the value of minutes here*, so the screen says 45, not the word minutes. Earlier boxes (15, the name minutes) had no quotes because they weren't words to show.
 
-1. In the SaveButton event, choose **+ Action**, then **TotalText**, then **Set TotalText text to …**. Type exactly: `"You've practised {Minutes} minutes"`
+1. In the SaveButton event, choose **+ Action**, then **TotalText**, then **Set TotalText text to …**. Type exactly: `"You've practised {minutes} minutes"`
 2. Click Save in the preview. Now it changes.
 The total still goes up by 15 every time, no matter what you type. Let's fix that next.
 
@@ -199,13 +199,13 @@ guide: locked
 check:
   type: code
   text: "Save adds the entered minutes and displays the new total."
-  rules: { event: [["when SaveButton is clicked", "Add int(MinutesInput.text) to variable Minutes", "Set TotalText text to \"You've practised {Minutes} minutes\""]] }
+  rules: { event: [["when SaveButton is clicked", "Add int(MinutesInput.text) to variable minutes", "Set TotalText text to \"You've practised {minutes} minutes\""]] }
 ```
 
 1. In the SaveButton event, click the **Add 15** action. Change 15 to `int(MinutesInput.text)` and choose **Done**.
 2. Type 25 in the preview's text input and click Save. Try a different number too.
 
-The text input holds text, even when you type a number. `int()` turns that text into a number so it can be added to Minutes.
+The text input holds text, even when you type a number. `int()` turns that text into a number so it can be added to minutes.
 
 Your work is kept in this browser. **Save** at the top, then **Save to this computer…**, keeps a copy as a file if you want one.
 
@@ -217,11 +217,11 @@ insight: "Reading the Set text expression and Nib's mistake both point at the mo
 tasks:
   - check:
       type: question
-      q: "Minutes is 45. The Set text action says \"You've practised {Minutes} minutes\". What does the screen show?"
-      options: ["You've practised 45 minutes", "You've practised {Minutes} minutes", "You've practised Minutes minutes", "45"]
+      q: "minutes is 45. The Set text action says \"You've practised {minutes} minutes\". What does the screen show?"
+      options: ["You've practised 45 minutes", "You've practised {minutes} minutes", "You've practised minutes minutes", "45"]
       answer: 0
-      feedback: [null, "The curly brackets aren't shown: App Builder puts the value of Minutes in their place.", "{Minutes} means the value of Minutes, not the word.", "The words inside the quote marks are shown too."]
-      explain: "Words in quote marks are shown as they are. {Minutes} inside them is replaced by the value of Minutes, so the screen says 45."
+      feedback: [null, "The curly brackets aren't shown: App Builder puts the value of minutes in their place.", "{minutes} means the value of minutes, not the word.", "The words inside the quote marks are shown too."]
+      explain: "Words in quote marks are shown as they are. {minutes} inside them is replaced by the value of minutes, so the screen says 45."
   - check:
       type: bug
       code: "working.txt#nib"
@@ -247,19 +247,19 @@ tasks:
   - check:
       type: code
       text: "A Reset button that sets the minutes back to 0, and the screen shows it."
-      rules: { contains: ["object ResetButton (button) text \"Reset\""], event: [["when ResetButton is clicked", "Set variable Minutes to 0", "Set TotalText text to"]] }
+      rules: { contains: ["object ResetButton (button) text \"Reset\""], event: [["when ResetButton is clicked", "Set variable minutes to 0", "Set TotalText text to"]] }
     hint:
-      - "Reset is a second button with its own click event, like Save's. What should happen to Minutes, and what does the screen need after that?"
-      - "Build 2 changed Minutes in a click event, and Build 3 showed why the text must be set again. The Reset event needs both moves."
-      - "Add a **Button** with the text *Reset* and rename it *ResetButton*. In its click event: **Variables › Set variable Minutes to 0**, then **TotalText › Set TotalText text to …** with the same text as Save's event."
+      - "Reset is a second button with its own click event, like Save's. What should happen to minutes, and what does the screen need after that?"
+      - "Build 2 changed minutes in a click event, and Build 3 showed why the text must be set again. The Reset event needs both moves."
+      - "Add a **Button** with the text *Reset* and rename it *ResetButton*. In its click event: **Variables › Set variable minutes to 0**, then **TotalText › Set TotalText text to …** with the same text as Save's event."
   - check:
       type: code
-      text: "A second variable, Sessions, goes up by 1 on each Save and is shown on the screen, and Reset sets it back to 0."
-      rules: { contains: ["variable Sessions ="], event: [["when SaveButton is clicked", "Add 1 to variable Sessions", "Sessions"], ["when ResetButton is clicked", "Set variable Sessions to 0"]] }
+      text: "A second variable, sessions, goes up by 1 on each Save and is shown on the screen, and Reset sets it back to 0."
+      rules: { contains: ["variable sessions ="], event: [["when SaveButton is clicked", "Add 1 to variable sessions", "sessions"], ["when ResetButton is clicked", "Set variable sessions to 0"]] }
     hint:
-      - "Sessions counts saves, so it changes in the event that runs on each save. Where will it show?"
-      - "It works like Minutes: a variable, an Add action in Save's event, then a Set text so the screen shows it. Build 2 and Build 3 again."
-      - "Make a variable *Sessions* starting at 0. Add a Text called *SessionsText*. In Save's event: **Add 1 to variable Sessions**, then **Set SessionsText text to** `\"Sessions: {Sessions}\"`. In Reset's event: **Set variable Sessions to 0** and set SessionsText again."
+      - "sessions counts saves, so it changes in the event that runs on each save. Where will it show?"
+      - "It works like minutes: a variable, an Add action in Save's event, then a Set text so the screen shows it. Build 2 and Build 3 again."
+      - "Make a variable *sessions* starting at 0. Add a Text called *SessionsText*. In Save's event: **Add 1 to variable sessions**, then **Set SessionsText text to** `\"Sessions: {sessions}\"`. In Reset's event: **Set variable sessions to 0** and set SessionsText again."
     appPicture:
       - type: [MinutesInput, "20"]
       - click: SaveButton
@@ -280,13 +280,13 @@ Test: Reset clears the minutes and the display
 - Click SaveButton
 - Click ResetButton
 Expect:
-- Minutes == 0
+- minutes == 0
 - The screen doesn't show "25"
 ```
 
 ### Count the sessions
 
-Add a second variable, *Sessions*, that goes up by 1 each time you click Save. Show it on the screen, such as *Sessions: 3*, and make Reset clear it too.
+Add a second variable, *sessions*, that goes up by 1 each time you click Save. Show it on the screen, such as *Sessions: 3*, and make Reset clear it too.
 
 
 ```test
@@ -294,7 +294,7 @@ Test: Each save counts a session
 - Type "5" in MinutesInput
 - Click SaveButton 3 times
 Expect:
-- Sessions == 3
+- sessions == 3
 - The screen shows "3"
 
 Test: Reset sets the sessions back to 0
@@ -302,7 +302,7 @@ Test: Reset sets the sessions back to 0
 - Click SaveButton 2 times
 - Click ResetButton
 Expect:
-- Sessions == 0
+- sessions == 0
 - The screen doesn't show "2"
 ```
 

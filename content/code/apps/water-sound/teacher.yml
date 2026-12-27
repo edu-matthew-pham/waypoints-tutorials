@@ -10,7 +10,7 @@ struggle: "Hearing nothing at 8 looks like a broken sound, not a timing problem.
 before: |
   This lesson starts from the finished water tracker (Level 2) and comes straight after it. Students need sound: headphones help in a busy room. Browsers play sound only after the user has clicked something, which every student will have done by the time they reach 8 glasses.
 
-  The broken version is deliberate. An event with a condition but no trigger (Variable Glasses = Goal) is checked every tick, about 60 times a second, and its actions run every tick while it's true. Play starts the sound from the beginning, so it never gets past the start. (Measured in a browser: about 60 Play calls in the second after reaching 8; with Trigger once, one.) The Goal reached! message has the same every-tick behaviour, but setting the same text again changes nothing, so nobody notices.
+  The broken version is deliberate. An event with a condition but no trigger (Variable glasses = goal) is checked every tick, about 60 times a second, and its actions run every tick while it's true. Play starts the sound from the beginning, so it never gets past the start. (Measured in a browser: about 60 Play calls in the second after reaching 8; with Trigger once, one.) The Goal reached! message has the same every-tick behaviour, but setting the same text again changes nothing, so nobody notices.
 
   Trigger once while true runs once each time the conditions above it become true, then waits until they're false again. Keep it last in the event. It's the same idea as Construct's Trigger once.
 
@@ -28,7 +28,7 @@ stuck:
     fix: "Add it to the event that plays Cheer, as its last condition."
   - see: "It cheers on every glass."
     ask: "Which event is Play Cheer in?"
-    fix: "Move it out of the Add button's event into its own Glasses = Goal event with Trigger once."
+    fix: "Move it out of the Add button's event into its own glasses = goal event with Trigger once."
   - see: "The video doesn't play."
     ask: "Is the link pasted in full, ending in .webm? Is NASA's site blocked here?"
     fix: "Paste the whole link; if the site is blocked, use a Wikimedia Commons video page instead."
@@ -41,7 +41,7 @@ exit:
 explain: |
   A **Sound** object holds a sound; **Play** starts it from the beginning.
 
-  An event with a condition but no trigger, like **Variable Glasses = Goal**, is checked **every tick**. While it's true, its actions run every tick, so Play keeps starting the sound again.
+  An event with a condition but no trigger, like **Variable glasses = goal**, is checked **every tick**. While it's true, its actions run every tick, so Play keeps starting the sound again.
 
   **Trigger once while true** makes it happen once each time the condition becomes true, then wait until it's false again.
 

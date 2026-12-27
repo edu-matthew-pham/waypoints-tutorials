@@ -17,7 +17,7 @@ app:
 The playlist has more songs now. Today you'll help a user find one:
 
 - **Sort** puts the rows of a table in order, by one field: titles A to Z, or the longest first. The whole row moves, so every song keeps its details.
-- **Search** and **filter** go through **every row** with For each, and copy the rows that match into a second table, *Results*. The *Songs* table is never changed, so nothing is lost.
+- **Search** and **filter** go through **every row** with For each, and copy the rows that match into a second table, *results*. The *songs* table is never changed, so nothing is lost.
 
 That second idea is an **algorithm**: a set of steps that works for any table. Search is the same steps with a different test.
 
@@ -53,19 +53,19 @@ clip:
   - click: { selector: "[data-ab='group:Tables']" }
   - click: { selector: "[data-ab='entry:tableSort']" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - expect: { selector: ".view-events event-sheet", contains: "Sort table Songs by title" }
+  - expect: { selector: ".view-events event-sheet", contains: "Sort table songs by title" }
   - wait: 900
 insight: "Sort by a field moves whole rows; a number field sorts by size, which is why length was made a number."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4, height: 640 }
 guide: guided
 check:
   type: code
-  text: "Sort by title sorts Songs by title A to Z; Longest first sorts Songs by length, biggest first."
-  rules: { event: [["when SortTitleButton is clicked", "Sort table Songs by title A to Z"], ["when SortLengthButton is clicked", "Sort table Songs by length Z to A, biggest first"]] }
+  text: "Sort by title sorts songs by title A to Z; Longest first sorts songs by length, biggest first."
+  rules: { event: [["when SortTitleButton is clicked", "Sort table songs by title A to Z"], ["when SortLengthButton is clicked", "Sort table songs by length Z to A, biggest first"]] }
 ```
 
-1. Add an event: **SortTitleButton is clicked** → **Tables**, **Sort table** *Songs* **by** *title*, **A to Z, smallest first**.
-2. Add an event: **SortLengthButton is clicked** → sort *Songs* by *length*, **Z to A, biggest first**.
+1. Add an event: **SortTitleButton is clicked** → **Tables**, **Sort table** *songs* **by** *title*, **A to Z, smallest first**.
+2. Add an event: **SortLengthButton is clicked** → sort *songs* by *length*, **Z to A, biggest first**.
 3. Run it and try both. Do the artists stay with their songs?
 
 ## Build 2: search
@@ -77,7 +77,7 @@ query: { code: "@app.json#sol-step-2", level: 4, id: build-2 }
 caption: "Search every row"
 clip:
   - click: { selector: "[data-ab='tab:events']" }
-  - caption: { text: "Search: first clear the Results table.", say: "Search. First, clear the Results table." }
+  - caption: { text: "Search: first clear the results table.", say: "Search. First, clear the results table." }
   - click: { selector: ".view-events [data-ab='add-event']" }
   - click: { selector: ".view-events .ev.sel [data-ab='add-condition']" }
   - click: { selector: "[data-ab='group:object:SearchButton']" }
@@ -87,10 +87,10 @@ clip:
   - click: { selector: "[data-ab='group:Tables']" }
   - click: { selector: "[data-ab='entry:tableClear']" }
   - click: { selector: "dialog[open] [data-ab='param:table']" }
-  - press: R
+  - press: r
   - press: Enter
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - caption: { text: "A sub-event: For each row in Songs, if the title contains the search.", say: "A sub-event. For each row in Songs, if the title contains the search." }
+  - caption: { text: "A sub-event: For each row in songs, if the title contains the search.", say: "A sub-event. For each row in songs, if the title contains the search." }
   - click: { selector: ".view-events .ev.sel [data-ab='event-menu']" }
   - click: { selector: "[data-ab='menu:add-a-sub-event']" }
   - click: { selector: ".view-events .ev.sel [data-ab='add-condition']" }
@@ -103,33 +103,33 @@ clip:
   - type: { selector: "dialog[open] [data-ab='param:left']", text: "contains(lower(row.title), lower(SearchInput.text))" }
   - type: { selector: "dialog[open] [data-ab='param:right']", text: "true" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - caption: { text: "A match? Copy the row into Results.", say: "A match? Copy the row into Results." }
+  - caption: { text: "A match? Copy the row into results.", say: "A match? Copy the row into results." }
   - click: { selector: ".view-events .ev.sel [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:Tables']" }
   - click: { selector: "[data-ab='entry:tableAdd']" }
   - click: { selector: "dialog[open] [data-ab='param:table']" }
-  - press: R
+  - press: r
   - press: Enter
   - type: { selector: "dialog[open] [data-ab='value:title']", text: "row.title" }
   - type: { selector: "dialog[open] [data-ab='value:artist']", text: "row.artist" }
   - type: { selector: "dialog[open] [data-ab='value:length']", text: "row.length" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - expect: { selector: ".view-events event-sheet", contains: "Add a row to table Results" }
+  - expect: { selector: ".view-events event-sheet", contains: "Add a row to table results" }
   - wait: 900
-insight: "Clearing Results, then copying every row whose title contains the search text, is the linear search: one test per row, the matches kept."
+insight: "Clearing results, then copying every row whose title contains the search text, is the linear search: one test per row, the matches kept."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 640 }
 guide: locked
 check:
   type: code
-  text: "Search clears Results, then for each row of Songs whose title contains the typed text, adds that row to Results."
-  rules: { event: [["when SearchButton is clicked", "Clear table Results"], ["when SearchButton is clicked > when For each row in table Songs", "contains(", "row.title", "SearchInput.text", "Add a row to table Results", "title = row.title"]] }
+  text: "Search clears results, then for each row of songs whose title contains the typed text, adds that row to results."
+  rules: { event: [["when SearchButton is clicked", "Clear table results"], ["when SearchButton is clicked > when For each row in table songs", "contains(", "row.title", "SearchInput.text", "Add a row to table results", "title = row.title"]] }
 ```
 
-The *Results* table has the same fields as Songs, and *ResultsTable* shows it.
+The *results* table has the same fields as songs, and *ResultsTable* shows it.
 
-1. Add an event: **SearchButton is clicked** → **Clear table** *Results* (so old results don't stay).
-2. Give it a sub-event: **For each row in table** *Songs*, and a second condition **Compare** `contains(lower(row.title), lower(SearchInput.text))` **=** `true`. `lower(...)` makes capitals not matter.
-3. The sub-event's action: **Add a row to table** *Results*, with *title* `row.title`, *artist* `row.artist`, *length* `row.length`.
+1. Add an event: **SearchButton is clicked** → **Clear table** *results* (so old results don't stay).
+2. Give it a sub-event: **For each row in table** *songs*, and a second condition **Compare** `contains(lower(row.title), lower(SearchInput.text))` **=** `true`. `lower(...)` makes capitals not matter.
+3. The sub-event's action: **Add a row to table** *results*, with *title* `row.title`, *artist* `row.artist`, *length* `row.length`.
 4. Run it. Search for *an*, then *o*. Is *All songs* still complete?
 
 ## Build 3: filter the short songs
@@ -142,9 +142,9 @@ try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, leve
 guide: open
 check:
   type: code
-  text: "Short songs clears Results, then adds every row of Songs with a length of 3 or less."
-  rules: { event: [["when ShortButton is clicked", "Clear table Results"], ["when ShortButton is clicked > when For each row in table Songs", "row.length ≤ 3", "Add a row to table Results"]] }
-  how: { event: [["when ShortButton is clicked > when For each row in table Songs", "Add a row to table Results"]] }
+  text: "Short songs clears results, then adds every row of songs with a length of 3 or less."
+  rules: { event: [["when ShortButton is clicked", "Clear table results"], ["when ShortButton is clicked > when For each row in table songs", "row.length ≤ 3", "Add a row to table results"]] }
+  how: { event: [["when ShortButton is clicked > when For each row in table songs", "Add a row to table results"]] }
 ```
 
 Build **Short songs** the same way as Search. Only the test changes: **Compare** `row.length` **≤** `3`.
@@ -153,19 +153,19 @@ Build **Short songs** the same way as Search. Only the test changes: **Compare**
 Test: Shows the songs of 3 minutes or less
 - Click ShortButton
 Expect:
-- count(Results) == 3
-- count(Songs) == 6
+- count(results) == 3
+- count(songs) == 6
 
 Test: Clicking again doesn't add them twice
 - Click ShortButton 2 times
 Expect:
-- count(Results) == 3
+- count(results) == 3
 
 Test: A new short song is found too
-- Do: Add row to Songs: title = "Tiny", artist = "Ola", length = 1
+- Do: Add row to songs: title = "Tiny", artist = "Ola", length = 1
 - Click ShortButton
 Expect:
-- count(Results) == 4
+- count(results) == 4
 ```
 
 ## Check: keep the songs safe
@@ -181,7 +181,7 @@ tasks:
       answer: 3
       fault: logic
       misconception: filter-the-store
-      explain: "Line 3: Nib removes the long songs from Songs itself. A filter should copy the matching rows into another table, so the original table keeps everything."
+      explain: "Line 3: Nib removes the long songs from songs itself. A filter should copy the matching rows into another table, so the original table keeps everything."
   - check:
       type: question
       q: "Suppose length were a text field. Sorting the lengths 10, 9 and 3 A to Z would give which order?"
@@ -209,12 +209,12 @@ tasks:
     check:
       type: code
       text: "Search also finds songs whose artist contains the typed text."
-      rules: { event: [["when SearchButton is clicked > when For each row in table Songs", "{row.artist}", "SearchInput.text", "Add a row to table Results"]] }
+      rules: { event: [["when SearchButton is clicked > when For each row in table songs", "{row.artist}", "SearchInput.text", "Add a row to table results"]] }
   - appPicture: [{ click: AllButton }]
     check:
       type: code
-      text: "Show all clears Results and copies every row of Songs into it."
-      rules: { event: [["when AllButton is clicked", "Clear table Results"], ["when AllButton is clicked > when For each row in table Songs", "Add a row to table Results"]] }
+      text: "Show all clears results and copies every row of songs into it."
+      rules: { event: [["when AllButton is clicked", "Clear table results"], ["when AllButton is clicked > when For each row in table songs", "Add a row to table results"]] }
 ```
 
 ### Search artists too
@@ -226,18 +226,18 @@ Test: Search finds an artist
 - Type "Mo" in SearchInput
 - Click SearchButton
 Expect:
-- count(Results) == 2
+- count(results) == 2
 
 Test: Search still finds a title
 - Type "cove" in SearchInput
 - Click SearchButton
 Expect:
-- count(Results) == 1
+- count(results) == 1
 ```
 
 ### Show all
 
-There's a **Show all** button. Make it copy every song into Results. Which part of the pattern does it not need?
+There's a **Show all** button. Make it copy every song into results. Which part of the pattern does it not need?
 
 **Another idea:** search as you type. Add an event **SearchInput text changes** with the same actions as the Search button. The Found table now updates with every letter, so the Search button becomes optional.
 
@@ -246,12 +246,12 @@ Test: Show all shows every song
 - Click ShortButton
 - Click AllButton
 Expect:
-- count(Results) == 6
+- count(results) == 6
 
 Test: Clicking again doesn't add them twice
 - Click AllButton 2 times
 Expect:
-- count(Results) == 6
+- count(results) == 6
 ```
 
 ## Extra: play the clicked song
@@ -268,11 +268,11 @@ check:
   rules: { event: [["when An item in SongTable is clicked", "Set Music sound to the one named SongTable.clickedItem.sound", "Play Music"]] }
 ```
 
-Songs now has a **sound** field naming one of App Builder's built-in sounds (*calm*, *upbeat*, *sleepy*, *beat*), and there's a **Sound** object called *Music* under the tables.
+songs now has a **sound** field naming one of App Builder's built-in sounds (*calm*, *upbeat*, *sleepy*, *beat*), and there's a **Sound** object called *Music* under the tables.
 
 1. Add an event: **An item in SongTable is clicked**.
 2. Action: **Set Music sound to the one named** `SongTable.clickedItem.sound`.
 3. Action: **Play Music**.
-4. Run it and click a few songs. Search still copies the sound field into Results, so a found song plays too if you do the same for ResultsTable.
+4. Run it and click a few songs. Search still copies the sound field into results, so a found song plays too if you do the same for ResultsTable.
 
 The sounds are short tracks made for App Builder, free to use. A browser only plays sound after you've clicked something in the app, which a row click is.

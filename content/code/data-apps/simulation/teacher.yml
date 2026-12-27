@@ -1,4 +1,4 @@
-summary: "Optional extension: an Embed shows a ready-made pendulum simulation (one web page, pendulum.html in this folder). The page sends period and length; the app sends gravity. Students build the app around it: Sim sends period shows the period (Build 1), planet buttons send gravity (Build 2), Record adds a row to Readings (Build 3). The Check shows that only the names in Sends get through. Then students use the lab to answer a science question and add a Clear button."
+summary: "Optional extension: an Embed shows a ready-made pendulum simulation (one web page, pendulum.html in this folder). The page sends period and length; the app sends gravity. Students build the app around it: Sim sends period shows the period (Build 1), planet buttons send gravity (Build 2), Record adds a row to readings (Build 3). The Check shows that only the names in Sends get through. Then students use the lab to answer a science question and add a Clear button."
 time: 45
 timing: "Try 5 min · Builds 1–3 20 min · Check 3 min · Use your lab 10 min · Make it yours 7 min"
 goals:
@@ -24,7 +24,7 @@ stuck:
     fix: "Run the app and wait a moment, or drag Length: the page sends its values when it starts and whenever they change."
   - see: "Clicking Moon changes the text but not the swing."
     ask: "Is there a Send gravity action, and what does it send?"
-    fix: "Add Send gravity = Gravity to Sim after setting the variable."
+    fix: "Add Send gravity = gravity to Sim after setting the variable."
 stretch: "Add a Sim sends length event that shows the length too. Why does the page send both, when the app could work out the period itself?"
 support: "Build 1 together with the clip; pairs do Builds 2 and 3."
 leads: "Science: Year 10 physics on forces and motion. Code: the web pathway's DOM course, where pages send and receive messages in the same way."

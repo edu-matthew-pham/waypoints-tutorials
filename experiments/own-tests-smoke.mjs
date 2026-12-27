@@ -35,9 +35,9 @@ const open = async (slug, step) => {
 const type = async (o, text) => { const ed = o.f.locator('[data-ab="tests-editor"] .cm-content'); await ed.click(); await o.page.keyboard.press('Control+A'); await o.page.keyboard.insertText(text); };
 
 const LESSONS = {
-  'code/apps/reading-tracker': { play: async (app) => { await app.locator('input').first().fill('30'); await app.getByText('Add pages').click(); await app.getByText('Reset', { exact: true }).click(); }, tick: ['Pages == 0'] },
+  'code/apps/reading-tracker': { play: async (app) => { await app.locator('input').first().fill('30'); await app.getByText('Add pages').click(); await app.getByText('Reset', { exact: true }).click(); }, tick: ['pages == 0'] },
   'code/apps/team-cards': { play: async (app) => { await app.locator('[data-ab="widget:Player"]').nth(1).click(); }, tick: ['The screen is Details'] },
-  'code/data-apps/playlist-your-way': { play: async (app) => { await app.locator('[data-ab="widget:SearchInput"] input').fill('Kai'); await app.getByText('By artist').click(); }, tick: ['count(Results) == 2'] },
+  'code/data-apps/playlist-your-way': { play: async (app) => { await app.locator('[data-ab="widget:SearchInput"] input').fill('Kai'); await app.getByText('By artist').click(); }, tick: ['count(results) == 2'] },
 };
 for (const [slug, L] of Object.entries(LESSONS)) {
   // step 2: nothing ticked at first; a sketch in the student's own words ticks it; so does a runnable test

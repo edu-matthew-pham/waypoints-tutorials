@@ -45,27 +45,27 @@ function write(slug, title, regions) {
     o('ThemeButton', 'button', 'r9', 406, 326, 165, 46, '🌙 Dark'),
   ];
   const P = (variables, events) => ({ version: 2, name: 'Reading tracker', features: { level: 2 }, variables, screens: [{ id: 'main', name: 'Reading', objects: objects(), events }], device: 'web' });
-  const vars = () => [{ name: 'Pages', value: 0 }, { name: 'Goal', value: 100 }];
-  const add = () => ev('a', [clicked('AddButton')], [addTo('Pages', 'int(PagesInput.text)')]);
-  const tick = (bar) => ev('t', [{ type: 'everyTick' }], [setText('TotalText', '"Pages: {Pages} of {Goal}"'), ...(bar ? [{ type: 'setSize', target: 'BarFill', prop: 'w', value: 'min(Pages / Goal * 300, 300)' }] : [])]);
-  const reset = () => ev('r', [clicked('ResetButton')], [setVar('Pages', '0')]);
-  const message = () => [ev('m', [cmpVar('Pages', '≥', 'Goal')], [setText('Message', '"Goal reached!"')]), els('me', [setText('Message', '"Keep going"')])];
-  const cheer = () => ev('c', [cmpVar('Pages', '≥', 'Goal'), { type: 'triggerOnce' }], [{ type: 'playSound', target: 'Cheer' }]);
+  const vars = () => [{ name: 'pages', value: 0 }, { name: 'goal', value: 100 }];
+  const add = () => ev('a', [clicked('AddButton')], [addTo('pages', 'int(PagesInput.text)')]);
+  const tick = (bar) => ev('t', [{ type: 'everyTick' }], [setText('TotalText', '"Pages: {pages} of {goal}"'), ...(bar ? [{ type: 'setSize', target: 'BarFill', prop: 'w', value: 'min(pages / goal * 300, 300)' }] : [])]);
+  const reset = () => ev('r', [clicked('ResetButton')], [setVar('pages', '0')]);
+  const message = () => [ev('m', [cmpVar('pages', '≥', 'goal')], [setText('Message', '"Goal reached!"')]), els('me', [setText('Message', '"Keep going"')])];
+  const cheer = () => ev('c', [cmpVar('pages', '≥', 'goal'), { type: 'triggerOnce' }], [{ type: 'playSound', target: 'Cheer' }]);
   const theme = () => ev('d', [clicked('ThemeButton')], [], [
-    ev('d1', [cmpVar('Dark', '=', 'false')], [setVar('Dark', 'true'), { type: 'setBackground', value: '"#1c2333"' }, { type: 'setColour', target: 'Title', value: '"white"' }, { type: 'setText', target: 'ThemeButton', value: '"☀️ Light"' }]),
-    els('d2', [setVar('Dark', 'false'), { type: 'setBackground', value: '"white"' }, { type: 'setColour', target: 'Title', value: '"black"' }, { type: 'setText', target: 'ThemeButton', value: '"🌙 Dark"' }]),
+    ev('d1', [cmpVar('dark', '=', 'false')], [setVar('dark', 'true'), { type: 'setBackground', value: '"#1c2333"' }, { type: 'setColour', target: 'Title', value: '"white"' }, { type: 'setText', target: 'ThemeButton', value: '"☀️ Light"' }]),
+    els('d2', [setVar('dark', 'false'), { type: 'setBackground', value: '"white"' }, { type: 'setColour', target: 'Title', value: '"black"' }, { type: 'setText', target: 'ThemeButton', value: '"🌙 Dark"' }]),
   ]);
   const start = P([], []);
   const s2 = P(vars(), [add()]);
   const s3 = P(vars(), [add(), tick(false), reset()]);
   const s4 = P(vars(), [add(), tick(true), reset(), ...message()]);
   const s5 = P(vars(), [add(), tick(true), reset(), ...message(), cheer()]);
-  const done = P([...vars(), { name: 'Dark', value: false }], [add(), tick(true), reset(), ...message(), cheer(), theme()]);
+  const done = P([...vars(), { name: 'dark', value: false }], [add(), tick(true), reset(), ...message(), cheer(), theme()]);
   // Another route to Build 2: the total shown by the Add event itself (no Every tick), with Reset setting it too.
-  const s3b = P(vars(), [ev('a', [clicked('AddButton')], [addTo('Pages', 'int(PagesInput.text)'), setText('TotalText', '"Pages: {Pages} of 100"')]),
-    ev('r', [clicked('ResetButton')], [setVar('Pages', '0'), setText('TotalText', '"Pages: 0 of 100"')])]);
+  const s3b = P(vars(), [ev('a', [clicked('AddButton')], [addTo('pages', 'int(PagesInput.text)'), setText('TotalText', '"Pages: {pages} of 100"')]),
+    ev('r', [clicked('ResetButton')], [setVar('pages', '0'), setText('TotalText', '"Pages: 0 of 100"')])]);
   const sketch = 'Test: Reset clears the pages\nI read some pages, then press Reset. It should go back to 0.';
-  const test = `${sketch}\n- Type "30" in PagesInput\n- Click AddButton\n- Click ResetButton\nExpect:\n- Pages == 0\n- TotalText shows "Pages: 0 of 100"`;
+  const test = `${sketch}\n- Type "30" in PagesInput\n- Click AddButton\n- Click ResetButton\nExpect:\n- pages == 0\n- TotalText shows "Pages: 0 of 100"`;
   const k = (p) => withTests(p, sketch);
   write('reading-tracker', 'A reading tracker', { start, done, 'sol-step-2': k(start), 'sol-step-3': k(s2), 'sol-step-4': k(s3), 'other-step-4': k(s3b), 'sol-step-5': k(s4), 'sol-step-6': k(s5), 'sol-step-7': k(done), 'sol-step-8': withTests(done, test) });
 }
@@ -90,13 +90,13 @@ function write(slug, title, regions) {
     ...(n >= 6 ? [o('HomeButton', 'button', 'd4', 229, 490, 342, 48, 'Home')] : []),
   ], events: [] });
   const team = (n) => ({ id: 'team', name: 'Team', objects: [
-    ...(n >= 5 ? [o('Heading', 'text', 'm0', 229, 30, 342, 36, 'My team'), o('TeamList', 'list', 'm1', 229, 80, 342, 380, '', { source: 'Team' })] : []),
+    ...(n >= 5 ? [o('Heading', 'text', 'm0', 229, 30, 342, 36, 'My team'), o('TeamList', 'list', 'm1', 229, 80, 342, 380, '', { source: 'team' })] : []),
     ...(n >= 6 ? [o('HomeButton', 'button', 'm2', 229, 490, 342, 48, 'Home')] : []),
   ], events: [] });
   const P = (variables, screens, extra = {}) => ({ version: 2, name: 'Team cards', features: { level: 4 }, variables, screens, device: 'web', ...extra });
-  const carry = () => [{ name: 'Name', value: '' }, { name: 'Goals', value: 0 }, { name: 'Assists', value: 0 }];
-  const pick = () => ev('k', [clicked('Player')], [setVar('Name', 'Player.name'), setVar('Goals', 'Player.goals'), setVar('Assists', 'Player.assists'), goTo('details')]);
-  const show = (rating) => ev('s', [onStart()], [setText('NameText', 'Name'), setText('StatsText', '"Goals: {Goals}   Assists: {Assists}"'), ...(rating ? [setText('RatingText', '"Rating: {Rating(Goals, Assists)}"')] : [])]);
+  const carry = () => [{ name: 'playerName', value: '' }, { name: 'playerGoals', value: 0 }, { name: 'playerAssists', value: 0 }];
+  const pick = () => ev('k', [clicked('Player')], [setVar('playerName', 'Player.name'), setVar('playerGoals', 'Player.goals'), setVar('playerAssists', 'Player.assists'), goTo('details')]);
+  const show = (rating) => ev('s', [onStart()], [setText('NameText', 'playerName'), setText('StatsText', '"Goals: {playerGoals}   Assists: {playerAssists}"'), ...(rating ? [setText('RatingText', '"Rating: {Rating(playerGoals, playerAssists)}"')] : [])]);
   const ratingFn = () => [{ id: 'fr', name: 'Rating', params: ['goals', 'assists'], events: [ev('fr1', [], [{ type: 'setReturn', value: 'goals * 2 + assists' }])] }];
   const build = (n) => {
     const h = home(n >= 2), d = details(n), t = team(n);
@@ -104,9 +104,9 @@ function write(slug, title, regions) {
     if (n >= 3) d.events.push(show(n >= 4));
     const vars = n >= 3 ? carry() : [];
     if (n >= 5) {
-      vars.push({ name: 'Team', value: [] });
+      vars.push({ name: 'team', value: [] });
       h.events.push(ev('g', [clicked('TeamButton')], [goTo('team')]));
-      d.events.push(ev('add', [clicked('AddButton')], [{ type: 'listAdd', list: 'Team', value: 'Name' }, goTo('team')]));
+      d.events.push(ev('add', [clicked('AddButton')], [{ type: 'listAdd', list: 'team', value: 'playerName' }, goTo('team')]));
     }
     const extra = {};
     if (n >= 4) extra.functions = ratingFn();

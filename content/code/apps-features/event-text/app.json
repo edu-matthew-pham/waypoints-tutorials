@@ -8,7 +8,7 @@
   },
   "variables": [
     {
-      "name": "Score",
+      "name": "score",
       "value": 0
     }
   ],
@@ -36,7 +36,7 @@
           ]
         },
         {
-          "name": "PlusBtn",
+          "name": "PlusButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -54,7 +54,7 @@
           ]
         },
         {
-          "name": "BonusBtn",
+          "name": "BonusButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -72,7 +72,7 @@
           ]
         },
         {
-          "name": "ResetBtn",
+          "name": "ResetButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -133,19 +133,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "PlusBtn"
+              "target": "PlusButton"
             }
           ],
           "actions": [
             {
               "type": "addTo",
               "value": "1",
-              "var": "Score"
+              "var": "score"
             },
             {
               "type": "setText",
               "target": "ScoreText",
-              "value": "\"Score: {Score}\""
+              "value": "\"Score: {score}\""
             }
           ],
           "children": []
@@ -156,19 +156,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "BonusBtn"
+              "target": "BonusButton"
             }
           ],
           "actions": [
             {
               "type": "addTo",
               "value": "5",
-              "var": "Score"
+              "var": "score"
             },
             {
               "type": "setText",
               "target": "ScoreText",
-              "value": "\"Score: {Score}\""
+              "value": "\"Score: {score}\""
             }
           ],
           "children": []
@@ -179,13 +179,13 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "ResetBtn"
+              "target": "ResetButton"
             }
           ],
           "actions": [
             {
               "type": "setVar",
-              "var": "Score",
+              "var": "score",
               "value": "0"
             },
             {
@@ -207,7 +207,7 @@
           "conds": [
             {
               "type": "compareVar",
-              "var": "Score",
+              "var": "score",
               "op": "≥",
               "value": "10"
             }
@@ -243,7 +243,7 @@
   },
   "variables": [
     {
-      "name": "Score",
+      "name": "score",
       "value": 0
     }
   ],
@@ -271,7 +271,7 @@
           ]
         },
         {
-          "name": "PlusBtn",
+          "name": "PlusButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -289,7 +289,7 @@
           ]
         },
         {
-          "name": "BonusBtn",
+          "name": "BonusButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -307,7 +307,7 @@
           ]
         },
         {
-          "name": "ResetBtn",
+          "name": "ResetButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -368,19 +368,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "PlusBtn"
+              "target": "PlusButton"
             }
           ],
           "actions": [
             {
               "type": "addTo",
               "value": "1",
-              "var": "Score"
+              "var": "score"
             },
             {
               "type": "setText",
               "target": "ScoreText",
-              "value": "\"Score: Score\""
+              "value": "\"Score: score\""
             }
           ],
           "children": []
@@ -407,7 +407,7 @@
   },
   "variables": [
     {
-      "name": "Score",
+      "name": "score",
       "value": 0
     }
   ],
@@ -435,7 +435,7 @@
           ]
         },
         {
-          "name": "PlusBtn",
+          "name": "PlusButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -453,7 +453,7 @@
           ]
         },
         {
-          "name": "BonusBtn",
+          "name": "BonusButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -471,7 +471,7 @@
           ]
         },
         {
-          "name": "ResetBtn",
+          "name": "ResetButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -532,19 +532,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "PlusBtn"
+              "target": "PlusButton"
             }
           ],
           "actions": [
             {
               "type": "addTo",
               "value": "1",
-              "var": "Score"
+              "var": "score"
             },
             {
               "type": "setText",
               "target": "ScoreText",
-              "value": "\"Score: {Score}\""
+              "value": "\"Score: {score}\""
             }
           ],
           "children": []
@@ -555,19 +555,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "BonusBtn"
+              "target": "BonusButton"
             }
           ],
           "actions": [
             {
               "type": "addTo",
               "value": "5",
-              "var": "Score"
+              "var": "score"
             },
             {
               "type": "setText",
               "target": "ScoreText",
-              "value": "\"Score: {Score}\""
+              "value": "\"Score: {score}\""
             }
           ],
           "children": []
@@ -594,7 +594,7 @@
   },
   "variables": [
     {
-      "name": "Score",
+      "name": "score",
       "value": 0
     }
   ],
@@ -622,7 +622,7 @@
           ]
         },
         {
-          "name": "PlusBtn",
+          "name": "PlusButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -640,7 +640,7 @@
           ]
         },
         {
-          "name": "BonusBtn",
+          "name": "BonusButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -658,7 +658,7 @@
           ]
         },
         {
-          "name": "ResetBtn",
+          "name": "ResetButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -719,19 +719,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "PlusBtn"
+              "target": "PlusButton"
             }
           ],
           "actions": [
             {
               "type": "addTo",
               "value": "1",
-              "var": "Score"
+              "var": "score"
             },
             {
               "type": "setText",
               "target": "ScoreText",
-              "value": "\"Score: {Score}\""
+              "value": "\"Score: {score}\""
             }
           ],
           "children": []
@@ -742,19 +742,19 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "BonusBtn"
+              "target": "BonusButton"
             }
           ],
           "actions": [
             {
               "type": "addTo",
               "value": "5",
-              "var": "Score"
+              "var": "score"
             },
             {
               "type": "setText",
               "target": "ScoreText",
-              "value": "\"Score: {Score}\""
+              "value": "\"Score: {score}\""
             }
           ],
           "children": []
@@ -765,13 +765,13 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "ResetBtn"
+              "target": "ResetButton"
             }
           ],
           "actions": [
             {
               "type": "setVar",
-              "var": "Score",
+              "var": "score",
               "value": "0"
             },
             {
@@ -793,7 +793,7 @@
           "conds": [
             {
               "type": "compareVar",
-              "var": "Score",
+              "var": "score",
               "op": "≥",
               "value": "10"
             }

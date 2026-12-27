@@ -100,7 +100,7 @@ smaller:
 hint:
   - "Details has no Player on it, so it can't read Player.name. Something that belongs to the whole app has to carry the values across."
   - "Clicking one copy picks it, as in [Creature stats, Build 2](../creature-stats/#step-3). A variable carries a choice to the next screen, as in [the values journal, Build 2](../values-journal/#step-3)."
-  - "Variables Name, Goals and Assists. The click event sets them from `Player.name`, `Player.goals` and `Player.assists`, then goes to Details. On Details, **On start of screen** sets the text."
+  - "Variables playerName, playerGoals and playerAssists. The click event sets them from `Player.name`, `Player.goals` and `Player.assists`, then goes to Details. On Details, **On start of screen** sets the text."
 ```
 
 On **Details**, add two Texts: *NameText* and *StatsText*. When you click a player on Home, the app should go to Details and show that player's name, and their goals and assists (such as *Goals: 5   Assists: 11*).
@@ -144,7 +144,7 @@ smaller:
 hint:
   - "A player's rating is goals × 2 + assists. Write it once, as a function that gives the number back, and use it in the text."
   - "You did this in [Creature scores, Build 1](../creature-scores/#step-3): BarWidth(stat) gave back a width."
-  - "Make a function *Rating* with two parameters, goals and assists, and the action **Set return value to** `goals * 2 + assists`. On Details: `\"Rating: {Rating(Goals, Assists)}\"`."
+  - "Make a function *Rating* with two parameters, goals and assists, and the action **Set return value to** `goals * 2 + assists`. On Details: `\"Rating: {Rating(playerGoals, playerAssists)}\"`."
 ```
 
 On Details, add a Text called *RatingText*. Make a function **Rating** that takes a player's goals and assists and gives back their rating: goals × 2 + assists. Use it so RatingText shows the rating of the player you clicked. Ari's is 28.
@@ -171,24 +171,24 @@ try: { playground: appbuilder, starter: "app.json#sol-step-5", keep: build, leve
 guide: open
 check:
   type: code
-  text: "A list Team; Add to my team (on Details) adds the player's name to it; the Team screen's List shows it; and My team on Home goes there."
-  rules: { contains: ["list Team", "shows Team", "object AddButton (button) text \"Add to my team\""], event: [["when AddButton is clicked", "to the end of list Team"], ["when TeamButton is clicked", "Go to screen Team"]] }
-  how: { contains: ["shows Team"] }
+  text: "A list team; Add to my team (on Details) adds the player's name to it; the Team screen's List shows it; and My team on Home goes there."
+  rules: { contains: ["list team", "shows team", "object AddButton (button) text \"Add to my team\""], event: [["when AddButton is clicked", "to the end of list team"], ["when TeamButton is clicked", "Go to screen Team"]] }
+  how: { contains: ["shows team"] }
 hint:
   - "The app has to remember every name you add, and the Team screen shows them all."
   - "You did this in [the values journal, Build 3](../values-journal/#step-4): each entry was added to the end of a list, and a List object showed it."
-  - "A list variable *Team*. On Details, a button *AddButton* that adds `Name` to the end of list Team. On the Team screen, a **List** object called TeamList that shows Team."
+  - "A list variable *team*. On Details, a button *AddButton* that adds `playerName` to the end of list team. On the Team screen, a **List** object called TeamList that shows team."
 ```
 
-Add a button *AddButton* to Details, labelled *Add to my team*. Clicking it adds the player's name to a list called **Team**. On the **Team** screen, show the list with a List object called *TeamList*. The **My team** button on Home should open the Team screen.
+Add a button *AddButton* to Details, labelled *Add to my team*. Clicking it adds the player's name to a list called **team**. On the **Team** screen, show the list with a List object called *TeamList*. The **My team** button on Home should open the Team screen.
 
 ```test
-Test: Add to my team puts the player in Team
+Test: Add to my team puts the player in team
 - Click Player copy 1
 - Click AddButton
 Expect:
-- count(Team) == 1
-- Team[0] == "Bea"
+- count(team) == 1
+- team[0] == "Bea"
 
 Test: My team opens the Team screen
 - Click TeamButton

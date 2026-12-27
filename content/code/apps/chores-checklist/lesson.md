@@ -21,11 +21,11 @@ explainClip:
     - caption: { text: "One event for the click, with a sub-event and an Else.", say: "One event for the click, with a sub-event and an Else." }
     - wait: 800
     - click: { selector: ".view-run [data-ab='widget:ModeButton']" }
-    - caption: { text: "Dark was false, so the sub-event runs: dark.", say: "Dark was false, so the sub-event runs, and the screen goes dark." }
+    - caption: { text: "dark was false, so the sub-event runs: dark.", say: "dark was false, so the sub-event runs, and the screen goes dark." }
     - wait: 1000
     - click: { selector: ".view-run [data-ab='widget:ModeButton']" }
     - expect: { selector: ".view-run [data-ab='widget:ModeButton']", contains: "Dark" }
-    - caption: { text: "Now Dark is true, so the Else runs: light again.", say: "Now Dark is true, so the Else runs, and it's light again." }
+    - caption: { text: "Now dark is true, so the Else runs: light again.", say: "Now dark is true, so the Else runs, and it's light again." }
     - wait: 1000
     - caption: { text: "Each click, exactly one branch runs.", say: "Each click, exactly one branch runs." }
     - wait: 1400
@@ -98,7 +98,7 @@ query: { code: "@app.json#sol-step-2", level: 2, id: build-2 }
 caption: "Click to go dark"
 clip:
   - click: { selector: "[data-ab='tab:events']" }
-  - caption: { text: "When ModeButton is clicked: Dark is true, and dark colours.", say: "When ModeButton is clicked, set Dark to true, and change the colours." }
+  - caption: { text: "When ModeButton is clicked: dark is true, and dark colours.", say: "When ModeButton is clicked, set dark to true, and change the colours." }
   - click: { selector: ".view-events [data-ab='add-event']" }
   - click: { selector: ".view-events .ev.sel [data-ab='add-condition']" }
   - click: { selector: "[data-ab='group:object:ModeButton']" }
@@ -135,17 +135,17 @@ try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, leve
 guide: locked
 check:
   type: code
-  text: "ModeButton is clicked sets Dark to true, the screen background to \"#1c2333\", Title's colour to \"white\" and its own text to \"☀️ Light\"."
-  rules: { event: [["when ModeButton is clicked", "Set variable Dark to true", "Set screen background to \"#1c2333\"", "Set Title colour to \"white\"", "Set ModeButton text to \"☀️ Light\""]] }
+  text: "ModeButton is clicked sets dark to true, the screen background to \"#1c2333\", Title's colour to \"white\" and its own text to \"☀️ Light\"."
+  rules: { event: [["when ModeButton is clicked", "Set variable dark to true", "Set screen background to \"#1c2333\"", "Set Title colour to \"white\"", "Set ModeButton text to \"☀️ Light\""]] }
 ```
 
 Why the quotes this time? Colours and button text are words to use exactly as typed, so they go in quotes. `true` has none: it's a value, like a number, not words to show.
 
-The app has a variable, *Dark*, made for you on the left. It starts at `false`: the screen isn't dark yet. A variable that is only ever `true` or `false` is a **true/false** variable.
+The app has a variable, *dark*, made for you on the left. It starts at `false`: the screen isn't dark yet. A variable that is only ever `true` or `false` is a **true/false** variable.
 
 1. On the **Events** tab, choose **+ Add event**, **+ Condition**, **ModeButton**, **ModeButton is clicked**.
 2. Add four actions:
-   - **Variables**, **Set variable Dark to** `true`
+   - **Variables**, **Set variable dark to** `true`
    - **Screen**, **Set screen background to** `"#1c2333"` (a dark blue)
    - **Title**, **Set Title colour to** `"white"`
    - **ModeButton**, **Set ModeButton text to** `"☀️ Light"` (copy it from here)
@@ -159,7 +159,7 @@ app: true
 query: { code: "@app.json#flat", tab: run, level: 2, id: build-3 }
 caption: "Both events run"
 clip:
-  - caption: { text: "Two events: go dark if Dark is false, light if it's true. Click once…", say: "Two events. Go dark if Dark is false, go light if it's true. Click once." }
+  - caption: { text: "Two events: go dark if dark is false, light if it's true. Click once…", say: "Two events. Go dark if dark is false, go light if it's true. Click once." }
   - click: { selector: ".view-run [data-ab='widget:ModeButton']" }
   - expect: { selector: ".view-run [data-ab='widget:ModeButton']", contains: "Dark" }
   - caption: { text: "Both ran, top to bottom: dark, then straight back.", say: "Both ran, top to bottom. Dark, then straight back." }
@@ -169,13 +169,13 @@ try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, leve
 guide: guided
 check:
   type: code
-  text: "Two separate events for ModeButton: one checks Dark = false and goes dark, one checks Dark = true and goes light."
-  rules: { event: [["when ModeButton is clicked and when Variable Dark = false", "Set variable Dark to true", "Set screen background to \"#1c2333\""], ["when ModeButton is clicked and when Variable Dark = true", "Set variable Dark to false", "Set screen background to \"white\"", "Set Title colour to \"black\"", "Set ModeButton text to \"🌙 Dark\""]] }
+  text: "Two separate events for ModeButton: one checks dark = false and goes dark, one checks dark = true and goes light."
+  rules: { event: [["when ModeButton is clicked and when Variable dark = false", "Set variable dark to true", "Set screen background to \"#1c2333\""], ["when ModeButton is clicked and when Variable dark = true", "Set variable dark to false", "Set screen background to \"white\"", "Set Title colour to \"black\"", "Set ModeButton text to \"🌙 Dark\""]] }
 ```
 
-1. In the ModeButton event, choose **+ Condition**, **Variables**, **Variable … …**, and type `false`. Now it only goes dark when Dark is false.
-2. Add a second event: **ModeButton is clicked**, and **Variable Dark =** `true`. Give it the opposite actions: Dark to `false`, background `"white"`, Title colour `"black"`, text `"🌙 Dark"`.
-3. Click the button in the preview. Nothing seems to happen. Watch the events beside the preview: both light up on the one click. The first goes dark and sets Dark to true, then the second sees Dark is true and goes straight back.
+1. In the ModeButton event, choose **+ Condition**, **Variables**, **Variable … …**, and type `false`. Now it only goes dark when dark is false.
+2. Add a second event: **ModeButton is clicked**, and **Variable dark =** `true`. Give it the opposite actions: dark to `false`, background `"white"`, Title colour `"black"`, text `"🌙 Dark"`.
+3. Click the button in the preview. Nothing seems to happen. Watch the events beside the preview: both light up on the one click. The first goes dark and sets dark to true, then the second sees dark is true and goes straight back.
 
 ## Build 4: a sub-event
 
@@ -191,7 +191,7 @@ clip:
   - caption: { text: "In the ModeButton event, choose ⋯, Add a sub-event.", say: "In the ModeButton event, choose the three dots, then Add a sub-event." }
   - click: { selector: ".view-events .ev:has(> .ev-main > .ev-conds > [data-ab='item:onClicked'][data-ab-target='ModeButton']) > .ev-main [data-ab='event-menu']" }
   - click: { selector: "[data-ab='menu:add-a-sub-event']" }
-  - caption: { text: "The sub-event checks: Variable Dark = false.", say: "The sub-event checks. Is Dark false?" }
+  - caption: { text: "The sub-event checks: Variable dark = false.", say: "The sub-event checks. Is dark false?" }
   - click: { selector: ".view-events .ev.sel [data-ab='add-condition']" }
   - click: { selector: "[data-ab='group:Variables']" }
   - click: { selector: "[data-ab='entry:compareVar']" }
@@ -215,8 +215,8 @@ try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, leve
 guide: guided
 check:
   type: code
-  text: "One ModeButton click event with a sub-event: if Dark = false, go dark (all four actions). The two flat events are gone."
-  rules: { event: [["when ModeButton is clicked > when Variable Dark = false", "Set variable Dark to true", "Set screen background to \"#1c2333\"", "Set Title colour to \"white\"", "Set ModeButton text to \"☀️ Light\""]], lacks: ["when ModeButton is clicked and when Variable Dark"] }
+  text: "One ModeButton click event with a sub-event: if dark = false, go dark (all four actions). The two flat events are gone."
+  rules: { event: [["when ModeButton is clicked > when Variable dark = false", "Set variable dark to true", "Set screen background to \"#1c2333\"", "Set Title colour to \"white\"", "Set ModeButton text to \"☀️ Light\""]], lacks: ["when ModeButton is clicked and when Variable dark"] }
 ```
 
 Why a sub-event? It only runs when its parent event does, then checks its own condition. One click, one decision, so the two branches can't both run.
@@ -224,7 +224,7 @@ Why a sub-event? It only runs when its parent event does, then checks its own co
 1. Delete both events using each event's **⋯** menu, **Delete this event**.
 2. Add one event: **ModeButton is clicked**, with no other condition and no action.
 3. In that event, choose **⋯**, **Add a sub-event**.
-4. Give the sub-event the condition **Variable Dark =** `false` and the four dark actions from Build 2.
+4. Give the sub-event the condition **Variable dark =** `false` and the four dark actions from Build 2.
 
 ## Build 5: an Else
 
@@ -256,12 +256,12 @@ try: { playground: appbuilder, starter: "app.json#sol-step-5", keep: build, leve
 guide: guided
 check:
   type: code
-  text: "The click event has a sub-event (Dark = false: go dark) and an Else (go light, all four actions), and the two flat events are gone."
-  rules: { event: [["when ModeButton is clicked > when Variable Dark = false", "Set variable Dark to true", "Set ModeButton text to \"☀️ Light\""], ["when ModeButton is clicked > else", "Set variable Dark to false", "Set screen background to \"white\"", "Set Title colour to \"black\"", "Set ModeButton text to \"🌙 Dark\""]], lacks: ["when ModeButton is clicked and when Variable Dark"] }
+  text: "The click event has a sub-event (dark = false: go dark) and an Else (go light, all four actions), and the two flat events are gone."
+  rules: { event: [["when ModeButton is clicked > when Variable dark = false", "Set variable dark to true", "Set ModeButton text to \"☀️ Light\""], ["when ModeButton is clicked > else", "Set variable dark to false", "Set screen background to \"white\"", "Set Title colour to \"black\"", "Set ModeButton text to \"🌙 Dark\""]], lacks: ["when ModeButton is clicked and when Variable dark"] }
 ```
 
-1. In the Dark = false sub-event, choose **⋯**, **Add an Else below**.
-2. Give the Else the four light actions: Dark to `false`, background `"white"`, Title colour `"black"`, text `"🌙 Dark"`.
+1. In the dark = false sub-event, choose **⋯**, **Add an Else below**.
+2. Give the Else the four light actions: dark to `false`, background `"white"`, Title colour `"black"`, text `"🌙 Dark"`.
 3. Click to go dark, click again to go light.
 
 Your event should look like this:
@@ -269,10 +269,10 @@ Your event should look like this:
 | When (condition) | Do (actions) |
 |---|---|
 | ⚡ ModeButton is clicked | |
-| ↳ Variable Dark = false | Set Dark to true, background "#1c2333", Title colour "white", ModeButton text "☀️ Light" |
-| ↳ Else | Set Dark to false, background "white", Title colour "black", ModeButton text "🌙 Dark" |
+| ↳ Variable dark = false | Set dark to true, background "#1c2333", Title colour "white", ModeButton text "☀️ Light" |
+| ↳ Else | Set dark to false, background "white", Title colour "black", ModeButton text "🌙 Dark" |
 
-You've built a switch by hand: it remembers whether it's on (*Dark*), and one click runs one of two branches. A Toggle with the **Tick box** look is App Builder's built-in version of the same thing: `BedJob.on` is true or false, like Dark.
+You've built a switch by hand: it remembers whether it's on (*dark*), and one click runs one of two branches. A Toggle with the **Tick box** look is App Builder's built-in version of the same thing: `BedJob.on` is true or false, like dark.
 
 ## Check: which branch runs?
 
@@ -282,11 +282,11 @@ insight: "Tracing which branch runs, and finding Nib's two flat events, both tes
 tasks:
   - check:
       type: question
-      q: "With the sub-event and Else, the screen is dark, so Dark is true. You click ModeButton once. What happens?"
-      options: ["The Else runs, so it goes light", "The sub-event runs, so it stays dark", "Both run, so it goes light then dark", "Neither runs, as Dark isn't false"]
+      q: "With the sub-event and Else, the screen is dark, so dark is true. You click ModeButton once. What happens?"
+      options: ["The Else runs, so it goes light", "The sub-event runs, so it stays dark", "Both run, so it goes light then dark", "Neither runs, as dark isn't false"]
       answer: 0
-      feedback: [null, "The sub-event only runs if Dark is false. It isn't.", "Else only runs when the condition above it was false. Only one of them can run.", "When the sub-event's condition is false, that's exactly when Else runs."]
-      explain: "The click triggers the event once. Its sub-event checks Dark = false, which is false, so the Else runs instead and sets everything back to light. Exactly one branch runs per click."
+      feedback: [null, "The sub-event only runs if dark is false. It isn't.", "Else only runs when the condition above it was false. Only one of them can run.", "When the sub-event's condition is false, that's exactly when Else runs."]
+      explain: "The click triggers the event once. Its sub-event checks dark = false, which is false, so the Else runs instead and sets everything back to light. Exactly one branch runs per click."
   - check:
       type: bug
       code: "working.txt#nib"
@@ -312,14 +312,14 @@ tasks:
   - appPicture: [{ click: BedJob }, { click: FeedJob }]
     check:
       type: code
-      text: "Done goes up when a job is ticked and down when it's unticked, and DoneText shows it."
-      rules: { contains: ["variable Done = 0"], event: [["when BedJob is switched > when BedJob is on", "Add 1 to variable Done", "Set DoneText text to"], ["when BedJob is switched > else", "Subtract 1 from variable Done", "Set DoneText text to"], ["when FeedJob is switched > when FeedJob is on", "Add 1 to variable Done"], ["when HomeworkJob is switched > else", "Subtract 1 from variable Done"]] }
+      text: "done goes up when a job is ticked and down when it's unticked, and DoneText shows it."
+      rules: { contains: ["variable done = 0"], event: [["when BedJob is switched > when BedJob is on", "Add 1 to variable done", "Set DoneText text to"], ["when BedJob is switched > else", "Subtract 1 from variable done", "Set DoneText text to"], ["when FeedJob is switched > when FeedJob is on", "Add 1 to variable done"], ["when HomeworkJob is switched > else", "Subtract 1 from variable done"]] }
   - check: { type: reflect, text: "I made a checklist for a real person (their jobs, their words), and they used it without my help." }
 ```
 
 ### Count what's done
 
-Add a variable *Done* (starting at 0) and a Text called *DoneText* on the card, under the jobs. A tick box has its own trigger, **BedJob is switched**, and its own condition, **BedJob is on**. Use the same shape you just built: one event **BedJob is switched**, a sub-event **BedJob is on** that adds 1 to Done, and an Else that subtracts 1. In both branches, set DoneText to `"Done: {Done} of 3"`. Then do the same for the other jobs.
+Add a variable *done* (starting at 0) and a Text called *DoneText* on the card, under the jobs. A tick box has its own trigger, **BedJob is switched**, and its own condition, **BedJob is on**. Use the same shape you just built: one event **BedJob is switched**, a sub-event **BedJob is on** that adds 1 to done, and an Else that subtracts 1. In both branches, set DoneText to `"Done: {done} of 3"`. Then do the same for the other jobs.
 
 
 ```test
@@ -327,7 +327,7 @@ Test: Ticking jobs counts them
 - Switch BedJob on
 - Switch FeedJob on
 Expect:
-- Done == 2
+- done == 2
 - The screen shows "2 of 3"
 
 Test: Unticking a job counts down
@@ -335,7 +335,7 @@ Test: Unticking a job counts down
 - Switch HomeworkJob on
 - Switch BedJob off
 Expect:
-- Done == 1
+- done == 1
 - The screen shows "1 of 3"
 
 Test: Unticking every job goes back to 0
@@ -346,7 +346,7 @@ Test: Unticking every job goes back to 0
 - Switch FeedJob off
 - Switch HomeworkJob off
 Expect:
-- Done == 0
+- done == 0
 - The screen shows "0 of 3"
 
 Test: Every job counts
@@ -354,12 +354,12 @@ Test: Every job counts
 - Switch FeedJob on
 - Switch BedJob on
 Expect:
-- Done == 3
+- done == 3
 - The screen shows "3 of 3"
 ```
 
 ### A checklist for someone
 
-Make a checklist for someone you know: a packing list, a morning routine, or jobs for a club. Use their words for each job. Add a **Reset** button that unticks every job (**Turn BedJob off**) and sets Done to 0. Then watch them use it without helping. What did they expect to happen that didn't?
+Make a checklist for someone you know: a packing list, a morning routine, or jobs for a club. Use their words for each job. Add a **Reset** button that unticks every job (**Turn BedJob off**) and sets done to 0. Then watch them use it without helping. What did they expect to happen that didn't?
 
-**Another idea:** a *Start again* button that unticks every job. Give it **Turn BedJob off**, the same for the other two jobs, then set Done back to 0 and update DoneText.
+**Another idea:** a *Start again* button that unticks every job. Give it **Turn BedJob off**, the same for the other two jobs, then set done back to 0 and update DoneText.

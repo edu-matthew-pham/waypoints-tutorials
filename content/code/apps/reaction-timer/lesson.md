@@ -48,7 +48,7 @@ clip:
   - caption: { text: "2 + random(4): 2 to 5 seconds, so nobody can guess it.", say: "Two plus random four. Two to five seconds, so nobody can guess it." }
   - type: { selector: "dialog[open] [data-ab='param:seconds']", text: "2 + random(4)" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - caption: { text: "Then it shows NOW! and sets Ready to true.", say: "Then it shows NOW, and sets Ready to true." }
+  - caption: { text: "Then it shows NOW! and sets ready to true.", say: "Then it shows NOW, and sets ready to true." }
   - click: { selector: ".view-events .ev.sel [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:object:Signal']" }
   - click: { selector: "[data-ab='entry:setText']" }
@@ -66,17 +66,17 @@ try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 2,
 guide: locked
 check:
   type: code
-  text: "On the Wait screen, an After 2 + random(4) seconds event that sets Signal to NOW! and Ready to true."
-  rules: { event: [["when After 2 + random(4) seconds", "Set Signal text to \"NOW!\"", "Set variable Ready to true"]] }
+  text: "On the Wait screen, an After 2 + random(4) seconds event that sets Signal to NOW! and ready to true."
+  rules: { event: [["when After 2 + random(4) seconds", "Set Signal text to \"NOW!\"", "Set variable ready to true"]] }
 ```
 
 Why on the Wait screen? An After event starts counting when its screen starts. The Start button goes to the Wait screen, so every round starts a fresh wait.
 
-The screens are made for you: Start, with its button, and Wait, with a Signal text that says *Wait for it…*. The Wait screen's **On start of screen** event already sets Ready to false and Time to 0.
+The screens are made for you: Start, with its button, and Wait, with a Signal text that says *Wait for it…*. The Wait screen's **On start of screen** event already sets ready to false and reactionTime to 0.
 
 1. Click the **Wait** screen, then the **Events** tab.
 2. Choose **+ Add event**, **+ Condition**, **System**, **After … seconds**: `2 + random(4)`. `random(4)` is a whole number from 0 to 3.
-3. Add the actions **Set Signal text to** `"NOW!"` and **Set variable Ready to** `true`.
+3. Add the actions **Set Signal text to** `"NOW!"` and **Set variable ready to** `true`.
 
 ## Build 2: count the time
 
@@ -84,7 +84,7 @@ The screens are made for you: Start, with its button, and Wait, with a Signal te
 stage: run
 app: true
 query: { code: "@app.json#sol-step-2", level: 2, id: reaction-2 }
-caption: "Every 0.1 seconds, while Ready"
+caption: "Every 0.1 seconds, while ready"
 clip:
   - click: { selector: "[data-ab='screen:Wait']" }
   - click: { selector: "[data-ab='tab:events']" }
@@ -95,7 +95,7 @@ clip:
   - click: { selector: "[data-ab='entry:onEvery']" }
   - type: { selector: "dialog[open] [data-ab='param:seconds']", text: "0.1" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - caption: { text: "Only after NOW!: a sub-event, Ready = true.", say: "Only after NOW. Ready is true." }
+  - caption: { text: "Only after NOW!: a sub-event, ready = true.", say: "Only after NOW. ready is true." }
   - click: { selector: ".view-events .ev.sel [data-ab='event-menu']" }
   - click: { selector: "[data-ab='menu:add-a-sub-event']" }
   - click: { selector: ".view-events .ev.sel [data-ab='add-condition']" }
@@ -103,31 +103,31 @@ clip:
   - click: { selector: "[data-ab='entry:compareVar']" }
   - type: { selector: "dialog[open] [data-ab='param:value']", text: "true" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - caption: { text: "Add 0.1 to Time.", say: "Add point one to Time." }
+  - caption: { text: "Add 0.1 to reactionTime.", say: "Add point one to reactionTime." }
   - click: { selector: ".view-events .ev.sel [data-ab='add-action']" }
   - click: { selector: "[data-ab='group:Variables']" }
   - click: { selector: "[data-ab='entry:addTo']" }
   - click: { selector: "dialog[open] [data-ab='param:var']" }
-  - press: T
+  - press: ArrowDown
   - press: Enter
   - type: { selector: "dialog[open] [data-ab='param:value']", text: "0.1" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - caption: { text: "Time now counts in tenths.", say: "Time now counts in tenths." }
+  - caption: { text: "reactionTime now counts in tenths.", say: "reactionTime now counts in tenths." }
   - wait: 800
 insight: "An Every event repeats for as long as its screen is open; a sub-event decides when its actions count."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 2, height: 640 }
 guide: guided
 check:
   type: code
-  text: "An Every 0.1 seconds event with a sub-event Ready = true that adds 0.1 to Time."
-  rules: { event: [["when Every 0.1 seconds > when Variable Ready = true", "Add 0.1 to variable Time"]] }
+  text: "An Every 0.1 seconds event with a sub-event ready = true that adds 0.1 to reactionTime."
+  rules: { event: [["when Every 0.1 seconds > when Variable ready = true", "Add 0.1 to variable reactionTime"]] }
 ```
 
 Why Every and not After? After runs once. Every runs again and again, so ten times a second is a stopwatch that counts in tenths.
 
 1. On the Wait screen, add an event **System**, **Every … seconds**: `0.1`
-2. From the event's **⋯** menu choose **Add a sub-event**, with the condition **Variable Ready = true**.
-3. Give the sub-event the action **Add 0.1 to variable Time** (choose *Time* in the variable box).
+2. From the event's **⋯** menu choose **Add a sub-event**, with the condition **Variable ready = true**.
+3. Give the sub-event the action **Add 0.1 to variable reactionTime** (choose *reactionTime* in the variable box).
 
 ## Build 3: press the space bar
 
@@ -148,7 +148,7 @@ clip:
   - press: S
   - press: Enter
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - caption: { text: "If Ready is true, go back to Start, which shows the time.", say: "If Ready is true, go back to Start, which shows the time." }
+  - caption: { text: "If ready is true, go back to Start, which shows the time.", say: "If ready is true, go back to Start, which shows the time." }
   - click: { selector: ".view-events .ev.sel [data-ab='event-menu']" }
   - click: { selector: "[data-ab='menu:add-a-sub-event']" }
   - click: { selector: ".view-events .ev.sel [data-ab='add-condition']" }
@@ -161,19 +161,19 @@ clip:
   - click: { selector: "[data-ab='entry:goToScreen']" }
   - click: { selector: "dialog[open] [data-ab='done']" }
   - wait: 900
-insight: "A Key event reacts to the keyboard; checking Ready inside it tells a fair press from one that came too soon."
+insight: "A Key event reacts to the keyboard; checking ready inside it tells a fair press from one that came too soon."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 2, height: 640 }
 guide: guided
 check:
   type: code
-  text: "A Key Space is pressed event with a sub-event Ready = true that goes to the Start screen."
-  rules: { event: [["when Key Space is pressed > when Variable Ready = true", "Go to screen Start"]] }
+  text: "A Key Space is pressed event with a sub-event ready = true that goes to the Start screen."
+  rules: { event: [["when Key Space is pressed > when Variable ready = true", "Go to screen Start"]] }
 ```
 
-Why check Ready? The space bar works whenever the Wait screen is open. Ready is only true once NOW! shows, so it tells a fair press from a guess.
+Why check ready? The space bar works whenever the Wait screen is open. ready is only true once NOW! shows, so it tells a fair press from a guess.
 
 1. On the Wait screen, add an event **Keyboard**, **Key … is pressed**, and choose **Space** in the key box.
-2. Add a sub-event **Variable Ready = true** with the action **Go to screen Start**. The Start screen already shows *Your time* when it starts.
+2. Add a sub-event **Variable ready = true** with the action **Go to screen Start**. The Start screen already shows *Your time* when it starts.
 3. On the **Run** tab, click Start, wait for NOW! and press the space bar. Keys go to the app once you've clicked in it.
 
 ## Build 4: too soon!
@@ -185,12 +185,12 @@ try: { playground: appbuilder, starter: "app.json#sol-step-4", keep: build, leve
 guide: open
 check:
   type: code
-  text: "The Ready = true sub-event has an Else that sets Signal to a too-soon message."
+  text: "The ready = true sub-event has an Else that sets Signal to a too-soon message."
   rules: { event: [["when Key Space is pressed > else", "Set Signal text to"]] }
   how: { event: [["when Key Space is pressed > else", "Set Signal text to"]] }  # the point of the step is the Else
 ```
 
-Press Space before NOW! and nothing happens. Tell the player instead: from the Ready sub-event's **⋯** menu choose **Add an Else below**, with **Set Signal text to** `"Too soon! Wait for NOW!"`. Then try pressing too soon on the Run tab.
+Press Space before NOW! and nothing happens. Tell the player instead: from the ready sub-event's **⋯** menu choose **Add an Else below**, with **Set Signal text to** `"Too soon! Wait for NOW!"`. Then try pressing too soon on the Run tab.
 
 ```test
 Test: Pressing too soon says so
@@ -237,15 +237,15 @@ try: { playground: appbuilder, starter: "app.json#sol-step-5", keep: build, leve
 guide: open
 check:
   type: code
-  text: "A variable Best, and on the Start screen a BestText that shows the best time, kept when a new time is smaller."
-  rules: { contains: ["variable Best"], event: [["when Variable Time > 0", "Variable Time < Best", "Set variable Best to Time"], ["Set BestText text to", "Best"]] }
+  text: "A variable best, and on the Start screen a BestText that shows the best time, kept when a new time is smaller."
+  rules: { contains: ["variable best"], event: [["when Variable reactionTime > 0", "Variable reactionTime < best", "Set variable best to reactionTime"], ["Set BestText text to", "best"]] }
 ```
 
 Keep the player's best (smallest) time and show it on the Start screen.
 
-- Add a variable *Best* starting at 99 (a time nobody will beat by accident), and a Text called *BestText* on the Start screen.
-- In the Start screen's **On start of screen** event, add a sub-event with two conditions, **Variable Time > 0** and **Variable Time < Best**, that sets Best to Time.
-- Add another sub-event, **Variable Best < 99**, that sets BestText to `"Best: {Best} seconds"`.
+- Add a variable *best* starting at 99 (a time nobody will beat by accident), and a Text called *BestText* on the Start screen.
+- In the Start screen's **On start of screen** event, add a sub-event with two conditions, **Variable reactionTime > 0** and **Variable reactionTime < best**, that sets best to reactionTime.
+- Add another sub-event, **Variable best < 99**, that sets BestText to `"Best: {best} seconds"`.
 
 Then play three rounds. Ask someone else to beat your best.
 
@@ -258,7 +258,7 @@ Test: A round sets a best time
 - Press Space
 Expect:
 - The screen is Start
-- Best < 99
+- best < 99
 - The screen shows "Best"
 
 Test: The best time is the smaller one
@@ -269,7 +269,7 @@ Test: The best time is the smaller one
 - Wait 7 seconds
 - Press Space
 Expect:
-- Best <= Time
-- Best < 99
+- best <= reactionTime
+- best < 99
 ```
 

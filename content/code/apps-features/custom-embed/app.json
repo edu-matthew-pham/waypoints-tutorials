@@ -89,7 +89,7 @@
           ]
         },
         {
-          "name": "CountBtn",
+          "name": "CountButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -172,7 +172,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "CountBtn"
+              "target": "CountButton"
             }
           ],
           "actions": [
@@ -317,7 +317,7 @@
           ]
         },
         {
-          "name": "CountBtn",
+          "name": "CountButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -487,7 +487,7 @@
           ]
         },
         {
-          "name": "CountBtn",
+          "name": "CountButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -677,7 +677,7 @@
           ]
         },
         {
-          "name": "CountBtn",
+          "name": "CountButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -760,7 +760,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "CountBtn"
+              "target": "CountButton"
             }
           ],
           "actions": [

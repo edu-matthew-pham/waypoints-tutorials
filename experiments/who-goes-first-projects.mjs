@@ -30,31 +30,31 @@ function change(text, from, to) {
 const start = `# App Who goes first
 - level: 4
 - size: phone
-- list Names = ["Ava", "Ben", "Chloe", "Dev"]
+- list names = ["Ava", "Ben", "Chloe", "Dev"]
 
 # Screen Home
 - Title: text "Who goes first?"; x: 20; y: 16; width: 350; height: 36
 - NameInput: text input; x: 20; y: 64; width: 230; height: 46
-- AddBtn: button "Add"; x: 260; y: 64; width: 110; height: 46
-- PickBtn: button "Pick"; x: 20; y: 122; width: 170; height: 46
-- ResetBtn: button "Reset"; x: 200; y: 122; width: 170; height: 46
+- AddButton: button "Add"; x: 260; y: 64; width: 110; height: 46
+- PickButton: button "Pick"; x: 20; y: 122; width: 170; height: 46
+- ResetButton: button "Reset"; x: 200; y: 122; width: 170; height: 46
 - ResultText: text "Press Pick."; x: 20; y: 182; width: 350; height: 36
-- NamesList: list; shows: Names; x: 20; y: 230; width: 350; height: 260
+- NamesList: list; shows: names; x: 20; y: 230; width: 350; height: 260
 
-## ResetBtn clicked
+## ResetButton clicked
 - ResultText.text = "Press Pick."
 `;
 
 // Goal 1: shuffle, then show whoever is at the top
-const picks = change(start, '## ResetBtn clicked',
-  '## PickBtn clicked\n- Shuffle Names\n- ResultText.text = "{Names[0]} goes first!"\n\n## ResetBtn clicked');
+const picks = change(start, '## ResetButton clicked',
+  '## PickButton clicked\n- Shuffle names\n- ResultText.text = "{names[0]} goes first!"\n\n## ResetButton clicked');
 
 // Goal 2: Pick goes off once it's used, and Reset turns it on again
-let once = change(picks, 'goes first!"\n', 'goes first!"\n- PickBtn.enabled = false\n');
-once = change(once, '## ResetBtn clicked\n', '## ResetBtn clicked\n- PickBtn.enabled = true\n');
+let once = change(picks, 'goes first!"\n', 'goes first!"\n- PickButton.enabled = false\n');
+once = change(once, '## ResetButton clicked\n', '## ResetButton clicked\n- PickButton.enabled = true\n');
 
 // Goal 3: Add puts a new name on the list, but not one that's there already
-const noRepeats = once + '\n## AddBtn clicked and not Names contains NameInput.text\n- Add NameInput.text to Names\n';
+const noRepeats = once + '\n## AddButton clicked and not names contains NameInput.text\n- Add NameInput.text to names\n';
 
 const regions = {
   done: parse(noRepeats, 'done'),

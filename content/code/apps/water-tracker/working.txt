@@ -2,7 +2,7 @@
 
 # region: cap
 Event: when AddButton is clicked.
-   Action on that event: add 1 to variable Glasses.
-   Sub-event below it: Variable Glasses < Goal.
+   Action on that event: add 1 to variable glasses.
+   Sub-event below it: Variable glasses < goal.
    The sub-event has no actions.
 # endregion

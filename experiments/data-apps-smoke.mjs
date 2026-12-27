@@ -23,31 +23,31 @@ const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 const allOk = (step) => step.locator('.check').first().evaluate((el) => el.classList.contains('done') || ([...el.querySelectorAll('.rules li')].length > 0 && [...el.querySelectorAll('.rules li')].every((li) => li.classList.contains('ok'))));
 
-// One table instead, Build 1: make the Songs table in the sidebar
+// One table instead, Build 1: make the songs table in the sidebar
 await page.goto(base + '/code/data-apps/one-table/');
 let step = page.locator('#step-2');
 await step.scrollIntoViewIfNeeded();
 let f = step.frameLocator('iframe').first();
 await f.locator('.stage.design').waitFor();
 assert.equal(await allOk(step), false, 'Build 1 should not tick before the table exists');
-await f.locator('[data-ab="new-table-name"]').fill('Songs');
+await f.locator('[data-ab="new-table-name"]').fill('songs');
 await f.locator('[data-ab="new-table-add"]').click();
 const renameField = async (from, to) => {
-  await f.locator(`[data-ab="field-menu:Songs.${from}"]`).click();
+  await f.locator(`[data-ab="field-menu:songs.${from}"]`).click();
   await f.locator('[data-ab="menu:rename"]').click();
   await f.locator('input[aria-label="Field name"]').fill(to);
   await f.locator('input[aria-label="Field name"]').press('Enter');
 };
 await renameField('name', 'title');
 for (const name of ['artist', 'length']) {
-  await f.locator('[data-ab="add-field:Songs"]').click();
+  await f.locator('[data-ab="add-field:songs"]').click();
   await f.locator('input[aria-label="Field name"]').fill(name);
   await f.locator('input[aria-label="Field name"]').press('Enter');
 }
-await f.locator('[data-ab="field-menu:Songs.length"]').click();
+await f.locator('[data-ab="field-menu:songs.length"]').click();
 await f.locator('[data-ab="menu:number"]').click();
 await page.waitForTimeout(600);
-assert.equal(await allOk(step), true, 'Build 1 ticks once Songs has title, artist and length');
+assert.equal(await allOk(step), true, 'Build 1 ticks once songs has title, artist and length');
 console.log('✓ one-table Build 1: the table check ticks');
 
 // Records and fields: the finished app runs (Total length)
@@ -59,7 +59,7 @@ await f.locator('.view-run [data-ab="widget:TotalButton"]').click();
 assert.match(await f.locator('.view-run [data-ab="widget:TotalText"]').innerText(), /Total: 14 min/);
 console.log('✓ records-and-fields: the finished app totals the lengths');
 
-// Search, filter and sort: the finished app searches into Results
+// Search, filter and sort: the finished app searches into results
 await page.goto(base + '/code/data-apps/search-filter-sort/');
 step = page.locator('#step-1');
 await step.scrollIntoViewIfNeeded();
@@ -78,7 +78,7 @@ f = step.frameLocator('iframe').first();
 await f.locator("[data-ab='widget:PeriodText']").filter({ hasText: 'Period: 2.01 s' }).waitFor();
 await f.locator(".view-run [data-ab='widget:Planet']").nth(1).click();
 await f.locator("[data-ab='widget:PeriodText']").filter({ hasText: 'Period: 4.97 s' }).waitFor();
-await f.locator(".view-run [data-ab='widget:Record']").click();
+await f.locator(".view-run [data-ab='widget:RecordButton']").click();
 await f.locator(".view-run [data-ab='widget:ReadingsView']").filter({ hasText: '4.97' }).waitFor();
 console.log('✓ simulation: the finished lab reports its period, Moon sends gravity, Record adds a row');
 step = page.locator('#step-2');

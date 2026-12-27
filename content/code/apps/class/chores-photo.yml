@@ -9,5 +9,5 @@ activities:
     title: "Tick, untick, photo"
     minutes: 4
     do: |
-      Predict where the photo goes after ticking Homework, unticking it, then adding a photo. Then try it, watching ForChore on the left.
-    notes: "Beside Homework: unticking doesn't change ForChore. A variable keeps its value until something sets it again."
+      Predict where the photo goes after ticking Homework, unticking it, then adding a photo. Then try it, watching forChore on the left.
+    notes: "Beside Homework: unticking doesn't change forChore. A variable keeps its value until something sets it again."

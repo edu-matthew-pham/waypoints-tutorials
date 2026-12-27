@@ -30,7 +30,7 @@ stuck:
   - see: "Playback never appears."
     ask: "Is there a Show Playback in the recording event?"
     fix: "Add Show Playback after setting its sound."
-stretch: "Keep every recording: a list Recordings, Add Mic.sound to it when a recording finishes, and a List object that shows them (each shows as 🔊 Recording). Data apps does this properly with a table and a sound field."
+stretch: "Keep every recording: a list recordings, Add Mic.sound to it when a recording finishes, and a List object that shows them (each shows as 🔊 Recording). Data apps does this properly with a table and a sound field."
 support: "Do Build 2 together; it's the one with the idea in it."
 leads: "Next: Creature stats. Using something in the event that runs when it's ready comes back with every kind of user input."
 exit:

@@ -102,10 +102,10 @@ try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, leve
 guide: open
 check:
   type: code
-  text: "Clicking ResetBtn sets ClubPicker's choice back to \"Chess\" and updates StatusText."
-  rules: { event: [["when ResetBtn is clicked", "Set ClubPicker choice to \"Chess\"", "Set StatusText text to"]] }
+  text: "Clicking ResetButton sets ClubPicker's choice back to \"Chess\" and updates StatusText."
+  rules: { event: [["when ResetButton is clicked", "Set ClubPicker choice to \"Chess\"", "Set StatusText text to"]] }
 hint:
-  - "Add a `ResetBtn is clicked` event."
+  - "Add a `ResetButton is clicked` event."
   - "Use `Set ClubPicker choice to \"Chess\"` (under ClubPicker's actions) and also update `StatusText`."
   - "Note that setting a Dropdown's choice from an event does not fire `choice changes`, so update `StatusText` in the same event."
 ```
@@ -117,7 +117,7 @@ Make **Reset** set `ClubPicker` back to `"Chess"` and update `StatusText` to mat
 ```test
 Test: Reset goes back to Chess
 - Choose "Choir" in ClubPicker
-- Click ResetBtn
+- Click ResetButton
 Expect:
 - ClubPicker.value == "Chess"
 - contains(StatusText.text, "Chess") == true

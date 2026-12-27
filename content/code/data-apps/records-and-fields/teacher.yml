@@ -9,7 +9,7 @@ struggle: "Where each part sits: start the total on the parent event, add inside
 before: |
   These are the first named algorithms of the course: the **accumulator** (running total) and the **running maximum** (best so far). Name them as algorithm ideas, not App Builder features: they come back in Python and spreadsheets.
 
-  A variable can hold one whole row: Set variable longest to Songs[0], then longest.title. While the app runs, the sidebar shows it as { title: ..., artist: ..., length: ... }.
+  A variable can hold one whole row: Set variable longest to songs[0], then longest.title. While the app runs, the sidebar shows it as { title: ..., artist: ..., length: ... }.
 
   A sub-event with no condition always runs; put it after the loop to show the result.
 running:
@@ -25,7 +25,7 @@ stuck:
     fix: "Put the no-condition sub-event below the For each row sub-event."
   - see: "Longest shows nothing or an error about a field."
     ask: "What does longest hold before the loop starts?"
-    fix: "Start it with Set variable longest to Songs[0], so longest.length exists."
+    fix: "Start it with Set variable longest to songs[0], so longest.length exists."
 stretch: "Show how many songs are longer than 3 minutes (a count with a condition)."
 support: "Build the total together, saying each step aloud; pairs do the longest song."
 leads: "Next: Saving between visits."
@@ -33,7 +33,7 @@ exit:
   q: "A table Scores has a field points. Write the three parts of an event that adds up every row's points into a variable sum."
   a: "Set sum to 0 on the event; a sub-event For each row in table Scores that adds row.points to sum; then a sub-event after it that shows sum."
 explain: |
-  A table is a list of **records**. A dot reads one **field** of a record: `SongTable.clickedItem.title`, `Songs[1].artist`, `row.length`.
+  A table is a list of **records**. A dot reads one **field** of a record: `SongTable.clickedItem.title`, `songs[1].artist`, `row.length`.
 
   **For each row** runs once per row, and row is that row. A **running total** starts at 0 before the loop and adds one value per row. A **best so far** starts with the first row and swaps in any row that beats it.
 solutions:

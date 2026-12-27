@@ -10,5 +10,5 @@ activities:
     title: "Where does the best start?"
     minutes: 5
     do: |
-      Before Goal 4, write two starting values on the board: Results[0], and 0 with "none". Ask students to try each in their heads with Mo, then with an artist who isn't in the playlist.
-    notes: "Both work for Mo. Only the second works when Results is empty."
+      Before Goal 4, write two starting values on the board: results[0], and 0 with "none". Ask students to try each in their heads with Mo, then with an artist who isn't in the playlist.
+    notes: "Both work for Mo. Only the second works when results is empty."

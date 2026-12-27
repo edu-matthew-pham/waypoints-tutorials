@@ -10,5 +10,5 @@ activities:
     title: "Is it ever exactly 100?"
     minutes: 5
     do: |
-      Before Goal 3, write 90 on the board, then + 25. Ask: is Pages = 100 true now? Was it ever? Then ask which comparison would catch 115.
+      Before Goal 3, write 90 on the board, then + 25. Ask: is pages = 100 true now? Was it ever? Then ask which comparison would catch 115.
     notes: "= only works when the number lands exactly on the goal, as one glass at a time did in the water tracker. ≥ catches any jump past it."

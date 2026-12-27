@@ -19,7 +19,7 @@ before: |
 
   Break it on purpose uses ≤ for the cap because the slip sits exactly at the boundary, which the test data step then makes explicit. Make sure everyone changes it back: the next step's test data needs a working cap.
 
-  The data flow diagram (Map tab › Data) uses Yourdon/DeMarco shapes: the user as a rectangle, events as circles, data stores as open-ended boxes. It is drawn from what the tests ran, so untested events are dashed, and adding tests fills it in. Fixed values that no event changes (Goal) are left off.
+  The data flow diagram (Map tab › Data) uses Yourdon/DeMarco shapes: the user as a rectangle, events as circles, data stores as open-ended boxes. It is drawn from what the tests ran, so untested events are dashed, and adding tests fills it in. Fixed values that no event changes (goal) are left off.
 running:
   - "Before recording (whole class): read a sketch aloud. Ask what the computer would need to know to check it. That gap is what the runnable test fills."
   - "After Break it: how many clicks would you have needed to find that by hand? How often would you do it?"

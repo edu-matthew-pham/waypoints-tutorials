@@ -31,30 +31,30 @@ try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 4,
 guide: open
 check:
   type: code
-  text: "SpawnBtn creates a copy of Star at a random position; clicking Star destroys the clicked copy, adds 1 to Popped, and updates ScoreText."
-  rules: { event: [["when SpawnBtn is clicked", "Create copy of Star at"], ["when Star is clicked", "Destroy Star", "Add 1 to variable Popped", "Set ScoreText text to"]] }
-  how: { event: [["when SpawnBtn is clicked", "Create copy of Star at"], ["when Star is clicked", "Destroy Star"]] }
+  text: "SpawnButton creates a copy of Star at a random position; clicking Star destroys the clicked copy, adds 1 to popped, and updates ScoreText."
+  rules: { event: [["when SpawnButton is clicked", "Create copy of Star at"], ["when Star is clicked", "Destroy Star", "Add 1 to variable popped", "Set ScoreText text to"]] }
+  how: { event: [["when SpawnButton is clicked", "Create copy of Star at"], ["when Star is clicked", "Destroy Star"]] }
 hint:
-  - "Under `SpawnBtn is clicked`, look under Star's actions for **Create copy of Star at x, y** — use `random(80, 300)` for x and `random(100, 170)` for y."
-  - "Add a `Star is clicked` event with **Destroy Star**, **Add 1 to variable Popped**, and **Set ScoreText text to** `\"Popped: {Popped}\"`."
+  - "Under `SpawnButton is clicked`, look under Star's actions for **Create copy of Star at x, y** — use `random(80, 300)` for x and `random(100, 170)` for y."
+  - "Add a `Star is clicked` event with **Destroy Star**, **Add 1 to variable popped**, and **Set ScoreText text to** `\"Popped: {popped}\"`."
   - "Because `Star is clicked` picks only the star you clicked, `Destroy Star` removes just that one copy."
 ```
 
-1. When `SpawnBtn` is clicked, **Create copy of Star** at `random(80, 300)`, `random(100, 170)`.
-2. When `Star` is clicked, **Destroy Star**, add `1` to `Popped`, and update `ScoreText` to `"Popped: {Popped}"`.
+1. When `SpawnButton` is clicked, **Create copy of Star** at `random(80, 300)`, `random(100, 170)`.
+2. When `Star` is clicked, **Destroy Star**, add `1` to `popped`, and update `ScoreText` to `"Popped: {popped}"`.
 
 ```test
 Test: Spawn star makes a new copy
-- Click SpawnBtn 2 times
+- Click SpawnButton 2 times
 Expect:
 - Star has 3 copies
 
 Test: Clicking a star destroys only that one and counts it
-- Click SpawnBtn 2 times
+- Click SpawnButton 2 times
 - Click Star copy 2
 Expect:
 - Star has 2 copies
-- Popped == 1
+- popped == 1
 - The screen shows "1"
 ```
 
@@ -67,18 +67,18 @@ try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, leve
 guide: open
 check:
   type: code
-  text: "A Grid called PadGrid showing Board, with an item-clicked event toggling Board[PadGrid.clickedRow][PadGrid.clickedCol]."
-  rules: { contains: ["object PadGrid (grid)", "shows Board"], event: [["when An item in PadGrid is clicked", "Set cell PadGrid.clickedRow, PadGrid.clickedCol of list Board to"]] }
+  text: "A Grid called PadGrid showing board, with an item-clicked event toggling board[PadGrid.clickedRow][PadGrid.clickedCol]."
+  rules: { contains: ["object PadGrid (grid)", "shows board"], event: [["when An item in PadGrid is clicked", "Set cell PadGrid.clickedRow, PadGrid.clickedCol of list board to"]] }
 hint:
-  - "On the Design tab, add a **Grid** object (from Data), rename it `PadGrid`, set **Shows** to `Board`, and set **Style** to `Toggle`."
+  - "On the Design tab, add a **Grid** object (from Data), rename it `PadGrid`, set **Shows** to `board`, and set **Style** to `Toggle`."
   - "Add an event: `An item in PadGrid is clicked`."
-  - "Action (under Lists): **Set cell `PadGrid.clickedRow`, `PadGrid.clickedCol` of list `Board` to** `1 - Board[PadGrid.clickedRow][PadGrid.clickedCol]` (flips 0 to 1 and 1 to 0)."
+  - "Action (under Lists): **Set cell `PadGrid.clickedRow`, `PadGrid.clickedCol` of list `board` to** `1 - board[PadGrid.clickedRow][PadGrid.clickedCol]` (flips 0 to 1 and 1 to 0)."
 ```
 
-The 3×3 2D list `Board` (`[[0,0,0], [0,0,0], [0,0,0]]`) is already in the sidebar.
+The 3×3 2D list `board` (`[[0,0,0], [0,0,0], [0,0,0]]`) is already in the sidebar.
 
-1. Add a **Grid** object (from **Data**), rename it `PadGrid`, set **Shows** to `Board`, and set its **Style** to **Toggle** (so `1` lights up and `0` stays off).
-2. When **An item in `PadGrid` is clicked**, set cell `PadGrid.clickedRow`, `PadGrid.clickedCol` of `Board` to `1 - Board[PadGrid.clickedRow][PadGrid.clickedCol]`.
+1. Add a **Grid** object (from **Data**), rename it `PadGrid`, set **Shows** to `board`, and set its **Style** to **Toggle** (so `1` lights up and `0` stays off).
+2. When **An item in `PadGrid` is clicked**, set cell `PadGrid.clickedRow`, `PadGrid.clickedCol` of `board` to `1 - board[PadGrid.clickedRow][PadGrid.clickedCol]`.
 
 *Why `1 - value`?* When a cell is `0`, `1 - 0 = 1`; when it is `1`, `1 - 1 = 0`. One formula toggles both ways with no `If/Else` needed.
 
@@ -105,9 +105,9 @@ check:
 ```step
 stage: make
 insight: "Trying either a 'Clear all stars' button (unpicked Destroy) or resizing the 2D list reinforces both concepts."
-check: { type: reflect, text: "I either added a Clear button that destroys all stars at once, or expanded Board to 4×4 and saw PadGrid resize automatically." }
+check: { type: reflect, text: "I either added a Clear button that destroys all stars at once, or expanded board to 4×4 and saw PadGrid resize automatically." }
 ```
 
 Pick one:
 - Add a **Clear stars** button whose click event calls `Destroy Star` (notice that because no single star was picked, it clears **every** star at once!), **or**
-- Edit `Board` in the sidebar to add a 4th row and 4th column and watch `PadGrid` become a 4×4 board automatically.
+- Edit `board` in the sidebar to add a 4th row and 4th column and watch `PadGrid` become a 4×4 board automatically.

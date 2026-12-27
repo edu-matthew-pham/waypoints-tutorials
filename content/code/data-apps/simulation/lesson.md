@@ -80,16 +80,16 @@ try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, leve
 guide: open
 check:
   type: code
-  text: "Clicking a planet sets Gravity to its g, sends gravity to Sim and shows it in GravityText."
-  rules: { event: [["when Planet is clicked", "Set variable Gravity to Planet.g", "Send gravity = Gravity to Sim", "Set GravityText text to"]] }
+  text: "Clicking a planet sets gravity to its g, sends gravity to Sim and shows it in GravityText."
+  rules: { event: [["when Planet is clicked", "Set variable gravity to Planet.g", "Send gravity = gravity to Sim", "Set GravityText text to"]] }
 ```
 
 The three planet buttons are copies of one object, *Planet*, and each copy has its own *g* (look at its Properties).
 
 1. Add an event: **Planet is clicked**.
-2. **Set variable Gravity to** `Planet.g`
-3. **Send gravity = Gravity to Sim** (in Sim's group).
-4. **Set GravityText text to** `"Gravity: {Gravity} m/s²"`
+2. **Set variable gravity to** `Planet.g`
+3. **Send gravity = gravity to Sim** (in Sim's group).
+4. **Set GravityText text to** `"Gravity: {gravity} m/s²"`
 
 Run it. Does the pendulum swing faster or slower on the Moon?
 
@@ -97,50 +97,50 @@ Run it. Does the pendulum swing faster or slower on the Moon?
 Test: A planet sets the gravity and shows it
 - Click Planet copy 1
 Expect:
-- Gravity == 1.6
+- gravity == 1.6
 - The screen shows "1.6"
 
 Test: Another planet changes it again
 - Click Planet copy 1
 - Click Planet copy 2
 Expect:
-- Gravity == 3.7
+- gravity == 3.7
 - The screen shows "3.7"
 ```
 
 ## Build 3: record a reading
 
 ```step
-appPicture: [{ click: Record }]
+appPicture: [{ click: RecordButton }]
 stage: run
 insight: "Recording Sim.length and Sim.period into a table turns a live simulation into data the student can compare, which is the point of the lab."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 680 }
 guide: open
 check:
   type: code
-  text: "Record adds a row to Readings with the length, gravity and period."
-  rules: { event: [["when Record is clicked", "Add a row to table Readings", "length = Sim.length", "gravity = Gravity", "period = Sim.period"]] }
+  text: "Record adds a row to readings with the length, gravity and period."
+  rules: { event: [["when RecordButton is clicked", "Add a row to table readings", "length = Sim.length", "gravity = gravity", "period = Sim.period"]] }
 ```
 
-Add an event: **Record is clicked** → **Add a row to table Readings**, with *length* `Sim.length`, *gravity* `Gravity` and *period* `Sim.period`.
+Add an event: **RecordButton is clicked** → **Add a row to table readings**, with *length* `Sim.length`, *gravity* `gravity` and *period* `Sim.period`.
 
 ```test
 Test: Record adds a reading with the gravity
 - Click Planet copy 1
 - Sim sends length 1
 - Sim sends period 4.97
-- Click Record
+- Click RecordButton
 Expect:
-- count(Readings) == 1
-- Readings[0].gravity == 1.6
-- Readings[0].period == 4.97
+- count(readings) == 1
+- readings[0].gravity == 1.6
+- readings[0].period == 4.97
 
 Test: Each click records another reading
 - Sim sends length 1
 - Sim sends period 2.01
-- Click Record 3 times
+- Click RecordButton 3 times
 Expect:
-- count(Readings) == 3
+- count(readings) == 3
 ```
 
 ## Check: what gets through?
@@ -181,27 +181,27 @@ guide: open
 tasks:
   - check:
       type: code
-      text: "Clear empties the Readings table."
-      rules: { event: [["when ClearButton is clicked", "Clear table Readings"]] }
+      text: "Clear empties the readings table."
+      rules: { event: [["when ClearButton is clicked", "Clear table readings"]] }
   - check: { type: reflect, text: "I added another idea of my own, such as a Jupiter button (g = 24.8) or a count of readings." }
 ```
 
 ### Clear the readings
 
-There's a **Clear** button. Make it clear the *Readings* table.
+There's a **Clear** button. Make it clear the *readings* table.
 
 ```test
 Test: Clear empties the readings
 - Sim sends length 1
 - Sim sends period 2.01
-- Click Record 2 times
+- Click RecordButton 2 times
 - Click ClearButton
 Expect:
-- count(Readings) == 0
+- count(readings) == 0
 ```
 
 ### One more idea
 
-Add a **Jupiter** button: duplicate a Planet and set its *g* to 24.8. Or show how many readings there are with `count(Readings)`.
+Add a **Jupiter** button: duplicate a Planet and set its *g* to 24.8. Or show how many readings there are with `count(readings)`.
 
-**Another idea:** ask before clearing, so one slip doesn't lose every reading. In the Clear event, use **Ask confirm** *Clear all your readings?* as `clear` instead, and move **Clear table Readings** into a new event **Dialog clear is confirmed**.
+**Another idea:** ask before clearing, so one slip doesn't lose every reading. In the Clear event, use **Ask confirm** *Clear all your readings?* as `clear` instead, and move **Clear table readings** into a new event **Dialog clear is confirmed**.

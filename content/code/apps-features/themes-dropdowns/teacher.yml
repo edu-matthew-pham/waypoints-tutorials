@@ -19,7 +19,7 @@ stuck:
     fix: "Wrap it in curly brackets: \"Selected: {ClubPicker.value}\"."
   - see: "Reset changes the dropdown but StatusText stays on the old club."
     ask: "Does changing a dropdown from an event fire 'choice changes'?"
-    fix: "No — set StatusText in the ResetBtn event too."
+    fix: "No — set StatusText in the ResetButton event too."
 stretch: "Bind ClubPicker to a List variable of clubs at Level 3 so a new club added to the list appears in the Dropdown automatically."
 support: "Point students to 💡 Hint for exact action names and the Blocks guide link."
 leads: "Pairs well with Cards and live filters (using a Dropdown to filter a Table)."

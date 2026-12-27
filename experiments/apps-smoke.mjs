@@ -50,7 +50,7 @@ await step.scrollIntoViewIfNeeded();
 f = step.frameLocator('iframe').first();
 await f.locator('.stage.design').waitFor();
 await f.locator('[data-ab="object:SaveButton"]').waitFor();
-await f.locator('[data-ab="new-variable-name"]').fill('Minutes');
+await f.locator('[data-ab="new-variable-name"]').fill('minutes');
 await f.locator('[data-ab="new-variable-name"]').press('Enter');
 await f.locator('[data-ab="tab:events"]').click();
 await step.locator('iframe').first().evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' })); // keep the editor's dialogs in view

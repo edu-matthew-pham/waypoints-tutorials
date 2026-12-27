@@ -13,7 +13,7 @@ before: |
 solutions:
   step-5: "app.json#sol-make"
 running:
-  - "Show the live Snacks table in the sidebar while filtering to prove all 4 rows remain untouched."
+  - "Show the live snacks table in the sidebar while filtering to prove all 4 rows remain untouched."
   - "Point out that setting a filter's value to \"\" clears that filter."
 stuck:
   - see: "Filter complains there is no variable called kind."

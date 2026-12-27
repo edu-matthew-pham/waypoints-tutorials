@@ -8,7 +8,7 @@
   },
   "variables": [
     {
-      "name": "Notes",
+      "name": "notes",
       "value": [
         "Bring charger",
         "Pack headphones"
@@ -39,7 +39,7 @@
           ]
         },
         {
-          "name": "AddBtn",
+          "name": "AddButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -57,7 +57,7 @@
           ]
         },
         {
-          "name": "ClearBtn",
+          "name": "ClearButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -84,7 +84,7 @@
               "text": "",
               "visible": true,
               "vars": {},
-              "source": "Notes",
+              "source": "notes",
               "x": 20,
               "y": 116,
               "w": 320,
@@ -100,7 +100,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "AddBtn"
+              "target": "AddButton"
             }
           ],
           "actions": [
@@ -125,7 +125,7 @@
             {
               "type": "listAdd",
               "value": "Dialog.value",
-              "list": "Notes"
+              "list": "notes"
             },
             {
               "type": "showToast",
@@ -140,7 +140,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "ClearBtn"
+              "target": "ClearButton"
             }
           ],
           "actions": [
@@ -164,7 +164,7 @@
           "actions": [
             {
               "type": "listClear",
-              "list": "Notes"
+              "list": "notes"
             },
             {
               "type": "showToast",
@@ -195,7 +195,7 @@
   },
   "variables": [
     {
-      "name": "Notes",
+      "name": "notes",
       "value": [
         "Bring charger",
         "Pack headphones"
@@ -226,7 +226,7 @@
           ]
         },
         {
-          "name": "AddBtn",
+          "name": "AddButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -244,7 +244,7 @@
           ]
         },
         {
-          "name": "ClearBtn",
+          "name": "ClearButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -271,7 +271,7 @@
               "text": "",
               "visible": true,
               "vars": {},
-              "source": "Notes",
+              "source": "notes",
               "x": 20,
               "y": 116,
               "w": 320,
@@ -302,7 +302,7 @@
   },
   "variables": [
     {
-      "name": "Notes",
+      "name": "notes",
       "value": [
         "Bring charger",
         "Pack headphones"
@@ -333,7 +333,7 @@
           ]
         },
         {
-          "name": "AddBtn",
+          "name": "AddButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -351,7 +351,7 @@
           ]
         },
         {
-          "name": "ClearBtn",
+          "name": "ClearButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -378,7 +378,7 @@
               "text": "",
               "visible": true,
               "vars": {},
-              "source": "Notes",
+              "source": "notes",
               "x": 20,
               "y": 116,
               "w": 320,
@@ -394,7 +394,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "AddBtn"
+              "target": "AddButton"
             }
           ],
           "actions": [
@@ -419,7 +419,7 @@
             {
               "type": "listAdd",
               "value": "Dialog.value",
-              "list": "Notes"
+              "list": "notes"
             },
             {
               "type": "showToast",
@@ -450,7 +450,7 @@
   },
   "variables": [
     {
-      "name": "Notes",
+      "name": "notes",
       "value": [
         "Bring charger",
         "Pack headphones"
@@ -481,7 +481,7 @@
           ]
         },
         {
-          "name": "AddBtn",
+          "name": "AddButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -499,7 +499,7 @@
           ]
         },
         {
-          "name": "ClearBtn",
+          "name": "ClearButton",
           "kind": "button",
           "instanceVars": [],
           "instances": [
@@ -526,7 +526,7 @@
               "text": "",
               "visible": true,
               "vars": {},
-              "source": "Notes",
+              "source": "notes",
               "x": 20,
               "y": 116,
               "w": 320,
@@ -542,7 +542,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "AddBtn"
+              "target": "AddButton"
             }
           ],
           "actions": [
@@ -567,7 +567,7 @@
             {
               "type": "listAdd",
               "value": "Dialog.value",
-              "list": "Notes"
+              "list": "notes"
             },
             {
               "type": "showToast",
@@ -582,7 +582,7 @@
           "conds": [
             {
               "type": "onClicked",
-              "target": "ClearBtn"
+              "target": "ClearButton"
             }
           ],
           "actions": [
@@ -606,7 +606,7 @@
           "actions": [
             {
               "type": "listClear",
-              "list": "Notes"
+              "list": "notes"
             },
             {
               "type": "showToast",

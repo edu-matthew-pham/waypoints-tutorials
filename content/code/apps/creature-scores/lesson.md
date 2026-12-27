@@ -28,7 +28,7 @@ explainClip:
     - caption: { text: "Same functions, Tide's stats: a different answer.", say: "Same functions, Tide's stats, a different answer." }
     - wait: 1400
 ---
-In *Tidy up the journal*, a function **did** something: Pick set Chosen and went to Describe. A function can also **work something out and give it back**, like a calculator button:
+In *Tidy up the journal*, a function **did** something: Pick set chosen and went to Describe. A function can also **work something out and give it back**, like a calculator button:
 
 - `BarWidth(80)` gives back `160`, the width of a bar for a stat of 80.
 - `Overall(80, 60, 30)` gives back `57`, one score for three stats.
