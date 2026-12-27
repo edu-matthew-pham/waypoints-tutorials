@@ -136,7 +136,7 @@ clip:
   - type: { selector: "dialog[open] [data-ab='value:artist']", text: "ArtistInput.text" }
   - type: { selector: "dialog[open] [data-ab='value:length']", text: "int(LengthInput.text)" }
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - expect: { selector: ".view-events event-sheet", contains: "Add a row to table songs" }
+  - expect: { selector: ".view-events event-sheet", contains: "songs Add a row" }
   - wait: 900
 insight: "Add a row takes one value for each field, so a new song arrives as a whole record and lands at the end of the table."
 try: { playground: appbuilder, starter: "app.json#sol-step-3", keep: build, level: 4, height: 640 }

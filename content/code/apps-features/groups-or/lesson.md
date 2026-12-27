@@ -1,11 +1,11 @@
 ---
 order: 5
 unit: logic
-title: "Object groups and OR blocks"
-summary: "Put several buttons into one Object Group so a single event handles all of them, and use an OR block when either of two conditions should trigger the same action."
+title: "Object groups and OR events"
+summary: "Put several buttons into one Object Group so a single event handles all of them, and use an OR event when either of two conditions should run the same action."
 language: maths
 shape: build
-hook: "Copy-pasting the same event onto three buttons means fixing every bug three times. Object Groups let one event handle the whole set, and OR blocks combine alternative checks cleanly."
+hook: "Copy-pasting the same event onto three buttons means fixing every bug three times. Object Groups let one event handle the whole set, and an OR event runs when any one of its conditions is true."
 ---
 **No videos this time.** Build in **Blocks** or **Text** view — each goal ticks as soon as your app has it. Assumes [App Builder apps](../../apps/).
 
@@ -20,7 +20,7 @@ check: { type: reflect, text: "I clicked Dodgeball, Relay and Trivia, saw votes 
 
 This is the finished **Quick poll** app. Click **Dodgeball**, **Relay**, and **Trivia**. Notice that all three buttons run one shared event, and the *"Popular choice!"* message appears either when **votes ≥ 5** OR when **lastPick = "Trivia"**.
 
-To see full apps using Object Groups and OR blocks, open **Flashcards & Quiz Trainer** or **Maker Lab & Gear Loan Tracker** in App Builder's **Create › Templates** gallery.
+To see full apps using Object Groups and OR events, open **Flashcards & Quiz Trainer** or **Maker Lab & Gear Loan Tracker** in App Builder's **Create › Templates** gallery.
 
 ## Goal 1: handle all three vote buttons with one Object Group
 
@@ -67,7 +67,7 @@ Expect:
 ```step
 appPicture: [{ click: TriviaButton }]
 stage: run
-insight: "A whole-event OR block runs whenever any one of its conditions is true, replacing two duplicated events."
+insight: "An OR event runs whenever any one of its conditions is true, replacing two duplicated events."
 try: { playground: appbuilder, starter: "app.json#sol-step-2", keep: build, level: 4, height: 620 }
 guide: open
 check:
@@ -78,7 +78,7 @@ check:
 hint:
   - "First add a `ResetButton is clicked` event that sets `votes` to `0`, `lastPick` to `\"\"`, and `StatusText` to `\"Votes: 0\"`."
   - "Add a new event with two conditions: `Variable votes ≥ 5` and `Variable lastPick = \"Trivia\"`."
-  - "Click the event's `⋯` menu and switch it to **OR block** (so it reads `or` instead of `and`), then set `StatusText` to `\"Popular choice! Votes: {votes}\"`."
+  - "Above the two conditions is a menu that says **ALL of these**. Change it to **ANY of these**, so `or` shows beside the second condition instead of `and`. Then set `StatusText` to `\"Popular choice! Votes: {votes}\"`."
 ```
 
 1. Make `ResetButton` reset `votes` to `0`, `lastPick` to `""`, and `StatusText` to `"Votes: 0"`.
@@ -110,15 +110,15 @@ stage: investigate
 insight: "Distinguishing AND (all conditions true) from OR (at least one condition true) is a classic logic slip."
 check:
   type: question
-  q: "You forget to switch the Goal 2 event to an OR block, leaving it as a normal AND event. The user clicks Trivia once (votes is 1). What happens?"
+  q: "You forget to change the Goal 2 event to **ANY of these**, so it still says **ALL of these**. The user clicks Trivia once (votes is 1). What happens?"
   options:
     - "Nothing changes, because votes ≥ 5 is still false and an AND event needs every condition true"
     - "It shows Popular choice right away because lastPick = \"Trivia\" is true on the first click"
-    - "App Builder turns the event into an OR block automatically when two variables are compared"
+    - "App Builder changes the event to ANY of these by itself when two variables are compared"
     - "It resets votes back to 0 because one of the conditions failed the check"
   answer: 0
-  feedback: [null, "That only happens in an OR block; a normal event requires BOTH conditions to be true.", "Normal events always default to AND unless you switch them to OR.", "A false condition simply skips the event's actions."]
-  explain: "In a normal event, conditions are joined with AND — every condition must be true at the same time. Switching the event to an OR block lets it run when either votes ≥ 5 or lastPick = \"Trivia\" is true."
+  feedback: [null, "That only happens with ANY of these. With ALL of these, both conditions have to be true.", "An event stays on ALL of these until you change it.", "A false condition simply skips the event's actions."]
+  explain: "With ALL of these, conditions are joined with AND, so every condition must be true at the same time. With ANY of these, the event runs when either votes ≥ 5 or lastPick = \"Trivia\" is true."
 ```
 
 ## Make it yours: add a fourth option with zero new events

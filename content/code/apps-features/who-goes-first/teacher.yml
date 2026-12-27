@@ -25,7 +25,7 @@ stuck:
     fix: "Click the condition and tick Not."
 stretch: "Use the shuffled list for something else, such as two teams: positions 0 and 1 against 2 and 3."
 support: "Point students to 💡 Hint and the Blocks guide. For Goal 3, open the smaller question first."
-leads: "Pairs well with Object groups and OR blocks, or Dialogs and toast (say why a name wasn't added)."
+leads: "Pairs well with Object groups and OR events, or Dialogs and toast (say why a name wasn't added)."
 exit:
   q: "An event has the condition: not names contains \"Ben\". When does it run?"
   a: "When Ben isn't on the list."
