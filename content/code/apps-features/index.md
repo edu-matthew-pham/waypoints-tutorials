@@ -16,7 +16,7 @@ units:
     summary: "Confirm actions with Dialogs and Toasts, cut repeated events with Object Groups and OR events, and use Shuffle, not and buttons that turn off."
   - id: interactive
     title: Interactive and games
-    summary: "Create and remove copies while the app runs, and turn a 2D list into a clickable Grid."
+    summary: "Add behaviours such as counting down and dragging, create and remove copies while the app runs, and turn a 2D list into a clickable Grid."
   - id: extensions
     title: Extensions
     summary: "Optional Level 4 packs turned on per project: Charts, Synth and MIDI, Pattern Trainer AI, and Export."
