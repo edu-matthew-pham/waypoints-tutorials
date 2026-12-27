@@ -58,7 +58,7 @@ clip:
   - press: a
   - press: Enter
   - click: { selector: "dialog[open] [data-ab='done']" }
-  - expect: { selector: ".view-events event-sheet", contains: "end of list artists" }
+  - expect: { selector: ".view-events event-sheet", contains: "artists Add ArtistInput.text to the end" }
   - wait: 900
 insight: "Adding to both lists in one event is how the two stay in step: the new title and artist both land at the end, at the same place."
 try: { playground: appbuilder, starter: "app.json#start", keep: build, level: 3, height: 600 }

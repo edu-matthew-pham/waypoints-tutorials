@@ -1,4 +1,130 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js @ f1a191c (App Builder 2.19.7)
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js @ f4f2e41 (App Builder 2.29.0)
+// src/core/behaviours.js
+var DRAG_KINDS = ["shape", "image", "text", "button", "container"];
+var BEHAVIOURS = {
+  draggable: {
+    id: "draggable",
+    name: "Draggable",
+    title: "Draggable",
+    hint: "People can pick it up and drop it somewhere.",
+    suits: DRAG_KINDS,
+    settings: [
+      { name: "dropOn", label: "Drop on", type: "target", default: "", empty: ["anywhere", "Anywhere"], missing: "to drop it on" },
+      {
+        name: "missed",
+        label: "If it misses",
+        type: "choice",
+        default: "back",
+        options: [["back", "Goes back to where it was"], ["stay", "Stays where it\u2019s dropped"]],
+        when: (b) => !!b.dropOn
+      },
+      { name: "lineUp", label: "Line up neatly where it lands", type: "yesno", default: true, when: (b) => !!b.dropOn }
+    ],
+    gives: ["enabled"],
+    blocks: { cond: ["onDragged", "onDropped", "onDroppedOn"], act: ["setDraggable"] },
+    reads: ["Pointer.x", "Pointer.y"],
+    help: "People can drag it, or tap it and then tap where it goes. With a keyboard: Tab to it, Enter to pick it up, Tab to a place, Enter to drop, Escape to put it back.",
+    forAi: "It moves the object itself, by mouse, touch and keyboard, so events only say what a drop means. A container takes what is dropped on it inside, and lines it up."
+  },
+  countsDown: {
+    id: "countsDown",
+    name: "CountsDown",
+    title: "Counts down",
+    hint: "Counts seconds down to 0, then tells your events.",
+    suits: ["text", "shape", "button"],
+    settings: [
+      { name: "from", label: "Seconds to count down from", type: "number", default: 30, min: 1, max: 3600 },
+      { name: "autoStart", label: "Start when the screen opens", type: "yesno", default: true },
+      { name: "show", label: "Show the number in its text", type: "yesno", default: true }
+    ],
+    gives: ["enabled", "secondsRemaining"],
+    starts: (b) => ({ enabled: b.autoStart, secondsRemaining: b.from }),
+    blocks: { cond: ["onCountedDown"], act: ["setSecondsRemaining", "setCountsDown"] },
+    reads: [],
+    help: "When it reaches 0, the event \u201Cfinishes counting down\u201D runs.",
+    forAi: "It does the counting and shows the number, so don\u2019t also write Every 1 seconds. Use `## Card.CountsDown finished` for when the time is up, and `Card.CountsDown.secondsRemaining = 30` to start again. Switching it off stops the time, and on lets it go on. For words round the number, use show: no and set another Text on every tick."
+  },
+  oneChosen: {
+    id: "oneChosen",
+    name: "OneChosen",
+    title: "One chosen",
+    hint: "People choose one at a time, like the answers in a quiz.",
+    suits: ["button", "shape", "text", "image"],
+    settings: [
+      { name: "among", label: "Choose one from", type: "target", default: "", takes: "group", empty: ["copies", "Its own copies"], missing: "to choose from" },
+      { name: "firstChosen", label: "Start with the first one chosen", type: "yesno", default: false }
+    ],
+    gives: ["enabled", "chosen"],
+    starts: () => ({ chosen: false }),
+    blocks: { cond: ["isChosen"], act: ["setChosen", "setOneChosen"] },
+    reads: [],
+    help: "The chosen one gets an outline and a tick. Buttons are drawn as choices, so they look different from a button that does something. With a keyboard: Tab to one, then Enter.",
+    forAi: "It marks the chosen one itself, and draws a Button as a choice. For quiz answers use one object with a copy for each answer. To check it: `### Card.OneChosen.chosen == true`, which picks the chosen one, then `#### Card.text == Answer`. Before the next question: `Card.OneChosen.chosen = false`. Separate objects need a group, with among naming it on every one."
+  },
+  movesWithKeys: {
+    id: "movesWithKeys",
+    name: "MovesWithKeys",
+    title: "Moves with keys",
+    hint: "The arrow keys move it, such as a table on a room plan.",
+    suits: DRAG_KINDS,
+    settings: [
+      { name: "keys", label: "Keys", type: "choice", default: "both", options: [["both", "Arrows, or W A S D"], ["arrows", "Arrows"], ["wasd", "W A S D"]] },
+      { name: "directions", label: "It can go", type: "choice", default: "all", options: [["all", "Every way"], ["across", "Left and right"], ["upDown", "Up and down"]] },
+      { name: "speed", label: "Speed, in pixels a second", type: "number", default: 200, min: 10, max: 2e3 },
+      { name: "showArrows", label: "Show arrows on the screen to press", type: "yesno", default: true }
+    ],
+    gives: ["enabled"],
+    uses: () => true,
+    blocks: { cond: [], act: ["setMovesWithKeys"] },
+    reads: [],
+    help: "Hold a key down to move it. It can leave the screen unless you add Stays inside. The arrows on the screen do the same job, and cover the bottom left corner.",
+    forAi: "It moves the object itself, and shows arrows on the screen to press, so don\u2019t also write Key held events. Not for an object in a row or column container. Leave the bottom left 190 by 190 pixels free for the arrows, or use showArrows: no. When there are several to move, use OneChosen too: switch it off for every copy in a function, then on for the chosen one. Add StaysInside as well to keep it on the screen."
+  },
+  staysInside: {
+    id: "staysInside",
+    name: "StaysInside",
+    title: "Stays inside",
+    hint: "It can\u2019t go past the edges of the screen, or of a box you choose.",
+    suits: DRAG_KINDS,
+    settings: [
+      { name: "within", label: "Stay inside", type: "target", default: "", takes: "object", empty: ["screen", "The screen"], missing: "to stay inside" }
+    ],
+    gives: ["enabled"],
+    blocks: { cond: [], act: ["setStaysInside"] },
+    reads: [],
+    help: "It works however the object moves: keys, dragging or your events.",
+    forAi: "It works with the other behaviours and with events that set x or y."
+  },
+  snapsToGrid: {
+    id: "snapsToGrid",
+    name: "SnapsToGrid",
+    title: "Snaps to grid",
+    hint: "It lands on the squares of a grid, such as a day on a planner.",
+    suits: DRAG_KINDS,
+    settings: [
+      { name: "within", label: "The grid is on", type: "target", default: "", takes: "object", empty: ["screen", "The screen"], missing: "to put the grid on" },
+      { name: "width", label: "How wide each square is", type: "number", default: 40, min: 8, max: 1e3 },
+      { name: "height", label: "How high each square is", type: "number", default: 40, min: 8, max: 1e3 }
+    ],
+    gives: ["enabled", "column", "row"],
+    starts: () => ({ column: 0, row: 0 }),
+    blocks: { cond: [], act: ["setSnapsToGrid"] },
+    reads: [],
+    help: "Add Draggable, Moves with keys or both. A drop lands on the nearest square, and one press of a key moves one square. Select it to see the squares here.",
+    forAi: "It only decides where the object lands, so add Draggable, MovesWithKeys or both to move it. The squares start at the top left of within, and an object smaller than a square sits in its middle. `Card.SnapsToGrid.column` and `Card.SnapsToGrid.row` say which square it is on: the first is 0, and both are -1 when it is off the grid. So a list can name them: `Days[Card.SnapsToGrid.row]`. Check `Card.SnapsToGrid.column >= 0` first."
+  }
+};
+var BEHAVIOUR_LIST = Object.values(BEHAVIOURS);
+var BEHAVIOUR_VALUES = Object.fromEntries(BEHAVIOUR_LIST.map((b) => [b.name, b.gives]));
+function behaviourText(b) {
+  const def = BEHAVIOURS[b.id];
+  const words = def.settings.filter((s) => !s.when || s.when(b)).map((s) => {
+    const v = b[s.name];
+    return `${s.name}: ${s.type === "target" ? v || s.empty[0] : s.type === "yesno" ? v ? "yes" : "no" : JSON.stringify(v)}`;
+  });
+  return [`behaviour ${def.name}`, ...words].join("; ");
+}
+
 // ../shared/app-messages.js
 var MAX_TEXT = 1e3;
 var NAME = /^[A-Za-z][A-Za-z0-9_]{0,31}$/;
@@ -66,7 +192,9 @@ var ExprError = class extends Error {
     this.name = "ExprError";
   }
 };
+var besideBlank = (v, other) => v !== null ? v : typeof other === "number" ? 0 : "";
 function compare(a, op, b) {
+  if (a === null || b === null) [a, b] = [besideBlank(a, b), besideBlank(b, a)];
   if (op === "=" || op === "\u2260") {
     const eq = typeof a === typeof b ? a === b : String(a) === String(b);
     return op === "=" ? eq : !eq;
@@ -88,12 +216,14 @@ function compare(a, op, b) {
 }
 var isRecord = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 function fmt(v) {
+  if (v === null) return "";
   if (Array.isArray(v)) return v.map(fmt).join(", ");
   if (isRecord(v)) return Object.values(v).map(fmt).join(", ");
   if (typeof v === "number") return Number.isInteger(v) ? String(v) : String(Math.round(v * 1e6) / 1e6);
   return String(v);
 }
 function needNum(v, joining = false) {
+  if (v === null) return 0;
   if (typeof v !== "number") {
     const words = joining && typeof v === "string" && v.trim() !== "" && Number.isNaN(Number(v));
     throw new ExprError(`Maths needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. ${words ? 'To put a value into words, use { } inside the quotes, like "Total: {total}".' : "Turn text into a number first: int(...) for whole numbers, float(...) for decimals like 2.50."}`);
@@ -111,15 +241,12 @@ var FUNCS = {
     const n = parseFloat(String(v).trim());
     return Number.isNaN(n) ? 0 : n;
   } },
-  round: { n: 1, f: (v) => Math.round(needNum(v)) },
   floor: { n: 1, f: (v) => Math.floor(needNum(v)) },
   ceil: { n: 1, f: (v) => Math.ceil(needNum(v)) },
   abs: { n: 1, f: (v) => Math.abs(needNum(v)) },
-  min: { n: 2, f: (a, b) => Math.min(needNum(a), needNum(b)) },
-  max: { n: 2, f: (a, b) => Math.max(needNum(a), needNum(b)) },
-  len: { n: 1, f: (v) => String(v).length },
-  upper: { n: 1, f: (v) => String(v).toUpperCase() },
-  lower: { n: 1, f: (v) => String(v).toLowerCase() },
+  len: { n: 1, f: (v) => fmt(v).length },
+  upper: { n: 1, f: (v) => fmt(v).toUpperCase() },
+  lower: { n: 1, f: (v) => fmt(v).toLowerCase() },
   str: { n: 1, f: (v) => fmt(v) }
 };
 var needList = (v, fn) => {
@@ -216,8 +343,8 @@ function colourValue(v) {
 
 // ../event-core/dictionary.js
 var DICTIONARY = {
-  clicked: { event: true, slots: { target: "target" }, text: "{target} clicked", label: "{target} clicked" },
-  sends: { event: true, slots: { target: "name", param: "name" }, text: "{target} sends param {param}", label: "{target} sends param {param}", was: ["{target} sends {param}"] },
+  clicked: { trigger: true, slots: { target: "target" }, text: "{target} clicked", label: "{target} clicked" },
+  sends: { trigger: true, slots: { target: "name", param: "name" }, text: "{target} sends param {param}", label: "{target} sends param {param}", was: ["{target} sends {param}"] },
   send: { slots: { target: "name", param: "name", value: "value" }, text: "Send to {target}: param {param} = {value}", label: "Send to {target} param {param} value {value}", was: ["Send {param} = {value} to {target}"] },
   // Only Site Builder has these today. App Builder uses the same words if it ever gets classes
   addClass: { slots: { classes: "classes", target: "target" }, text: "Add class {classes} to {target}", label: "Add class {classes} to {target}" },
@@ -263,6 +390,15 @@ var CONTROLS = Object.values(COMPONENTS).filter((c) => c.exposes?.includes("enab
 var obj = (extra = {}) => ({ name: "target", type: "object", ...extra });
 var expr = (name = "value", def = "") => ({ name, type: "expr", default: def });
 var clickedDefault = (name, field, fallback) => ({ ...expr(name, `LIST.clickedItem.${field}`), fallback });
+var switchFor = (id, label, off) => ({
+  category: "Object",
+  label: `{enabled} ${label}`,
+  text: `{target}.${BEHAVIOURS[id].name}.enabled = {enabled}`,
+  params: [{ name: "enabled", type: "enable" }, obj({ kinds: BEHAVIOURS[id].suits, behaviour: id })],
+  help: `Disable switches its ${BEHAVIOURS[id].name} behaviour off: ${off} Enable switches it on again.`,
+  run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.switchBehaviour(inst, id, p.enabled !== "disable"))
+});
+var CHOSEN = { name: "state", type: "onoff", words: { on: "chosen", off: "not chosen" } };
 var CONDITIONS = {
   onStart: {
     category: "Screen",
@@ -303,6 +439,56 @@ var CONDITIONS = {
     trigger: "released",
     object: "target",
     params: [obj()]
+  },
+  onDragged: {
+    category: "Object",
+    label: "{target} is dragged",
+    text: "{target} dragged",
+    trigger: "dragged",
+    object: "target",
+    params: [obj({ kinds: DRAG_KINDS })],
+    help: "Runs again and again while someone drags it. Pointer.x and Pointer.y are where the finger or mouse is. The Draggable behaviour moves it for you; without one, move it here."
+  },
+  onDropped: {
+    category: "Object",
+    label: "{target} is dropped",
+    text: "{target} dropped",
+    trigger: "dropped",
+    object: "target",
+    params: [obj({ kinds: DRAG_KINDS })],
+    help: "Runs when someone lets go after dragging it, wherever it lands, even if it goes back."
+  },
+  onDroppedOn: {
+    category: "Object",
+    label: "{target} is dropped on {onto}",
+    text: "{target} dropped on {onto}",
+    trigger: "dropped",
+    object: "target",
+    onto: "onto",
+    params: [obj({ kinds: DRAG_KINDS }), { name: "onto", type: "object", not: "target" }],
+    help: "Runs when it is dropped on the other object. Only the two that met are picked, so Card.group == Bin.group compares that card with that bin."
+  },
+  onCountedDown: {
+    category: "Object",
+    label: "{target} finishes counting down",
+    text: "{target}.CountsDown finished",
+    trigger: "countedDown",
+    object: "target",
+    params: [obj({ kinds: BEHAVIOURS.countsDown.suits, behaviour: "countsDown" })],
+    help: "Runs once when its CountsDown behaviour reaches 0. Set its seconds remaining to count again."
+  },
+  isChosen: {
+    category: "Object",
+    label: "{target} is {state}",
+    text: "{target}.OneChosen.chosen == {state}",
+    params: [obj({ kinds: BEHAVIOURS.oneChosen.suits, behaviour: "oneChosen" }), CHOSEN],
+    help: "Picks the one that\u2019s chosen, so Answer.text is the words on that one, or picks the ones that aren\u2019t.",
+    // Picking: keeps only the chosen one, or only the others.
+    test: (rt, ctx, p) => {
+      const keep = rt.pickList(ctx, p.target).filter((inst) => rt.behaviourValue(inst, "oneChosen", "chosen") === (p.state !== "off"));
+      ctx.picked.set(p.target, keep);
+      return keep.length > 0;
+    }
   },
   onToggled: {
     category: "Object",
@@ -841,7 +1027,7 @@ var ACTIONS = {
     run: (rt, ctx, p) => {
       if (!p.message) throw new ExprError("Choose what to send (list the names the Embed listens for in its Properties)");
       rt.each(ctx, p.target, (inst, c) => {
-        const v = plainValue(rt.evalExpr(p.value, c));
+        const v = plainValue(rt.evalExpr(p.value, c) ?? 0);
         if (v === void 0) throw new ExprError("Send one value: a number, some text (up to 1000 letters), true or false");
         rt.sendToEmbed(inst, p.message, v);
       });
@@ -863,8 +1049,8 @@ var ACTIONS = {
     category: "System",
     label: "Classify picture {picture} with model",
     text: "Classify {picture}",
-    params: [expr("picture", "Cam.picture")],
-    help: 'Runs the loaded Pattern Trainer model on a picture (Cam.picture, Pad.picture, or Pictures.cat). Fires "Model predicts" when done.',
+    params: [expr("picture", "Camera.picture")],
+    help: 'Runs the loaded Pattern Trainer model on a picture (Camera.picture, Pad.picture, or Pictures.cat). Fires "Model predicts" when done.',
     run: (rt, ctx, p) => rt.classifyPicture(rt.pictureValue(rt.evalExpr(p.picture, ctx)))
   },
   setSize: {
@@ -950,6 +1136,28 @@ var ACTIONS = {
     help: "Disable stops people using it: it stays on the screen, faded. Enable lets them again. Events can still change it. In an event where one of a group or its copies was clicked, this is only that one: to change them all, do it in a function.",
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.setProp(inst, "disabled", p.enabled === "disable"))
   },
+  setDraggable: switchFor("draggable", "dragging {target}", "it stays where it is, looks the same, and can\u2019t be dragged."),
+  setSecondsRemaining: {
+    category: "Object",
+    label: "Set {target} seconds remaining to {value}",
+    text: "{target}.CountsDown.secondsRemaining = {value}",
+    params: [obj({ kinds: BEHAVIOURS.countsDown.suits, behaviour: "countsDown" }), expr("value", "30")],
+    help: "Changes how long its CountsDown behaviour has to go. At 0 it finishes. Above 0 it counts again, if it\u2019s switched on.",
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setSecondsRemaining(inst, num(rt.evalExpr(p.value, c))))
+  },
+  setCountsDown: switchFor("countsDown", "counting down {target}", "the time stops where it is."),
+  setChosen: {
+    category: "Object",
+    label: "Make {target} {state}",
+    text: "{target}.OneChosen.chosen = {state}",
+    params: [obj({ kinds: BEHAVIOURS.oneChosen.suits, behaviour: "oneChosen" }), CHOSEN],
+    help: "Chooses one for the person, or clears their choice, such as for the next question. Its clicked event doesn\u2019t run.",
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.choose(inst, p.state !== "off"))
+  },
+  setOneChosen: switchFor("oneChosen", "choosing {target}", "what\u2019s chosen stays chosen, and people can\u2019t change it."),
+  setMovesWithKeys: switchFor("movesWithKeys", "moving {target} with keys", "the keys don\u2019t move it."),
+  setStaysInside: switchFor("staysInside", "keeping {target} inside", "it can go past the edges."),
+  setSnapsToGrid: switchFor("snapsToGrid", "snapping {target}", "it can land anywhere, and keys move it smoothly."),
   createCopy: {
     category: "Object",
     label: "Create copy of {target} at {x}, {y}",
@@ -1326,6 +1534,7 @@ var ACTIONS = {
 };
 var clampTo = (inst, n) => inst.kind === "lineargraph" ? Number.isFinite(n) ? Math.max(-5, Math.min(5, n)) : inst.props.value : Math.max(inst.props.min, Math.min(inst.props.max, n));
 function num(v) {
+  if (v === null) return 0;
   if (typeof v !== "number") throw new ExprError(`Adding needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. Turn text into a number first: int(...) for whole numbers, float(...) for decimals like 2.50.`);
   return v;
 }
@@ -1374,7 +1583,7 @@ var PARAM_HELP = {
   "askConfirm.message": "The question shown in the dialog.",
   "askInput.tag": 'A short name for this dialog, e.g. "other" (matched by Dialog ... is confirmed).',
   "askInput.message": "The prompt shown above the text box.",
-  "exportXlsx.tables": 'One table name or comma-separated names, e.g. "Loans, Faults".'
+  "exportXlsx.tables": 'One table name or comma-separated names, e.g. "loans, faults".'
 };
 for (const table of [CONDITIONS, ACTIONS]) {
   for (const [id, e] of Object.entries(table)) {
@@ -1417,12 +1626,14 @@ function paramWords(prm, v, screens) {
     const set = Object.entries(v || {}).filter(([, x]) => String(x).trim() !== "");
     return set.length ? "with " + set.map(([a, x]) => `${a} = ${x}`).join(", ") : "";
   }
+  if (prm.words) return prm.words[v] ?? v;
   if (SHOW[prm.type]) return SHOW[prm.type][v] ?? v;
   return String(v);
 }
 function joinWhens(ev, whens) {
   if (!ev.or) return whens.join(" and ");
-  if (entryFor("cond", ev.conds[0]?.type)?.loop && whens.length > 1) return `${whens[0]} where ${whens.slice(1).join(" or ")}`;
+  const lead = entryFor("cond", ev.conds[0]?.type);
+  if ((lead?.loop || lead?.trigger) && whens.length > 1) return `${whens[0]} where ${whens.slice(1).join(" or ")}`;
   return whens.join(" or ");
 }
 function sheetText(project) {
@@ -1462,6 +1673,7 @@ function sheetText(project) {
       const parentObj = i.parent ? (s.objects || []).find((x) => x.instances.some((inst) => inst.id === i.parent)) : null;
       const inNote = parentObj ? ` in ${parentObj.name}${i.tab ? ` tab ${val(i.tab)}` : ""}` : "";
       out.push(`object ${o.name} (${COMPONENTS[o.kind]?.label.toLowerCase() ?? o.kind}) text ${val(i.text ?? "")}${(o.kind === "list" || o.kind === "table" || o.kind === "dropdown" || o.kind === "repeater" || o.kind === "grid" || o.kind === "chart") && i.source ? ` shows ${i.source}` : ""}${o.kind === "container" && i.layout ? ` layout ${i.layout}` : ""}${o.kind === "tabs" && i.tabs ? ` tabs ${val(i.tabs)}` : ""}${o.kind === "chart" && i.chartType ? ` chart ${i.chartType}` : ""}${o.kind === "sound" ? ` sound ${i.sound ?? ""}${i.player === false ? " (no player)" : ""}` : ""}${o.kind === "toggle" && i.look === "tick" ? " (tick box)" : ""}${o.kind === "video" && i.link ? ` link ${val(i.link)}` : ""}${o.kind === "embed" && i.page ? ` page ${val(i.page)}` : ""}${o.kind === "embed" && i.showBox === false ? " (no box)" : ""}${o.kind === "embed" && messageNames(i.sends).length ? ` sends ${messageNames(i.sends).join(", ")}` : ""}${o.kind === "embed" && messageNames(i.listens).length ? ` listens ${messageNames(i.listens).join(", ")}` : ""}${inNote}${o.instances.length > 1 ? ` copies ${o.instances.length}` : ""}`);
+      for (const b of o.behaviours || []) out.push(`object ${o.name} ${behaviourText(b)}`);
       for (const iv of o.instanceVars || []) out.push(`object variable ${o.name}.${iv.name} = ${val(iv.value)}`);
     }
     walk(s.events, []);

@@ -13,7 +13,7 @@ units:
     summary: "Show a table as visual Cards and filter what's on screen without deleting stored rows."
   - id: logic
     title: Feedback and cleaner logic
-    summary: "Confirm actions with Dialogs and Toasts, cut repeated events with Object Groups and OR blocks, and use Shuffle, not and buttons that turn off."
+    summary: "Confirm actions with Dialogs and Toasts, cut repeated events with Object Groups and OR events, and use Shuffle, not and buttons that turn off."
   - id: interactive
     title: Interactive and games
     summary: "Create and remove copies while the app runs, and turn a 2D list into a clickable Grid."
