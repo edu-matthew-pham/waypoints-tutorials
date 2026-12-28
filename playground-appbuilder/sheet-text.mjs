@@ -1,4 +1,7 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js @ f4f2e41 (App Builder 2.29.0)
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js @ 4cc03c7 (App Builder 2.53.0)
+// src/core/input-kinds.js
+var INPUT_SETTINGS = ["label", "takes", "from", "to"];
+
 // src/core/behaviours.js
 var DRAG_KINDS = ["shape", "image", "text", "button", "container"];
 var BEHAVIOURS = {
@@ -112,13 +115,78 @@ var BEHAVIOURS = {
     reads: [],
     help: "Add Draggable, Moves with keys or both. A drop lands on the nearest square, and one press of a key moves one square. Select it to see the squares here.",
     forAi: "It only decides where the object lands, so add Draggable, MovesWithKeys or both to move it. The squares start at the top left of within, and an object smaller than a square sits in its middle. `Card.SnapsToGrid.column` and `Card.SnapsToGrid.row` say which square it is on: the first is 0, and both are -1 when it is off the grid. So a list can name them: `Days[Card.SnapsToGrid.row]`. Check `Card.SnapsToGrid.column >= 0` first."
+  },
+  flips: {
+    id: "flips",
+    name: "Flips",
+    title: "Flips",
+    hint: "It has a front and a back, like a flashcard.",
+    suits: ["button", "text", "container"],
+    settings: [
+      { name: "onTap", label: "Turn over when tapped", type: "yesno", default: true }
+    ],
+    gives: ["enabled", "flipped", "back"],
+    ofCopy: [{ name: "back", label: "Words on the back", suits: ["button", "text"] }],
+    starts: () => ({ flipped: false, back: "" }),
+    blocks: { cond: ["isFlipped"], act: ["setFlipped", "setBack", "setFlips"] },
+    reads: [],
+    help: "Your events can turn it over too, such as when an answer is right. With a keyboard: Tab to it, then Enter.",
+    helpFor: { container: "Put anything inside it. Select each thing to choose the side it shows on. Tapping a control inside, such as a button, uses it and doesn\u2019t turn the card.", button: "Its text is the front.", text: "Its text is the front." },
+    forAi: 'Write each copy\u2019s back on its own line: `copy "Cat"; Flips.back: "Chat"; x: 24; y: 200`. It turns itself over when tapped, so don\u2019t also write a clicked event for that. `Card.text` is always the front, and `Card.Flips.back` the back, whichever is showing. For one card that shows many, set both and turn it to the front: `Card.Flips.flipped = false`, `Card.text = Words[n].front`, `Card.Flips.back = Words[n].back`. It has turned before its clicked event runs. A container can have it too, for a card with pictures, choices or a text input: what is inside shows on the front unless its line says `in: Card; side: back` or `in: Card; side: both`. When each card has its own events, make each a container of its own, not a copy, as an event about a name acts on every copy. For a card that turns only when the answer is right, use onTap: no, and `Card.Flips.flipped = true` in your event. Leave the bottom right corner of a container that turns when tapped free: its turn button is there.'
+  },
+  reorders: {
+    id: "reorders",
+    name: "Reorders",
+    title: "Can be reordered",
+    hint: "People can drag its rows into a different order.",
+    suits: ["list", "table", "repeater"],
+    settings: [],
+    gives: ["enabled"],
+    blocks: { cond: ["onReordered"], act: ["setReorders"] },
+    reads: [],
+    help: "Each row gets a grip to drag. With a keyboard: Tab to a grip, then use the arrow keys. It changes the order in the list or table itself. When some rows are filtered out, the row goes beside the ones you can see.",
+    forAi: "It moves the row in the list or table it shows, so don\u2019t write events that swap rows. To keep a number for each place, use `## Tasks reordered`, then `### For each row in tasks` and `tasks[index].place = index + 1`. Not for a table whose rows come from outside the app: sort by a column instead."
+  },
+  // Forms (what they check, and what they say: form-check.js)
+  mustBeFilledIn: {
+    id: "mustBeFilledIn",
+    name: "MustBeFilledIn",
+    title: "Must be filled in",
+    hint: "A form can\u2019t go on while this is empty.",
+    suits: ["input", "dropdown", "ticklist", "toggle"],
+    settings: [
+      { name: "message", label: "What to say if it\u2019s empty", type: "words", default: "", empty: "Fill this in." }
+    ],
+    gives: ["enabled"],
+    blocks: { cond: [], act: ["setMustBeFilledIn"] },
+    reads: [],
+    help: "Give a button Checks form, and it looks for this when it\u2019s pressed.",
+    helpFor: { dropdown: "It starts on \u201CChoose one\u201D, so a choice is one somebody made.", ticklist: "At least one has to be ticked.", toggle: "It has to be switched on, or ticked." },
+    forAi: "It does nothing until a Button with ChecksForm is pressed. A Dropdown with it starts empty, on \u201CChoose one\u201D. A Tick list needs at least one ticked, and a Toggle has to be on, such as \u201CI agree\u201D. Leave message out unless other words are better than \u201CFill this in.\u201D, \u201CChoose one.\u201D, \u201CTick at least one.\u201D or \u201CTick this to go on.\u201D."
+  },
+  checksForm: {
+    id: "checksForm",
+    name: "ChecksForm",
+    title: "Checks form",
+    hint: "Pressing it checks the boxes, and says what to fix beside each one.",
+    suits: ["button"],
+    settings: [
+      { name: "within", label: "Check the boxes in", type: "target", default: "", takes: "container", empty: ["screen", "The whole screen"], missing: "to check" }
+    ],
+    gives: ["enabled", "passed"],
+    starts: () => ({ passed: false }),
+    blocks: { cond: ["formPassed"], act: ["setChecksForm"] },
+    reads: [],
+    help: "It checks what must be filled in, and that numbers, dates and times are within their limits. Its clicked event still runs, so ask whether the form passed before you save anything. Things that are hidden aren\u2019t checked.",
+    forAi: "Use it with MustBeFilledIn on each box that\u2019s needed. It checks those, and the from and to of each Text input, then shows a message under each box to fix and goes to the first. So don\u2019t write events that look for empty boxes or numbers out of range, or a Text for the messages. `clicked` runs either way: put the saving under `### SendButton.ChecksForm.passed == true`. Labels of boxes that can be left empty get \u201C(optional)\u201D by themselves. Only what\u2019s showing is checked, so a form in steps can have a button for each step. For a rule of your own, such as two boxes that must match, add a check under passed and use a Toast."
   }
 };
 var BEHAVIOUR_LIST = Object.values(BEHAVIOURS);
+var COPY_KEYS = BEHAVIOUR_LIST.flatMap((b) => (b.ofCopy || []).map((v) => `${b.name}.${v.name}`));
 var BEHAVIOUR_VALUES = Object.fromEntries(BEHAVIOUR_LIST.map((b) => [b.name, b.gives]));
 function behaviourText(b) {
   const def = BEHAVIOURS[b.id];
-  const words = def.settings.filter((s) => !s.when || s.when(b)).map((s) => {
+  const words = def.settings.filter((s) => (!s.when || s.when(b)) && !(s.type === "words" && !b[s.name])).map((s) => {
     const v = b[s.name];
     return `${s.name}: ${s.type === "target" ? v || s.empty[0] : s.type === "yesno" ? v ? "yes" : "no" : JSON.stringify(v)}`;
   });
@@ -151,16 +219,23 @@ var READABLE_PROPS = {
   list: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex" },
   table: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex" },
   dropdown: { ...PLACE, value: "value", options: "options", shows: "source" },
+  ticklist: { ...PLACE, options: "options", shows: "source" },
   tabs: { ...PLACE, value: "value", index: "index", tabs: "tabs" },
   container: { ...PLACE, colour: "color" },
   repeater: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex", shows: "source" },
+  gallery: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex", shows: "source" },
+  map: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex", shows: "source" },
+  codebox: { ...PLACE, starter: "starter", shows: "source" },
+  progress: { ...PLACE, colour: "color" },
   grid: { ...PLACE, clickedItem: "clickedItem", clickedRow: "clickedRow", clickedCol: "clickedCol", shows: "source", colour: "color" },
-  chart: { ...PLACE, shows: "source" }
+  chart: { ...PLACE, shows: "source" },
+  piano: { ...PLACE, instrument: "instrument" }
 };
+var tabNames = (tabs) => String(tabs ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 var COMPONENTS = {
   button: { id: "button", label: "Button", category: "Basics", hint: "Something to tap or click.", base: "Button", props: { text: "Button", w: 150, h: 46 }, extra: { color: "" }, exposes: ["enabled"] },
   text: { id: "text", label: "Text", category: "Basics", hint: "Words on the screen. Events can change them.", base: "Text", props: { text: "Text", w: 220, h: 32 }, extra: { color: "" } },
-  input: { id: "input", label: "Text input", category: "Basics", hint: "A box where the user types.", base: "Input", props: { text: "", w: 220, h: 42 }, exposes: ["enabled"] },
+  input: { id: "input", label: "Text input", category: "Basics", hint: "A box where the user types: words, a long answer, a number, a date or a time.", base: "Input", props: { text: "", w: 220, h: 42 }, exposes: ["enabled"] },
   shape: { id: "shape", label: "Box", category: "Basics", hint: "A coloured rectangle: bars, backgrounds, dividers.", base: "Box", props: { text: "", w: 200, h: 24 }, extra: { color: "#2f6fdd" } },
   image: { id: "image", label: "Image", category: "Media", hint: "A picture: upload one or pick a built-in.", base: "Image", props: { text: "", w: 120, h: 120 }, extra: { image: "star" } },
   sound: { id: "sound", label: "Sound", category: "Media", hint: "Music or a sound effect, with a play button.", base: "Sound", props: { text: "", w: 260, h: 52 }, extra: { sound: "calm", player: true }, exposes: ["playing"] },
@@ -173,16 +248,114 @@ var COMPONENTS = {
   embed: { id: "embed", label: "Embed", category: "Media", hint: "A simulation or web page: paste its HTML, upload it, or link a site like PhET.", base: "Embed", props: { text: "", w: 480, h: 320 }, extra: { page: "", sends: "", listens: "", showBox: true } },
   list: { id: "list", label: "List", category: "Data", hint: "Shows the items of a list, one per row.", base: "List", props: { text: "", w: 342, h: 220 }, extra: { source: "" } },
   table: { id: "table", label: "Table", category: "Data", hint: "Shows a table: a row for each record, a column for each field.", base: "Table", props: { text: "", w: 460, h: 240 }, extra: { source: "", columns: "", colourField: "" } },
-  repeater: { id: "repeater", label: "Cards", category: "Data", hint: "Shows each row of a table as a card in a scrollable grid or stack.", base: "Cards", props: { text: "", w: 460, h: 300 }, extra: { source: "", titleField: "", bodyField: "", pictureField: "", colourField: "", layout: "grid", cols: 2 } },
+  repeater: { id: "repeater", label: "Cards", category: "Data", hint: "Shows each row of a table as a card. Use the plain one, or design your own.", base: "Cards", props: { text: "", w: 460, h: 300 }, extra: { source: "", titleField: "", bodyField: "", pictureField: "", colourField: "", layout: "grid", cols: 2 } },
   grid: { id: "grid", label: "Grid", category: "Data", hint: "Shows a 2D list as a clickable grid of cells (sequencers, keypads, board games).", base: "Grid", props: { text: "", w: 360, h: 240 }, extra: { source: "", gridStyle: "text", color: "" } },
   lineargraph: { id: "lineargraph", label: "Linear graph", category: "Data", hint: "Explore a line y = mx + c (Interactive Graphs extension).", base: "Graph", props: { text: "", w: 360, h: 300 }, extra: { value: 1, intercept: 1 }, exposes: ["value", "intercept"] },
+  // titleField: the words under a photo. opens: a tap shows it big, with the ones before and after
+  gallery: { id: "gallery", label: "Photo gallery", category: "Media", hint: "Pictures from a table or list. Tap one to see it big.", base: "Gallery", props: { text: "", w: 460, h: 300 }, extra: { source: "", pictureField: "", titleField: "", cols: 3, opens: true } },
+  // latField, lonField: the columns that say where, or '' for ones called lat and lon. zoom 0: wide enough for every pin
+  map: { id: "map", label: "Map", category: "Data", hint: "A street map with a pin for each row of a table (Maps & location extension).", base: "Map", props: { text: "", w: 460, h: 320 }, extra: { source: "", titleField: "", latField: "", lonField: "", lat: 0, lon: 0, zoom: 0 }, exposes: ["lat", "lon", "zoom", "clickedLat", "clickedLon"] },
+  // text: the code in it. source: the table of checks (core/code-box.js). look: 'full' (with Run and what happened) or 'plain'
+  codebox: { id: "codebox", label: "Code box", category: "Data", hint: "People write and run Python, JavaScript or a web page in it, and it can be checked (Code extension).", base: "CodeBox", props: { text: 'print("Hello!")', w: 460, h: 340 }, extra: { language: "python", source: "", look: "full" }, exposes: ["enabled", "printed", "passed", "total", "wrong", "problem", "running", "results"] },
   chart: { id: "chart", label: "Chart", category: "Data", hint: "A live bar, line or pie chart from a table (Charts extension).", base: "Chart", props: { text: "", w: 460, h: 260 }, extra: { source: "", chartType: "bar", xField: "", yField: "" } },
+  // note, noteName: the last key played. runtime.js also keeps keysDown and marked (the highlighted keys), for drawing it
+  piano: { id: "piano", label: "Piano", category: "Music", hint: "Two octaves of keys people can play. It makes its own sound (Music extension).", base: "Piano", props: { text: "", w: 342, h: 150 }, extra: { instrument: "Piano", noteNames: true, midiKeyboard: false }, exposes: ["note", "noteName"] },
+  // value of max. says: percent, count ("3 of 8") or nothing. steps: names with commas make it a row of steps, and value is the one people are on
+  progress: { id: "progress", label: "Progress bar", category: "Basics", hint: "How far along something is, as a bar or as steps.", base: "Progress", props: { text: "", w: 300, h: 44 }, extra: { value: 0, max: 100, says: "percent", steps: "", color: "" }, exposes: ["value", "max"] },
   toggle: { id: "toggle", label: "Toggle", category: "Choices", hint: "An on/off switch with a label.", base: "Toggle", props: { text: "Switch", w: 180, h: 32 }, extra: { on: false, look: "switch" }, exposes: ["on", "enabled"] },
   // look: 'switch' or 'tick' (a tick box), the same on/off
   slider: { id: "slider", label: "Slider", category: "Choices", hint: "Drag to pick a number.", base: "Slider", props: { text: "", w: 240, h: 32 }, extra: { min: 0, max: 100, value: 50 }, exposes: ["value", "min", "max", "enabled"] },
   dropdown: { id: "dropdown", label: "Dropdown", category: "Choices", hint: "Pick one option from a list.", base: "Dropdown", props: { text: "", w: 220, h: 42 }, extra: { options: "Option 1, Option 2, Option 3", value: "Option 1", source: "", field: "" }, exposes: ["value", "enabled"] },
+  // label: the question above them
+  ticklist: { id: "ticklist", label: "Tick list", category: "Choices", hint: "Tick as many as you like from a list.", base: "TickList", props: { text: "", w: 240, h: 102 }, extra: { label: "", options: "Option 1, Option 2, Option 3", chosen: [], source: "", field: "" }, exposes: ["chosen", "enabled"] },
   container: { id: "container", label: "Container", category: "Layout", hint: "Arranges objects in a column, row, or scrollable box.", base: "Container", props: { text: "", w: 360, h: 180 }, extra: { layout: "column", gap: 10, padding: 12, align: "stretch", justify: "start", wrap: false, scroll: false, color: "", border: true } },
+  // screens: their names with commas, or '' for all of them. look: 'bar' or 'button' (core/every-screen.js)
+  menu: { id: "menu", label: "Menu", category: "Layout", hint: "Takes people to your screens, and shows which one they\u2019re on.", base: "Menu", props: { text: "", w: 380, h: 48 }, extra: { screens: "", look: "bar" } },
   tabs: { id: "tabs", label: "Tabs", category: "Layout", hint: "Switch between views without resetting the screen.", base: "Tabs", props: { text: "", w: 380, h: 44 }, extra: { tabs: "Overview, Details, Settings", value: "Overview", index: 0, layout: "free", gap: 10, padding: 12, align: "stretch", scroll: false }, exposes: ["value", "index"] }
+};
+
+// src/core/web-data.js
+var two = (n) => String(n).padStart(2, "0");
+var near2 = (n) => Number(n).toFixed(2);
+var query = (o) => new URLSearchParams(o).toString();
+var SKY = [[0, "Clear"], [1, "Mostly clear"], [2, "Partly cloudy"], [3, "Cloudy"], [48, "Fog"], [57, "Drizzle"], [67, "Rain"], [77, "Snow"], [82, "Showers"], [86, "Snow showers"], [99, "Thunderstorm"]];
+var skyWords = (code) => typeof code === "number" ? SKY.find(([last]) => code <= last)?.[1] || "" : "";
+var whole = (v, low, high, usual) => {
+  const n = Math.round(Number(v));
+  return v === "" || v == null || !Number.isFinite(n) ? usual : Math.max(low, Math.min(high, n));
+};
+var SERVICES = {
+  weather: {
+    what: "the forecast for a place",
+    by: "Weather data by Open-Meteo.com (CC BY 4.0)",
+    near: true,
+    options: ["place", "lat", "lon", "days"],
+    columns: ["date", "low", "high", "rain", "chance", "wind", "sky", "place"],
+    ask: (o) => "https://api.open-meteo.com/v1/forecast?" + query({ latitude: near2(o.lat), longitude: near2(o.lon), timezone: "auto", forecast_days: whole(o.days, 1, 16, 7), daily: "temperature_2m_min,temperature_2m_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,weather_code" }),
+    read: ({ daily: d }, o) => d.time.map((date, i) => ({ date, low: d.temperature_2m_min?.[i], high: d.temperature_2m_max?.[i], rain: d.precipitation_sum?.[i], chance: d.precipitation_probability_max?.[i], wind: d.wind_speed_10m_max?.[i], sky: skyWords(d.weather_code?.[i]), place: o.placeName || "" }))
+  },
+  places: {
+    what: "places with a name, and where they are",
+    by: "Places by Open-Meteo.com and GeoNames (CC BY 4.0)",
+    needs: ["place"],
+    options: ["place"],
+    columns: ["name", "region", "country", "lat", "lon", "people"],
+    ask: (o) => "https://geocoding-api.open-meteo.com/v1/search?" + query({ name: o.place, count: 10, language: "en", format: "json" }),
+    read: ({ results }) => (results || []).map((r) => ({ name: r.name, region: r.admin1, country: r.country, lat: r.latitude, lon: r.longitude, people: r.population }))
+  },
+  earthquakes: {
+    what: "recent earthquakes around the world",
+    by: "Earthquakes by the U.S. Geological Survey",
+    options: ["size", "days"],
+    columns: ["place", "size", "depth", "date", "time", "lat", "lon"],
+    ask: (o) => `https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/${Number(o.size) && Number(o.size) < 4.5 ? "2.5" : "4.5"}_${whole(o.days, 1, 30, 7) === 1 ? "day" : whole(o.days, 1, 30, 7) <= 7 ? "week" : "month"}.geojson`,
+    read: ({ features }, o) => features.map((f) => {
+      const [lon, lat, depth] = f.geometry.coordinates, t = new Date(f.properties.time);
+      return { place: f.properties.place, size: f.properties.mag, depth, date: `${t.getFullYear()}-${two(t.getMonth() + 1)}-${two(t.getDate())}`, time: `${two(t.getHours())}:${two(t.getMinutes())}`, lat, lon };
+    }).filter((r) => r.size >= (Number(o.size) || 0))
+  },
+  holidays: {
+    what: "a country\u2019s public holidays",
+    by: "Public holidays by Nager.Date",
+    options: ["country", "year"],
+    columns: ["date", "name", "where"],
+    ask: (o) => `https://nagerholidays.com/api/v4/Holidays/${encodeURIComponent(String(o.country || "AU").toUpperCase())}/${whole(o.year, 1975, 2075, (/* @__PURE__ */ new Date()).getFullYear())}`,
+    read: (list) => list.map((d) => ({ date: d.date, name: d.name, where: (d.subdivisionCodes || []).map((c) => c.replace(/^[A-Z]{2}-/, "")).join(", ") || "Everywhere" }))
+  },
+  money: {
+    what: "what one unit of a currency is worth in others",
+    by: "Exchange rates by Frankfurter, from central banks",
+    options: ["currency"],
+    columns: ["currency", "rate", "date"],
+    ask: (o) => "https://api.frankfurter.dev/v1/latest?" + query({ base: String(o.currency || "AUD").toUpperCase() }),
+    read: ({ rates, date }) => Object.entries(rates).map(([currency, rate]) => ({ currency, rate, date }))
+  },
+  wildlife: {
+    what: "plants and animals people have seen near a place",
+    by: "Sightings by people on iNaturalist",
+    near: true,
+    options: ["place", "lat", "lon", "km", "name"],
+    columns: ["name", "latin", "kind", "date", "lat", "lon", "link"],
+    ask: (o) => "https://api.inaturalist.org/v1/observations?" + query({ lat: near2(o.lat), lng: near2(o.lon), radius: whole(o.km, 1, 50, 10), quality_grade: "research", order_by: "observed_on", per_page: 50, ...o.name ? { taxon_name: o.name } : {} }),
+    read: ({ results }) => results.map((r) => {
+      const [lat, lon] = String(r.location || "").split(",").map(Number), kinds = { Aves: "Bird", Mammalia: "Mammal", Reptilia: "Reptile", Amphibia: "Amphibian", Actinopterygii: "Fish", Insecta: "Insect", Arachnida: "Spider", Plantae: "Plant", Fungi: "Fungus", Mollusca: "Mollusc" };
+      return { name: r.taxon?.preferred_common_name || r.taxon?.name || r.species_guess, latin: r.taxon?.name, kind: kinds[r.taxon?.iconic_taxon_name] || "Other", date: r.observed_on, lat, lon, link: r.uri };
+    })
+  }
+};
+var SERVICE_NAMES = Object.keys(SERVICES);
+var WEB_OPTIONS = {
+  from: `Which website\u2019s data: ${SERVICE_NAMES.map((n) => `"${n}"`).join(", ")}.`,
+  place: 'A town or city, like "Ballarat" or "Paris, France", for the weather, places and wildlife.',
+  lat: "Or where it is, with lon: a number, or Location.lat.",
+  lon: "With lat: a number, or Location.lon.",
+  days: "How many days of weather (up to 16), or of earthquakes (1, 7 or 30).",
+  country: 'A country\u2019s two letters, for holidays, like "AU" or "NZ".',
+  year: "Which year\u2019s holidays. Empty: this year.",
+  size: "The smallest earthquake to show, from 2.5. Empty: 4.5.",
+  currency: 'Three letters, for money, like "AUD" or "USD".',
+  km: "How far from the place to look for wildlife, up to 50. Empty: 10.",
+  name: 'One kind of wildlife, like "kookaburra".'
 };
 
 // ../event-core/expr.js
@@ -262,6 +435,11 @@ FUNCS.item = { n: 2, f: (l, i) => {
   }
   return l[i];
 } };
+FUNCS.distance = { n: 4, f: (...at) => {
+  if (at.some((v) => v === null || v === "")) return null;
+  const [a, b, c, d] = at.map((v) => needNum(v) * Math.PI / 180), h = Math.sin((c - a) / 2) ** 2 + Math.cos(a) * Math.cos(c) * Math.sin((d - b) / 2) ** 2;
+  return 12742 * Math.asin(Math.min(1, Math.sqrt(h)));
+} };
 FUNCS.contains = { n: 2, f: (t, part) => fmt(t).includes(fmt(part)) };
 FUNCS.join = { n: 2, f: (l, sep) => needList(l, "join").map(fmt).join(fmt(sep)) };
 FUNCS.split = { n: 2, f: (t, sep) => {
@@ -320,6 +498,8 @@ var INSTRUMENT_PROGRAMS = {
   "Synth lead": 80,
   "Synth pad": 88
 };
+var INSTRUMENT_NAMES = [...Object.keys(INSTRUMENT_PRESETS), ...Object.keys(INSTRUMENT_PROGRAMS)];
+var DRUM_NOTES = { kick: 36, snare: 38, clap: 39, hat: 42, "open hat": 46 };
 function instrumentVoice(instrument) {
   if (typeof instrument === "string" && Object.hasOwn(INSTRUMENT_PRESETS, instrument)) return { preset: instrument };
   const program = typeof instrument === "string" ? INSTRUMENT_PROGRAMS[instrument] : instrument;
@@ -355,10 +535,10 @@ var DICTIONARY = {
   setStyle: { slots: { target: "target", value: "value" }, text: "{target} = {value}", label: "Set {target}" },
   toggle: { slots: { target: "name", open: "yes/no?" }, text: "Toggle {target}", label: "Show or hide {target}" }
 };
-function wordsFor(id, names = {}) {
-  const { text, label, was } = DICTIONARY[id];
+function wordsFor(id2, names = {}) {
+  const { text, label, was } = DICTIONARY[id2];
   const mine = (s) => s.replace(/\{(\w+)\}/g, (m, slot) => `{${names[slot] ?? slot}}`);
-  return { means: id, text: mine(text), label: mine(label), ...was ? { was: was.map(mine) } : {} };
+  return { means: id2, text: mine(text), label: mine(label), ...was ? { was: was.map(mine) } : {} };
 }
 
 // ../event-core/events.js
@@ -389,15 +569,19 @@ var KEYS = [
 var CONTROLS = Object.values(COMPONENTS).filter((c) => c.exposes?.includes("enabled")).map((c) => c.id);
 var obj = (extra = {}) => ({ name: "target", type: "object", ...extra });
 var expr = (name = "value", def = "") => ({ name, type: "expr", default: def });
+var options = (help, pick = {}) => ({ name: "options", type: "fields", names: Object.keys(help), helps: help, pick });
+var given = (v) => String(v ?? "").trim() === "" ? "" : v;
 var clickedDefault = (name, field, fallback) => ({ ...expr(name, `LIST.clickedItem.${field}`), fallback });
-var switchFor = (id, label, off) => ({
+var switchFor = (id2, label, off) => ({
   category: "Object",
   label: `{enabled} ${label}`,
-  text: `{target}.${BEHAVIOURS[id].name}.enabled = {enabled}`,
-  params: [{ name: "enabled", type: "enable" }, obj({ kinds: BEHAVIOURS[id].suits, behaviour: id })],
-  help: `Disable switches its ${BEHAVIOURS[id].name} behaviour off: ${off} Enable switches it on again.`,
-  run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.switchBehaviour(inst, id, p.enabled !== "disable"))
+  text: `{target}.${BEHAVIOURS[id2].name}.enabled = {enabled}`,
+  params: [{ name: "enabled", type: "enable" }, obj({ kinds: BEHAVIOURS[id2].suits, behaviour: id2 })],
+  help: `Disable switches its ${BEHAVIOURS[id2].name} behaviour off: ${off} Enable switches it on again.`,
+  run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.switchBehaviour(inst, id2, p.enabled !== "disable"))
 });
+var FLIPPED = { name: "state", type: "onoff", words: { on: "flipped", off: "not flipped" } };
+var PASSED = { name: "state", type: "onoff", words: { on: "passed", off: "didn\u2019t pass" } };
 var CHOSEN = { name: "state", type: "onoff", words: { on: "chosen", off: "not chosen" } };
 var CONDITIONS = {
   onStart: {
@@ -422,7 +606,7 @@ var CONDITIONS = {
     was: ["{target}.text changes"],
     trigger: "changed",
     object: "target",
-    params: [obj({ kinds: ["input"] })]
+    params: [obj({ kinds: ["input", "codebox"] })]
   },
   onPressed: {
     category: "Object",
@@ -477,6 +661,15 @@ var CONDITIONS = {
     params: [obj({ kinds: BEHAVIOURS.countsDown.suits, behaviour: "countsDown" })],
     help: "Runs once when its CountsDown behaviour reaches 0. Set its seconds remaining to count again."
   },
+  onReordered: {
+    category: "Object",
+    label: "{target} is put in a new order",
+    text: "{target} reordered",
+    trigger: "reordered",
+    object: "target",
+    params: [obj({ kinds: BEHAVIOURS.reorders.suits, behaviour: "reorders" })],
+    help: "Runs after someone moves a row, once the list or table is in its new order."
+  },
   isChosen: {
     category: "Object",
     label: "{target} is {state}",
@@ -486,6 +679,30 @@ var CONDITIONS = {
     // Picking: keeps only the chosen one, or only the others.
     test: (rt, ctx, p) => {
       const keep = rt.pickList(ctx, p.target).filter((inst) => rt.behaviourValue(inst, "oneChosen", "chosen") === (p.state !== "off"));
+      ctx.picked.set(p.target, keep);
+      return keep.length > 0;
+    }
+  },
+  isFlipped: {
+    category: "Object",
+    label: "{target} is {state}",
+    text: "{target}.Flips.flipped == {state}",
+    params: [obj({ kinds: BEHAVIOURS.flips.suits, behaviour: "flips" }), FLIPPED],
+    help: "Picks the ones showing the back, or the ones showing the front.",
+    test: (rt, ctx, p) => {
+      const keep = rt.pickList(ctx, p.target).filter((inst) => rt.behaviourValue(inst, "flips", "flipped") === (p.state !== "off"));
+      ctx.picked.set(p.target, keep);
+      return keep.length > 0;
+    }
+  },
+  formPassed: {
+    category: "Object",
+    label: "{target}\u2019s form {state}",
+    text: "{target}.ChecksForm.passed == {state}",
+    params: [obj({ kinds: BEHAVIOURS.checksForm.suits, behaviour: "checksForm" }), PASSED],
+    help: "After its Checks form behaviour has looked at the boxes: was everything filled in, and within its limits? Put it under the button\u2019s clicked event, with what to do next, such as saving, under it.",
+    test: (rt, ctx, p) => {
+      const keep = rt.pickList(ctx, p.target).filter((inst) => rt.behaviourValue(inst, "checksForm", "passed") === (p.state !== "off"));
       ctx.picked.set(p.target, keep);
       return keep.length > 0;
     }
@@ -512,7 +729,7 @@ var CONDITIONS = {
     text: "{target} changed",
     trigger: "changed",
     object: "target",
-    params: [obj({ kinds: ["dropdown"] })]
+    params: [obj({ kinds: ["dropdown", "ticklist"] })]
   },
   onTabChanged: {
     category: "Object",
@@ -573,8 +790,17 @@ var CONDITIONS = {
     params: [obj({ kinds: ["embed"] }), { name: "message", type: "message", list: "sends" }],
     help: "Runs when the Embed's page sends this value (list the names it sends in its Properties). Sim.period is the latest value it sent."
   },
+  onPianoPlayed: {
+    category: "Object",
+    label: "{target} is played",
+    text: "{target} played",
+    trigger: "changed",
+    object: "target",
+    params: [obj({ kinds: ["piano"] })],
+    help: 'Runs each time a key on the Piano is pressed. Piano.note is its MIDI number (60 is middle C) and Piano.noteName is its name, such as "C" or "F#". The Piano makes the sound itself.'
+  },
   onMidiNote: {
-    category: "MIDI",
+    category: "Music",
     label: "MIDI note is pressed",
     text: "MIDI.note pressed",
     was: ["MIDI note pressed"],
@@ -583,7 +809,7 @@ var CONDITIONS = {
     help: "Runs when a key or pad on a connected MIDI instrument or Pico is pressed. Read MIDI.note, MIDI.velocity and MIDI.channel."
   },
   onMidiNoteOff: {
-    category: "MIDI",
+    category: "Music",
     label: "MIDI note is released",
     text: "MIDI.note released",
     was: ["MIDI note released"],
@@ -592,7 +818,7 @@ var CONDITIONS = {
     help: "Runs when a key or pad on a connected MIDI instrument or Pico is let go. Read MIDI.note and MIDI.channel."
   },
   onMidiCC: {
-    category: "MIDI",
+    category: "Music",
     label: "MIDI control changes",
     text: "MIDI.control changed",
     was: ["MIDI control changed"],
@@ -631,6 +857,22 @@ var CONDITIONS = {
     // Picking: keeps only the copies whose text matches.
     test: (rt, ctx, p) => {
       const keep = rt.pickList(ctx, p.target).filter((inst) => compare(inst.props.text, p.op, rt.evalExpr(p.value, rt.ctxWith(ctx, p.target, inst))));
+      ctx.picked.set(p.target, keep);
+      return keep.length > 0;
+    }
+  },
+  hasTicked: {
+    category: "Object",
+    label: "{target} has {value} ticked",
+    text: "{target}.chosen contains {value}",
+    params: [obj({ kinds: ["ticklist"] }), expr("value", '"Option 1"')],
+    help: "Checks whether that option is one of the ones ticked. For how many are ticked, use count(TickList.chosen).",
+    // Picking: keeps only the copies that have it ticked.
+    test: (rt, ctx, p) => {
+      const keep = rt.pickList(ctx, p.target).filter((inst) => {
+        const v = fmt(rt.evalExpr(p.value, rt.ctxWith(ctx, p.target, inst)));
+        return inst.props.chosen.includes(v);
+      });
       ctx.picked.set(p.target, keep);
       return keep.length > 0;
     }
@@ -701,7 +943,7 @@ var CONDITIONS = {
     was: ["{target} item clicked"],
     trigger: "itemClicked",
     object: "target",
-    params: [obj({ kinds: ["list", "table", "repeater", "grid"] })],
+    params: [obj({ kinds: ["list", "table", "repeater", "gallery", "map", "grid"] })],
     help: "Inside it, Results.clickedItem is the item (or row/cell) that was clicked, and Results.clickedIndex is its position (for Grid: clickedRow and clickedCol). For a table or Cards, View.clickedItem.title is one field of that row."
   },
   forEachRow: {
@@ -713,6 +955,52 @@ var CONDITIONS = {
     params: [{ name: "table", type: "table" }],
     help: "Runs the event once for every row. Inside it, row is the row (row.title is one field) and index is its position (the first is 0)."
   },
+  forEachResult: {
+    category: "Functions",
+    label: "For each row in {code}\u2019s result",
+    text: "For each row in {code}.result",
+    loop: "each",
+    gives: "row",
+    params: [{ name: "code", type: "code" }],
+    help: "Runs the event once for each thing the code gave back. Inside it, row is one of them (row.item is one of its values) and index is its position (the first is 0).",
+    items: (rt, p) => rt.codeRows(p.code)
+  },
+  onCodeFinished: {
+    category: "Functions",
+    label: "{code} finishes",
+    text: "{code} finished",
+    trigger: "codeFinished",
+    message: "code",
+    params: [{ name: "code", type: "code" }],
+    help: "Runs when the code has an answer, a moment after an event runs it. The answer is OrderList.result, with your code\u2019s own name."
+  },
+  onCodeFailed: {
+    category: "Functions",
+    label: "{code} fails",
+    text: "{code} failed",
+    trigger: "codeFailed",
+    message: "code",
+    params: [{ name: "code", type: "code" }],
+    help: "Runs when the code stops with a mistake, or takes more than 5 seconds. OrderList.problem says what went wrong, with your code\u2019s own name."
+  },
+  onBoxFinished: {
+    category: "Object",
+    label: "The code in {target} finishes",
+    text: "{target} finished",
+    trigger: "boxFinished",
+    object: "target",
+    params: [obj({ kinds: ["codebox"] })],
+    help: "Runs when the code someone wrote has run and been checked. AnswerBox.passed and AnswerBox.total count the checks, AnswerBox.wrong is about the first one that isn\u2019t right, and AnswerBox.printed is what it printed."
+  },
+  onBoxFailed: {
+    category: "Object",
+    label: "The code in {target} fails",
+    text: "{target} failed",
+    trigger: "boxFailed",
+    object: "target",
+    params: [obj({ kinds: ["codebox"] })],
+    help: "Runs when the code someone wrote stops with a mistake, or takes more than 5 seconds. AnswerBox.problem says what went wrong."
+  },
   onTableLoaded: {
     category: "Tables",
     label: "{table} has loaded",
@@ -721,7 +1009,16 @@ var CONDITIONS = {
     trigger: "tableLoaded",
     table: "table",
     params: [{ name: "table", type: "table", online: true }],
-    help: 'Runs each time the rows arrive from the Google Sheet. "Screen starts" runs before they do, so put anything that needs them here.'
+    help: 'Runs each time the rows arrive from the Google Sheet or Supabase. "Screen starts" runs before they do, so put anything that needs them here.'
+  },
+  onTableFailed: {
+    category: "Tables",
+    label: "{table} has failed",
+    text: "{table} failed",
+    trigger: "tableFailed",
+    table: "table",
+    params: [{ name: "table", type: "table", own: true }],
+    help: "Runs when rows in Supabase couldn't be loaded or saved. The app already says so beside the table, so this is for anything else you want to happen."
   },
   forEach: {
     category: "Lists",
@@ -798,6 +1095,40 @@ var CONDITIONS = {
     params: [expr("tag", '"ok"')],
     help: "Runs when the user clicks OK on a Confirm or Prompt dialog with this tag. For Prompt, Dialog.value holds what they typed."
   },
+  onAnswerPasted: {
+    category: "Tables",
+    label: "An answer is pasted to {table}",
+    text: "{table} pasted",
+    trigger: "answerPasted",
+    table: "table",
+    params: [{ name: "table", type: "table" }],
+    help: "Runs once an AI\u2019s answer has been checked and is in the table."
+  },
+  onImported: {
+    category: "Tables",
+    label: "Rows are imported to {table}",
+    text: "{table} imported",
+    trigger: "imported",
+    table: "table",
+    params: [{ name: "table", type: "table" }],
+    help: "Runs once new rows are in the table: from a CSV file, pictures someone chose, or a website."
+  },
+  onLocationFound: {
+    category: "System",
+    label: "Location is found",
+    text: "Location found",
+    trigger: "locationFound",
+    params: [],
+    help: "Runs once Find location has an answer. Location.lat and Location.lon say where, and Location.accuracy is how far out that could be, in metres."
+  },
+  onSpeechFinished: {
+    category: "System",
+    label: "Reading aloud finishes",
+    text: "Speech finished",
+    trigger: "speechFinished",
+    params: [],
+    help: "Runs when everything Say was asked to read has been read. Not when Stop speech stops it."
+  },
   onBackupRestored: {
     category: "Export",
     label: "Backup is restored",
@@ -813,7 +1144,13 @@ var ACTIONS = {
     label: "Set {target} text to {value}",
     text: "{target}.text = {value}",
     params: [obj(), expr()],
-    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setProp(inst, "text", fmt(rt.evalExpr(p.value, c))))
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => {
+      rt.setProp(inst, "text", fmt(rt.evalExpr(p.value, c)));
+      if (inst.kind === "codebox") {
+        inst.props.starter = inst.props.text;
+        rt.clearBox(inst);
+      }
+    })
   },
   setImage: {
     category: "Object",
@@ -849,7 +1186,7 @@ var ACTIONS = {
     category: "Object",
     label: "Set {target} colour to {value}",
     text: "{target}.colour = {value}",
-    params: [obj({ kinds: ["shape", "text", "button", "container"] }), expr("value", '"black"')],
+    params: [obj({ kinds: ["shape", "text", "button", "container", "progress"] }), expr("value", '"black"')],
     help: 'A colour name in quotes, like "black" or "light blue", or a code like "#1c2333". For a Text it is the colour of the words; for a Box or a Button, its fill.',
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setProp(inst, "color", colourValue(fmt(rt.evalExpr(p.value, c)))))
   },
@@ -917,70 +1254,67 @@ var ACTIONS = {
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.media(inst, "stop"))
   },
   playNote: {
-    category: "Synth",
-    label: "Play note {note} for {seconds} s",
-    text: "Play note {note} for {seconds}",
-    params: [expr("note", "60"), expr("seconds", "0.4")],
-    help: "Plays a musical note by MIDI note number (60 is middle C). Use 0 seconds to hold the note until Stop note.",
-    run: (rt, ctx, p) => rt.synth("playNote", { note: num(rt.evalExpr(p.note, ctx)), dur: num(rt.evalExpr(p.seconds, ctx)) })
-  },
-  playInstrument: {
-    category: "Synth",
-    label: "Play {instrument} note {note} for {seconds} seconds",
-    text: "Play note {note} for {seconds}: instrument = {instrument}",
-    was: ["Play instrument {instrument} note {note} for {seconds}"],
-    params: [expr("instrument", '"Piano"'), expr("note", "60"), expr("seconds", "0.4")],
-    help: 'Plays a MIDI note with its own sound. Use "Pluck", "Soft bells", an instrument name like "Piano", or a General MIDI program number (0\u2013127).',
+    category: "Music",
+    label: "Play note {note} for {seconds} s {options}",
+    text: "Play note {note} for {seconds}: {options}",
+    was: ["Play note {note} for {seconds} s"],
+    params: [expr("note", "60"), expr("seconds", "0.4"), options({ instrument: 'Which instrument, like "Piano", "Violin" or "Soft bells", or a General MIDI program number from 0 to 127. Empty: the synth.' }, { instrument: () => INSTRUMENT_NAMES })],
+    help: "Plays a musical note by MIDI note number (60 is middle C), on the synth or an instrument. Use 0 seconds to hold the note until Stop note.",
     run: (rt, ctx, p) => {
-      const instrument = rt.evalExpr(p.instrument, ctx);
+      const chosen = given(p.options?.instrument);
+      if (!chosen) {
+        rt.synth("playNote", { note: num(rt.evalExpr(p.note, ctx)), dur: num(rt.evalExpr(p.seconds, ctx)) });
+        return;
+      }
+      const instrument = rt.evalExpr(chosen, ctx);
       const voice = instrumentVoice(instrument);
       if (!voice) throw new ExprError(`Unknown instrument "${fmt(instrument)}". Use an instrument name or a General MIDI program from 0 to 127.`);
       const note = rt.evalExpr(p.note, ctx);
       if (!Number.isInteger(note) || note < 0 || note > 127) throw new ExprError("A MIDI note must be a whole number from 0 to 127.");
       const dur = rt.evalExpr(p.seconds, ctx);
-      if (!Number.isFinite(dur) || dur <= 0) throw new ExprError("An instrument note needs a positive number of seconds.");
+      if (!Number.isFinite(dur) || dur < 0) throw new ExprError("An instrument note needs a number of seconds, or 0 to hold it until Stop note.");
       rt.synth("playInstrument", { ...voice, note, dur: Math.min(dur, 8) });
     }
   },
-  playMidiDrum: {
-    category: "Synth",
-    label: "Hit MIDI drum {note} with kit {kit} at velocity {velocity}",
-    text: "Hit MIDI.drum: note = {note}, kit = {kit}, velocity = {velocity}",
-    was: ["Hit MIDI drum {note} with kit {kit} at velocity {velocity}"],
-    params: [expr("note", "36"), expr("kit", '"Acoustic"'), expr("velocity", "100")],
-    help: 'Play a percussion note such as 36 (kick) or 42 (closed hi-hat). Choose "Acoustic" or "Electronic".',
+  stopNote: {
+    category: "Music",
+    label: "Stop note {note}",
+    text: "Stop note {note}",
+    params: [expr("note", "60")],
+    help: "Stops a note that is being held (use 0 to stop every held note).",
+    run: (rt, ctx, p) => rt.synth("stopNote", { note: num(rt.evalExpr(p.note, ctx)) })
+  },
+  playDrum: {
+    category: "Music",
+    label: "Play drum {drum} {options}",
+    text: "Play drum {drum}: {options}",
+    params: [expr("drum", '"kick"'), options({
+      kit: '"Acoustic" for a recorded kit or "Electronic". Empty: Electronic.',
+      velocity: "How hard the hit is, from 1 to 127. Empty: 127, the hardest."
+    }, { kit: () => ["Acoustic", "Electronic"] })],
+    help: 'Hits a drum: "kick", "snare", "hat", "open hat" or "clap", or a General MIDI drum number such as 36 (kick) or 42 (closed hi-hat).',
     run: (rt, ctx, p) => {
-      const note = rt.evalExpr(p.note, ctx);
-      const kit = fmt(rt.evalExpr(p.kit, ctx)).trim().toLowerCase();
-      const velocity = rt.evalExpr(p.velocity, ctx);
+      const drum = rt.evalExpr(p.drum, ctx), kitGiven = given(p.options?.kit), hard = given(p.options?.velocity);
+      if (typeof drum !== "number" && !kitGiven && !hard) {
+        rt.synth("playDrum", { drum: fmt(drum) });
+        return;
+      }
+      const note = typeof drum === "number" ? drum : DRUM_NOTES[fmt(drum).trim().toLowerCase()];
+      if (note === void 0) throw new ExprError(`Unknown drum "${fmt(drum)}". Use "kick", "snare", "hat", "open hat" or "clap", or a MIDI drum number.`);
+      const kit = kitGiven ? fmt(rt.evalExpr(kitGiven, ctx)).trim().toLowerCase() : "electronic";
+      const velocity = hard ? rt.evalExpr(hard, ctx) : 127;
       if (!Number.isInteger(note) || note < 0 || note > 127) throw new ExprError("A MIDI drum note must be a whole number from 0 to 127.");
       if (kit !== "acoustic" && kit !== "electronic") throw new ExprError('Choose the "Acoustic" or "Electronic" drum kit.');
       if (!Number.isInteger(velocity) || velocity < 1 || velocity > 127) throw new ExprError("Drum velocity must be a whole number from 1 to 127.");
       rt.synth("playMidiDrum", { note, kit, velocity });
     }
   },
-  stopNote: {
-    category: "Synth",
-    label: "Stop note {note}",
-    text: "Stop note {note}",
-    params: [expr("note", "60")],
-    help: "Stops a held synth note (use 0 to stop every held note).",
-    run: (rt, ctx, p) => rt.synth("stopNote", { note: num(rt.evalExpr(p.note, ctx)) })
-  },
-  playDrum: {
-    category: "Synth",
-    label: "Play drum {drum}",
-    text: "Play drum {drum}",
-    params: [expr("drum", '"kick"')],
-    help: 'Hits an electronic drum: "kick", "snare", "hat" or "clap".',
-    run: (rt, ctx, p) => rt.synth("playDrum", { drum: fmt(rt.evalExpr(p.drum, ctx)) })
-  },
   setSynthWave: {
-    category: "Synth",
+    category: "Music",
     label: "Set synth wave to {wave}",
     text: "Synth.wave = {wave}",
     params: [expr("wave", '"triangle"')],
-    help: 'Changes the synth sound: "sine", "triangle", "square" or "sawtooth".',
+    help: 'Changes the synth sound: "sine", "triangle", "square" or "sawtooth". It doesn\u2019t change instruments.',
     run: (rt, ctx, p) => rt.synth("setWave", { wave: fmt(rt.evalExpr(p.wave, ctx)) })
   },
   setSound: {
@@ -1074,7 +1408,8 @@ var ACTIONS = {
     category: "Object",
     label: "Set {target} value to {value}",
     text: "{target}.value = {value}",
-    params: [obj({ kinds: ["slider", "lineargraph"] }), expr()],
+    params: [obj({ kinds: ["slider", "lineargraph", "progress"] }), expr()],
+    help: "A Progress bar goes from 0 to its largest number. When it shows steps, 0 is the first one, and one past the last means all done.",
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setProp(inst, "value", clampTo(inst, num(rt.evalExpr(p.value, c)))))
   },
   highlightGridCell: {
@@ -1091,6 +1426,34 @@ var ACTIONS = {
       rt.evalExpr(p.seconds, c)
     ))
   },
+  highlightNote: {
+    category: "Object",
+    label: "Highlight {target} note {note}",
+    text: "Highlight {target}: note = {note}",
+    params: [obj({ kinds: ["piano"] }), expr("note", "60")],
+    help: "Marks one key on a Piano with a colour, a dot and its name, until you clear it. Use its MIDI number: 60 is middle C, 61 is C#. The keys go from 60 to 83.",
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.highlightNote(inst, rt.evalExpr(p.note, c)))
+  },
+  clearHighlights: {
+    category: "Object",
+    label: "Clear highlights on {target}",
+    text: "Clear {target}",
+    params: [obj({ kinds: ["piano"] })],
+    help: "Takes the highlights off every key of a Piano.",
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.clearHighlights(inst))
+  },
+  setPianoInstrument: {
+    category: "Object",
+    label: "Set {target} instrument to {value}",
+    text: "{target}.instrument = {value}",
+    params: [obj({ kinds: ["piano"] }), expr("value", '"Organ"')],
+    help: 'Changes the sound a Piano makes. Use an instrument name, such as "Piano" or "Organ", or a General MIDI program number from 0 to 127.',
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => {
+      const instrument = rt.evalExpr(p.value, c);
+      if (!instrumentVoice(instrument)) throw new ExprError(`Unknown instrument "${fmt(instrument)}". Use an instrument name or a General MIDI program from 0 to 127.`);
+      rt.setProp(inst, "instrument", instrument);
+    })
+  },
   setGridRows: {
     category: "Object",
     label: "Show {rows} in Grid {target}",
@@ -1106,6 +1469,14 @@ var ACTIONS = {
     text: "{target}.value = {value}",
     params: [obj({ kinds: ["dropdown"] }), expr("value", '"Option 1"')],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setProp(inst, "value", fmt(rt.evalExpr(p.value, c))))
+  },
+  setTicked: {
+    category: "Object",
+    label: "Set what\u2019s ticked in {target} to {value}",
+    text: "{target}.chosen = {value}",
+    params: [obj({ kinds: ["ticklist"] }), expr("value", "[]")],
+    help: "Ticks these, and clears the rest. [] clears them all, such as after a form is sent. Words with commas between them work too, such as a cell that kept the last answer.",
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setTicked(inst, rt.evalExpr(p.value, c)))
   },
   setTab: {
     category: "Object",
@@ -1158,6 +1529,26 @@ var ACTIONS = {
   setMovesWithKeys: switchFor("movesWithKeys", "moving {target} with keys", "the keys don\u2019t move it."),
   setStaysInside: switchFor("staysInside", "keeping {target} inside", "it can go past the edges."),
   setSnapsToGrid: switchFor("snapsToGrid", "snapping {target}", "it can land anywhere, and keys move it smoothly."),
+  setFlipped: {
+    category: "Object",
+    label: "Make {target} {state}",
+    text: "{target}.Flips.flipped = {state}",
+    params: [obj({ kinds: BEHAVIOURS.flips.suits, behaviour: "flips" }), FLIPPED],
+    help: "Turns it to the back, or to the front again, such as for the next card. Its clicked event doesn\u2019t run.",
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.flip(inst, p.state !== "off"))
+  },
+  setBack: {
+    category: "Object",
+    label: "Set {target} back to {value}",
+    text: "{target}.Flips.back = {value}",
+    params: [obj({ kinds: ["button", "text"], behaviour: "flips" }), expr("value", '"Answer"')],
+    help: "Changes the words on its back. Set its text to change the front.",
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setBack(inst, fmt(rt.evalExpr(p.value, c))))
+  },
+  setFlips: switchFor("flips", "flipping {target}", "it stays on the side it\u2019s showing."),
+  setMustBeFilledIn: switchFor("mustBeFilledIn", "needing {target}", "it can be left empty."),
+  setReorders: switchFor("reorders", "reordering {target}", "the rows stay in the order they\u2019re in."),
+  setChecksForm: switchFor("checksForm", "checking {target}\u2019s form", "the boxes aren\u2019t checked, and its form always passes."),
   createCopy: {
     category: "Object",
     label: "Create copy of {target} at {x}, {y}",
@@ -1189,7 +1580,7 @@ var ACTIONS = {
     text: "Filter {target} by {field} {op} {value}",
     was: ["Filter {target}: {field} {op} {value}"],
     params: [
-      obj({ kinds: ["table", "repeater", "list", "chart"] }),
+      obj({ kinds: ["table", "repeater", "gallery", "map", "list", "chart", "codebox"] }),
       expr("field", '"any"'),
       { name: "op", type: "filterOp" },
       expr("value", '""')
@@ -1430,7 +1821,7 @@ var ACTIONS = {
     label: "Refresh {table}",
     text: "Refresh {table}",
     params: [{ name: "table", type: "table", online: true }],
-    help: 'Gets the rows from the Google Sheet again. When they arrive, "has loaded" runs. A search and a sort stay on.',
+    help: 'Gets the rows from the Google Sheet or Supabase again. When they arrive, "has loaded" runs. A search and a sort stay on.',
     run: (rt, ctx, p) => rt.refreshTable(p.table)
   },
   openForm: {
@@ -1438,7 +1829,7 @@ var ACTIONS = {
     label: "Open the form for {table}",
     text: "Open form for {table}",
     was: ["Open the form for {table}"],
-    params: [{ name: "table", type: "table", online: true }],
+    params: [{ name: "table", type: "table", sheet: true }],
     help: "Opens the Google Form people send new rows in with, in a new browser tab.",
     run: (rt, ctx, p) => rt.openForm(p.table)
   },
@@ -1447,7 +1838,7 @@ var ACTIONS = {
     label: "Call {fn} {args}",
     text: "{fn}({args})",
     params: [{ name: "fn", type: "function" }, { name: "args", type: "args" }],
-    help: "Runs the function's actions now, then carries on with this event. Each value you give is a parameter: a plain name inside the function.",
+    help: `Runs the function's actions now, then carries on with this event. Each value you give is a parameter: a plain name inside the function. Code in Python or JavaScript takes a moment, so use its answer under "finished".`,
     run: (rt, ctx, p) => rt.callFunction(p.fn, rt.argValues(p.fn, p.args, ctx), ctx)
   },
   setReturn: {
@@ -1464,6 +1855,14 @@ var ACTIONS = {
     text: "Go to {screen}",
     params: [{ name: "screen", type: "screen" }],
     run: (rt, ctx, p) => rt.goTo(p.screen)
+  },
+  goBack: {
+    category: "Screen",
+    label: "Go back",
+    text: "Go back",
+    params: [],
+    help: "Goes to the screen the person was on before this one. On the first screen there is nowhere to go back to, so nothing happens.",
+    run: (rt) => rt.goBack()
   },
   showToast: {
     category: "System",
@@ -1490,6 +1889,131 @@ var ACTIONS = {
     params: [expr("tag", '"note"'), expr("message", '"Enter details:"')],
     help: 'Shows a dialog with a text box. If the user clicks OK, "Dialog ... is confirmed" runs and Dialog.value holds what they typed.',
     run: (rt, ctx, p) => rt.askInput(fmt(rt.evalExpr(p.tag, ctx)), fmt(rt.evalExpr(p.message, ctx)))
+  },
+  copyPrompt: {
+    category: "Tables",
+    label: "Copy a prompt for table {table} {options}",
+    text: "Copy prompt for {table}: {options}",
+    params: [{ name: "table", type: "table" }, options({
+      ask: "What you want the AI to do, in your own words.",
+      using: 'The tables to send with it, like "questions, pages". Leave out anything private.',
+      columns: 'The columns the AI fills in, like "code, mark". Empty: all of them, except pictures and sounds.'
+    })],
+    help: "Copies a prompt for the person to paste into their own AI chat. It has what you ask, the rows of the tables you name, and how to answer so Paste answer can read it. The app itself sends nothing.",
+    run: (rt, ctx, p) => {
+      const of = (n) => given(p.options?.[n]) ? fmt(rt.evalExpr(p.options[n], ctx)) : "";
+      rt.copyPrompt(p.table, { ask: of("ask"), using: of("using"), columns: of("columns") });
+    }
+  },
+  pasteAnswer: {
+    category: "Tables",
+    label: "Paste an answer to table {table} {options}",
+    text: "Paste answer to {table}: {options}",
+    params: [{ name: "table", type: "table" }, options({ match: 'The columns that say which row an answer is for, like "code". A row that\u2019s already there is filled in, not added again. Empty: every row is added.' })],
+    help: "Opens a box to paste the AI\u2019s answer into. It shows the rows it found, or what\u2019s wrong and what to tell the AI. Nothing goes in the table until the person says so.",
+    run: (rt, ctx, p) => rt.pasteAnswer(p.table, { match: given(p.options?.match) ? fmt(rt.evalExpr(p.options.match, ctx)) : "" })
+  },
+  importCsv: {
+    category: "Export",
+    label: "Open a CSV file into table {table} {options}",
+    text: "Import CSV to {table}: {options}",
+    params: [{ name: "table", type: "table" }, options({ match: 'The columns that say which row is which, like "code". A row that\u2019s already there is filled in, not added again. Empty: every row is added.' })],
+    help: "The person chooses a CSV file, such as one saved from a spreadsheet. Its first line is the column names. They see the rows, or what\u2019s wrong, before anything goes in the table.",
+    run: (rt, ctx, p) => rt.importCsv(p.table, { match: given(p.options?.match) ? fmt(rt.evalExpr(p.options.match, ctx)) : "" })
+  },
+  importText: {
+    category: "Export",
+    label: "Open a text file into {target}",
+    text: "Import text to {target}",
+    params: [obj({ kinds: ["input"] })],
+    help: "The person chooses a text file, and its words go in the box. Use a box that takes a long answer.",
+    run: (rt, ctx, p) => {
+      const boxes = [];
+      rt.each(ctx, p.target, (inst) => boxes.push(inst));
+      if (boxes.length) rt.importText(boxes[0]);
+    }
+  },
+  importData: {
+    category: "Tables",
+    label: "Get website data for table {table} {options}",
+    text: "Import data to {table}: {options}",
+    params: [{ name: "table", type: "table" }, options(WEB_OPTIONS, { from: () => SERVICE_NAMES })],
+    help: "Asks a free website, and puts its rows in the table in place of the ones there. A column is filled in when its name is one the website gives.",
+    run: (rt, ctx, p) => rt.importData(p.table, Object.fromEntries(Object.entries(p.options || {}).filter(([, v]) => given(v)).map(([k, v]) => [k, rt.evalExpr(v, ctx)])))
+  },
+  findLocation: {
+    category: "System",
+    label: "Find where this device is",
+    text: "Find location",
+    params: [],
+    help: 'The browser asks the person first. "Location found" runs if they say yes. If not, the app tells them why, so give another way too, such as tapping the map.',
+    run: (rt) => rt.findLocation()
+  },
+  runBox: {
+    category: "Object",
+    label: "Run the code in {target}",
+    text: "Run {target}",
+    params: [obj({ kinds: ["codebox"] })],
+    help: 'The same as pressing Run in the Code box. What happened comes a moment later, under "finished" or "failed".',
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst) => rt.runBox(inst))
+  },
+  centreMap: {
+    category: "Object",
+    label: "Centre {target} {options}",
+    text: "Centre {target}: {options}",
+    params: [obj({ kinds: ["map"] }), options({ lat: "The middle of the map, with lon.", lon: "The middle of the map, with lat.", zoom: "How close: 1 is the world, 12 a town, 17 a street." })],
+    help: "Moves the map. With nothing filled in, it shows every pin.",
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => {
+      const of = (n) => given(p.options?.[n]) ? rt.evalExpr(p.options[n], c) : null;
+      rt.centreMap(inst, { lat: of("lat"), lon: of("lon"), zoom: of("zoom") });
+    })
+  },
+  sayAloud: {
+    category: "System",
+    label: "Say {words} {options}",
+    text: "Say {words}: {options}",
+    params: [expr("words", '"Hello!"'), options({ language: 'A language code, like "fr" or "en-AU". Empty: the device\u2019s own.', speed: "From 0.5 (slow) to 2 (fast). Empty: 1." })],
+    help: "Reads the words aloud with one of the device\u2019s own voices. Two in a row are read one after the other.",
+    run: (rt, ctx, p) => {
+      const of = (n) => given(p.options?.[n]) ? rt.evalExpr(p.options[n], ctx) : null;
+      rt.sayAloud(fmt(rt.evalExpr(p.words, ctx)), { language: of("language") == null ? "" : fmt(of("language")), speed: of("speed") == null ? 1 : num(of("speed")) });
+    }
+  },
+  stopSpeech: {
+    category: "System",
+    label: "Stop reading aloud",
+    text: "Stop speech",
+    params: [],
+    help: "Stops what Say is reading, and anything waiting after it.",
+    run: (rt) => rt.stopSpeech()
+  },
+  listenFor: {
+    category: "Object",
+    label: "Type what\u2019s said into {target} {options}",
+    text: "Listen for {target}: {options}",
+    params: [obj({ kinds: ["input"] }), options({ language: 'The language they\u2019ll speak, like "fr" or "en-AU". Empty: the device\u2019s own.' })],
+    help: "Types what the person says into the box, until they stop. Not every browser can, and many send the sound to the browser\u2019s maker, so the app says so first. People can always type instead.",
+    run: (rt, ctx, p) => {
+      const boxes = [];
+      rt.each(ctx, p.target, (inst) => boxes.push(inst));
+      if (boxes.length) rt.listenFor(boxes[0], given(p.options?.language) ? fmt(rt.evalExpr(p.options.language, ctx)) : "");
+    }
+  },
+  importPictures: {
+    category: "Export",
+    label: "Add chosen pictures to table {table}: {values}",
+    text: "Import pictures to {table}: {values}",
+    params: [{ name: "table", type: "table" }, { name: "values", type: "fields" }],
+    help: "The person chooses any number of pictures, and each gets a row, in order of file name. They go in the table\u2019s first picture column. In the other values, index is the row\u2019s place, from 0.",
+    run: (rt, ctx, p) => rt.importPictures(p.table, p.values)
+  },
+  exportPictures: {
+    category: "Export",
+    label: "Download the pictures from table {table} {options}",
+    text: "Export pictures from {table}: {options}",
+    params: [{ name: "table", type: "table" }, options({ as: '"PDF" for one file with a page for each picture, or "zip" for separate files. Empty: "zip".' }, { as: () => ["PDF", "zip"] })],
+    help: "Downloads every picture in the table\u2019s first picture column. Each is named by its row\u2019s first column, or numbered if two are the same.",
+    run: (rt, ctx, p) => rt.exportPictures(p.table, given(p.options?.as) ? fmt(rt.evalExpr(p.options.as, ctx)) : "")
   },
   exportCsv: {
     category: "Export",
@@ -1532,15 +2056,31 @@ var ACTIONS = {
     run: (rt, ctx, p) => rt.printTable(p.table)
   }
 };
-var clampTo = (inst, n) => inst.kind === "lineargraph" ? Number.isFinite(n) ? Math.max(-5, Math.min(5, n)) : inst.props.value : Math.max(inst.props.min, Math.min(inst.props.max, n));
+var clampTo = (inst, n) => inst.kind === "progress" ? Math.max(0, Math.min(tabNames(inst.props.steps).length || inst.props.max, n || 0)) : inst.kind === "lineargraph" ? Number.isFinite(n) ? Math.max(-5, Math.min(5, n)) : inst.props.value : Math.max(inst.props.min, Math.min(inst.props.max, n));
 function num(v) {
   if (v === null) return 0;
   if (typeof v !== "number") throw new ExprError(`Adding needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. Turn text into a number first: int(...) for whole numbers, float(...) for decimals like 2.50.`);
   return v;
 }
+var JOINED = {
+  playInstrument: {
+    // into Play note, 2.31.0
+    params: [expr("instrument"), expr("note"), expr("seconds")],
+    was: ["Play instrument {instrument} note {note} for {seconds}", "Play {instrument} note {note} for {seconds} seconds"],
+    now: "playNote",
+    change: ({ instrument, note, seconds }) => ({ note, seconds, options: { instrument } })
+  },
+  playMidiDrum: {
+    // into Play drum, 2.31.0
+    params: [expr("note"), expr("kit"), expr("velocity")],
+    was: ["Hit MIDI.drum: note = {note}, kit = {kit}, velocity = {velocity}", "Hit MIDI drum {note} with kit {kit} at velocity {velocity}"],
+    now: "playDrum",
+    change: ({ note, kit, velocity }) => ({ drum: note, options: { kit, velocity } })
+  }
+};
 var CATALOG = { conditions: CONDITIONS, actions: ACTIONS };
 var entryFor = (kind, type) => entryIn(CATALOG, kind, type);
-var CHANGES_ROWS = new Set(["tableAdd", "tableSet", "tableAddTo", "tableRemove", "tableClear"].map((id) => ACTIONS[id]));
+var CHANGES_ROWS = new Set(["tableAdd", "tableSet", "tableAddTo", "tableRemove", "tableClear", "pasteAnswer", "importPictures", "importCsv", "importData"].map((id2) => ACTIONS[id2]));
 var SORT_DIRS = [["up", "A to Z, smallest first"], ["down", "Z to A, biggest first"]];
 var NUM_OR_CALC = "A number, a variable, or a calculation like score + 1.";
 var PARAM_HELP = {
@@ -1566,10 +2106,14 @@ var PARAM_HELP = {
   "setSize.value": "A number of pixels, or a calculation like (water / goal) * 300.",
   "setText.value": 'The text to show. Put words in "quotes", with a value in curly brackets, e.g. "Total: {minutes} min"',
   "setSlider.value": "A number between the slider's smallest and largest (or \u22125 to 5 for a linear graph's slope). " + NUM_OR_CALC,
+  "setPianoInstrument.value": 'An instrument name in quotes, such as "Organ", or a dropdown\u2019s value, like SoundPicker.value.',
+  "highlightNote.note": "Which key to mark, by its MIDI number. 60 is middle C, and 61 is C#. The keys go from 60 to 83.",
   "highlightGridCell.row": "Which row to highlight. The top row is 0.",
   "highlightGridCell.col": "Which column to highlight. The leftmost column is 0.",
   "highlightGridCell.seconds": "How long to highlight the cell. Use a positive number, such as 0.25.",
   "setChoice.value": `One of the dropdown's options, in "quotes", or a variable.`,
+  "setTicked.value": 'A list of options, such as ["Chess", "Art"], or [] to clear them all.',
+  "hasTicked.value": 'One of the options, in "quotes", or a variable.',
   "setTab.value": 'The name of the tab to switch to, in "quotes", or a variable.',
   "setInst.value": 'The new value: a number, "text in quotes", or a calculation like done + 1.',
   "addToInst.value": "How much to add. " + NUM_OR_CALC,
@@ -1586,12 +2130,20 @@ var PARAM_HELP = {
   "exportXlsx.tables": 'One table name or comma-separated names, e.g. "loans, faults".'
 };
 for (const table of [CONDITIONS, ACTIONS]) {
-  for (const [id, e] of Object.entries(table)) {
+  for (const [id2, e] of Object.entries(table)) {
     for (const p of e.params) if (p.type === "args") p.help = 'One value for each parameter of the function: a number, "text in quotes", a variable, or something like Entry.text.';
-    for (const p of e.params) if (p.type === "fields") p.help = 'One value for each field: "text in quotes", a number, or something like Title.text. An empty box gives empty text (or 0 for a number field).';
-    for (const p of e.params) if (p.type === "expr") p.help = PARAM_HELP[`${id}.${p.name}`] || 'A value: a number, "text in quotes", a variable, or a calculation.';
+    for (const p of e.params) if (p.type === "fields" && !p.names) p.help = 'One value for each field: "text in quotes", a number, or something like Title.text. An empty box gives empty text (or 0 for a number field).';
+    for (const p of e.params) if (p.type === "expr") p.help = PARAM_HELP[`${id2}.${p.name}`] || 'A value: a number, "text in quotes", a variable, or a calculation.';
   }
 }
+
+// src/core/supabase.js
+var isOwn = (v) => !!v?.table && v.source?.kind === "supabase";
+var HIDDEN = { id: "_row_id", owner: "_row_owner", added: "_row_added" };
+var shareOf = (table) => isOwn(table) && table.source.share || "";
+var id = (name) => `"${String(name).replace(/"/g, '""')}"`;
+var MINE = `(select auth.uid()) = ${id(HIDDEN.owner)}`;
+var ROW = Symbol("row in Supabase");
 
 // src/core/sheet-text.js
 var SHOW = { showhide: { show: "Show", hide: "Hide" }, onoff: { on: "on", off: "off" }, enable: { enable: "Enable", disable: "Disable" }, posSize: { w: "width", h: "height", x: "x position", y: "y position" }, sortdir: Object.fromEntries(SORT_DIRS) };
@@ -1621,8 +2173,8 @@ function labelParts(kind, item, screens) {
 function paramWords(prm, v, screens) {
   if (prm.type === "screen") return screens.find((s) => s.id === v)?.name ?? v;
   if (prm.type === "key") return KEY_NAMES[v] ?? v;
-  if (prm.type === "fields") return Object.entries(v || {}).filter(([, x]) => String(x).trim() !== "").map(([f, x]) => `${f} = ${x}`).join(", ");
-  if (prm.type === "args") {
+  if (prm.type === "fields" && !prm.names) return Object.entries(v || {}).filter(([, x]) => String(x).trim() !== "").map(([f, x]) => `${f} = ${x}`).join(", ");
+  if (prm.type === "args" || prm.names) {
     const set = Object.entries(v || {}).filter(([, x]) => String(x).trim() !== "");
     return set.length ? "with " + set.map(([a, x]) => `${a} = ${x}`).join(", ") : "";
   }
@@ -1644,7 +2196,7 @@ function sheetText(project) {
   for (const g of project.groups || []) out.push(`group ${g.name} = [${(g.members || []).join(", ")}]`);
   for (const v of project.variables || []) {
     const line = v.table ? `table ${v.name} = [${(v.table.fields || []).map((f) => f.type === "link" ? `${f.name} (links to ${f.to})` : f.name).join(", ")}] ${v.value.length} row${v.value.length === 1 ? "" : "s"}` : Array.isArray(v.value) ? `list ${v.name} = ${val(v.value)}` : `variable ${v.name} = ${val(v.value)}`;
-    out.push(line + (v.table && v.source?.kind ? " (from a Google Sheet)" : "") + (v.remember ? " (remembered)" : ""));
+    out.push(line + (isOwn(v) ? ` (${shareOf(v) ? "shared" : "own"} rows, from Supabase)` : v.table && v.source?.kind ? " (from a Google Sheet)" : "") + (v.remember ? " (remembered)" : ""));
   }
   const walk = (events, path) => {
     for (const ev of events || []) {
@@ -1666,13 +2218,14 @@ function sheetText(project) {
     out.push(`function ${f.name}(${f.params.join(", ")})${f.copyPicked ? " (only the picked ones)" : ""}`);
     walk(f.events, []);
   }
+  for (const c of project.codes || []) out.push(`code ${c.name} (${c.lang}): ${val(c.code)}`);
   for (const s of project.screens || []) {
     out.push(`screen ${s.name}`);
     for (const o of s.objects || []) {
       const i = o.instances[0] || {};
       const parentObj = i.parent ? (s.objects || []).find((x) => x.instances.some((inst) => inst.id === i.parent)) : null;
-      const inNote = parentObj ? ` in ${parentObj.name}${i.tab ? ` tab ${val(i.tab)}` : ""}` : "";
-      out.push(`object ${o.name} (${COMPONENTS[o.kind]?.label.toLowerCase() ?? o.kind}) text ${val(i.text ?? "")}${(o.kind === "list" || o.kind === "table" || o.kind === "dropdown" || o.kind === "repeater" || o.kind === "grid" || o.kind === "chart") && i.source ? ` shows ${i.source}` : ""}${o.kind === "container" && i.layout ? ` layout ${i.layout}` : ""}${o.kind === "tabs" && i.tabs ? ` tabs ${val(i.tabs)}` : ""}${o.kind === "chart" && i.chartType ? ` chart ${i.chartType}` : ""}${o.kind === "sound" ? ` sound ${i.sound ?? ""}${i.player === false ? " (no player)" : ""}` : ""}${o.kind === "toggle" && i.look === "tick" ? " (tick box)" : ""}${o.kind === "video" && i.link ? ` link ${val(i.link)}` : ""}${o.kind === "embed" && i.page ? ` page ${val(i.page)}` : ""}${o.kind === "embed" && i.showBox === false ? " (no box)" : ""}${o.kind === "embed" && messageNames(i.sends).length ? ` sends ${messageNames(i.sends).join(", ")}` : ""}${o.kind === "embed" && messageNames(i.listens).length ? ` listens ${messageNames(i.listens).join(", ")}` : ""}${inNote}${o.instances.length > 1 ? ` copies ${o.instances.length}` : ""}`);
+      const inNote = parentObj ? ` in ${parentObj.name}${i.tab ? ` tab ${val(i.tab)}` : ""}${i.side ? ` side ${i.side}` : ""}` : "";
+      out.push(`object ${o.name} (${COMPONENTS[o.kind]?.label.toLowerCase() ?? o.kind}) text ${val(i.text ?? "")}${(o.kind === "list" || o.kind === "table" || o.kind === "dropdown" || o.kind === "ticklist" || o.kind === "repeater" || o.kind === "gallery" || o.kind === "map" || o.kind === "grid" || o.kind === "chart") && i.source ? ` shows ${i.source}` : ""}${o.everyScreen ? " on every screen" : ""}${o.kind === "progress" ? i.steps ? ` steps ${val(i.steps)}` : ` out of ${val(i.max)}` : ""}${o.kind === "menu" && i.screens ? ` screens ${val(i.screens)}` : ""}${o.kind === "container" && i.layout ? ` layout ${i.layout}` : ""}${o.kind === "tabs" && i.tabs ? ` tabs ${val(i.tabs)}` : ""}${o.kind === "chart" && i.chartType ? ` chart ${i.chartType}` : ""}${o.kind === "sound" ? ` sound ${i.sound ?? ""}${i.player === false ? " (no player)" : ""}` : ""}${o.kind === "input" ? INPUT_SETTINGS.filter((k) => i[k] !== void 0).map((k) => ` ${k} ${val(i[k])}`).join("") : ""}${o.kind === "toggle" && i.look === "tick" ? " (tick box)" : ""}${o.kind === "video" && i.link ? ` link ${val(i.link)}` : ""}${o.kind === "embed" && i.page ? ` page ${val(i.page)}` : ""}${o.kind === "embed" && i.showBox === false ? " (no box)" : ""}${o.kind === "embed" && messageNames(i.sends).length ? ` sends ${messageNames(i.sends).join(", ")}` : ""}${o.kind === "embed" && messageNames(i.listens).length ? ` listens ${messageNames(i.listens).join(", ")}` : ""}${inNote}${o.instances.length > 1 ? ` copies ${o.instances.length}` : ""}`);
       for (const b of o.behaviours || []) out.push(`object ${o.name} ${behaviourText(b)}`);
       for (const iv of o.instanceVars || []) out.push(`object variable ${o.name}.${iv.name} = ${val(iv.value)}`);
     }

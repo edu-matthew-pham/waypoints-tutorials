@@ -227,9 +227,19 @@ export function buildAppBuilderPlayground(out = 'dist') {
   rmSync(dest, { recursive: true, force: true });
   mkdirSync(dest, { recursive: true });
   // auth.html: where Microsoft sends a student back after signing in to save to OneDrive; privacy.html: the privacy page (App Builder 1.6)
-  for (const f of ['index.html', 'auth.html', 'privacy.html', 'README.md']) copyFileSync(join(root, 'playground-appbuilder', f), join(dest, f));
+  // player-shell*.html: what Share › Web app (.html) puts the student's app into
+  for (const f of ['index.html', 'auth.html', 'privacy.html', 'player-shell.html', 'player-shell-graphs.html', 'README.md']) copyFileSync(join(root, 'playground-appbuilder', f), join(dest, f));
+  cpSync(join(root, 'playground-appbuilder', 'components'), join(dest, 'components'), { recursive: true }); // the big ready-made parts, fetched when an app uses one
   cpSync(join(root, 'playground-appbuilder', 'sounds'), join(dest, 'sounds'), { recursive: true }); // built-in sounds (Sound object)
   stampPlayground(dest);
+  // Python for code parts: App Builder's own short lock file, and the rest from vendor/pyodide (the same files), so they are kept once
+  const py = join(root, 'playground-appbuilder', 'python');
+  const { version } = JSON.parse(readFileSync(join(root, 'vendor', 'pyodide', 'manifest.json'), 'utf8'));
+  for (const v of readdirSync(py)) {
+    if (version !== v) throw new Error(`App Builder needs Pyodide ${v}, but vendor/pyodide is ${version} (playground-appbuilder/README.md)`);
+    cpSync(join(py, v), join(dest, 'python', v), { recursive: true });
+    for (const f of ['pyodide.mjs', 'pyodide.asm.mjs', 'pyodide.asm.wasm', 'python_stdlib.zip']) copyFileSync(join(root, 'vendor', 'pyodide', f), join(dest, 'python', v, f));
+  }
   return dest;
 }
 
