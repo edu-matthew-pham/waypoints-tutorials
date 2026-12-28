@@ -9,6 +9,7 @@ units:
   - { id: lists, title: Lists that must agree, summary: "Two lists that describe the same songs, linked only by place." }
   - { id: tables, title: Tables and records, summary: "One row per song, a field for each detail; read fields, total a column, find the longest." }
   - { id: saving, title: Saving between visits, summary: "Remember the table in the browser; tell a first visit from a return visit; keep a picture in every row." }
+  - { id: forms, title: Good data in, summary: "A form that says what's missing or wrong, and only saves when every answer passes." }
   - { id: finding, title: Search, filter and sort, summary: "Sort whole rows; copy the rows that match into a second table." }
   - { id: ready, title: On your own, summary: "The playlist again, with no videos: a count, a filter, a total, a best so far and a remembered value, from goals and checks alone." }
   - { id: challenge, title: "Final challenge: your own data app", summary: "Plan, build and test a data app for a real user." }

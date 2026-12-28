@@ -28,7 +28,7 @@ stuck:
   - see: "The search or filter finds nothing."
     ask: "Does the test compare the right field, and is the field the right type?"
     fix: "Reuse the pattern from lesson 5: clear results, For each row, test, add a row."
-stretch: "Add a second table linked by a shared value (lesson 7), such as Authors and books."
+stretch: "Add a second table linked by a shared value (see Two tables that link), such as Authors and books."
 support: "Offer a starter plan: a reading log with title, author and pages, a books over 300 pages filter, and a total of pages read."
 leads: "Students can go on to the optional linked tables lesson, then to SQL (databases) or Python's data courses."
 exit:

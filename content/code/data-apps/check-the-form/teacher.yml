@@ -1,0 +1,49 @@
+summary: "Students build a club sign-up form in three short steps: say what's missing (Must be filled in and Checks form), save only when the form passed, then take only Years 7 to 12. After Build 1 the messages show but an unfinished row is still saved, and that surprise is the point of the lesson. The Check asks what a form can't catch. Make it yours: empty the boxes and write a better message. An extra step stops the same name twice."
+time: 45
+timing: "Try 5 min · Build 1–3 20 min · Check 5 min · Make it yours 10 min · Extra 5 to 10 min"
+goals:
+  - I can make a form say what's missing or wrong, beside the box.
+  - I can save a row only when the form passed, and explain why the message alone isn't enough.
+  - I can set limits on a number and test them just inside and just outside.
+  - I can give an example of a wrong answer that a form can't catch.
+struggle: "Seeing that a message doesn't stop the save. The button was still clicked, so its event still runs. Let students find the unfinished row in the table for themselves after Build 1."
+before: |
+  Level 4, no videos. Students need a table, Add a row and conditions from the earlier Data apps lessons. **Must be filled in** and **Checks form** are behaviours: ready-made abilities added in Design. Students don't need the Behaviours lesson first.
+
+  Everyone uses made-up names. The table isn't remembered between visits, so nothing typed is kept. If students go on to make a real form, talk about asking only for what you need.
+
+  **Validation** here means three checks: is it there, is it the right type, and is it within the limits. In the curriculum, validating data also means judging whether it's correct, current and relevant. The last question in the Check opens that up.
+running:
+  - "After Build 1, stop and ask who has a row with gaps in the table. Ask why it's there before anyone moves on."
+  - "Build 3: ask for the four best numbers to test before students read them. 6, 7, 12 and 13 find more mistakes than 9 and 99."
+  - "Check: ask for other answers that would pass and still be wrong, such as the wrong year level or a friend's name."
+stuck:
+  - see: "Pressing Sign up shows no messages."
+    ask: "Which object does the looking?"
+    fix: "Add Checks form to SignUpButton. The boxes' own behaviour does nothing until a button checks them."
+  - see: "Messages show, but rows are still added."
+    ask: "What does the event that saves ask about?"
+    fix: "Add the condition SignUpButton's form passed to that same event."
+  - see: "Nothing is ever saved."
+    ask: "Is any box still showing a message? Does the condition say passed or didn't pass?"
+    fix: "Fix the boxes, or change the condition on the saving event to passed."
+  - see: "The thank-you message has no name in it."
+    ask: "Which action runs first?"
+    fix: "Move the actions that empty the boxes below the one that sets MessageText."
+  - see: "A new name is told it's already signed up."
+    ask: "Which of the two events ran first, and what did it change?"
+    fix: "Use ⋯, Move up on the already signed up event, so it looks in the table before the new row goes in."
+stretch: "Do the extra step, then decide what the form could ask for so that two students called Ava can both sign up."
+support: "Do Build 1 together on the board. For Build 2, open the smaller question first."
+leads: "The challenge: any data app with boxes to fill in can use the same two behaviours and one condition."
+exit:
+  q: "A form shows 'Fill this in' under an empty box, but the row still gets into the table. What is missing?"
+  a: "The event that saves needs to check that the form passed. The message only tells the person what to fix."
+explain: |
+  A form that checks answers has two jobs. It **tells the person** what to fix: **Must be filled in** goes on each box, and **Checks form** goes on the button. It also **keeps bad answers out**: the event that saves needs the condition *its form passed*.
+
+  Limits, such as 7 to 12, catch a number that doesn't fit. No form can tell whether an answer is true.
+solutions:
+  step-6#t1: app.json#sol-clear
+  step-6#t2: app.json#sol-words
+  step-7: app.json#sol-once
