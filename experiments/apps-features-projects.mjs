@@ -547,7 +547,7 @@ const chMake = parse(`# App Rainfall Tracker
 - Add row to rainfall: day = DayInput.text, mm = float(MmInput.text)
 `, 'charts#sol-make');
 
-// 8. synth-midi (Level 4, extensions: synth, midi)
+// 8. synth-midi (Level 4, extension: music)
 const smStart = parse(`# App Mini Beat Box
 - level: 4
 
@@ -563,7 +563,7 @@ const smStart = parse(`# App Mini Beat Box
 
 const smSol2 = parse(`# App Mini Beat Box
 - level: 4
-- extension synth
+- extension music
 
 # Screen Home
 - Title: text "Mini beat box"; x: 20; y: 14; width: 320; height: 34
@@ -592,8 +592,7 @@ const smSol2 = parse(`# App Mini Beat Box
 
 const smSol3 = parse(`# App Mini Beat Box
 - level: 4
-- extension synth
-- extension midi
+- extension music
 
 # Screen Home
 - Title: text "Mini beat box"; x: 20; y: 14; width: 320; height: 34

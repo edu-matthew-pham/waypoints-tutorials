@@ -27,14 +27,14 @@ guide: open
 check:
   type: code
   text: "Both note buttons, both drum buttons and the waveform picker control the synth."
-  rules: {"contains": ["extension synth"], "event": [["when NoteCButton is clicked", "Play note 60 for 0.4 s"], ["when NoteGButton is clicked", "Play note 67 for 0.4 s"], ["when KickButton is clicked", "Play drum \"kick\""], ["when SnareButton is clicked", "Play drum \"snare\""], ["when WavePicker choice changes", "Set synth wave to WavePicker.value"]]}
+  rules: {"contains": ["extension music"], "event": [["when NoteCButton is clicked", "Play note 60 for 0.4 s"], ["when NoteGButton is clicked", "Play note 67 for 0.4 s"], ["when KickButton is clicked", "Play drum \"kick\""], ["when SnareButton is clicked", "Play drum \"snare\""], ["when WavePicker choice changes", "Set synth wave to WavePicker.value"]]}
 hint:
-  - "Turn on Synth & Drums under Options › Extensions and start with a single button click."
+  - "Turn on Music under Options › Extensions and start with a single button click."
   - "Use Play note for pitched sounds and Play drum for kick and snare."
   - "Look for Set synth wave. Read WavePicker.value when the choice changes."
 ```
 
-Turn on **Synth & Drums** under **Options › Extensions**. On clicks, make `NoteCButton` play 60 and `NoteGButton` play 67, both for 0.4 seconds. These are MIDI note numbers. Make `KickButton` play the drum `"kick"` and `SnareButton` play `"snare"`. When `WavePicker` changes choice, set the synth wave to `WavePicker.value`. Try the same note with two waveforms and listen for what changes.
+Turn on **Music** under **Options › Extensions**. On clicks, make `NoteCButton` play 60 and `NoteGButton` play 67, both for 0.4 seconds. These are MIDI note numbers. Make `KickButton` play the drum `"kick"` and `SnareButton` play `"snare"`. When `WavePicker` changes choice, set the synth wave to `WavePicker.value`. Try the same note with two waveforms and listen for what changes.
 
 ## Use the note that arrives from MIDI
 
@@ -45,14 +45,14 @@ guide: open
 check:
   type: code
   text: "A MIDI note triggers playback and shows its note number."
-  rules: {"contains": ["extension midi"], "event": [["when MIDI note is pressed", "Play note MIDI.note for 0.4 s", "Set MidiText text to", "{MIDI.note}"]]}
+  rules: {"event": [["when MIDI note is pressed", "Play note MIDI.note for 0.4 s", "Set MidiText text to", "{MIDI.note}"]]}
 hint:
-  - "Turn on Web MIDI in Extensions. Look for the MIDI condition that runs when a key is pressed."
+  - "The Music extension you turned on already has what you need. Look for the MIDI condition that runs when a key is pressed."
   - "Use the note number that came in with the event instead of the fixed number 60."
   - "Use MIDI.note for playback and put {MIDI.note} inside quotes when you show it in MidiText."
 ```
 
-Turn on **Web MIDI**. When a **MIDI note is pressed**, play `MIDI.note` for 0.4 seconds and set `MidiText` to `"MIDI note: {MIDI.note}"`. The note number comes from the instrument each time you press a key. If you have a keyboard or Pico, connect it over USB, run the app in Chrome or Edge and allow MIDI if asked. Otherwise, trace the event with two different note numbers. The check reads your events in either case.
+The **Music** extension can hear a MIDI keyboard too. When a **MIDI note is pressed**, play `MIDI.note` for 0.4 seconds and set `MidiText` to `"MIDI note: {MIDI.note}"`. The note number comes from the instrument each time you press a key. If you have a keyboard or Pico, connect it over USB, run the app in Chrome or Edge and allow MIDI if asked. Otherwise, trace the event with two different note numbers. The check reads your events in either case.
 
 ## Check pitch and waveform
 
