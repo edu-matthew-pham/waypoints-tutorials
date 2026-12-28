@@ -1,4 +1,4 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ 4cc03c7 (App Builder 2.53.0): behaviour tests for App Builder steps, and checkText (sheet text + the student's own tests), run by tools/check-appbuilder.mjs
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ b6d1aef (App Builder 2.56.1): behaviour tests for App Builder steps, and checkText (sheet text + the student's own tests), run by tools/check-appbuilder.mjs
 // src/core/instruments.js
 var INSTRUMENT_PRESETS = {
   "Soft bells": { wave: "sine", attack: 0.01, release: 1.2, volume: 0.55 },
@@ -312,6 +312,7 @@ function parse(src) {
             args.push(concat());
           } while (isOp(",") && ++p);
         }
+        if (peek()?.t === "cmp" && peek().v === "=" && args.at(-1).k === "var") throw new ExprError(`Inside a formula, give ${t.v} its values in order, without their names: ${t.v}(value) in place of ${t.v}(${args.at(-1).name} = value)`);
         expect(")");
         return field({ k: "call", name: t.v, args });
       }
@@ -383,8 +384,8 @@ function fmt(v) {
 function needNum(v, joining = false) {
   if (v === null) return 0;
   if (typeof v !== "number") {
-    const words = joining && typeof v === "string" && v.trim() !== "" && Number.isNaN(Number(v));
-    throw new ExprError(`Maths needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. ${words ? 'To put a value into words, use { } inside the quotes, like "Total: {total}".' : "Turn text into a number first: int(...) for whole numbers, float(...) for decimals like 2.50."}`);
+    const words2 = joining && typeof v === "string" && v.trim() !== "" && Number.isNaN(Number(v));
+    throw new ExprError(`Maths needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. ${words2 ? 'To put a value into words, use { } inside the quotes, like "Total: {total}".' : "Turn text into a number first: int(...) for whole numbers, float(...) for decimals like 2.50."}`);
   }
   return v;
 }
@@ -479,7 +480,21 @@ function roundTo(x, places = 0) {
   if (!places || text.includes("e")) return Math.round(x * 10 ** places) / 10 ** places;
   return Number(`${Math.round(Number(`${text}e${places}`))}e-${places}`);
 }
-var NEW_NAMES = /* @__PURE__ */ new Set(["average"]);
+var NEW_NAMES = /* @__PURE__ */ new Set(["average", "asMoney", "asDate"]);
+function asMoney(x, sign = "$") {
+  if (x === null || x === "") return "";
+  const [whole2, cents] = Math.abs(roundTo(x, 2)).toFixed(2).split(".");
+  return `${roundTo(x, 2) < 0 ? "-" : ""}${fmt(sign)}${whole2.replace(/\B(?=(\d{3})+$)/g, ",")}.${cents}`;
+}
+var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function asDate(value, size = "long") {
+  const text = fmt(value).trim();
+  if (!text) return "";
+  if (size !== "long" && size !== "short") throw new ExprError('asDate() is "long" or "short", like asDate(today(), "short")');
+  const [, year, month, day] = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text) || [];
+  if (!year || !MONTHS[month - 1] || day < 1 || day > new Date(Date.UTC(year, month, 0)).getUTCDate()) throw new ExprError(`asDate() needs a YYYY-MM-DD date, like today() or "2027-01-05", but this is "${text}"`);
+  return size === "short" ? `${Number(day)} ${MONTHS[month - 1].slice(0, 3)}` : `${Number(day)} ${MONTHS[month - 1]} ${year}`;
+}
 FUNCS.uppercase = FUNCS.upper;
 FUNCS.lowercase = FUNCS.lower;
 var LOOP_WORDS = ["item", "row", "index"];
@@ -495,7 +510,7 @@ function atPosition(list, i, what = "the list") {
   }
   return list[i];
 }
-var FUNCTION_NAMES = () => [...Object.keys(FUNCS), "round", "min", "max", "random", "sum", "average", "today", "time", "minutesBetween", "daysAgo", "weekday", "if"];
+var FUNCTION_NAMES = () => [...Object.keys(FUNCS), "round", "min", "max", "random", "sum", "average", "today", "time", "minutesBetween", "daysAgo", "weekday", "asMoney", "asDate", "if"];
 function evaluate(n, env) {
   const ev = (x) => evaluate(x, env);
   const owns = env.owns || (() => false);
@@ -559,6 +574,14 @@ function evaluate(n, env) {
       if (n.name === "round") {
         if (n.args.length !== 1 && n.args.length !== 2) throw new ExprError("round() needs a number, or a number and how many decimal places: round(2.6) or round(price, 2)");
         return roundTo(...n.args.map(ev));
+      }
+      if (n.name === "asMoney") {
+        if (n.args.length !== 1 && n.args.length !== 2) throw new ExprError('asMoney() needs a number, or a number and a money sign: asMoney(total) or asMoney(total, "\u20AC")');
+        return asMoney(...n.args.map(ev));
+      }
+      if (n.name === "asDate") {
+        if (n.args.length !== 1 && n.args.length !== 2) throw new ExprError('asDate() needs a date, and can take "short": asDate(today()) or asDate(today(), "short")');
+        return asDate(...n.args.map(ev));
       }
       if (n.name === "random") {
         if (n.args.length === 1) return Math.floor(env.random() * needNum(ev(n.args[0])));
@@ -3715,9 +3738,13 @@ function dropdownOptions(props, listItems, fields) {
   }
   return String(props?.options ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 }
+function dropdownChoice(props, options2, mustChoose = false) {
+  const value = String(props?.value ?? "");
+  return options2.includes(value) ? value : value && !mustChoose ? options2[0] ?? "" : "";
+}
 function tickedFrom(v, options2) {
-  const words = Array.isArray(v) ? v.map((x) => String(x ?? "").trim()) : options2.includes(String(v ?? "").trim()) ? [String(v).trim()] : String(v ?? "").split(",").map((s) => s.trim());
-  const want = new Set(words.filter(Boolean));
+  const words2 = Array.isArray(v) ? v.map((x) => String(x ?? "").trim()) : options2.includes(String(v ?? "").trim()) ? [String(v).trim()] : String(v ?? "").split(",").map((s) => s.trim());
+  const want = new Set(words2.filter(Boolean));
   return [.../* @__PURE__ */ new Set([...options2.filter((o) => want.has(o)), ...want])];
 }
 var COMPONENTS = {
@@ -3864,6 +3891,24 @@ function webProblem({ from, ...o }, fields) {
   if (s.needs?.some((k) => !o[k])) return `Say which ${said(s.needs)}.`;
   return "";
 }
+
+// src/core/contact-links.js
+var words = (text) => encodeURIComponent(text.replace(/\\n/g, "\n").replace(/\r?\n/g, "\r\n"));
+function emailLink(to, { subject = "", message = "" } = {}) {
+  const addresses = to.split(/[,;]/).map((a) => a.trim()).filter(Boolean);
+  const wrong = addresses.find((a) => !/^[^\s@<>]+@[^\s@<>]+$/.test(a));
+  if (wrong) throw new ExprError(`"${wrong}" isn't an email address (it should look like name@example.com)`);
+  const parts = [subject && `subject=${encodeURIComponent(subject)}`, message && `body=${words(message)}`].filter(Boolean);
+  return `mailto:${addresses.map((a) => encodeURIComponent(a).replace("%40", "@")).join(",")}${parts.length ? "?" + parts.join("&") : ""}`;
+}
+function phone(number2) {
+  const plain2 = number2.replace(/[\s().-]/g, "");
+  if (!plain2) throw new ExprError("There\u2019s no phone number here yet");
+  if (!/^\+?\d{3,15}$/.test(plain2)) throw new ExprError(`"${number2.trim()}" isn't a phone number (use digits, like 0400 000 000 or +61 400 000 000)`);
+  return plain2;
+}
+var callLink = (number2) => `tel:${phone(number2)}`;
+var textLink = (number2, message = "") => `sms:${phone(number2)}${message ? `?body=${words(message)}` : ""}`;
 
 // src/core/behaviours.js
 var DRAG_KINDS = ["shape", "image", "text", "button", "container"];
@@ -4057,11 +4102,11 @@ var BEHAVIOUR_VALUES = Object.fromEntries(BEHAVIOUR_LIST.map((b) => [b.name, b.g
 var startValues = (b) => ({ enabled: true, ...BEHAVIOURS[b.id]?.starts?.(b) });
 function behaviourText(b) {
   const def = BEHAVIOURS[b.id];
-  const words = def.settings.filter((s) => (!s.when || s.when(b)) && !(s.type === "words" && !b[s.name])).map((s) => {
+  const words2 = def.settings.filter((s) => (!s.when || s.when(b)) && !(s.type === "words" && !b[s.name])).map((s) => {
     const v = b[s.name];
     return `${s.name}: ${s.type === "target" ? v || s.empty[0] : s.type === "yesno" ? v ? "yes" : "no" : JSON.stringify(v)}`;
   });
-  return [`behaviour ${def.name}`, ...words].join("; ");
+  return [`behaviour ${def.name}`, ...words2].join("; ");
 }
 
 // src/core/colour.js
@@ -4956,9 +5001,37 @@ var ACTIONS = {
     help: "Opens a web page in a new browser tab (the app keeps running). Only http and https links open.",
     run: (rt, ctx, p) => {
       const link = fmt(rt.evalExpr(p.link, ctx)).trim();
+      if (/^(mailto|tel|sms):/i.test(link)) throw new ExprError("For this, use Open email to, Open call to or Open text to, with just the address or number");
       if (!/^https?:\/\//i.test(link)) throw new ExprError(`"${link}" isn't a web link (it should start with https://)`);
       rt.openLink(link);
     }
+  },
+  openEmail: {
+    category: "System",
+    label: "Open an email to {to} {options}",
+    text: "Open email to {to}: {options}",
+    params: [expr("to", '"hello@example.com"'), options({ subject: "The email\u2019s subject.", message: "What it says. \\n starts a new line." })],
+    help: "Opens a new email in the person\u2019s own email app, filled in and ready. Nothing is sent until they press send.",
+    run: (rt, ctx, p) => {
+      const of = (n) => given(p.options?.[n]) ? fmt(rt.evalExpr(p.options[n], ctx)) : "";
+      rt.openLink(emailLink(fmt(rt.evalExpr(p.to, ctx)), { subject: of("subject"), message: of("message") }));
+    }
+  },
+  openCall: {
+    category: "System",
+    label: "Open a phone call to {to}",
+    text: "Open call to {to}",
+    params: [expr("to", '"0400 000 000"')],
+    help: "Opens the phone app with the number in it, on a device that can make calls. The person presses call.",
+    run: (rt, ctx, p) => rt.openLink(callLink(fmt(rt.evalExpr(p.to, ctx))))
+  },
+  openText: {
+    category: "System",
+    label: "Open a text message to {to} {options}",
+    text: "Open text to {to}: {options}",
+    params: [expr("to", '"0400 000 000"'), options({ message: "What it says. \\n starts a new line." })],
+    help: "Opens the messages app with the number and the words in it. Nothing is sent until the person presses send.",
+    run: (rt, ctx, p) => rt.openLink(textLink(fmt(rt.evalExpr(p.to, ctx)), given(p.options?.message) ? fmt(rt.evalExpr(p.options.message, ctx)) : ""))
   },
   classifyPicture: {
     category: "System",
@@ -5553,11 +5626,11 @@ var ACTIONS = {
     category: "System",
     label: "Say {words} {options}",
     text: "Say {words}: {options}",
-    params: [expr("words", '"Hello!"'), options({ language: 'A language code, like "fr" or "en-AU". Empty: the device\u2019s own.', speed: "From 0.5 (slow) to 2 (fast). Empty: 1." })],
+    params: [expr("words", '"Hello!"'), options({ language: 'A language code, like "fr" or "en-AU". Empty: the device\u2019s own.', speed: "From 0.5 (slow) to 2 (fast). Empty: 1.", controls: "true shows Pause and Stop while it reads." })],
     help: "Reads the words aloud with one of the device\u2019s own voices. Two in a row are read one after the other.",
     run: (rt, ctx, p) => {
       const of = (n) => given(p.options?.[n]) ? rt.evalExpr(p.options[n], ctx) : null;
-      rt.sayAloud(fmt(rt.evalExpr(p.words, ctx)), { language: of("language") == null ? "" : fmt(of("language")), speed: of("speed") == null ? 1 : num(of("speed")) });
+      rt.sayAloud(fmt(rt.evalExpr(p.words, ctx)), { language: of("language") == null ? "" : fmt(of("language")), speed: of("speed") == null ? 1 : num(of("speed")), controls: of("controls") === true });
     }
   },
   stopSpeech: {
@@ -5567,6 +5640,22 @@ var ACTIONS = {
     params: [],
     help: "Stops what Say is reading, and anything waiting after it.",
     run: (rt) => rt.stopSpeech()
+  },
+  pauseSpeech: {
+    category: "System",
+    label: "Pause reading aloud",
+    text: "Pause speech",
+    params: [],
+    help: "Pauses what Say is reading. Resume speech carries on. For buttons that do this by themselves, give Say controls = true.",
+    run: (rt) => rt.pauseSpeech()
+  },
+  resumeSpeech: {
+    category: "System",
+    label: "Carry on reading aloud",
+    text: "Resume speech",
+    params: [],
+    help: "Carries on after Pause speech, from the start of the sentence it was in.",
+    run: (rt) => rt.resumeSpeech()
   },
   listenFor: {
     category: "Object",
@@ -5764,8 +5853,26 @@ function playSize(project, screen, sizeNow) {
 
 // src/core/cards.js
 var FROM_ROW = { picture: "image", colour: "color", on: "on", value: "value", max: "max", hidden: "visible" };
-var BRACES = /\{\{|\}\}|\{([^{}]*)\}/g;
-var wordsFrom = (text, fn) => String(text).replace(BRACES, (all2, src) => src === void 0 ? all2[0] : fn(src));
+function eachBrace(text, plain2, formula) {
+  const t = String(text);
+  let out = "";
+  for (let i = 0; i < t.length; ) {
+    if ((t[i] === "{" || t[i] === "}") && t[i + 1] === t[i]) {
+      out += plain2(t[i] + t[i]);
+      i += 2;
+      continue;
+    }
+    const end = t[i] === "{" ? afterBrace(t, i) : -1;
+    if (end < 0) {
+      out += t[i++];
+      continue;
+    }
+    out += formula(t.slice(i + 1, end - 1));
+    i = end;
+  }
+  return out;
+}
+var wordsFrom = (text, fn) => eachBrace(text, (two2) => two2[0], fn);
 var all = (screen) => (screen?.objects || []).flatMap((o) => (o.instances || []).map((inst) => ({ o, inst })));
 function cardsOf(screen, inst) {
   const byId = new Map(all(screen).map((x) => [x.inst.id, x]));
@@ -5950,7 +6057,7 @@ var EXTENSIONS = {
     summary: "Read words aloud, and type what someone says into a box.",
     kinds: [],
     cond: ["onSpeechFinished"],
-    act: ["sayAloud", "stopSpeech", "listenFor"],
+    act: ["sayAloud", "stopSpeech", "pauseSpeech", "resumeSpeech", "listenFor"],
     globals: []
   },
   webdata: {
@@ -6526,9 +6633,9 @@ function tableToPrintHtml(title, fields, rows) {
 var KIND = { number: "a number, digits only", list: "a few items separated by semicolons", text: "text" };
 var isFile = (f) => f.type === "picture" || f.type === "sound";
 var said2 = (names) => names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
-var namesIn = (words) => String(words ?? "").split(",").map((s) => s.trim()).filter(Boolean);
-function fieldsNamed(fields, words) {
-  const names = namesIn(words), can = fields.filter((f) => !isFile(f));
+var namesIn = (words2) => String(words2 ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+function fieldsNamed(fields, words2) {
+  const names = namesIn(words2), can = fields.filter((f) => !isFile(f));
   if (!names.length) return { fields: can };
   const wrong = names.filter((n) => !can.some((f) => f.name === n));
   if (wrong.length) return { error: `There's no column called ${said2(wrong)} for an AI to fill in. There ${can.length === 1 ? "is" : "are"} ${said2(can.map((f) => f.name))}.` };
@@ -6673,11 +6780,11 @@ function readAnswer({ text, fields, rows = [], match = [], linked = {} }) {
 }
 
 // src/core/form-check.js
-var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+var MONTHS2 = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 function inWords(takes, v) {
   if (takes === "date") {
     const [y, m, d] = v.split("-").map(Number);
-    return `${d} ${MONTHS[m - 1]} ${y}`;
+    return `${d} ${MONTHS2[m - 1]} ${y}`;
   }
   if (takes === "time") {
     const [hour, min] = v.split(":");
@@ -7069,6 +7176,7 @@ var Runtime = class extends EventRuntime {
       if (inst.props.takes === "number") return inputValue(inst.props);
       throw new ExprError(`${o} only has a value when it takes numbers. Use ${o}.text`);
     }
+    if (p === "value" && inst.kind === "dropdown" && !(p in inst.vars)) return this.choiceOf(inst);
     p = storedProp(kind, p);
     if (p in inst.vars) return inst.vars[p];
     if (p === "picture" && (inst.kind === "drawing" || inst.kind === "photo")) return this.pictureOf(inst);
@@ -7286,7 +7394,7 @@ var Runtime = class extends EventRuntime {
     return this.allInstances.map((i) => ({ id: i.id, name: i.object, kind: i.kind, parent: i.props.parent, tab: i.props.tab, tabs: i.props.tabs, inst: i }));
   }
   #problemOf(inst) {
-    return inst.props.disabled || !this.isEffectivelyVisible(inst) ? "" : problemWith(inst.kind, inst.props, this.working(inst, "mustBeFilledIn"));
+    return inst.props.disabled || !this.isEffectivelyVisible(inst) ? "" : problemWith(inst.kind, inst.kind === "dropdown" ? { ...inst.props, value: this.choiceOf(inst) } : inst.props, this.working(inst, "mustBeFilledIn"));
   }
   checkForm(button) {
     const rule = this.working(button, "checksForm");
@@ -7331,9 +7439,9 @@ var Runtime = class extends EventRuntime {
     if (!this.ruleOf(inst, "flips")) throw new ExprError(`${inst.object} doesn't have the Flips behaviour. Add it in the Design tab.`);
     this.setProp(inst, "Flips.flipped", over);
   }
-  setBack(inst, words) {
+  setBack(inst, words2) {
     if (!this.ruleOf(inst, "flips")) throw new ExprError(`${inst.object} doesn't have the Flips behaviour. Add it in the Design tab.`);
-    this.setProp(inst, "Flips.back", words);
+    this.setProp(inst, "Flips.back", words2);
   }
   sideShown(inst) {
     return this.behaviourValue(inst, "flips", "flipped") ? this.behaviourValue(inst, "flips", "back") : inst.props.text;
@@ -7603,6 +7711,9 @@ var Runtime = class extends EventRuntime {
   optionsOf(inst) {
     const { source } = inst.props;
     return dropdownOptions(inst.props, this.globals.get(source), this.tables.get(source)?.map((f) => f.name));
+  }
+  choiceOf(inst) {
+    return dropdownChoice(inst.props, this.optionsOf(inst), !!this.ruleOf(inst, "mustBeFilledIn"));
   }
   setTicked(inst, value) {
     this.setProp(inst, "chosen", tickedFrom(value, this.optionsOf(inst)));
@@ -8049,13 +8160,19 @@ var Runtime = class extends EventRuntime {
     this.changed();
   }
   // ---------- speech ----------
-  sayAloud(words, { language, speed }) {
-    if (!words.trim()) return;
-    this.lastSaid = { words, language, speed: Math.max(0.5, Math.min(2, speed || 1)) };
+  sayAloud(words2, { language, speed, controls = false }) {
+    if (!words2.trim()) return;
+    this.lastSaid = { words: words2, language, speed: Math.max(0.5, Math.min(2, speed || 1)), controls };
     this.hooks.say?.(this.lastSaid);
   }
   stopSpeech() {
     this.hooks.stopSpeech?.();
+  }
+  pauseSpeech() {
+    this.hooks.pauseSpeech?.();
+  }
+  resumeSpeech() {
+    this.hooks.resumeSpeech?.();
   }
   speechFinished() {
     this.fire("speechFinished", {});
@@ -8065,15 +8182,15 @@ var Runtime = class extends EventRuntime {
     this.hooks.listen?.({ id: inst.id, language });
   }
   // some words were heard: after what's in the box
-  typeHeard(id2, words) {
+  typeHeard(id2, words2) {
     const inst = this.byId.get(id2), now = String(inst?.props.text ?? "");
-    if (words.trim()) this.typeFor(id2, now + (now && !/\s$/.test(now) ? " " : "") + words.trim());
+    if (words2.trim()) this.typeFor(id2, now + (now && !/\s$/.test(now) ? " " : "") + words2.trim());
   }
   // puts words in a box as if the person had typed them
-  typeFor(id2, words) {
+  typeFor(id2, words2) {
     const inst = this.byId.get(id2);
     if (!inst) return;
-    this.setProp(inst, "text", words);
+    this.setProp(inst, "text", words2);
     this.#lookAgain(inst);
     this.fire("changed", { object: inst.object, instance: inst });
   }
@@ -8638,6 +8755,8 @@ function readPiece(prm, piece, item, names, { old } = {}) {
       return { value: piece };
   }
 }
+var QUOTED = /* @__PURE__ */ new Set(["tag", "tables"]);
+var needsQuotes = (entry, item, v) => entry.params.some((p) => p.type === "expr" && QUOTED.has(p.name) && item[p.name] === v) && /^[A-Za-z_]\w*(\s*,\s*[A-Za-z_]\w*)*$/.test(v.trim()) ? `Put quote marks round it: "${v.trim()}"` : "";
 function valuesOf(entry, item) {
   const out = [];
   for (const p of entry.params) {
@@ -8697,7 +8816,7 @@ function matchPlain(kind, line, names) {
       if (!problem) for (const v of valuesOf(t.entry, item2)) {
         const msg = check(v, names.exprScope);
         if (msg) {
-          problem = msg;
+          problem = needsQuotes(t.entry, item2, v) || msg;
           nameProblems++;
           break;
         }

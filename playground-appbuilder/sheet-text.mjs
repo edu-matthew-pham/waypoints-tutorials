@@ -1,4 +1,4 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js @ 4cc03c7 (App Builder 2.53.0)
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js @ b6d1aef (App Builder 2.56.1)
 // src/core/input-kinds.js
 var INPUT_SETTINGS = ["label", "takes", "from", "to"];
 
@@ -186,11 +186,11 @@ var COPY_KEYS = BEHAVIOUR_LIST.flatMap((b) => (b.ofCopy || []).map((v) => `${b.n
 var BEHAVIOUR_VALUES = Object.fromEntries(BEHAVIOUR_LIST.map((b) => [b.name, b.gives]));
 function behaviourText(b) {
   const def = BEHAVIOURS[b.id];
-  const words = def.settings.filter((s) => (!s.when || s.when(b)) && !(s.type === "words" && !b[s.name])).map((s) => {
+  const words2 = def.settings.filter((s) => (!s.when || s.when(b)) && !(s.type === "words" && !b[s.name])).map((s) => {
     const v = b[s.name];
     return `${s.name}: ${s.type === "target" ? v || s.empty[0] : s.type === "yesno" ? v ? "yes" : "no" : JSON.stringify(v)}`;
   });
-  return [`behaviour ${def.name}`, ...words].join("; ");
+  return [`behaviour ${def.name}`, ...words2].join("; ");
 }
 
 // ../shared/app-messages.js
@@ -398,8 +398,8 @@ function fmt(v) {
 function needNum(v, joining = false) {
   if (v === null) return 0;
   if (typeof v !== "number") {
-    const words = joining && typeof v === "string" && v.trim() !== "" && Number.isNaN(Number(v));
-    throw new ExprError(`Maths needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. ${words ? 'To put a value into words, use { } inside the quotes, like "Total: {total}".' : "Turn text into a number first: int(...) for whole numbers, float(...) for decimals like 2.50."}`);
+    const words2 = joining && typeof v === "string" && v.trim() !== "" && Number.isNaN(Number(v));
+    throw new ExprError(`Maths needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. ${words2 ? 'To put a value into words, use { } inside the quotes, like "Total: {total}".' : "Turn text into a number first: int(...) for whole numbers, float(...) for decimals like 2.50."}`);
   }
   return v;
 }
@@ -470,6 +470,24 @@ FUNCS.uppercase = FUNCS.upper;
 FUNCS.lowercase = FUNCS.lower;
 var LOOP_WORDS = ["item", "row", "index"];
 var LOOP_NAMES = [...LOOP_WORDS, "LoopIndex", "LoopItem", "ClickedIndex", "ClickedItem"];
+
+// src/core/contact-links.js
+var words = (text) => encodeURIComponent(text.replace(/\\n/g, "\n").replace(/\r?\n/g, "\r\n"));
+function emailLink(to, { subject = "", message = "" } = {}) {
+  const addresses = to.split(/[,;]/).map((a) => a.trim()).filter(Boolean);
+  const wrong = addresses.find((a) => !/^[^\s@<>]+@[^\s@<>]+$/.test(a));
+  if (wrong) throw new ExprError(`"${wrong}" isn't an email address (it should look like name@example.com)`);
+  const parts = [subject && `subject=${encodeURIComponent(subject)}`, message && `body=${words(message)}`].filter(Boolean);
+  return `mailto:${addresses.map((a) => encodeURIComponent(a).replace("%40", "@")).join(",")}${parts.length ? "?" + parts.join("&") : ""}`;
+}
+function phone(number) {
+  const plain = number.replace(/[\s().-]/g, "");
+  if (!plain) throw new ExprError("There\u2019s no phone number here yet");
+  if (!/^\+?\d{3,15}$/.test(plain)) throw new ExprError(`"${number.trim()}" isn't a phone number (use digits, like 0400 000 000 or +61 400 000 000)`);
+  return plain;
+}
+var callLink = (number) => `tel:${phone(number)}`;
+var textLink = (number, message = "") => `sms:${phone(number)}${message ? `?body=${words(message)}` : ""}`;
 
 // src/core/instruments.js
 var INSTRUMENT_PRESETS = {
@@ -1375,9 +1393,37 @@ var ACTIONS = {
     help: "Opens a web page in a new browser tab (the app keeps running). Only http and https links open.",
     run: (rt, ctx, p) => {
       const link = fmt(rt.evalExpr(p.link, ctx)).trim();
+      if (/^(mailto|tel|sms):/i.test(link)) throw new ExprError("For this, use Open email to, Open call to or Open text to, with just the address or number");
       if (!/^https?:\/\//i.test(link)) throw new ExprError(`"${link}" isn't a web link (it should start with https://)`);
       rt.openLink(link);
     }
+  },
+  openEmail: {
+    category: "System",
+    label: "Open an email to {to} {options}",
+    text: "Open email to {to}: {options}",
+    params: [expr("to", '"hello@example.com"'), options({ subject: "The email\u2019s subject.", message: "What it says. \\n starts a new line." })],
+    help: "Opens a new email in the person\u2019s own email app, filled in and ready. Nothing is sent until they press send.",
+    run: (rt, ctx, p) => {
+      const of = (n) => given(p.options?.[n]) ? fmt(rt.evalExpr(p.options[n], ctx)) : "";
+      rt.openLink(emailLink(fmt(rt.evalExpr(p.to, ctx)), { subject: of("subject"), message: of("message") }));
+    }
+  },
+  openCall: {
+    category: "System",
+    label: "Open a phone call to {to}",
+    text: "Open call to {to}",
+    params: [expr("to", '"0400 000 000"')],
+    help: "Opens the phone app with the number in it, on a device that can make calls. The person presses call.",
+    run: (rt, ctx, p) => rt.openLink(callLink(fmt(rt.evalExpr(p.to, ctx))))
+  },
+  openText: {
+    category: "System",
+    label: "Open a text message to {to} {options}",
+    text: "Open text to {to}: {options}",
+    params: [expr("to", '"0400 000 000"'), options({ message: "What it says. \\n starts a new line." })],
+    help: "Opens the messages app with the number and the words in it. Nothing is sent until the person presses send.",
+    run: (rt, ctx, p) => rt.openLink(textLink(fmt(rt.evalExpr(p.to, ctx)), given(p.options?.message) ? fmt(rt.evalExpr(p.options.message, ctx)) : ""))
   },
   classifyPicture: {
     category: "System",
@@ -1972,11 +2018,11 @@ var ACTIONS = {
     category: "System",
     label: "Say {words} {options}",
     text: "Say {words}: {options}",
-    params: [expr("words", '"Hello!"'), options({ language: 'A language code, like "fr" or "en-AU". Empty: the device\u2019s own.', speed: "From 0.5 (slow) to 2 (fast). Empty: 1." })],
+    params: [expr("words", '"Hello!"'), options({ language: 'A language code, like "fr" or "en-AU". Empty: the device\u2019s own.', speed: "From 0.5 (slow) to 2 (fast). Empty: 1.", controls: "true shows Pause and Stop while it reads." })],
     help: "Reads the words aloud with one of the device\u2019s own voices. Two in a row are read one after the other.",
     run: (rt, ctx, p) => {
       const of = (n) => given(p.options?.[n]) ? rt.evalExpr(p.options[n], ctx) : null;
-      rt.sayAloud(fmt(rt.evalExpr(p.words, ctx)), { language: of("language") == null ? "" : fmt(of("language")), speed: of("speed") == null ? 1 : num(of("speed")) });
+      rt.sayAloud(fmt(rt.evalExpr(p.words, ctx)), { language: of("language") == null ? "" : fmt(of("language")), speed: of("speed") == null ? 1 : num(of("speed")), controls: of("controls") === true });
     }
   },
   stopSpeech: {
@@ -1986,6 +2032,22 @@ var ACTIONS = {
     params: [],
     help: "Stops what Say is reading, and anything waiting after it.",
     run: (rt) => rt.stopSpeech()
+  },
+  pauseSpeech: {
+    category: "System",
+    label: "Pause reading aloud",
+    text: "Pause speech",
+    params: [],
+    help: "Pauses what Say is reading. Resume speech carries on. For buttons that do this by themselves, give Say controls = true.",
+    run: (rt) => rt.pauseSpeech()
+  },
+  resumeSpeech: {
+    category: "System",
+    label: "Carry on reading aloud",
+    text: "Resume speech",
+    params: [],
+    help: "Carries on after Pause speech, from the start of the sentence it was in.",
+    run: (rt) => rt.resumeSpeech()
   },
   listenFor: {
     category: "Object",
