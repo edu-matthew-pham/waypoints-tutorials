@@ -1,4 +1,4 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/core/project.js @ 4cc03c7 (App Builder 2.53.0): checkProject, what App Builder does to a saved app as it opens it, used by tools/check-appbuilder.mjs
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/core/project.js @ b6d1aef (App Builder 2.56.1): checkProject, what App Builder does to a saved app as it opens it, used by tools/check-appbuilder.mjs
 // src/core/instruments.js
 var INSTRUMENT_PRESETS = {
   "Soft bells": { wave: "sine", attack: 0.01, release: 1.2, volume: 0.55 },
@@ -248,212 +248,6 @@ var WEB_OPTIONS = {
   name: 'One kind of wildlife, like "kookaburra".'
 };
 
-// src/core/behaviours.js
-var DRAG_KINDS = ["shape", "image", "text", "button", "container"];
-var BEHAVIOURS = {
-  draggable: {
-    id: "draggable",
-    name: "Draggable",
-    title: "Draggable",
-    hint: "People can pick it up and drop it somewhere.",
-    suits: DRAG_KINDS,
-    settings: [
-      { name: "dropOn", label: "Drop on", type: "target", default: "", empty: ["anywhere", "Anywhere"], missing: "to drop it on" },
-      {
-        name: "missed",
-        label: "If it misses",
-        type: "choice",
-        default: "back",
-        options: [["back", "Goes back to where it was"], ["stay", "Stays where it\u2019s dropped"]],
-        when: (b) => !!b.dropOn
-      },
-      { name: "lineUp", label: "Line up neatly where it lands", type: "yesno", default: true, when: (b) => !!b.dropOn }
-    ],
-    gives: ["enabled"],
-    blocks: { cond: ["onDragged", "onDropped", "onDroppedOn"], act: ["setDraggable"] },
-    reads: ["Pointer.x", "Pointer.y"],
-    help: "People can drag it, or tap it and then tap where it goes. With a keyboard: Tab to it, Enter to pick it up, Tab to a place, Enter to drop, Escape to put it back.",
-    forAi: "It moves the object itself, by mouse, touch and keyboard, so events only say what a drop means. A container takes what is dropped on it inside, and lines it up."
-  },
-  countsDown: {
-    id: "countsDown",
-    name: "CountsDown",
-    title: "Counts down",
-    hint: "Counts seconds down to 0, then tells your events.",
-    suits: ["text", "shape", "button"],
-    settings: [
-      { name: "from", label: "Seconds to count down from", type: "number", default: 30, min: 1, max: 3600 },
-      { name: "autoStart", label: "Start when the screen opens", type: "yesno", default: true },
-      { name: "show", label: "Show the number in its text", type: "yesno", default: true }
-    ],
-    gives: ["enabled", "secondsRemaining"],
-    starts: (b) => ({ enabled: b.autoStart, secondsRemaining: b.from }),
-    blocks: { cond: ["onCountedDown"], act: ["setSecondsRemaining", "setCountsDown"] },
-    reads: [],
-    help: "When it reaches 0, the event \u201Cfinishes counting down\u201D runs.",
-    forAi: "It does the counting and shows the number, so don\u2019t also write Every 1 seconds. Use `## Card.CountsDown finished` for when the time is up, and `Card.CountsDown.secondsRemaining = 30` to start again. Switching it off stops the time, and on lets it go on. For words round the number, use show: no and set another Text on every tick."
-  },
-  oneChosen: {
-    id: "oneChosen",
-    name: "OneChosen",
-    title: "One chosen",
-    hint: "People choose one at a time, like the answers in a quiz.",
-    suits: ["button", "shape", "text", "image"],
-    settings: [
-      { name: "among", label: "Choose one from", type: "target", default: "", takes: "group", empty: ["copies", "Its own copies"], missing: "to choose from" },
-      { name: "firstChosen", label: "Start with the first one chosen", type: "yesno", default: false }
-    ],
-    gives: ["enabled", "chosen"],
-    starts: () => ({ chosen: false }),
-    blocks: { cond: ["isChosen"], act: ["setChosen", "setOneChosen"] },
-    reads: [],
-    help: "The chosen one gets an outline and a tick. Buttons are drawn as choices, so they look different from a button that does something. With a keyboard: Tab to one, then Enter.",
-    forAi: "It marks the chosen one itself, and draws a Button as a choice. For quiz answers use one object with a copy for each answer. To check it: `### Card.OneChosen.chosen == true`, which picks the chosen one, then `#### Card.text == Answer`. Before the next question: `Card.OneChosen.chosen = false`. Separate objects need a group, with among naming it on every one."
-  },
-  movesWithKeys: {
-    id: "movesWithKeys",
-    name: "MovesWithKeys",
-    title: "Moves with keys",
-    hint: "The arrow keys move it, such as a table on a room plan.",
-    suits: DRAG_KINDS,
-    settings: [
-      { name: "keys", label: "Keys", type: "choice", default: "both", options: [["both", "Arrows, or W A S D"], ["arrows", "Arrows"], ["wasd", "W A S D"]] },
-      { name: "directions", label: "It can go", type: "choice", default: "all", options: [["all", "Every way"], ["across", "Left and right"], ["upDown", "Up and down"]] },
-      { name: "speed", label: "Speed, in pixels a second", type: "number", default: 200, min: 10, max: 2e3 },
-      { name: "showArrows", label: "Show arrows on the screen to press", type: "yesno", default: true }
-    ],
-    gives: ["enabled"],
-    uses: () => true,
-    blocks: { cond: [], act: ["setMovesWithKeys"] },
-    reads: [],
-    help: "Hold a key down to move it. It can leave the screen unless you add Stays inside. The arrows on the screen do the same job, and cover the bottom left corner.",
-    forAi: "It moves the object itself, and shows arrows on the screen to press, so don\u2019t also write Key held events. Not for an object in a row or column container. Leave the bottom left 190 by 190 pixels free for the arrows, or use showArrows: no. When there are several to move, use OneChosen too: switch it off for every copy in a function, then on for the chosen one. Add StaysInside as well to keep it on the screen."
-  },
-  staysInside: {
-    id: "staysInside",
-    name: "StaysInside",
-    title: "Stays inside",
-    hint: "It can\u2019t go past the edges of the screen, or of a box you choose.",
-    suits: DRAG_KINDS,
-    settings: [
-      { name: "within", label: "Stay inside", type: "target", default: "", takes: "object", empty: ["screen", "The screen"], missing: "to stay inside" }
-    ],
-    gives: ["enabled"],
-    blocks: { cond: [], act: ["setStaysInside"] },
-    reads: [],
-    help: "It works however the object moves: keys, dragging or your events.",
-    forAi: "It works with the other behaviours and with events that set x or y."
-  },
-  snapsToGrid: {
-    id: "snapsToGrid",
-    name: "SnapsToGrid",
-    title: "Snaps to grid",
-    hint: "It lands on the squares of a grid, such as a day on a planner.",
-    suits: DRAG_KINDS,
-    settings: [
-      { name: "within", label: "The grid is on", type: "target", default: "", takes: "object", empty: ["screen", "The screen"], missing: "to put the grid on" },
-      { name: "width", label: "How wide each square is", type: "number", default: 40, min: 8, max: 1e3 },
-      { name: "height", label: "How high each square is", type: "number", default: 40, min: 8, max: 1e3 }
-    ],
-    gives: ["enabled", "column", "row"],
-    starts: () => ({ column: 0, row: 0 }),
-    blocks: { cond: [], act: ["setSnapsToGrid"] },
-    reads: [],
-    help: "Add Draggable, Moves with keys or both. A drop lands on the nearest square, and one press of a key moves one square. Select it to see the squares here.",
-    forAi: "It only decides where the object lands, so add Draggable, MovesWithKeys or both to move it. The squares start at the top left of within, and an object smaller than a square sits in its middle. `Card.SnapsToGrid.column` and `Card.SnapsToGrid.row` say which square it is on: the first is 0, and both are -1 when it is off the grid. So a list can name them: `Days[Card.SnapsToGrid.row]`. Check `Card.SnapsToGrid.column >= 0` first."
-  },
-  flips: {
-    id: "flips",
-    name: "Flips",
-    title: "Flips",
-    hint: "It has a front and a back, like a flashcard.",
-    suits: ["button", "text", "container"],
-    settings: [
-      { name: "onTap", label: "Turn over when tapped", type: "yesno", default: true }
-    ],
-    gives: ["enabled", "flipped", "back"],
-    ofCopy: [{ name: "back", label: "Words on the back", suits: ["button", "text"] }],
-    starts: () => ({ flipped: false, back: "" }),
-    blocks: { cond: ["isFlipped"], act: ["setFlipped", "setBack", "setFlips"] },
-    reads: [],
-    help: "Your events can turn it over too, such as when an answer is right. With a keyboard: Tab to it, then Enter.",
-    helpFor: { container: "Put anything inside it. Select each thing to choose the side it shows on. Tapping a control inside, such as a button, uses it and doesn\u2019t turn the card.", button: "Its text is the front.", text: "Its text is the front." },
-    forAi: 'Write each copy\u2019s back on its own line: `copy "Cat"; Flips.back: "Chat"; x: 24; y: 200`. It turns itself over when tapped, so don\u2019t also write a clicked event for that. `Card.text` is always the front, and `Card.Flips.back` the back, whichever is showing. For one card that shows many, set both and turn it to the front: `Card.Flips.flipped = false`, `Card.text = Words[n].front`, `Card.Flips.back = Words[n].back`. It has turned before its clicked event runs. A container can have it too, for a card with pictures, choices or a text input: what is inside shows on the front unless its line says `in: Card; side: back` or `in: Card; side: both`. When each card has its own events, make each a container of its own, not a copy, as an event about a name acts on every copy. For a card that turns only when the answer is right, use onTap: no, and `Card.Flips.flipped = true` in your event. Leave the bottom right corner of a container that turns when tapped free: its turn button is there.'
-  },
-  reorders: {
-    id: "reorders",
-    name: "Reorders",
-    title: "Can be reordered",
-    hint: "People can drag its rows into a different order.",
-    suits: ["list", "table", "repeater"],
-    settings: [],
-    gives: ["enabled"],
-    blocks: { cond: ["onReordered"], act: ["setReorders"] },
-    reads: [],
-    help: "Each row gets a grip to drag. With a keyboard: Tab to a grip, then use the arrow keys. It changes the order in the list or table itself. When some rows are filtered out, the row goes beside the ones you can see.",
-    forAi: "It moves the row in the list or table it shows, so don\u2019t write events that swap rows. To keep a number for each place, use `## Tasks reordered`, then `### For each row in tasks` and `tasks[index].place = index + 1`. Not for a table whose rows come from outside the app: sort by a column instead."
-  },
-  // Forms (what they check, and what they say: form-check.js)
-  mustBeFilledIn: {
-    id: "mustBeFilledIn",
-    name: "MustBeFilledIn",
-    title: "Must be filled in",
-    hint: "A form can\u2019t go on while this is empty.",
-    suits: ["input", "dropdown", "ticklist", "toggle"],
-    settings: [
-      { name: "message", label: "What to say if it\u2019s empty", type: "words", default: "", empty: "Fill this in." }
-    ],
-    gives: ["enabled"],
-    blocks: { cond: [], act: ["setMustBeFilledIn"] },
-    reads: [],
-    help: "Give a button Checks form, and it looks for this when it\u2019s pressed.",
-    helpFor: { dropdown: "It starts on \u201CChoose one\u201D, so a choice is one somebody made.", ticklist: "At least one has to be ticked.", toggle: "It has to be switched on, or ticked." },
-    forAi: "It does nothing until a Button with ChecksForm is pressed. A Dropdown with it starts empty, on \u201CChoose one\u201D. A Tick list needs at least one ticked, and a Toggle has to be on, such as \u201CI agree\u201D. Leave message out unless other words are better than \u201CFill this in.\u201D, \u201CChoose one.\u201D, \u201CTick at least one.\u201D or \u201CTick this to go on.\u201D."
-  },
-  checksForm: {
-    id: "checksForm",
-    name: "ChecksForm",
-    title: "Checks form",
-    hint: "Pressing it checks the boxes, and says what to fix beside each one.",
-    suits: ["button"],
-    settings: [
-      { name: "within", label: "Check the boxes in", type: "target", default: "", takes: "container", empty: ["screen", "The whole screen"], missing: "to check" }
-    ],
-    gives: ["enabled", "passed"],
-    starts: () => ({ passed: false }),
-    blocks: { cond: ["formPassed"], act: ["setChecksForm"] },
-    reads: [],
-    help: "It checks what must be filled in, and that numbers, dates and times are within their limits. Its clicked event still runs, so ask whether the form passed before you save anything. Things that are hidden aren\u2019t checked.",
-    forAi: "Use it with MustBeFilledIn on each box that\u2019s needed. It checks those, and the from and to of each Text input, then shows a message under each box to fix and goes to the first. So don\u2019t write events that look for empty boxes or numbers out of range, or a Text for the messages. `clicked` runs either way: put the saving under `### SendButton.ChecksForm.passed == true`. Labels of boxes that can be left empty get \u201C(optional)\u201D by themselves. Only what\u2019s showing is checked, so a form in steps can have a button for each step. For a rule of your own, such as two boxes that must match, add a check under passed and use a Toast."
-  }
-};
-var BEHAVIOUR_LIST = Object.values(BEHAVIOURS);
-var behaviourOf = (obj2, id2) => (obj2?.behaviours || []).find((b) => b.id === id2) || null;
-var hasSides = (obj2) => obj2?.kind === "container" && !!behaviourOf(obj2, "flips");
-var copyValues = (obj2) => (obj2?.behaviours || []).flatMap((b) => (BEHAVIOURS[b.id]?.ofCopy || []).filter((v) => v.suits.includes(obj2.kind)).map((v) => ({ ...v, key: `${BEHAVIOURS[b.id].name}.${v.name}` })));
-var COPY_KEYS = BEHAVIOUR_LIST.flatMap((b) => (b.ofCopy || []).map((v) => `${b.name}.${v.name}`));
-var behaviourNames = (obj2) => (obj2?.behaviours || []).map((b) => BEHAVIOURS[b.id]?.name).filter(Boolean);
-var BEHAVIOUR_VALUES = Object.fromEntries(BEHAVIOUR_LIST.map((b) => [b.name, b.gives]));
-var startValues = (b) => ({ enabled: true, ...BEHAVIOURS[b.id]?.starts?.(b) });
-var isWhole = (s, v) => Number.isInteger(v) && v >= s.min && v <= s.max;
-function cleanBehaviours(obj2) {
-  cleanList(obj2);
-  const own = copyValues(obj2).map((v) => v.key);
-  for (const i of obj2.instances || []) for (const k of COPY_KEYS) if (k in i && (!own.includes(k) || typeof i[k] !== "string")) delete i[k];
-}
-function cleanList(obj2) {
-  if (obj2.behaviours === void 0) return;
-  const out = [];
-  for (const b of Array.isArray(obj2.behaviours) ? obj2.behaviours : []) {
-    const def = Object.hasOwn(BEHAVIOURS, b?.id) ? BEHAVIOURS[b.id] : null;
-    if (!def || !def.suits.includes(obj2.kind) || out.some((x) => x.id === b.id)) continue;
-    const good = (s, v) => s.type === "yesno" ? typeof v === "boolean" : s.type === "choice" ? s.options.some(([o]) => o === v) : s.type === "number" ? isWhole(s, v) : typeof v === "string";
-    out.push({ id: b.id, ...Object.fromEntries(def.settings.map((s) => [s.name, good(s, b[s.name]) ? b[s.name] : s.default])) });
-  }
-  if (out.length) obj2.behaviours = out;
-  else delete obj2.behaviours;
-}
-
 // ../event-core/expr.js
 var ExprError = class extends Error {
   constructor(message) {
@@ -688,6 +482,7 @@ function parse(src) {
             args.push(concat());
           } while (isOp(",") && ++p);
         }
+        if (peek()?.t === "cmp" && peek().v === "=" && args.at(-1).k === "var") throw new ExprError(`Inside a formula, give ${t.v} its values in order, without their names: ${t.v}(value) in place of ${t.v}(${args.at(-1).name} = value)`);
         expect(")");
         return field({ k: "call", name: t.v, args });
       }
@@ -751,8 +546,8 @@ function fmt(v) {
 function needNum(v, joining = false) {
   if (v === null) return 0;
   if (typeof v !== "number") {
-    const words = joining && typeof v === "string" && v.trim() !== "" && Number.isNaN(Number(v));
-    throw new ExprError(`Maths needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. ${words ? 'To put a value into words, use { } inside the quotes, like "Total: {total}".' : "Turn text into a number first: int(...) for whole numbers, float(...) for decimals like 2.50."}`);
+    const words2 = joining && typeof v === "string" && v.trim() !== "" && Number.isNaN(Number(v));
+    throw new ExprError(`Maths needs numbers, but this is ${typeof v === "string" ? `text: "${v}"` : "not a number"}. ${words2 ? 'To put a value into words, use { } inside the quotes, like "Total: {total}".' : "Turn text into a number first: int(...) for whole numbers, float(...) for decimals like 2.50."}`);
   }
   return v;
 }
@@ -823,7 +618,7 @@ FUNCS.uppercase = FUNCS.upper;
 FUNCS.lowercase = FUNCS.lower;
 var LOOP_WORDS = ["item", "row", "index"];
 var LOOP_NAMES = [...LOOP_WORDS, "LoopIndex", "LoopItem", "ClickedIndex", "ClickedItem"];
-var FUNCTION_NAMES = () => [...Object.keys(FUNCS), "round", "min", "max", "random", "sum", "average", "today", "time", "minutesBetween", "daysAgo", "weekday", "if"];
+var FUNCTION_NAMES = () => [...Object.keys(FUNCS), "round", "min", "max", "random", "sum", "average", "today", "time", "minutesBetween", "daysAgo", "weekday", "asMoney", "asDate", "if"];
 function strPieces(t) {
   if (!/[{}]/.test(t)) return [["str", t]];
   const out = [];
@@ -879,6 +674,230 @@ function highlight(src) {
     else out.push(["plain", m[5]]);
   }
   return out;
+}
+
+// src/core/contact-links.js
+var words = (text) => encodeURIComponent(text.replace(/\\n/g, "\n").replace(/\r?\n/g, "\r\n"));
+function emailLink(to, { subject = "", message = "" } = {}) {
+  const addresses = to.split(/[,;]/).map((a) => a.trim()).filter(Boolean);
+  const wrong = addresses.find((a) => !/^[^\s@<>]+@[^\s@<>]+$/.test(a));
+  if (wrong) throw new ExprError(`"${wrong}" isn't an email address (it should look like name@example.com)`);
+  const parts = [subject && `subject=${encodeURIComponent(subject)}`, message && `body=${words(message)}`].filter(Boolean);
+  return `mailto:${addresses.map((a) => encodeURIComponent(a).replace("%40", "@")).join(",")}${parts.length ? "?" + parts.join("&") : ""}`;
+}
+function phone(number) {
+  const plain = number.replace(/[\s().-]/g, "");
+  if (!plain) throw new ExprError("There\u2019s no phone number here yet");
+  if (!/^\+?\d{3,15}$/.test(plain)) throw new ExprError(`"${number.trim()}" isn't a phone number (use digits, like 0400 000 000 or +61 400 000 000)`);
+  return plain;
+}
+var callLink = (number) => `tel:${phone(number)}`;
+var textLink = (number, message = "") => `sms:${phone(number)}${message ? `?body=${words(message)}` : ""}`;
+
+// src/core/behaviours.js
+var DRAG_KINDS = ["shape", "image", "text", "button", "container"];
+var BEHAVIOURS = {
+  draggable: {
+    id: "draggable",
+    name: "Draggable",
+    title: "Draggable",
+    hint: "People can pick it up and drop it somewhere.",
+    suits: DRAG_KINDS,
+    settings: [
+      { name: "dropOn", label: "Drop on", type: "target", default: "", empty: ["anywhere", "Anywhere"], missing: "to drop it on" },
+      {
+        name: "missed",
+        label: "If it misses",
+        type: "choice",
+        default: "back",
+        options: [["back", "Goes back to where it was"], ["stay", "Stays where it\u2019s dropped"]],
+        when: (b) => !!b.dropOn
+      },
+      { name: "lineUp", label: "Line up neatly where it lands", type: "yesno", default: true, when: (b) => !!b.dropOn }
+    ],
+    gives: ["enabled"],
+    blocks: { cond: ["onDragged", "onDropped", "onDroppedOn"], act: ["setDraggable"] },
+    reads: ["Pointer.x", "Pointer.y"],
+    help: "People can drag it, or tap it and then tap where it goes. With a keyboard: Tab to it, Enter to pick it up, Tab to a place, Enter to drop, Escape to put it back.",
+    forAi: "It moves the object itself, by mouse, touch and keyboard, so events only say what a drop means. A container takes what is dropped on it inside, and lines it up."
+  },
+  countsDown: {
+    id: "countsDown",
+    name: "CountsDown",
+    title: "Counts down",
+    hint: "Counts seconds down to 0, then tells your events.",
+    suits: ["text", "shape", "button"],
+    settings: [
+      { name: "from", label: "Seconds to count down from", type: "number", default: 30, min: 1, max: 3600 },
+      { name: "autoStart", label: "Start when the screen opens", type: "yesno", default: true },
+      { name: "show", label: "Show the number in its text", type: "yesno", default: true }
+    ],
+    gives: ["enabled", "secondsRemaining"],
+    starts: (b) => ({ enabled: b.autoStart, secondsRemaining: b.from }),
+    blocks: { cond: ["onCountedDown"], act: ["setSecondsRemaining", "setCountsDown"] },
+    reads: [],
+    help: "When it reaches 0, the event \u201Cfinishes counting down\u201D runs.",
+    forAi: "It does the counting and shows the number, so don\u2019t also write Every 1 seconds. Use `## Card.CountsDown finished` for when the time is up, and `Card.CountsDown.secondsRemaining = 30` to start again. Switching it off stops the time, and on lets it go on. For words round the number, use show: no and set another Text on every tick."
+  },
+  oneChosen: {
+    id: "oneChosen",
+    name: "OneChosen",
+    title: "One chosen",
+    hint: "People choose one at a time, like the answers in a quiz.",
+    suits: ["button", "shape", "text", "image"],
+    settings: [
+      { name: "among", label: "Choose one from", type: "target", default: "", takes: "group", empty: ["copies", "Its own copies"], missing: "to choose from" },
+      { name: "firstChosen", label: "Start with the first one chosen", type: "yesno", default: false }
+    ],
+    gives: ["enabled", "chosen"],
+    starts: () => ({ chosen: false }),
+    blocks: { cond: ["isChosen"], act: ["setChosen", "setOneChosen"] },
+    reads: [],
+    help: "The chosen one gets an outline and a tick. Buttons are drawn as choices, so they look different from a button that does something. With a keyboard: Tab to one, then Enter.",
+    forAi: "It marks the chosen one itself, and draws a Button as a choice. For quiz answers use one object with a copy for each answer. To check it: `### Card.OneChosen.chosen == true`, which picks the chosen one, then `#### Card.text == Answer`. Before the next question: `Card.OneChosen.chosen = false`. Separate objects need a group, with among naming it on every one."
+  },
+  movesWithKeys: {
+    id: "movesWithKeys",
+    name: "MovesWithKeys",
+    title: "Moves with keys",
+    hint: "The arrow keys move it, such as a table on a room plan.",
+    suits: DRAG_KINDS,
+    settings: [
+      { name: "keys", label: "Keys", type: "choice", default: "both", options: [["both", "Arrows, or W A S D"], ["arrows", "Arrows"], ["wasd", "W A S D"]] },
+      { name: "directions", label: "It can go", type: "choice", default: "all", options: [["all", "Every way"], ["across", "Left and right"], ["upDown", "Up and down"]] },
+      { name: "speed", label: "Speed, in pixels a second", type: "number", default: 200, min: 10, max: 2e3 },
+      { name: "showArrows", label: "Show arrows on the screen to press", type: "yesno", default: true }
+    ],
+    gives: ["enabled"],
+    uses: () => true,
+    blocks: { cond: [], act: ["setMovesWithKeys"] },
+    reads: [],
+    help: "Hold a key down to move it. It can leave the screen unless you add Stays inside. The arrows on the screen do the same job, and cover the bottom left corner.",
+    forAi: "It moves the object itself, and shows arrows on the screen to press, so don\u2019t also write Key held events. Not for an object in a row or column container. Leave the bottom left 190 by 190 pixels free for the arrows, or use showArrows: no. When there are several to move, use OneChosen too: switch it off for every copy in a function, then on for the chosen one. Add StaysInside as well to keep it on the screen."
+  },
+  staysInside: {
+    id: "staysInside",
+    name: "StaysInside",
+    title: "Stays inside",
+    hint: "It can\u2019t go past the edges of the screen, or of a box you choose.",
+    suits: DRAG_KINDS,
+    settings: [
+      { name: "within", label: "Stay inside", type: "target", default: "", takes: "object", empty: ["screen", "The screen"], missing: "to stay inside" }
+    ],
+    gives: ["enabled"],
+    blocks: { cond: [], act: ["setStaysInside"] },
+    reads: [],
+    help: "It works however the object moves: keys, dragging or your events.",
+    forAi: "It works with the other behaviours and with events that set x or y."
+  },
+  snapsToGrid: {
+    id: "snapsToGrid",
+    name: "SnapsToGrid",
+    title: "Snaps to grid",
+    hint: "It lands on the squares of a grid, such as a day on a planner.",
+    suits: DRAG_KINDS,
+    settings: [
+      { name: "within", label: "The grid is on", type: "target", default: "", takes: "object", empty: ["screen", "The screen"], missing: "to put the grid on" },
+      { name: "width", label: "How wide each square is", type: "number", default: 40, min: 8, max: 1e3 },
+      { name: "height", label: "How high each square is", type: "number", default: 40, min: 8, max: 1e3 }
+    ],
+    gives: ["enabled", "column", "row"],
+    starts: () => ({ column: 0, row: 0 }),
+    blocks: { cond: [], act: ["setSnapsToGrid"] },
+    reads: [],
+    help: "Add Draggable, Moves with keys or both. A drop lands on the nearest square, and one press of a key moves one square. Select it to see the squares here.",
+    forAi: "It only decides where the object lands, so add Draggable, MovesWithKeys or both to move it. The squares start at the top left of within, and an object smaller than a square sits in its middle. `Card.SnapsToGrid.column` and `Card.SnapsToGrid.row` say which square it is on: the first is 0, and both are -1 when it is off the grid. So a list can name them: `Days[Card.SnapsToGrid.row]`. Check `Card.SnapsToGrid.column >= 0` first."
+  },
+  flips: {
+    id: "flips",
+    name: "Flips",
+    title: "Flips",
+    hint: "It has a front and a back, like a flashcard.",
+    suits: ["button", "text", "container"],
+    settings: [
+      { name: "onTap", label: "Turn over when tapped", type: "yesno", default: true }
+    ],
+    gives: ["enabled", "flipped", "back"],
+    ofCopy: [{ name: "back", label: "Words on the back", suits: ["button", "text"] }],
+    starts: () => ({ flipped: false, back: "" }),
+    blocks: { cond: ["isFlipped"], act: ["setFlipped", "setBack", "setFlips"] },
+    reads: [],
+    help: "Your events can turn it over too, such as when an answer is right. With a keyboard: Tab to it, then Enter.",
+    helpFor: { container: "Put anything inside it. Select each thing to choose the side it shows on. Tapping a control inside, such as a button, uses it and doesn\u2019t turn the card.", button: "Its text is the front.", text: "Its text is the front." },
+    forAi: 'Write each copy\u2019s back on its own line: `copy "Cat"; Flips.back: "Chat"; x: 24; y: 200`. It turns itself over when tapped, so don\u2019t also write a clicked event for that. `Card.text` is always the front, and `Card.Flips.back` the back, whichever is showing. For one card that shows many, set both and turn it to the front: `Card.Flips.flipped = false`, `Card.text = Words[n].front`, `Card.Flips.back = Words[n].back`. It has turned before its clicked event runs. A container can have it too, for a card with pictures, choices or a text input: what is inside shows on the front unless its line says `in: Card; side: back` or `in: Card; side: both`. When each card has its own events, make each a container of its own, not a copy, as an event about a name acts on every copy. For a card that turns only when the answer is right, use onTap: no, and `Card.Flips.flipped = true` in your event. Leave the bottom right corner of a container that turns when tapped free: its turn button is there.'
+  },
+  reorders: {
+    id: "reorders",
+    name: "Reorders",
+    title: "Can be reordered",
+    hint: "People can drag its rows into a different order.",
+    suits: ["list", "table", "repeater"],
+    settings: [],
+    gives: ["enabled"],
+    blocks: { cond: ["onReordered"], act: ["setReorders"] },
+    reads: [],
+    help: "Each row gets a grip to drag. With a keyboard: Tab to a grip, then use the arrow keys. It changes the order in the list or table itself. When some rows are filtered out, the row goes beside the ones you can see.",
+    forAi: "It moves the row in the list or table it shows, so don\u2019t write events that swap rows. To keep a number for each place, use `## Tasks reordered`, then `### For each row in tasks` and `tasks[index].place = index + 1`. Not for a table whose rows come from outside the app: sort by a column instead."
+  },
+  // Forms (what they check, and what they say: form-check.js)
+  mustBeFilledIn: {
+    id: "mustBeFilledIn",
+    name: "MustBeFilledIn",
+    title: "Must be filled in",
+    hint: "A form can\u2019t go on while this is empty.",
+    suits: ["input", "dropdown", "ticklist", "toggle"],
+    settings: [
+      { name: "message", label: "What to say if it\u2019s empty", type: "words", default: "", empty: "Fill this in." }
+    ],
+    gives: ["enabled"],
+    blocks: { cond: [], act: ["setMustBeFilledIn"] },
+    reads: [],
+    help: "Give a button Checks form, and it looks for this when it\u2019s pressed.",
+    helpFor: { dropdown: "It starts on \u201CChoose one\u201D, so a choice is one somebody made.", ticklist: "At least one has to be ticked.", toggle: "It has to be switched on, or ticked." },
+    forAi: "It does nothing until a Button with ChecksForm is pressed. A Dropdown with it starts empty, on \u201CChoose one\u201D. A Tick list needs at least one ticked, and a Toggle has to be on, such as \u201CI agree\u201D. Leave message out unless other words are better than \u201CFill this in.\u201D, \u201CChoose one.\u201D, \u201CTick at least one.\u201D or \u201CTick this to go on.\u201D."
+  },
+  checksForm: {
+    id: "checksForm",
+    name: "ChecksForm",
+    title: "Checks form",
+    hint: "Pressing it checks the boxes, and says what to fix beside each one.",
+    suits: ["button"],
+    settings: [
+      { name: "within", label: "Check the boxes in", type: "target", default: "", takes: "container", empty: ["screen", "The whole screen"], missing: "to check" }
+    ],
+    gives: ["enabled", "passed"],
+    starts: () => ({ passed: false }),
+    blocks: { cond: ["formPassed"], act: ["setChecksForm"] },
+    reads: [],
+    help: "It checks what must be filled in, and that numbers, dates and times are within their limits. Its clicked event still runs, so ask whether the form passed before you save anything. Things that are hidden aren\u2019t checked.",
+    forAi: "Use it with MustBeFilledIn on each box that\u2019s needed. It checks those, and the from and to of each Text input, then shows a message under each box to fix and goes to the first. So don\u2019t write events that look for empty boxes or numbers out of range, or a Text for the messages. `clicked` runs either way: put the saving under `### SendButton.ChecksForm.passed == true`. Labels of boxes that can be left empty get \u201C(optional)\u201D by themselves. Only what\u2019s showing is checked, so a form in steps can have a button for each step. For a rule of your own, such as two boxes that must match, add a check under passed and use a Toast."
+  }
+};
+var BEHAVIOUR_LIST = Object.values(BEHAVIOURS);
+var behaviourOf = (obj2, id2) => (obj2?.behaviours || []).find((b) => b.id === id2) || null;
+var hasSides = (obj2) => obj2?.kind === "container" && !!behaviourOf(obj2, "flips");
+var copyValues = (obj2) => (obj2?.behaviours || []).flatMap((b) => (BEHAVIOURS[b.id]?.ofCopy || []).filter((v) => v.suits.includes(obj2.kind)).map((v) => ({ ...v, key: `${BEHAVIOURS[b.id].name}.${v.name}` })));
+var COPY_KEYS = BEHAVIOUR_LIST.flatMap((b) => (b.ofCopy || []).map((v) => `${b.name}.${v.name}`));
+var behaviourNames = (obj2) => (obj2?.behaviours || []).map((b) => BEHAVIOURS[b.id]?.name).filter(Boolean);
+var BEHAVIOUR_VALUES = Object.fromEntries(BEHAVIOUR_LIST.map((b) => [b.name, b.gives]));
+var startValues = (b) => ({ enabled: true, ...BEHAVIOURS[b.id]?.starts?.(b) });
+var isWhole = (s, v) => Number.isInteger(v) && v >= s.min && v <= s.max;
+function cleanBehaviours(obj2) {
+  cleanList(obj2);
+  const own = copyValues(obj2).map((v) => v.key);
+  for (const i of obj2.instances || []) for (const k of COPY_KEYS) if (k in i && (!own.includes(k) || typeof i[k] !== "string")) delete i[k];
+}
+function cleanList(obj2) {
+  if (obj2.behaviours === void 0) return;
+  const out = [];
+  for (const b of Array.isArray(obj2.behaviours) ? obj2.behaviours : []) {
+    const def = Object.hasOwn(BEHAVIOURS, b?.id) ? BEHAVIOURS[b.id] : null;
+    if (!def || !def.suits.includes(obj2.kind) || out.some((x) => x.id === b.id)) continue;
+    const good = (s, v) => s.type === "yesno" ? typeof v === "boolean" : s.type === "choice" ? s.options.some(([o]) => o === v) : s.type === "number" ? isWhole(s, v) : typeof v === "string";
+    out.push({ id: b.id, ...Object.fromEntries(def.settings.map((s) => [s.name, good(s, b[s.name]) ? b[s.name] : s.default])) });
+  }
+  if (out.length) obj2.behaviours = out;
+  else delete obj2.behaviours;
 }
 
 // src/core/colour.js
@@ -1825,9 +1844,37 @@ var ACTIONS = {
     help: "Opens a web page in a new browser tab (the app keeps running). Only http and https links open.",
     run: (rt, ctx, p) => {
       const link = fmt(rt.evalExpr(p.link, ctx)).trim();
+      if (/^(mailto|tel|sms):/i.test(link)) throw new ExprError("For this, use Open email to, Open call to or Open text to, with just the address or number");
       if (!/^https?:\/\//i.test(link)) throw new ExprError(`"${link}" isn't a web link (it should start with https://)`);
       rt.openLink(link);
     }
+  },
+  openEmail: {
+    category: "System",
+    label: "Open an email to {to} {options}",
+    text: "Open email to {to}: {options}",
+    params: [expr("to", '"hello@example.com"'), options({ subject: "The email\u2019s subject.", message: "What it says. \\n starts a new line." })],
+    help: "Opens a new email in the person\u2019s own email app, filled in and ready. Nothing is sent until they press send.",
+    run: (rt, ctx, p) => {
+      const of = (n) => given(p.options?.[n]) ? fmt(rt.evalExpr(p.options[n], ctx)) : "";
+      rt.openLink(emailLink(fmt(rt.evalExpr(p.to, ctx)), { subject: of("subject"), message: of("message") }));
+    }
+  },
+  openCall: {
+    category: "System",
+    label: "Open a phone call to {to}",
+    text: "Open call to {to}",
+    params: [expr("to", '"0400 000 000"')],
+    help: "Opens the phone app with the number in it, on a device that can make calls. The person presses call.",
+    run: (rt, ctx, p) => rt.openLink(callLink(fmt(rt.evalExpr(p.to, ctx))))
+  },
+  openText: {
+    category: "System",
+    label: "Open a text message to {to} {options}",
+    text: "Open text to {to}: {options}",
+    params: [expr("to", '"0400 000 000"'), options({ message: "What it says. \\n starts a new line." })],
+    help: "Opens the messages app with the number and the words in it. Nothing is sent until the person presses send.",
+    run: (rt, ctx, p) => rt.openLink(textLink(fmt(rt.evalExpr(p.to, ctx)), given(p.options?.message) ? fmt(rt.evalExpr(p.options.message, ctx)) : ""))
   },
   classifyPicture: {
     category: "System",
@@ -2422,11 +2469,11 @@ var ACTIONS = {
     category: "System",
     label: "Say {words} {options}",
     text: "Say {words}: {options}",
-    params: [expr("words", '"Hello!"'), options({ language: 'A language code, like "fr" or "en-AU". Empty: the device\u2019s own.', speed: "From 0.5 (slow) to 2 (fast). Empty: 1." })],
+    params: [expr("words", '"Hello!"'), options({ language: 'A language code, like "fr" or "en-AU". Empty: the device\u2019s own.', speed: "From 0.5 (slow) to 2 (fast). Empty: 1.", controls: "true shows Pause and Stop while it reads." })],
     help: "Reads the words aloud with one of the device\u2019s own voices. Two in a row are read one after the other.",
     run: (rt, ctx, p) => {
       const of = (n) => given(p.options?.[n]) ? rt.evalExpr(p.options[n], ctx) : null;
-      rt.sayAloud(fmt(rt.evalExpr(p.words, ctx)), { language: of("language") == null ? "" : fmt(of("language")), speed: of("speed") == null ? 1 : num(of("speed")) });
+      rt.sayAloud(fmt(rt.evalExpr(p.words, ctx)), { language: of("language") == null ? "" : fmt(of("language")), speed: of("speed") == null ? 1 : num(of("speed")), controls: of("controls") === true });
     }
   },
   stopSpeech: {
@@ -2436,6 +2483,22 @@ var ACTIONS = {
     params: [],
     help: "Stops what Say is reading, and anything waiting after it.",
     run: (rt) => rt.stopSpeech()
+  },
+  pauseSpeech: {
+    category: "System",
+    label: "Pause reading aloud",
+    text: "Pause speech",
+    params: [],
+    help: "Pauses what Say is reading. Resume speech carries on. For buttons that do this by themselves, give Say controls = true.",
+    run: (rt) => rt.pauseSpeech()
+  },
+  resumeSpeech: {
+    category: "System",
+    label: "Carry on reading aloud",
+    text: "Resume speech",
+    params: [],
+    help: "Carries on after Pause speech, from the start of the sentence it was in.",
+    run: (rt) => rt.resumeSpeech()
   },
   listenFor: {
     category: "Object",
@@ -2609,8 +2672,26 @@ var fitOf = (value) => Number.isInteger(value) && value >= 0 ? Math.min(MOST_SPA
 var FROM_ROW = { picture: "image", colour: "color", on: "on", value: "value", max: "max", hidden: "visible" };
 var HAS = { picture: ["image"], colour: ["text", "button", "shape", "container", "progress"], on: ["toggle"], value: ["progress", "slider", "dropdown"], max: ["progress"] };
 var rowProps = (kind) => Object.keys(FROM_ROW).filter((k) => k === "hidden" || HAS[k].includes(kind));
-var BRACES = /\{\{|\}\}|\{([^{}]*)\}/g;
-var rewriteWords = (text, fn) => String(text).replace(BRACES, (all2, src) => src === void 0 ? all2 : `{${fn(src)}}`);
+function eachBrace(text, plain, formula) {
+  const t = String(text);
+  let out = "";
+  for (let i = 0; i < t.length; ) {
+    if ((t[i] === "{" || t[i] === "}") && t[i + 1] === t[i]) {
+      out += plain(t[i] + t[i]);
+      i += 2;
+      continue;
+    }
+    const end = t[i] === "{" ? afterBrace(t, i) : -1;
+    if (end < 0) {
+      out += t[i++];
+      continue;
+    }
+    out += formula(t.slice(i + 1, end - 1));
+    i = end;
+  }
+  return out;
+}
+var rewriteWords = (text, fn) => eachBrace(text, (two2) => two2, (src) => `{${fn(src)}}`);
 var all = (screen) => (screen?.objects || []).flatMap((o) => (o.instances || []).map((inst) => ({ o, inst })));
 function cardsOf(screen, inst) {
   const byId = new Map(all(screen).map((x) => [x.inst.id, x]));
@@ -4930,7 +5011,7 @@ var EXTENSIONS = {
     summary: "Read words aloud, and type what someone says into a box.",
     kinds: [],
     cond: ["onSpeechFinished"],
-    act: ["sayAloud", "stopSpeech", "listenFor"],
+    act: ["sayAloud", "stopSpeech", "pauseSpeech", "resumeSpeech", "listenFor"],
     globals: []
   },
   webdata: {
