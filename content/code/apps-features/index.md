@@ -19,7 +19,7 @@ units:
     summary: "Add behaviours such as counting down and dragging, create and remove copies while the app runs, and turn a 2D list into a clickable Grid."
   - id: extensions
     title: Extensions
-    summary: "Optional Level 4 packs turned on per project: Charts, Synth and MIDI, Pattern Trainer AI, and Export."
+    summary: "Optional Level 4 packs turned on per project: Charts, Music, Pattern Trainer AI, and Export."
   - id: text-code
     title: Text and custom code
     summary: "Edit apps directly as Event Text, or hand-code a small HTML/JS Embed widget."

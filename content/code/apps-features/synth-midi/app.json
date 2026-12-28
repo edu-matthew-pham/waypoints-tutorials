@@ -262,8 +262,7 @@
   "assets": [],
   "sounds": [],
   "extensions": [
-    "synth",
-    "midi"
+    "music"
   ]
 }
 // endregion
@@ -666,7 +665,7 @@
   "assets": [],
   "sounds": [],
   "extensions": [
-    "synth"
+    "music"
   ]
 }
 // endregion
@@ -935,8 +934,7 @@
   "assets": [],
   "sounds": [],
   "extensions": [
-    "synth",
-    "midi"
+    "music"
   ]
 }
 // endregion
