@@ -1,5 +1,5 @@
 ---
-order: 7
+order: 8
 unit: ready
 title: "On your own: the playlist, your way"
 summary: "Add five things to the playlist from Search, filter and sort, with no videos: count the songs over 4 minutes, filter by a typed artist, total and find the longest of the songs found, and remember the last artist between visits. Every algorithm is one from the earlier lessons; the checks tick when it works, however it's built."

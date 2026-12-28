@@ -1,5 +1,5 @@
 ---
-order: 9
+order: 10
 unit: extension
 optional: true
 title: Two tables that link

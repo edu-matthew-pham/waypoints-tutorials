@@ -1,0 +1,8 @@
+# Nib's working for the "find the slip" task. Plain text: students click the line, nothing runs.
+
+# region: nib
+Every box has Must be filled in, and SignUpButton has Checks form.
+SignUpButton is clicked: add a row to signUps.
+SignUpButton is clicked and its form passed: set MessageText to "Thanks, {NameInput.text}".
+Nib types a name and presses Sign up. The other boxes say what to fix, but signUps gets a row with gaps.
+# endregion

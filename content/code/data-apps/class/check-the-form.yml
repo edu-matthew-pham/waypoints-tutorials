@@ -1,0 +1,14 @@
+inquiry:
+  q: "A club has 40 sign-ups on paper. Three have no name, one says Year 99 and two are the same person. What goes wrong next?"
+  prompts:
+    - "Who has to fix it, and when?"
+    - "Which of these could the form have caught?"
+  notes: "Fixing it later is slow, and sometimes nobody can. A form can ask while the person is still there."
+activities:
+  - at: investigate
+    kind: activity
+    title: "Get past the form"
+    minutes: 5
+    do: |
+      Swap screens with a partner. Try to get a wrong answer into their table. If one gets in, tell them what you typed.
+    notes: "Made-up names only. Some wrong answers will always get in, such as asdf or the wrong year. Ask which ones a form could catch, and which need a person."

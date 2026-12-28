@@ -57,6 +57,15 @@ save('saving', svg('The playlist welcomes the user back', 480, 280,
   text(36, 134, 'Welcome back. Songs saved: 3', { size: 16, weight: 600 }) +
   grid(36, 148, [['title', 170], ['artist', 150], ['length', 88]], SONGS.slice(0, 3))));
 
+// a form box with its label above, and under it what Checks form says
+const formBox = (y, name, value, problem) => text(36, y, name, { size: 13, weight: 700 }) + box(36, y + 6, 180, 28, value) + (problem ? text(36, y + 50, `! ${problem}`, { size: 12, weight: 600, fill: '#b3261e' }) : '');
+save('check-the-form', svg('Club sign-up: a form that says what to fix, beside its table', 520, 330,
+  text(36, 54, 'Club sign-up', { size: 22, weight: 700 }) +
+  formBox(82, 'Your name', '', 'Fill this in.') + formBox(148, 'Year level', '99', 'Use a number from 7 to 12.') + formBox(214, 'Club', 'Art') +
+  button(36, 262, 90, 34, 'Sign up') + text(138, 284, 'Not saved yet', { size: 14 }) +
+  text(256, 80, 'Sign-ups', { size: 13, weight: 700 }) +
+  grid(256, 88, [['name', 84], ['year', 58], ['club', 86]], [['Ava', '7', 'Chess'], ['Ben', '9', 'Art']])));
+
 save('search-filter-sort', svg('Find a song: all songs and the songs found', 520, 300,
   text(36, 54, 'Find a song', { size: 22, weight: 700 }) + box(36, 68, 120, 30, 'an') + button(164, 66, 80, 34, 'Search') +
   button(252, 66, 104, 34, 'Short songs') + button(364, 66, 120, 34, 'Sort by title') +

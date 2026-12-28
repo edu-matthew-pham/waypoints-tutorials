@@ -95,6 +95,18 @@ cards:
     watch: "A number field sorts by size. Numbers kept as text sort character by character: 10 before 9."
     apps:
       "App Builder": "Sort ignores capitals and keeps rows with the same value in the order they were."
+  - id: check-form
+    title: "Check a form before you save"
+    unit: forms
+    lesson: check-the-form
+    idea: "A form has two jobs: tell the person what to fix, and keep a bad answer out of the table."
+    steps:
+      - "In Design, add Must be filled in to each box that's needed, and Checks form to the button."
+      - "For a number, set Smallest and Biggest under What people type."
+      - "On the event that saves, add a second condition: the button's form passed."
+    watch: "The messages alone don't stop the save. Test just inside and just outside each limit."
+    apps:
+      "App Builder": "Both are under Behaviours in the object's properties. Boxes that are hidden aren't checked."
   - id: search-filter
     title: "Search or filter"
     unit: finding
