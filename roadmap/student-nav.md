@@ -1,10 +1,10 @@
 # Student navigation and search: audit and plan (19 Nov 2026)
 
-Raised by Matthew on 19 Nov 2026 (Project doc `claude/handoff-student-nav-audit.md`). **Step 1 only: audit and plan. Nothing built. Waiting for Matthew's go.**
+Raised by Matthew on 19 Nov 2026 (Project doc `claude/handoff-student-nav-audit.md`). **Finished: built 20 Nov 2026 after Matthew's go, and live.** See Built, below.
 
 Touches shared builders and site scripts (`tools/build-site.mjs`, `tools/lesson-view.mjs`, `tools/search-view.mjs`, `tools/search-index.mjs`, `site/search.js`, `site/progress.js`, `site/trail.js`), so it is linked from ROADMAP.md and `roadmap/shared.md`. Checked `git log` on those files on 19 Nov: the last changes are the year recaps rename (dc06b0d, 059a262) and the prior-knowledge tools (d027472). Nothing else is in progress on them, so no clash.
 
-## Built (20 Nov 2026, after Matthew's go; needs a whole-site publish)
+## Built (20 Nov 2026, after Matthew's go; live)
 
 All of Part 2 A and B and the search work, with the decisions below, in one batch:
 - **Teacher view** (`TV_JS`, `wp-view`, `?teacher=1`; CLAUDE.md › Layout): course teacher line, lesson end order and footer, 5E words, extra-examples labels and tier tags, subject-page student line (`students:` in a subject's index.md overrides the default), search default. The subject and pathway toggle is now Student view · Teacher view; an old List for teachers choice becomes teacher view.
