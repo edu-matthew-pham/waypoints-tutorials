@@ -1,4 +1,4 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js @ b6d1aef (App Builder 2.56.1)
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/core/sheet-text.js @ 7ba1ade (App Builder 2.70.0)
 // src/core/input-kinds.js
 var INPUT_SETTINGS = ["label", "takes", "from", "to"];
 
@@ -206,6 +206,9 @@ function plainValue(v) {
   if (typeof v === "string" && v.length <= MAX_TEXT) return v;
 }
 
+// src/core/sensors.js
+var ICONS = ["heart", "yes", "no", "happy", "sad", "surprised", "asleep", "up", "down", "left", "right"];
+
 // src/core/components.js
 var PLACE = { width: "w", height: "h" };
 var READABLE_PROPS = {
@@ -225,6 +228,7 @@ var READABLE_PROPS = {
   repeater: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex", shows: "source" },
   gallery: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex", shows: "source" },
   map: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex", shows: "source" },
+  calendar: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex", shows: "source" },
   codebox: { ...PLACE, starter: "starter", shows: "source" },
   progress: { ...PLACE, colour: "color" },
   grid: { ...PLACE, clickedItem: "clickedItem", clickedRow: "clickedRow", clickedCol: "clickedCol", shows: "source", colour: "color" },
@@ -235,6 +239,8 @@ var tabNames = (tabs) => String(tabs ?? "").split(",").map((s) => s.trim()).filt
 var COMPONENTS = {
   button: { id: "button", label: "Button", category: "Basics", hint: "Something to tap or click.", base: "Button", props: { text: "Button", w: 150, h: 46 }, extra: { color: "" }, exposes: ["enabled"] },
   text: { id: "text", label: "Text", category: "Basics", hint: "Words on the screen. Events can change them.", base: "Text", props: { text: "Text", w: 220, h: 32 }, extra: { color: "" } },
+  // text: words with Markdown's marks (core/formatted.js)
+  formatted: { id: "formatted", label: "Formatted text", category: "Basics", hint: "A page of words with headings, bold, lists and links.", base: "Words", props: { text: "# A heading\nSome words, with **bold** ones.\n\n- One thing\n- Another", w: 342, h: 220 } },
   input: { id: "input", label: "Text input", category: "Basics", hint: "A box where the user types: words, a long answer, a number, a date or a time.", base: "Input", props: { text: "", w: 220, h: 42 }, exposes: ["enabled"] },
   shape: { id: "shape", label: "Box", category: "Basics", hint: "A coloured rectangle: bars, backgrounds, dividers.", base: "Box", props: { text: "", w: 200, h: 24 }, extra: { color: "#2f6fdd" } },
   image: { id: "image", label: "Image", category: "Media", hint: "A picture: upload one or pick a built-in.", base: "Image", props: { text: "", w: 120, h: 120 }, extra: { image: "star" } },
@@ -256,6 +262,15 @@ var COMPONENTS = {
   // latField, lonField: the columns that say where, or '' for ones called lat and lon. zoom 0: wide enough for every pin
   map: { id: "map", label: "Map", category: "Data", hint: "A street map with a pin for each row of a table (Maps & location extension).", base: "Map", props: { text: "", w: 460, h: 320 }, extra: { source: "", titleField: "", latField: "", lonField: "", lat: 0, lon: 0, zoom: 0 }, exposes: ["lat", "lon", "zoom", "clickedLat", "clickedLon"] },
   // text: the code in it. source: the table of checks (core/code-box.js). look: 'full' (with Run and what happened) or 'plain'
+  // dateField, titleField: '' for a column with a usual name (core/calendar.js). date: the day it opens at, '' for today.
+  // rowField: a week has a row for each thing in that column. rows: the ones to show even when they have nothing on
+  calendar: { id: "calendar", label: "Calendar", category: "Data", hint: "A table\u2019s rows on a month, a week, or a roster with a row for each person.", base: "Calendar", props: { text: "", w: 460, h: 380 }, extra: { source: "", dateField: "", endField: "", timeField: "", titleField: "", colourField: "", rowField: "", rows: "", view: "month", date: "", weekStarts: "Monday", viewButtons: true }, exposes: ["date", "view", "clickedDate", "clickedRow"] },
+  qrcode: { id: "qrcode", label: "QR code", category: "Media", hint: "A square code a phone can scan: a link, or any words (QR codes & barcodes extension).", base: "QrCode", props: { text: "https://example.com", w: 160, h: 160 } },
+  // code: the last one scanned or typed
+  scanner: { id: "scanner", label: "Scanner", category: "Media", hint: "Reads QR codes and barcodes with the camera (QR codes & barcodes extension).", base: "Scanner", props: { text: "", w: 342, h: 300 }, exposes: ["code", "ready"] },
+  // temperature to tiltY: the latest readings (core/sensors.js). text, icon: what its lights show. pretend: offer a pretend one
+  microbit: { id: "microbit", label: "micro:bit", category: "Media", hint: "A micro:bit V2 on a USB cable: temperature, light, sound, tilt and its buttons (Sensors extension).", base: "Microbit", props: { text: "", w: 342, h: 300 }, extra: { pretend: true }, exposes: ["temperature", "light", "sound", "tiltX", "tiltY", "button", "sentName", "sentValue", "icon", "ready"] },
+  phonesensors: { id: "phonesensors", label: "Phone sensors", category: "Media", hint: "How a phone or tablet is tilted, which way it points, shaking, and how loud it is (Sensors extension).", base: "PhoneSensors", props: { text: "", w: 342, h: 260 }, extra: { pretend: true }, exposes: ["tiltX", "tiltY", "heading", "sound", "ready"] },
   codebox: { id: "codebox", label: "Code box", category: "Data", hint: "People write and run Python, JavaScript or a web page in it, and it can be checked (Code extension).", base: "CodeBox", props: { text: 'print("Hello!")', w: 460, h: 340 }, extra: { language: "python", source: "", look: "full" }, exposes: ["enabled", "printed", "passed", "total", "wrong", "problem", "running", "results"] },
   chart: { id: "chart", label: "Chart", category: "Data", hint: "A live bar, line or pie chart from a table (Charts extension).", base: "Chart", props: { text: "", w: 460, h: 260 }, extra: { source: "", chartType: "bar", xField: "", yField: "" } },
   // note, noteName: the last key played. runtime.js also keeps keysDown and marked (the highlighted keys), for drawing it
@@ -489,6 +504,19 @@ function phone(number) {
 var callLink = (number) => `tel:${phone(number)}`;
 var textLink = (number, message = "") => `sms:${phone(number)}${message ? `?body=${words(message)}` : ""}`;
 
+// src/core/print-page.js
+var PRINT_SETTINGS = {
+  title: 'The big words, like "Tax invoice 1042". Empty: the app\u2019s name.',
+  from: "Who it\u2019s from. The first line is bold. \\n starts a new line.",
+  to: "Who it\u2019s for: a name, then an address. \\n starts a new line.",
+  date: 'What goes under the title, like "{asDate(today())}".',
+  logo: "A picture for the top, like Pictures.logo.",
+  columns: 'The columns to print, in order, like "what, cost". Empty: all of them.',
+  money: 'The columns that are money, like "each, cost".',
+  totals: 'Lines under the table, like "GST: {asMoney(gst)}\\nTotal: {asMoney(total)}". The last is big.',
+  note: "Words at the end, such as how to pay. \\n starts a new line."
+};
+
 // src/core/instruments.js
 var INSTRUMENT_PRESETS = {
   "Soft bells": { wave: "sine", attack: 0.01, release: 1.2, volume: 0.55 },
@@ -589,6 +617,7 @@ var obj = (extra = {}) => ({ name: "target", type: "object", ...extra });
 var expr = (name = "value", def = "") => ({ name, type: "expr", default: def });
 var options = (help, pick = {}) => ({ name: "options", type: "fields", names: Object.keys(help), helps: help, pick });
 var given = (v) => String(v ?? "").trim() === "" ? "" : v;
+var printSettings = (rt, ctx, p) => Object.fromEntries(Object.entries(p.options || {}).filter(([, v]) => given(v)).map(([k, v]) => [k, k === "logo" ? rt.evalExpr(v, ctx) : fmt(rt.evalExpr(v, ctx))]));
 var clickedDefault = (name, field, fallback) => ({ ...expr(name, `LIST.clickedItem.${field}`), fallback });
 var switchFor = (id2, label, off) => ({
   category: "Object",
@@ -961,8 +990,44 @@ var CONDITIONS = {
     was: ["{target} item clicked"],
     trigger: "itemClicked",
     object: "target",
-    params: [obj({ kinds: ["list", "table", "repeater", "gallery", "map", "grid"] })],
+    params: [obj({ kinds: ["list", "table", "repeater", "gallery", "map", "calendar", "grid"] })],
     help: "Inside it, Results.clickedItem is the item (or row/cell) that was clicked, and Results.clickedIndex is its position (for Grid: clickedRow and clickedCol). For a table or Cards, View.clickedItem.title is one field of that row."
+  },
+  onDayClicked: {
+    category: "Object",
+    label: "A day in {target} is clicked",
+    text: "{target}.day clicked",
+    trigger: "dayClicked",
+    object: "target",
+    params: [obj({ kinds: ["calendar"] })],
+    help: "Runs when someone taps a day, not something on it. Calendar.clickedDate is that day, written like today(). In a week with a row for each person, Calendar.clickedRow is whose row it was."
+  },
+  onScanned: {
+    category: "Object",
+    label: "{target} scans a code",
+    text: "{target} scanned",
+    trigger: "scanned",
+    object: "target",
+    params: [obj({ kinds: ["scanner"] })],
+    help: "Runs when the camera reads a QR code or barcode, or someone types one in. Scanner.code is what it says. The same code runs it again once it has been taken away and shown again."
+  },
+  onShaken: {
+    category: "Object",
+    label: "{target} is shaken",
+    text: "{target} shaken",
+    trigger: "shaken",
+    object: "target",
+    params: [obj({ kinds: ["microbit", "phonesensors"] })],
+    help: "Runs when the micro:bit, or the phone the app is on, is shaken."
+  },
+  onSent: {
+    category: "Object",
+    label: "{target} sends something",
+    text: "{target} sent",
+    trigger: "sent",
+    object: "target",
+    params: [obj({ kinds: ["microbit"] })],
+    help: 'For a micro:bit with a program of your own. In MakeCode, serial write value "moisture" = 512 runs this, with sentName "moisture" and sentValue 512.'
   },
   forEachRow: {
     category: "Tables",
@@ -1164,6 +1229,7 @@ var ACTIONS = {
     params: [obj(), expr()],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => {
       rt.setProp(inst, "text", fmt(rt.evalExpr(p.value, c)));
+      if (inst.kind === "microbit") inst.props.icon = "";
       if (inst.kind === "codebox") {
         inst.props.starter = inst.props.text;
         rt.clearBox(inst);
@@ -1524,6 +1590,30 @@ var ACTIONS = {
     help: "Ticks these, and clears the rest. [] clears them all, such as after a form is sent. Words with commas between them work too, such as a cell that kept the last answer.",
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setTicked(inst, rt.evalExpr(p.value, c)))
   },
+  setIcon: {
+    category: "Object",
+    label: "Show {value} on {target}\u2019s lights",
+    text: "{target}.icon = {value}",
+    params: [expr("value", '"heart"'), obj({ kinds: ["microbit"] })],
+    help: `Shows a picture on the micro:bit: ${ICONS.join(", ")}. "" clears it. For words or a number, set its text.`,
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.showIcon(inst, fmt(rt.evalExpr(p.value, c))))
+  },
+  setCalendarDate: {
+    category: "Object",
+    label: "Show {value} in {target}",
+    text: "{target}.date = {value}",
+    params: [expr("value", "today()"), obj({ kinds: ["calendar"] })],
+    help: 'Moves a Calendar to the month or week with this day in it. Write it like "2027-02-13", as today() and a date box do.',
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.showDay(inst, rt.evalExpr(p.value, c)))
+  },
+  setCalendarView: {
+    category: "Object",
+    label: "Show {target} as a {value}",
+    text: "{target}.view = {value}",
+    params: [obj({ kinds: ["calendar"] }), expr("value", '"week"')],
+    help: '"month", "week", or "list" for one day under another.',
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.showAs(inst, fmt(rt.evalExpr(p.value, c))))
+  },
   setTab: {
     category: "Object",
     label: "Switch {target} to tab {value}",
@@ -1626,7 +1716,7 @@ var ACTIONS = {
     text: "Filter {target} by {field} {op} {value}",
     was: ["Filter {target}: {field} {op} {value}"],
     params: [
-      obj({ kinds: ["table", "repeater", "gallery", "map", "list", "chart", "codebox"] }),
+      obj({ kinds: ["table", "repeater", "gallery", "map", "calendar", "list", "chart", "codebox"] }),
       expr("field", '"any"'),
       { name: "op", type: "filterOp" },
       expr("value", '""')
@@ -1695,6 +1785,7 @@ var ACTIONS = {
         rt.checkIndex(l, i, p.list);
         l.splice(i, 1);
       });
+      rt.removedHere(ctx, p.list, p.index, i);
     }
   },
   listRemoveValue: {
@@ -1835,6 +1926,26 @@ var ACTIONS = {
         rt.checkRow(t, i, p.table);
         t.splice(i, 1);
       });
+      rt.removedHere(ctx, p.table, p.index, i);
+    }
+  },
+  tableRemoveWhere: {
+    category: "Tables",
+    label: "Remove rows from table {table} where {field} {op} {value}",
+    text: "Remove rows from {table} where row.{field} {op} {value}",
+    params: [{ name: "table", type: "table" }, { name: "field", type: "field" }, { name: "op", type: "operator" }, expr("value", '""')],
+    help: "Removes every row that matches, all at once. In the value, row is the row being looked at. A blank is never less or more than anything, so rows with no date stay.",
+    run: (rt, ctx, p) => {
+      const goes = (row, index) => {
+        const value = rt.evalExpr(p.value, { ...ctx, loop: [...ctx.loop, { kind: "row", item: row, index }] });
+        const blank = (v) => v === null || v === "";
+        if (p.op !== "=" && p.op !== "\u2260" && (blank(row[p.field]) || blank(value))) return false;
+        return compare(row[p.field] ?? null, p.op, value);
+      };
+      const out = new Set(rt.tableOf(p.table).filter(goes));
+      if (out.size) rt.tableChange(p.table, (t) => {
+        t.splice(0, t.length, ...t.filter((r) => !out.has(r)));
+      });
     }
   },
   tableClear: {
@@ -1878,6 +1989,15 @@ var ACTIONS = {
     params: [{ name: "table", type: "table", sheet: true }],
     help: "Opens the Google Form people send new rows in with, in a new browser tab.",
     run: (rt, ctx, p) => rt.openForm(p.table)
+  },
+  openSheet: {
+    category: "Tables",
+    label: "Open the sheet for {table}",
+    text: "Open sheet for {table}",
+    was: ["Open the sheet for {table}"],
+    params: [{ name: "table", type: "table", sheet: true }],
+    help: "Opens the Google Sheet its rows come from, in a new browser tab. People you\u2019ve made editors can change it there.",
+    run: (rt, ctx, p) => rt.openSheet(p.table)
   },
   callFunction: {
     category: "Functions",
@@ -1966,6 +2086,14 @@ var ACTIONS = {
     params: [{ name: "table", type: "table" }, options({ match: 'The columns that say which row is which, like "code". A row that\u2019s already there is filled in, not added again. Empty: every row is added.' })],
     help: "The person chooses a CSV file, such as one saved from a spreadsheet. Its first line is the column names. They see the rows, or what\u2019s wrong, before anything goes in the table.",
     run: (rt, ctx, p) => rt.importCsv(p.table, { match: given(p.options?.match) ? fmt(rt.evalExpr(p.options.match, ctx)) : "" })
+  },
+  importAnswers: {
+    category: "Tables",
+    label: "Get new form answers for table {table} {options}",
+    text: "Import form answers to {table}: {options}",
+    params: [{ name: "table", type: "table" }, options({ extra: 'The column for answers to any question the table has no column for, like "notes".' })],
+    help: 'Adds the answers people have sent with a Google Form, once each. Whoever uses the app signs in to Google and picks the sheet the form fills in. Name a text column timestamp, and the rest after the form\u2019s questions: howManyPeople for "How many people?"',
+    run: (rt, ctx, p) => rt.importAnswers(p.table, { extra: given(p.options?.extra) ? fmt(rt.evalExpr(p.options.extra, ctx)).trim() : "" })
   },
   importText: {
     category: "Export",
@@ -2111,11 +2239,19 @@ var ACTIONS = {
   },
   printTable: {
     category: "Export",
-    label: "Print table {table}",
-    text: "Print {table}",
-    params: [{ name: "table", type: "table" }],
-    help: "Opens a clean printable view of the table.",
-    run: (rt, ctx, p) => rt.printTable(p.table)
+    label: "Print table {table} {options}",
+    text: "Print {table}: {options}",
+    params: [{ name: "table", type: "table" }, options(PRINT_SETTINGS)],
+    help: "Opens the table ready to print or save as a PDF. With a title, from, to and totals it\u2019s an invoice, a quote or a receipt.",
+    run: (rt, ctx, p) => rt.printTable(p.table, printSettings(rt, ctx, p))
+  },
+  printShown: {
+    category: "Object",
+    label: "Print the rows {target} shows {options}",
+    text: "Print {target}: {options}",
+    params: [obj({ kinds: ["table", "repeater", "list"] }), options(PRINT_SETTINGS)],
+    help: "Prints only the rows a Table, Cards or List is showing, so a filtered one prints one customer\u2019s lines. The settings are the same as printing a table.",
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.printShown(inst, printSettings(rt, c, p)))
   }
 };
 var clampTo = (inst, n) => inst.kind === "progress" ? Math.max(0, Math.min(tabNames(inst.props.steps).length || inst.props.max, n || 0)) : inst.kind === "lineargraph" ? Number.isFinite(n) ? Math.max(-5, Math.min(5, n)) : inst.props.value : Math.max(inst.props.min, Math.min(inst.props.max, n));
@@ -2142,7 +2278,7 @@ var JOINED = {
 };
 var CATALOG = { conditions: CONDITIONS, actions: ACTIONS };
 var entryFor = (kind, type) => entryIn(CATALOG, kind, type);
-var CHANGES_ROWS = new Set(["tableAdd", "tableSet", "tableAddTo", "tableRemove", "tableClear", "pasteAnswer", "importPictures", "importCsv", "importData"].map((id2) => ACTIONS[id2]));
+var CHANGES_ROWS = new Set(["tableAdd", "tableSet", "tableAddTo", "tableRemove", "tableRemoveWhere", "tableClear", "pasteAnswer", "importPictures", "importCsv", "importData", "importAnswers"].map((id2) => ACTIONS[id2]));
 var SORT_DIRS = [["up", "A to Z, smallest first"], ["down", "Z to A, biggest first"]];
 var NUM_OR_CALC = "A number, a variable, or a calculation like score + 1.";
 var PARAM_HELP = {
@@ -2164,6 +2300,7 @@ var PARAM_HELP = {
   "tableAddTo.index": "Which row: 0 is the first, index inside For each row, View.clickedIndex when a row of View is clicked.",
   "tableAddTo.value": "How much to add to that number field. " + NUM_OR_CALC,
   "tableRemove.index": "Which row: 0 is the first, count(table) - 1 is the last, View.clickedIndex is the row clicked in View.",
+  "tableRemoveWhere.value": 'What to compare that field with: "text in quotes", a number, a variable, or another field of the same row, like row.due.',
   "repeat.count": "How many times: a number or a variable.",
   "setSize.value": "A number of pixels, or a calculation like (water / goal) * 300.",
   "setText.value": 'The text to show. Put words in "quotes", with a value in curly brackets, e.g. "Total: {minutes} min"',
@@ -2287,7 +2424,7 @@ function sheetText(project) {
       const i = o.instances[0] || {};
       const parentObj = i.parent ? (s.objects || []).find((x) => x.instances.some((inst) => inst.id === i.parent)) : null;
       const inNote = parentObj ? ` in ${parentObj.name}${i.tab ? ` tab ${val(i.tab)}` : ""}${i.side ? ` side ${i.side}` : ""}` : "";
-      out.push(`object ${o.name} (${COMPONENTS[o.kind]?.label.toLowerCase() ?? o.kind}) text ${val(i.text ?? "")}${(o.kind === "list" || o.kind === "table" || o.kind === "dropdown" || o.kind === "ticklist" || o.kind === "repeater" || o.kind === "gallery" || o.kind === "map" || o.kind === "grid" || o.kind === "chart") && i.source ? ` shows ${i.source}` : ""}${o.everyScreen ? " on every screen" : ""}${o.kind === "progress" ? i.steps ? ` steps ${val(i.steps)}` : ` out of ${val(i.max)}` : ""}${o.kind === "menu" && i.screens ? ` screens ${val(i.screens)}` : ""}${o.kind === "container" && i.layout ? ` layout ${i.layout}` : ""}${o.kind === "tabs" && i.tabs ? ` tabs ${val(i.tabs)}` : ""}${o.kind === "chart" && i.chartType ? ` chart ${i.chartType}` : ""}${o.kind === "sound" ? ` sound ${i.sound ?? ""}${i.player === false ? " (no player)" : ""}` : ""}${o.kind === "input" ? INPUT_SETTINGS.filter((k) => i[k] !== void 0).map((k) => ` ${k} ${val(i[k])}`).join("") : ""}${o.kind === "toggle" && i.look === "tick" ? " (tick box)" : ""}${o.kind === "video" && i.link ? ` link ${val(i.link)}` : ""}${o.kind === "embed" && i.page ? ` page ${val(i.page)}` : ""}${o.kind === "embed" && i.showBox === false ? " (no box)" : ""}${o.kind === "embed" && messageNames(i.sends).length ? ` sends ${messageNames(i.sends).join(", ")}` : ""}${o.kind === "embed" && messageNames(i.listens).length ? ` listens ${messageNames(i.listens).join(", ")}` : ""}${inNote}${o.instances.length > 1 ? ` copies ${o.instances.length}` : ""}`);
+      out.push(`object ${o.name} (${COMPONENTS[o.kind]?.label.toLowerCase() ?? o.kind}) text ${val(i.text ?? "")}${(o.kind === "list" || o.kind === "table" || o.kind === "dropdown" || o.kind === "ticklist" || o.kind === "repeater" || o.kind === "gallery" || o.kind === "map" || o.kind === "calendar" || o.kind === "grid" || o.kind === "chart") && i.source ? ` shows ${i.source}` : ""}${o.everyScreen ? " on every screen" : ""}${o.kind === "progress" ? i.steps ? ` steps ${val(i.steps)}` : ` out of ${val(i.max)}` : ""}${o.kind === "menu" && i.screens ? ` screens ${val(i.screens)}` : ""}${o.kind === "container" && i.layout ? ` layout ${i.layout}` : ""}${o.kind === "tabs" && i.tabs ? ` tabs ${val(i.tabs)}` : ""}${o.kind === "chart" && i.chartType ? ` chart ${i.chartType}` : ""}${o.kind === "sound" ? ` sound ${i.sound ?? ""}${i.player === false ? " (no player)" : ""}` : ""}${o.kind === "input" ? INPUT_SETTINGS.filter((k) => i[k] !== void 0).map((k) => ` ${k} ${val(i[k])}`).join("") : ""}${o.kind === "toggle" && i.look === "tick" ? " (tick box)" : ""}${o.kind === "video" && i.link ? ` link ${val(i.link)}` : ""}${o.kind === "embed" && i.page ? ` page ${val(i.page)}` : ""}${o.kind === "embed" && i.showBox === false ? " (no box)" : ""}${o.kind === "embed" && messageNames(i.sends).length ? ` sends ${messageNames(i.sends).join(", ")}` : ""}${o.kind === "embed" && messageNames(i.listens).length ? ` listens ${messageNames(i.listens).join(", ")}` : ""}${inNote}${o.instances.length > 1 ? ` copies ${o.instances.length}` : ""}`);
       for (const b of o.behaviours || []) out.push(`object ${o.name} ${behaviourText(b)}`);
       for (const iv of o.instanceVars || []) out.push(`object variable ${o.name}.${iv.name} = ${val(iv.value)}`);
     }
