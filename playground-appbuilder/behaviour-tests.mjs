@@ -1,4 +1,11 @@
-// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ b6d1aef (App Builder 2.56.1): behaviour tests for App Builder steps, and checkText (sheet text + the student's own tests), run by tools/check-appbuilder.mjs
+// Bundled from edu-matthew-pham/waypoints-tools app-builder/src/edu/behaviour-tests.js @ 7ba1ade (App Builder 2.70.0): behaviour tests for App Builder steps, and checkText (sheet text + the student's own tests), run by tools/check-appbuilder.mjs
+// src/core/sensors.js
+var SENSORS = {
+  microbit: { reads: ["temperature", "light", "sound", "tiltX", "tiltY"], buttons: ["A", "B", "A+B", "logo"] },
+  phonesensors: { reads: ["tiltX", "tiltY", "heading", "sound"], buttons: [] }
+};
+var ICONS = ["heart", "yes", "no", "happy", "sad", "surprised", "asleep", "up", "down", "left", "right"];
+
 // src/core/instruments.js
 var INSTRUMENT_PRESETS = {
   "Soft bells": { wave: "sine", attack: 0.01, release: 1.2, volume: 0.55 },
@@ -59,8 +66,8 @@ function closest(name2, candidates) {
   const want = String(name2 ?? "");
   const list = [...new Set([...candidates || []].map(String))].filter((c) => c && c !== want);
   if (!want || !list.length) return "";
-  const same2 = list.filter((c) => c.toLowerCase() === want.toLowerCase());
-  if (same2.length === 1) return same2[0];
+  const same3 = list.filter((c) => c.toLowerCase() === want.toLowerCase());
+  if (same3.length === 1) return same3[0];
   const limit = want.length <= 4 ? 1 : 2;
   let best = "", bestD = Infinity, tie = false;
   for (const c of list) {
@@ -163,6 +170,11 @@ function tokenize(src) {
           j = k;
           continue;
         }
+        if (ch === "\\" && src[j + 1] === "n") {
+          buf += "\n";
+          j += 2;
+          continue;
+        }
         buf += ch;
         j++;
       }
@@ -181,9 +193,9 @@ function tokenize(src) {
       i = j;
       continue;
     }
-    const two2 = src.slice(i, i + 2);
-    if (["==", "!=", "<=", ">="].includes(two2)) {
-      toks.push({ t: "cmp", v: two2 });
+    const two3 = src.slice(i, i + 2);
+    if (["==", "!=", "<=", ">="].includes(two3)) {
+      toks.push({ t: "cmp", v: two3 });
       i += 2;
       continue;
     }
@@ -244,8 +256,13 @@ function parse(src) {
       }
       p = saved;
     }
+    if (isWord("not") && ["id", "str", "num"].includes(toks[p + 1]?.t)) throw new ExprError('not doesn\u2019t work inside if(). Write == false, like if(done == false, "To do", "Done"), or swap the two answers');
     const l = concat();
-    if (peek()?.t !== "cmp") throw new ExprError('if() needs a test first, like  if(score \u2265 10, "Win", "Keep going")');
+    if (peek()?.t !== "cmp") {
+      const never = ["num", "str", "neg", "bin", "list"].includes(l.k) || l.k === "call" && Object.hasOwn(FUNCS, l.name) && l.name !== "contains" && l.name !== "item";
+      if (never) throw new ExprError('if() needs a test first, like  if(score \u2265 10, "Win", "Keep going")');
+      return { k: "truth", e: l };
+    }
     const op = CMP[toks[p++].v];
     return { k: "cmp", op, l, r: concat() };
   }
@@ -454,11 +471,11 @@ FUNCS.filter = { n: 3, f: (rows, field, val) => {
 } };
 var EACH = { max: ["biggest", "(lives - 1, 0)"], min: ["smallest", "(score, 100)"], average: ["average", null] };
 function numbersOf(fn, args, name2) {
-  const [list, field] = args, [what, two2] = EACH[fn], called = name2 || "The list";
+  const [list, field] = args, [what, two3] = EACH[fn], called = name2 || "The list";
   const forms = `${fn}(scores), or a table and a field: ${fn}(trials, "time")`;
   if (!Array.isArray(list)) {
-    if (two2 && args.length > 1) return args.map((v) => needNum(v));
-    throw new ExprError(`${fn}() needs a list, like ${forms}${two2 ? `. Or numbers to choose from: ${fn}${two2}` : ""}`);
+    if (two3 && args.length > 1) return args.map((v) => needNum(v));
+    throw new ExprError(`${fn}() needs a list, like ${forms}${two3 ? `. Or numbers to choose from: ${fn}${two3}` : ""}`);
   }
   if (args.length > 2) throw new ExprError(`${fn}() takes one list, like ${forms}`);
   const table = list.some(isRecord);
@@ -480,7 +497,28 @@ function roundTo(x, places = 0) {
   if (!places || text.includes("e")) return Math.round(x * 10 ** places) / 10 ** places;
   return Number(`${Math.round(Number(`${text}e${places}`))}e-${places}`);
 }
-var NEW_NAMES = /* @__PURE__ */ new Set(["average", "asMoney", "asDate"]);
+var NEW_NAMES = /* @__PURE__ */ new Set(["average", "asMoney", "asDate", "daysBetween", "addDays"]);
+var DAY = 864e5;
+function dayNumber(value, fn) {
+  const text = fmt(value).trim();
+  if (!text) return null;
+  const [, y, m, d] = (/^(\d{4})-(\d{2})-(\d{2})$/.exec(text) || []).map(Number);
+  const ms2 = Date.UTC(y, m - 1, d);
+  if (!y || new Date(ms2).getUTCMonth() !== m - 1 || new Date(ms2).getUTCDate() !== d) throw new ExprError(`${fn}() needs a YYYY-MM-DD date, like today() or "2027-01-05", but this is "${text}"`);
+  return ms2 / DAY;
+}
+function daysBetween(start, end) {
+  const a = dayNumber(start, "daysBetween"), b = dayNumber(end, "daysBetween");
+  return a === null || b === null ? null : b - a;
+}
+function addDays(date, days) {
+  const from = dayNumber(date, "addDays"), n = needNum(days);
+  if (!Number.isInteger(n)) throw new ExprError(`addDays() needs a whole number of days, but this is ${fmt(n)}. Use round(...) on it first.`);
+  if (from === null) return "";
+  const to = new Date((from + n) * DAY);
+  if (!(to.getUTCFullYear() >= 1e3 && to.getUTCFullYear() <= 9999)) throw new ExprError(`addDays() can't go as far as ${fmt(n)} days from ${fmt(date)}`);
+  return to.toISOString().slice(0, 10);
+}
 function asMoney(x, sign = "$") {
   if (x === null || x === "") return "";
   const [whole2, cents] = Math.abs(roundTo(x, 2)).toFixed(2).split(".");
@@ -510,7 +548,7 @@ function atPosition(list, i, what = "the list") {
   }
   return list[i];
 }
-var FUNCTION_NAMES = () => [...Object.keys(FUNCS), "round", "min", "max", "random", "sum", "average", "today", "time", "minutesBetween", "daysAgo", "weekday", "asMoney", "asDate", "if"];
+var FUNCTION_NAMES = () => [...Object.keys(FUNCS), "round", "min", "max", "random", "sum", "average", "today", "time", "minutesBetween", "daysBetween", "daysAgo", "addDays", "weekday", "asMoney", "asDate", "if"];
 function evaluate(n, env) {
   const ev = (x) => evaluate(x, env);
   const owns = env.owns || (() => false);
@@ -538,6 +576,11 @@ function evaluate(n, env) {
       return -needNum(ev(n.e));
     case "cmp":
       return compare(ev(n.l), n.op, ev(n.r));
+    case "truth": {
+      const v = ev(n.e);
+      if (typeof v === "boolean") return v;
+      throw new ExprError(`if() needs a test, or something that is true or false, but this is ${v === null || v === "" ? "blank" : typeof v === "string" ? `"${v}"` : isRecord(v) ? "a row" : fmt(v)}. Compare it with something, like if(score > 0, "Win", "Keep going")`);
+    }
     case "logic":
       return n.op === "and" ? ev(n.l) && ev(n.r) : ev(n.l) || ev(n.r);
     case "if":
@@ -610,6 +653,11 @@ function evaluate(n, env) {
         const t = new Date(d.getFullYear(), d.getMonth(), d.getDate() - days);
         const pad = (x) => String(x).padStart(2, "0");
         return `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+      }
+      if (n.name === "daysBetween" || n.name === "addDays") {
+        const both = n.name === "daysBetween";
+        if (n.args.length !== 2) throw new ExprError(both ? "daysBetween() needs two dates, the start first: daysBetween(row.due, today())" : "addDays() needs a date and how many days: addDays(today(), 7)");
+        return (both ? daysBetween : addDays)(...n.args.map(ev));
       }
       if (n.name === "weekday") {
         if (n.args.length !== 1) throw new ExprError('weekday() needs a date like today() or "2026-12-16"');
@@ -714,6 +762,10 @@ function check(src, scope) {
         }
         case "neg":
           walk(n.e);
+          break;
+        case "truth":
+          walk(n.e);
+          if (n.e.k === "var" && scope.vars.has(n.e.name) && !scope.params?.has(n.e.name) && typeof scope.start?.vars?.[n.e.name] !== "boolean") throw new ExprError(`if() needs a test first, and ${n.e.name} doesn't start as true or false. Compare it with something, like if(${n.e.name} > 0, "Yes", "No")`);
           break;
         case "cmp":
         case "logic":
@@ -1002,10 +1054,10 @@ var EventRuntime = class {
   get hasTimers() {
     return this.timers.length > 0;
   }
-  advance(ms) {
+  advance(ms2) {
     if (!this.screen || this.busy || !this.hasTimers) return;
-    this.time += ms;
-    this.clockMoved(ms);
+    this.time += ms2;
+    this.clockMoved(ms2);
     const list = this.timers, runs = /* @__PURE__ */ new Map();
     try {
       for (; ; ) {
@@ -1029,7 +1081,7 @@ var EventRuntime = class {
     }
   }
   // the app clock moved on by ms (before timers run): a tool's own timed things
-  clockMoved(ms) {
+  clockMoved(ms2) {
   }
   #timerGap(ev, ctx = null) {
     const trig = this.triggerOf(ev);
@@ -1677,6 +1729,15 @@ var EventRuntime = class {
       } else chainRan = ran;
     }
   }
+  // Remove jobs[index], inside For each row in jobs: the rows after it have moved up one, so the rounds still to come count from
+  // where their own rows are now. Without this the loop skips a row and removes the wrong ones (29 Dec 2026). Only for index on
+  // its own: an app that allows for the move itself, with index - removed, goes on working as it did.
+  removedHere(ctx, name2, index, at) {
+    const round = ctx.loop?.at(-1);
+    if (round?.from === name2 && String(index).trim() === "index") {
+      for (const r of round.rounds) if (r.index > at) r.index--;
+    }
+  }
   // Test one event's conditions and, if they pass, run its actions and then its sub-events (once for each round of a loop).
   // Returns whether it ran.
   #runEvent(ev, ctx, trig) {
@@ -1716,7 +1777,9 @@ var EventRuntime = class {
         items = items.slice(0, 1e3);
       }
       const kind = entry.loop === "each" ? entry.gives || "item" : "index";
-      return items.map((item, i) => ({ index: i, item, kind }));
+      const rounds = items.map((item, i) => ({ index: i, item, kind }));
+      if (kind !== "index" && !entry.items) for (const r of rounds) Object.assign(r, { from: c.list ?? c.table, rounds });
+      return rounds;
     } catch (e) {
       if (e instanceof ExprError) {
         this.reportError(ev.id, this.#where(ctx, e.message));
@@ -3717,6 +3780,7 @@ var READABLE_PROPS = {
   repeater: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex", shows: "source" },
   gallery: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex", shows: "source" },
   map: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex", shows: "source" },
+  calendar: { ...PLACE, clickedItem: "clickedItem", clickedIndex: "clickedIndex", shows: "source" },
   codebox: { ...PLACE, starter: "starter", shows: "source" },
   progress: { ...PLACE, colour: "color" },
   grid: { ...PLACE, clickedItem: "clickedItem", clickedRow: "clickedRow", clickedCol: "clickedCol", shows: "source", colour: "color" },
@@ -3750,6 +3814,8 @@ function tickedFrom(v, options2) {
 var COMPONENTS = {
   button: { id: "button", label: "Button", category: "Basics", hint: "Something to tap or click.", base: "Button", props: { text: "Button", w: 150, h: 46 }, extra: { color: "" }, exposes: ["enabled"] },
   text: { id: "text", label: "Text", category: "Basics", hint: "Words on the screen. Events can change them.", base: "Text", props: { text: "Text", w: 220, h: 32 }, extra: { color: "" } },
+  // text: words with Markdown's marks (core/formatted.js)
+  formatted: { id: "formatted", label: "Formatted text", category: "Basics", hint: "A page of words with headings, bold, lists and links.", base: "Words", props: { text: "# A heading\nSome words, with **bold** ones.\n\n- One thing\n- Another", w: 342, h: 220 } },
   input: { id: "input", label: "Text input", category: "Basics", hint: "A box where the user types: words, a long answer, a number, a date or a time.", base: "Input", props: { text: "", w: 220, h: 42 }, exposes: ["enabled"] },
   shape: { id: "shape", label: "Box", category: "Basics", hint: "A coloured rectangle: bars, backgrounds, dividers.", base: "Box", props: { text: "", w: 200, h: 24 }, extra: { color: "#2f6fdd" } },
   image: { id: "image", label: "Image", category: "Media", hint: "A picture: upload one or pick a built-in.", base: "Image", props: { text: "", w: 120, h: 120 }, extra: { image: "star" } },
@@ -3771,6 +3837,15 @@ var COMPONENTS = {
   // latField, lonField: the columns that say where, or '' for ones called lat and lon. zoom 0: wide enough for every pin
   map: { id: "map", label: "Map", category: "Data", hint: "A street map with a pin for each row of a table (Maps & location extension).", base: "Map", props: { text: "", w: 460, h: 320 }, extra: { source: "", titleField: "", latField: "", lonField: "", lat: 0, lon: 0, zoom: 0 }, exposes: ["lat", "lon", "zoom", "clickedLat", "clickedLon"] },
   // text: the code in it. source: the table of checks (core/code-box.js). look: 'full' (with Run and what happened) or 'plain'
+  // dateField, titleField: '' for a column with a usual name (core/calendar.js). date: the day it opens at, '' for today.
+  // rowField: a week has a row for each thing in that column. rows: the ones to show even when they have nothing on
+  calendar: { id: "calendar", label: "Calendar", category: "Data", hint: "A table\u2019s rows on a month, a week, or a roster with a row for each person.", base: "Calendar", props: { text: "", w: 460, h: 380 }, extra: { source: "", dateField: "", endField: "", timeField: "", titleField: "", colourField: "", rowField: "", rows: "", view: "month", date: "", weekStarts: "Monday", viewButtons: true }, exposes: ["date", "view", "clickedDate", "clickedRow"] },
+  qrcode: { id: "qrcode", label: "QR code", category: "Media", hint: "A square code a phone can scan: a link, or any words (QR codes & barcodes extension).", base: "QrCode", props: { text: "https://example.com", w: 160, h: 160 } },
+  // code: the last one scanned or typed
+  scanner: { id: "scanner", label: "Scanner", category: "Media", hint: "Reads QR codes and barcodes with the camera (QR codes & barcodes extension).", base: "Scanner", props: { text: "", w: 342, h: 300 }, exposes: ["code", "ready"] },
+  // temperature to tiltY: the latest readings (core/sensors.js). text, icon: what its lights show. pretend: offer a pretend one
+  microbit: { id: "microbit", label: "micro:bit", category: "Media", hint: "A micro:bit V2 on a USB cable: temperature, light, sound, tilt and its buttons (Sensors extension).", base: "Microbit", props: { text: "", w: 342, h: 300 }, extra: { pretend: true }, exposes: ["temperature", "light", "sound", "tiltX", "tiltY", "button", "sentName", "sentValue", "icon", "ready"] },
+  phonesensors: { id: "phonesensors", label: "Phone sensors", category: "Media", hint: "How a phone or tablet is tilted, which way it points, shaking, and how loud it is (Sensors extension).", base: "PhoneSensors", props: { text: "", w: 342, h: 260 }, extra: { pretend: true }, exposes: ["tiltX", "tiltY", "heading", "sound", "ready"] },
   codebox: { id: "codebox", label: "Code box", category: "Data", hint: "People write and run Python, JavaScript or a web page in it, and it can be checked (Code extension).", base: "CodeBox", props: { text: 'print("Hello!")', w: 460, h: 340 }, extra: { language: "python", source: "", look: "full" }, exposes: ["enabled", "printed", "passed", "total", "wrong", "problem", "running", "results"] },
   chart: { id: "chart", label: "Chart", category: "Data", hint: "A live bar, line or pie chart from a table (Charts extension).", base: "Chart", props: { text: "", w: 460, h: 260 }, extra: { source: "", chartType: "bar", xField: "", yField: "" } },
   // note, noteName: the last key played. runtime.js also keeps keysDown and marked (the highlighted keys), for drawing it
@@ -3902,13 +3977,78 @@ function emailLink(to, { subject = "", message = "" } = {}) {
   return `mailto:${addresses.map((a) => encodeURIComponent(a).replace("%40", "@")).join(",")}${parts.length ? "?" + parts.join("&") : ""}`;
 }
 function phone(number2) {
-  const plain2 = number2.replace(/[\s().-]/g, "");
-  if (!plain2) throw new ExprError("There\u2019s no phone number here yet");
-  if (!/^\+?\d{3,15}$/.test(plain2)) throw new ExprError(`"${number2.trim()}" isn't a phone number (use digits, like 0400 000 000 or +61 400 000 000)`);
-  return plain2;
+  const plain3 = number2.replace(/[\s().-]/g, "");
+  if (!plain3) throw new ExprError("There\u2019s no phone number here yet");
+  if (!/^\+?\d{3,15}$/.test(plain3)) throw new ExprError(`"${number2.trim()}" isn't a phone number (use digits, like 0400 000 000 or +61 400 000 000)`);
+  return plain3;
 }
 var callLink = (number2) => `tel:${phone(number2)}`;
 var textLink = (number2, message = "") => `sms:${phone(number2)}${message ? `?body=${words(message)}` : ""}`;
+
+// src/core/print-page.js
+var esc = (v) => String(v ?? "").replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+var linesOf = (text) => String(text ?? "").replace(/\\n/g, "\n").split(/\r?\n/).map((l) => l.trim());
+var lines = (text) => {
+  const all2 = linesOf(text);
+  while (all2.length && !all2.at(-1)) all2.pop();
+  return all2;
+};
+var heading = (name2) => {
+  const words2 = name2.replace(/_/g, " ").replace(/([a-z\d])([A-Z])/g, (m, a, b) => `${a} ${b.toLowerCase()}`).trim();
+  return words2.charAt(0).toUpperCase() + words2.slice(1);
+};
+var PICTURE = /^(?:data:image\/|blob:|https?:|\.{0,2}\/|[\w-]+\/)/i;
+var PRINT_SETTINGS = {
+  title: 'The big words, like "Tax invoice 1042". Empty: the app\u2019s name.',
+  from: "Who it\u2019s from. The first line is bold. \\n starts a new line.",
+  to: "Who it\u2019s for: a name, then an address. \\n starts a new line.",
+  date: 'What goes under the title, like "{asDate(today())}".',
+  logo: "A picture for the top, like Pictures.logo.",
+  columns: 'The columns to print, in order, like "what, cost". Empty: all of them.',
+  money: 'The columns that are money, like "each, cost".',
+  totals: 'Lines under the table, like "GST: {asMoney(gst)}\\nTotal: {asMoney(total)}". The last is big.',
+  note: "Words at the end, such as how to pay. \\n starts a new line."
+};
+function cell(value, field, money, pictureUrl) {
+  if (value == null || value === "") return "";
+  if (field.type === "picture") {
+    const src = pictureUrl(value);
+    return PICTURE.test(src) ? `<img src="${esc(src)}" alt="">` : "";
+  }
+  if (money && Number.isFinite(Number(value))) return esc(asMoney(Number(value)));
+  if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    try {
+      return esc(asDate(value));
+    } catch {
+      return esc(value);
+    }
+  }
+  return esc(Array.isArray(value) ? value.join(", ") : value);
+}
+function printPage({ app, fields, rows, money = [], title, from, to, date, logo, totals, note, pictureUrl = (v) => String(v) }) {
+  const isMoney = (f) => money.includes(f.name), right = (f) => isMoney(f) || f.type === "number" ? ' class="n"' : "";
+  const block = (text, first) => lines(text).map((l, i) => i === 0 && first ? `<${first}>${esc(l)}</${first}>` : `<div>${esc(l) || "&nbsp;"}</div>`).join("");
+  const name2 = String(title || app || "App"), src = logo ? pictureUrl(logo) : "";
+  const sums = lines(totals).filter(Boolean).map((l) => {
+    const at = l.indexOf(":");
+    return at < 0 ? `<div><span>${esc(l)}</span></div>` : `<div><span>${esc(l.slice(0, at))}</span><span>${esc(l.slice(at + 1).trim())}</span></div>`;
+  }).join("");
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(name2)}</title><style>
+@page{margin:16mm}*{box-sizing:border-box}body{font:14px/1.5 system-ui,sans-serif;color:#14171a;background:#fff;max-width:180mm;margin:24px auto;padding:0 16px}
+header{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;margin-bottom:28px}.from h2,h1{font-size:21px;line-height:1.2;margin:0 0 4px}.about{margin-left:auto;text-align:right}
+.logo{display:block;max-width:60mm;max-height:24mm;margin-bottom:10px}.to{margin-bottom:22px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:8px 6px;text-align:left;vertical-align:top;border-bottom:1px solid #d9dee2;overflow-wrap:anywhere}th{border-bottom:2px solid #14171a;overflow-wrap:normal}
+th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}.n{text-align:right;white-space:nowrap}td img{max-width:30mm;max-height:30mm}thead{display:table-header-group}tr{break-inside:avoid}.empty{text-align:center}
+.totals{width:min(100%,80mm);margin:14px 0 0 auto;break-inside:avoid}.totals div{display:flex;gap:16px;justify-content:space-between;padding:3px 0}.totals div:last-child{font-size:20px;font-weight:700;border-top:2px solid #14171a;margin-top:6px;padding-top:8px}
+.note{margin-top:28px;break-inside:avoid}@media print{body{margin:0;padding:0;max-width:none}}
+</style></head><body><header><div class="from">${PICTURE.test(src) ? `<img class="logo" src="${esc(src)}" alt="">` : ""}${block(from, "h2")}</div><div class="about"><h1>${esc(name2)}</h1>${block(date)}</div></header>${lines(to).length ? `<div class="to"><b>For</b>${block(to)}</div>` : ""}<table><thead><tr>${fields.map((f) => `<th${right(f)}>${esc(heading(f.name))}</th>`).join("")}</tr></thead><tbody>${rows.length ? rows.map((r) => `<tr>${fields.map((f) => `<td${right(f)}>${cell(r?.[f.name], f, isMoney(f), pictureUrl)}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${Math.max(1, fields.length)}" class="empty">No rows</td></tr>`}</tbody></table>${sums ? `<div class="totals">${sums}</div>` : ""}${lines(note).length ? `<div class="note">${block(note)}</div>` : ""}</body></html>`;
+}
+function columnsFor(fields, words2, setting) {
+  const names = [...new Set(String(words2 ?? "").split(",").map((s) => s.trim()).filter(Boolean))];
+  const wrong = names.find((n) => !fields.some((f) => f.name === n));
+  if (wrong) throw new ExprError(`Print can't find a column called "${wrong}" for ${setting}. There ${fields.length === 1 ? "is" : "are"}: ${fields.map((f) => f.name).join(", ")}`);
+  return names.map((n) => fields.find((f) => f.name === n));
+}
 
 // src/core/behaviours.js
 var DRAG_KINDS = ["shape", "image", "text", "button", "container"];
@@ -4197,6 +4337,7 @@ var obj = (extra = {}) => ({ name: "target", type: "object", ...extra });
 var expr = (name2 = "value", def = "") => ({ name: name2, type: "expr", default: def });
 var options = (help, pick = {}) => ({ name: "options", type: "fields", names: Object.keys(help), helps: help, pick });
 var given = (v) => String(v ?? "").trim() === "" ? "" : v;
+var printSettings = (rt, ctx, p) => Object.fromEntries(Object.entries(p.options || {}).filter(([, v]) => given(v)).map(([k, v]) => [k, k === "logo" ? rt.evalExpr(v, ctx) : fmt(rt.evalExpr(v, ctx))]));
 var clickedDefault = (name2, field, fallback) => ({ ...expr(name2, `LIST.clickedItem.${field}`), fallback });
 var switchFor = (id2, label, off) => ({
   category: "Object",
@@ -4569,8 +4710,44 @@ var CONDITIONS = {
     was: ["{target} item clicked"],
     trigger: "itemClicked",
     object: "target",
-    params: [obj({ kinds: ["list", "table", "repeater", "gallery", "map", "grid"] })],
+    params: [obj({ kinds: ["list", "table", "repeater", "gallery", "map", "calendar", "grid"] })],
     help: "Inside it, Results.clickedItem is the item (or row/cell) that was clicked, and Results.clickedIndex is its position (for Grid: clickedRow and clickedCol). For a table or Cards, View.clickedItem.title is one field of that row."
+  },
+  onDayClicked: {
+    category: "Object",
+    label: "A day in {target} is clicked",
+    text: "{target}.day clicked",
+    trigger: "dayClicked",
+    object: "target",
+    params: [obj({ kinds: ["calendar"] })],
+    help: "Runs when someone taps a day, not something on it. Calendar.clickedDate is that day, written like today(). In a week with a row for each person, Calendar.clickedRow is whose row it was."
+  },
+  onScanned: {
+    category: "Object",
+    label: "{target} scans a code",
+    text: "{target} scanned",
+    trigger: "scanned",
+    object: "target",
+    params: [obj({ kinds: ["scanner"] })],
+    help: "Runs when the camera reads a QR code or barcode, or someone types one in. Scanner.code is what it says. The same code runs it again once it has been taken away and shown again."
+  },
+  onShaken: {
+    category: "Object",
+    label: "{target} is shaken",
+    text: "{target} shaken",
+    trigger: "shaken",
+    object: "target",
+    params: [obj({ kinds: ["microbit", "phonesensors"] })],
+    help: "Runs when the micro:bit, or the phone the app is on, is shaken."
+  },
+  onSent: {
+    category: "Object",
+    label: "{target} sends something",
+    text: "{target} sent",
+    trigger: "sent",
+    object: "target",
+    params: [obj({ kinds: ["microbit"] })],
+    help: 'For a micro:bit with a program of your own. In MakeCode, serial write value "moisture" = 512 runs this, with sentName "moisture" and sentValue 512.'
   },
   forEachRow: {
     category: "Tables",
@@ -4772,6 +4949,7 @@ var ACTIONS = {
     params: [obj(), expr()],
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => {
       rt.setProp(inst, "text", fmt(rt.evalExpr(p.value, c)));
+      if (inst.kind === "microbit") inst.props.icon = "";
       if (inst.kind === "codebox") {
         inst.props.starter = inst.props.text;
         rt.clearBox(inst);
@@ -5132,6 +5310,30 @@ var ACTIONS = {
     help: "Ticks these, and clears the rest. [] clears them all, such as after a form is sent. Words with commas between them work too, such as a cell that kept the last answer.",
     run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.setTicked(inst, rt.evalExpr(p.value, c)))
   },
+  setIcon: {
+    category: "Object",
+    label: "Show {value} on {target}\u2019s lights",
+    text: "{target}.icon = {value}",
+    params: [expr("value", '"heart"'), obj({ kinds: ["microbit"] })],
+    help: `Shows a picture on the micro:bit: ${ICONS.join(", ")}. "" clears it. For words or a number, set its text.`,
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.showIcon(inst, fmt(rt.evalExpr(p.value, c))))
+  },
+  setCalendarDate: {
+    category: "Object",
+    label: "Show {value} in {target}",
+    text: "{target}.date = {value}",
+    params: [expr("value", "today()"), obj({ kinds: ["calendar"] })],
+    help: 'Moves a Calendar to the month or week with this day in it. Write it like "2027-02-13", as today() and a date box do.',
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.showDay(inst, rt.evalExpr(p.value, c)))
+  },
+  setCalendarView: {
+    category: "Object",
+    label: "Show {target} as a {value}",
+    text: "{target}.view = {value}",
+    params: [obj({ kinds: ["calendar"] }), expr("value", '"week"')],
+    help: '"month", "week", or "list" for one day under another.',
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.showAs(inst, fmt(rt.evalExpr(p.value, c))))
+  },
   setTab: {
     category: "Object",
     label: "Switch {target} to tab {value}",
@@ -5234,7 +5436,7 @@ var ACTIONS = {
     text: "Filter {target} by {field} {op} {value}",
     was: ["Filter {target}: {field} {op} {value}"],
     params: [
-      obj({ kinds: ["table", "repeater", "gallery", "map", "list", "chart", "codebox"] }),
+      obj({ kinds: ["table", "repeater", "gallery", "map", "calendar", "list", "chart", "codebox"] }),
       expr("field", '"any"'),
       { name: "op", type: "filterOp" },
       expr("value", '""')
@@ -5303,6 +5505,7 @@ var ACTIONS = {
         rt.checkIndex(l, i, p.list);
         l.splice(i, 1);
       });
+      rt.removedHere(ctx, p.list, p.index, i);
     }
   },
   listRemoveValue: {
@@ -5443,6 +5646,26 @@ var ACTIONS = {
         rt.checkRow(t, i, p.table);
         t.splice(i, 1);
       });
+      rt.removedHere(ctx, p.table, p.index, i);
+    }
+  },
+  tableRemoveWhere: {
+    category: "Tables",
+    label: "Remove rows from table {table} where {field} {op} {value}",
+    text: "Remove rows from {table} where row.{field} {op} {value}",
+    params: [{ name: "table", type: "table" }, { name: "field", type: "field" }, { name: "op", type: "operator" }, expr("value", '""')],
+    help: "Removes every row that matches, all at once. In the value, row is the row being looked at. A blank is never less or more than anything, so rows with no date stay.",
+    run: (rt, ctx, p) => {
+      const goes = (row, index) => {
+        const value = rt.evalExpr(p.value, { ...ctx, loop: [...ctx.loop, { kind: "row", item: row, index }] });
+        const blank = (v) => v === null || v === "";
+        if (p.op !== "=" && p.op !== "\u2260" && (blank(row[p.field]) || blank(value))) return false;
+        return compare(row[p.field] ?? null, p.op, value);
+      };
+      const out = new Set(rt.tableOf(p.table).filter(goes));
+      if (out.size) rt.tableChange(p.table, (t) => {
+        t.splice(0, t.length, ...t.filter((r) => !out.has(r)));
+      });
     }
   },
   tableClear: {
@@ -5486,6 +5709,15 @@ var ACTIONS = {
     params: [{ name: "table", type: "table", sheet: true }],
     help: "Opens the Google Form people send new rows in with, in a new browser tab.",
     run: (rt, ctx, p) => rt.openForm(p.table)
+  },
+  openSheet: {
+    category: "Tables",
+    label: "Open the sheet for {table}",
+    text: "Open sheet for {table}",
+    was: ["Open the sheet for {table}"],
+    params: [{ name: "table", type: "table", sheet: true }],
+    help: "Opens the Google Sheet its rows come from, in a new browser tab. People you\u2019ve made editors can change it there.",
+    run: (rt, ctx, p) => rt.openSheet(p.table)
   },
   callFunction: {
     category: "Functions",
@@ -5574,6 +5806,14 @@ var ACTIONS = {
     params: [{ name: "table", type: "table" }, options({ match: 'The columns that say which row is which, like "code". A row that\u2019s already there is filled in, not added again. Empty: every row is added.' })],
     help: "The person chooses a CSV file, such as one saved from a spreadsheet. Its first line is the column names. They see the rows, or what\u2019s wrong, before anything goes in the table.",
     run: (rt, ctx, p) => rt.importCsv(p.table, { match: given(p.options?.match) ? fmt(rt.evalExpr(p.options.match, ctx)) : "" })
+  },
+  importAnswers: {
+    category: "Tables",
+    label: "Get new form answers for table {table} {options}",
+    text: "Import form answers to {table}: {options}",
+    params: [{ name: "table", type: "table" }, options({ extra: 'The column for answers to any question the table has no column for, like "notes".' })],
+    help: 'Adds the answers people have sent with a Google Form, once each. Whoever uses the app signs in to Google and picks the sheet the form fills in. Name a text column timestamp, and the rest after the form\u2019s questions: howManyPeople for "How many people?"',
+    run: (rt, ctx, p) => rt.importAnswers(p.table, { extra: given(p.options?.extra) ? fmt(rt.evalExpr(p.options.extra, ctx)).trim() : "" })
   },
   importText: {
     category: "Export",
@@ -5719,11 +5959,19 @@ var ACTIONS = {
   },
   printTable: {
     category: "Export",
-    label: "Print table {table}",
-    text: "Print {table}",
-    params: [{ name: "table", type: "table" }],
-    help: "Opens a clean printable view of the table.",
-    run: (rt, ctx, p) => rt.printTable(p.table)
+    label: "Print table {table} {options}",
+    text: "Print {table}: {options}",
+    params: [{ name: "table", type: "table" }, options(PRINT_SETTINGS)],
+    help: "Opens the table ready to print or save as a PDF. With a title, from, to and totals it\u2019s an invoice, a quote or a receipt.",
+    run: (rt, ctx, p) => rt.printTable(p.table, printSettings(rt, ctx, p))
+  },
+  printShown: {
+    category: "Object",
+    label: "Print the rows {target} shows {options}",
+    text: "Print {target}: {options}",
+    params: [obj({ kinds: ["table", "repeater", "list"] }), options(PRINT_SETTINGS)],
+    help: "Prints only the rows a Table, Cards or List is showing, so a filtered one prints one customer\u2019s lines. The settings are the same as printing a table.",
+    run: (rt, ctx, p) => rt.each(ctx, p.target, (inst, c) => rt.printShown(inst, printSettings(rt, c, p)))
   }
 };
 var clampTo = (inst, n) => inst.kind === "progress" ? Math.max(0, Math.min(tabNames(inst.props.steps).length || inst.props.max, n || 0)) : inst.kind === "lineargraph" ? Number.isFinite(n) ? Math.max(-5, Math.min(5, n)) : inst.props.value : Math.max(inst.props.min, Math.min(inst.props.max, n));
@@ -5757,7 +6005,7 @@ function itemNow(item) {
 }
 var CATALOG = { conditions: CONDITIONS, actions: ACTIONS };
 var entryFor = (kind, type) => entryIn(CATALOG, kind, type);
-var CHANGES_ROWS = new Set(["tableAdd", "tableSet", "tableAddTo", "tableRemove", "tableClear", "pasteAnswer", "importPictures", "importCsv", "importData"].map((id2) => ACTIONS[id2]));
+var CHANGES_ROWS = new Set(["tableAdd", "tableSet", "tableAddTo", "tableRemove", "tableRemoveWhere", "tableClear", "pasteAnswer", "importPictures", "importCsv", "importData", "importAnswers"].map((id2) => ACTIONS[id2]));
 var SORT_DIRS = [["up", "A to Z, smallest first"], ["down", "Z to A, biggest first"]];
 var NUM_OR_CALC = "A number, a variable, or a calculation like score + 1.";
 var PARAM_HELP = {
@@ -5779,6 +6027,7 @@ var PARAM_HELP = {
   "tableAddTo.index": "Which row: 0 is the first, index inside For each row, View.clickedIndex when a row of View is clicked.",
   "tableAddTo.value": "How much to add to that number field. " + NUM_OR_CALC,
   "tableRemove.index": "Which row: 0 is the first, count(table) - 1 is the last, View.clickedIndex is the row clicked in View.",
+  "tableRemoveWhere.value": 'What to compare that field with: "text in quotes", a number, a variable, or another field of the same row, like row.due.',
   "repeat.count": "How many times: a number or a variable.",
   "setSize.value": "A number of pixels, or a calculation like (water / goal) * 300.",
   "setText.value": 'The text to show. Put words in "quotes", with a value in curly brackets, e.g. "Total: {minutes} min"',
@@ -5853,12 +6102,12 @@ function playSize(project, screen, sizeNow) {
 
 // src/core/cards.js
 var FROM_ROW = { picture: "image", colour: "color", on: "on", value: "value", max: "max", hidden: "visible" };
-function eachBrace(text, plain2, formula) {
+function eachBrace(text, plain3, formula) {
   const t = String(text);
   let out = "";
   for (let i = 0; i < t.length; ) {
     if ((t[i] === "{" || t[i] === "}") && t[i + 1] === t[i]) {
-      out += plain2(t[i] + t[i]);
+      out += plain3(t[i] + t[i]);
       i += 2;
       continue;
     }
@@ -5872,7 +6121,7 @@ function eachBrace(text, plain2, formula) {
   }
   return out;
 }
-var wordsFrom = (text, fn) => eachBrace(text, (two2) => two2[0], fn);
+var wordsFrom = (text, fn) => eachBrace(text, (two3) => two3[0], fn);
 var all = (screen) => (screen?.objects || []).flatMap((o) => (o.instances || []).map((inst) => ({ o, inst })));
 function cardsOf(screen, inst) {
   const byId = new Map(all(screen).map((x) => [x.inst.id, x]));
@@ -5909,11 +6158,11 @@ function fromRowOf(kind, props) {
 
 // src/core/code-box.js
 var BOX_START = { printed: "", problem: "", problemLine: null, passed: 0, total: 0, wrong: "", results: [], running: false, ran: false };
-var cell = (row, name2, nth) => {
+var cell2 = (row, name2, nth) => {
   const keys = Object.keys(row), key = keys.find((k) => k.toLowerCase() === name2) ?? keys[nth];
   return key ? fmt(row[key]).trim() : "";
 };
-var checksFrom = (rows) => (Array.isArray(rows) ? rows : []).filter(isRecord).map((r) => ({ try: cell(r, "try", 0), expect: cell(r, "expect", 1) })).filter((c) => c.try);
+var checksFrom = (rows) => (Array.isArray(rows) ? rows : []).filter(isRecord).map((r) => ({ try: cell2(r, "try", 0), expect: cell2(r, "expect", 1) })).filter((c) => c.try);
 function boxAfter(checks, r) {
   if (!r.ok) return { ...BOX_START, ran: true, printed: r.printed || "", problem: r.line ? `Line ${r.line}: ${r.problem}` : r.problem, problemLine: r.line ?? null, total: checks.length };
   const results = checks.map((c, i) => ({ ...c, ok: !!r.value?.[i]?.ok, got: r.value?.[i]?.got ?? "", slip: r.value?.[i]?.slip ?? "", line: r.value?.[i]?.line ?? null }));
@@ -6030,7 +6279,7 @@ var EXTENSIONS = {
     summary: "Download tables as CSV or Excel (.xlsx), print them, open CSV and text files, add or download many pictures at once, and save or restore JSON backups.",
     kinds: [],
     cond: ["onBackupRestored", "onImported"],
-    act: ["importCsv", "importText", "exportCsv", "exportXlsx", "exportBackup", "importBackup", "printTable", "importPictures", "exportPictures"],
+    act: ["importCsv", "importText", "exportCsv", "exportXlsx", "exportBackup", "importBackup", "printTable", "printShown", "importPictures", "exportPictures"],
     globals: []
   },
   aichat: {
@@ -6051,6 +6300,24 @@ var EXTENSIONS = {
     act: ["findLocation", "centreMap"],
     globals: ["Location"]
   },
+  codes: {
+    id: "codes",
+    name: "QR codes & barcodes",
+    summary: "Show a QR code for a link or any words, and scan QR codes and the barcodes on packets with the camera.",
+    kinds: ["qrcode", "scanner"],
+    cond: ["onScanned"],
+    act: [],
+    globals: []
+  },
+  sensors: {
+    id: "sensors",
+    name: "Sensors & micro:bit",
+    summary: "Use the temperature, light, sound, tilt and buttons of a micro:bit V2, or how a phone is tilted and shaken.",
+    kinds: ["microbit", "phonesensors"],
+    cond: ["onShaken", "onSent"],
+    act: ["setIcon"],
+    globals: []
+  },
   speech: {
     id: "speech",
     name: "Speech",
@@ -6069,6 +6336,15 @@ var EXTENSIONS = {
     act: ["importData"],
     globals: []
   },
+  formanswers: {
+    id: "formanswers",
+    name: "Google Form answers",
+    summary: "A button that brings in what people send with your Google Form, such as messages from your website. You sign in to Google and pick the form\u2019s sheet.",
+    kinds: [],
+    cond: ["onImported"],
+    act: ["importAnswers"],
+    globals: []
+  },
   // Functions written in a coding language (core/code-parts.js). They're called with the same block as any other function
   code: {
     id: "code",
@@ -6080,17 +6356,16 @@ var EXTENSIONS = {
     globals: [],
     uses: (project) => (project.codes || []).length > 0
   },
-  // A table's rows from a Google Sheet (core/online-source.js). Not offered to an AI (ai: false): only a person can share a
-  // sheet and connect it. An app that already has one says so in its prompt.
+  // A table's rows from a Google Sheet (core/online-source.js). An AI can write an app that
+  // uses one; the person then connects their own sheet, as its address never goes in the text.
   online: {
     id: "online",
-    name: "Online data",
-    summary: "Show a table\u2019s rows from a Google Sheet that anyone can open. For adults and older students.",
+    name: "Google Sheets",
+    summary: "Show a list from a Google Sheet. You and your group change the sheet, and everyone\u2019s app shows the latest. For adults and older students, as anyone with the app can read the whole sheet.",
     kinds: [],
     cond: ["onTableLoaded"],
-    act: ["refreshTable", "openForm"],
+    act: ["refreshTable", "openForm", "openSheet"],
     globals: [],
-    ai: false,
     uses: (project) => (project.variables || []).some((v) => v.table && v.source?.kind && v.source.kind !== "supabase")
   },
   // Rows in the maker's own Supabase project (core/supabase.js). item: it has a place of its own in the Project list, for settings
@@ -6145,6 +6420,7 @@ function readFormLink(text) {
   const ok = url?.protocol === "https:" && (url.hostname === "forms.gle" && url.pathname.length > 1 || url.hostname === "docs.google.com" && /^\/forms\/(?:u\/\d+\/)?d\/.+\/viewform$/.test(url.pathname));
   return ok ? url.href : null;
 }
+var sheetPage = ({ id: id2, gid }) => `https://docs.google.com/spreadsheets/d/${encodeURIComponent(id2)}/edit${gid ? "#gid=" + encodeURIComponent(gid) : ""}`;
 
 // src/core/every-screen.js
 function guestsOf(project, screen) {
@@ -6239,12 +6515,12 @@ function parseCells(text) {
   if (src === "") return [];
   const sep = src.includes("	") ? "	" : ",";
   const rows = [[]];
-  let cell3 = "", i = 0, quoted2 = false;
+  let cell4 = "", i = 0, quoted2 = false;
   while (i < src.length) {
     const c = src[i];
     if (quoted2) {
       if (c === '"' && src[i + 1] === '"') {
-        cell3 += '"';
+        cell4 += '"';
         i += 2;
         continue;
       }
@@ -6253,32 +6529,32 @@ function parseCells(text) {
         i++;
         continue;
       }
-      cell3 += c;
+      cell4 += c;
       i++;
       continue;
     }
-    if (c === '"' && cell3 === "") {
+    if (c === '"' && cell4 === "") {
       quoted2 = true;
       i++;
       continue;
     }
     if (c === sep) {
-      rows.at(-1).push(cell3);
-      cell3 = "";
+      rows.at(-1).push(cell4);
+      cell4 = "";
       i++;
       continue;
     }
     if (c === "\n") {
-      rows.at(-1).push(cell3);
-      cell3 = "";
+      rows.at(-1).push(cell4);
+      cell4 = "";
       rows.push([]);
       i++;
       continue;
     }
-    cell3 += c;
+    cell4 += c;
     i++;
   }
-  rows.at(-1).push(cell3);
+  rows.at(-1).push(cell4);
   return rows.map((r) => r.map((x) => x.trim()));
 }
 function groupsOf(project) {
@@ -6515,13 +6791,13 @@ function makeZip(files, date = /* @__PURE__ */ new Date()) {
 var utf82 = (s) => new TextEncoder().encode(s);
 var cellStr = (v) => Array.isArray(v) ? v.join(", ") : v == null ? "" : String(v);
 function tableToCsv(fields, rows) {
-  const esc = (v) => {
+  const esc2 = (v) => {
     const s = cellStr(v);
     return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
-  const lines = [fields.map(esc).join(",")];
-  for (const r of rows || []) lines.push(fields.map((f) => esc(r && typeof r === "object" ? r[f] : "")).join(","));
-  return lines.join("\r\n") + "\r\n";
+  const lines2 = [fields.map(esc2).join(",")];
+  for (const r of rows || []) lines2.push(fields.map((f) => esc2(r && typeof r === "object" ? r[f] : "")).join(","));
+  return lines2.join("\r\n") + "\r\n";
 }
 var xmlEsc = (v) => String(v ?? "").replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 function colRef(idx) {
@@ -6623,10 +6899,10 @@ function parseBackup(text, project) {
   return { ok: true, data, count };
 }
 function tableToPrintHtml(title, fields, rows) {
-  const esc = (v) => xmlEsc(cellStr(v));
-  const head = fields.map((f) => `<th>${esc(f)}</th>`).join("");
-  const body = (rows || []).length ? rows.map((r) => `<tr>${fields.map((f) => `<td>${esc(r && typeof r === "object" ? r[f] : "")}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${Math.max(1, fields.length)}" class="empty">No rows</td></tr>`;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:system-ui,sans-serif;margin:24px;color:#1c2333}h1{font-size:18px;margin:0 0 12px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #d0d5dd;padding:7px 10px;text-align:left}th{background:#f2f4f7;font-weight:700}.empty{text-align:center;color:#667085}@media print{body{margin:0}}</style></head><body><h1>${esc(title)}</h1><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></body></html>`;
+  const esc2 = (v) => xmlEsc(cellStr(v));
+  const head = fields.map((f) => `<th>${esc2(f)}</th>`).join("");
+  const body = (rows || []).length ? rows.map((r) => `<tr>${fields.map((f) => `<td>${esc2(r && typeof r === "object" ? r[f] : "")}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${Math.max(1, fields.length)}" class="empty">No rows</td></tr>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc2(title)}</title><style>body{font-family:system-ui,sans-serif;margin:24px;color:#1c2333}h1{font-size:18px;margin:0 0 12px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #d0d5dd;padding:7px 10px;text-align:left}th{background:#f2f4f7;font-weight:700}.empty{text-align:center;color:#667085}@media print{body{margin:0}}</style></head><body><h1>${esc2(title)}</h1><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></body></html>`;
 }
 
 // src/core/ai-chat.js
@@ -6650,39 +6926,39 @@ function pictureNames(table, fields, rows) {
   return good ? names : rows.map((r, i) => `${table}-${String(i + 1).padStart(wide, "0")}`);
 }
 var quoted = (v) => `"${String(v).replace(/"/g, '""')}"`;
-var cell2 = (v) => typeof v === "number" ? String(v) : Array.isArray(v) ? quoted(v.join("; ")) : v == null || v === "" ? "" : quoted(v);
+var cell3 = (v) => typeof v === "number" ? String(v) : Array.isArray(v) ? quoted(v.join("; ")) : v == null || v === "" ? "" : quoted(v);
 function answerPrompt({ ask, table, fields, using = [], linked = {} }) {
-  const lines = [String(ask).trim()];
+  const lines2 = [String(ask).trim()];
   let pictures = false;
   for (const t of using) {
     const cols = t.fields.filter((f) => f.type !== "sound"), pic = cols.find((f) => f.type === "picture");
     const names = pic ? pictureNames(t.name, t.fields, t.rows) : [];
     const shown = cols.filter((f) => f.type !== "picture" || f === pic);
     if (pic) pictures = true;
-    lines.push(
+    lines2.push(
       "",
       `## ${t.name}`,
       "```csv",
       shown.map((f) => f.name).join(","),
-      ...t.rows.map((r, i) => shown.map((f) => f === pic ? r[f.name] ? quoted(names[i]) : "" : cell2(r[f.name])).join(",")),
+      ...t.rows.map((r, i) => shown.map((f) => f === pic ? r[f.name] ? quoted(names[i]) : "" : cell3(r[f.name])).join(",")),
       "```"
     );
-    if (pic) lines.push(`The ${pic.name} column is the name of a picture I've attached: its file name, or the title above it in the PDF.`);
+    if (pic) lines2.push(`The ${pic.name} column is the name of a picture I've attached: its file name, or the title above it in the PDF.`);
   }
-  if (pictures) lines.push("", "If you can't see the attached pictures, say so and stop. Don't guess what is in them.");
+  if (pictures) lines2.push("", "If you can't see the attached pictures, say so and stop. Don't guess what is in them.");
   const head = fields.map((f) => f.name).join(",");
-  lines.push("", "## How to answer", `Answer with one CSV code block of rows for ${table}. Its first line is exactly:`, head, "", "Columns:");
+  lines2.push("", "## How to answer", `Answer with one CSV code block of rows for ${table}. Its first line is exactly:`, head, "", "Columns:");
   for (const f of fields) {
     const from = f.type === "link" ? (linked[f.to] || []).filter(Boolean) : [];
-    lines.push(`- ${f.name}: ${f.type === "link" ? `one of the values in the first column of ${f.to}${from.length && from.length <= 60 ? ` (${from.join(", ")})` : ""}` : KIND[f.type] || "text"}`);
+    lines2.push(`- ${f.name}: ${f.type === "link" ? `one of the values in the first column of ${f.to}${from.length && from.length <= 60 ? ` (${from.join(", ")})` : ""}` : KIND[f.type] || "text"}`);
   }
-  lines.push(
+  lines2.push(
     "",
     "- Put every text value in double quotes. Write a double quote inside one as two double quotes.",
     "- Leave a value empty if you can't tell what it should be. Don't make one up.",
     "- Give every row, even if there are many. Don't shorten the list."
   );
-  return lines.join("\n");
+  return lines2.join("\n");
 }
 var low = (s) => String(s ?? "").trim().replace(/\s+/g, " ").toLowerCase();
 var plain = (s) => String(s ?? "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
@@ -6706,13 +6982,13 @@ function cellsIn(text, fields) {
       } catch {
       }
     }
-    let lines = body.split("\n");
-    const drawn = lines.filter((l) => /^\s*\|.*\|\s*$/.test(l));
+    let lines2 = body.split("\n");
+    const drawn = lines2.filter((l) => /^\s*\|.*\|\s*$/.test(l));
     if (drawn.length > 1) return { cells: drawn.filter((l) => !/^[\s|:-]+$/.test(l)).map((l) => l.trim().slice(1, -1).split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, "|"))) };
-    const best = Math.max(0, ...lines.map((l) => known(parseCells(l)[0] || [])));
+    const best = Math.max(0, ...lines2.map((l) => known(parseCells(l)[0] || [])));
     if (!best) continue;
-    lines = lines.slice(lines.findIndex((l) => known(parseCells(l)[0] || []) === best));
-    const cells2 = parseCells(lines.join("\n")).filter((r) => r.some((c) => c !== ""));
+    lines2 = lines2.slice(lines2.findIndex((l) => known(parseCells(l)[0] || []) === best));
+    const cells2 = parseCells(lines2.join("\n")).filter((r) => r.some((c) => c !== ""));
     while (cells2.length > 1 && cells2[0].length > 1 && cells2.at(-1).length === 1) cells2.pop();
     return { cells: cells2 };
   }
@@ -6725,7 +7001,7 @@ function readAnswer({ text, fields, rows = [], match = [], linked = {} }) {
     out.problems.push(found.error);
     return out;
   }
-  const [headings, ...lines] = found.cells;
+  const [headings, ...lines2] = found.cells;
   const head = headings.map((c) => can.find((f) => plain(f.name) === plain(c)));
   out.fields = can.filter((f) => head.includes(f));
   const twice = out.fields.filter((f) => head.filter((x) => x === f).length > 1).map((f) => f.name);
@@ -6734,11 +7010,11 @@ function readAnswer({ text, fields, rows = [], match = [], linked = {} }) {
   if (left.length) out.notes.push(`Left out ${said2(left)}: the table has no column for ${left.length === 1 ? "it" : "them"}.`);
   const needs = match.filter((f) => !head.includes(f)).map((f) => f.name);
   if (needs.length) out.problems.push(`The column ${said2(needs)} is missing, so there\u2019s no telling which row is which.`);
-  if (!lines.length) out.problems.push("There are column names, but no rows under them.");
+  if (!lines2.length) out.problems.push("There are column names, but no rows under them.");
   if (out.problems.length) return out;
   const keyOf = (r) => match.map((f) => low(r[f.name])).join("\0"), keySaid = (r) => match.map((f) => r[f.name]).join(", ");
   const now = new Map(match.length ? rows.map((r, i) => [keyOf(r), i]).reverse() : []), seen = /* @__PURE__ */ new Map();
-  lines.forEach((line, i) => {
+  lines2.forEach((line, i) => {
     const where = `Row ${i + 1}`, values = {};
     if (line.length !== headings.length) {
       out.problems.push(`${where} has ${line.length} value${line.length === 1 ? "" : "s"}, but there are ${headings.length} columns. Text with a comma in it needs double quotes around it.`);
@@ -6753,9 +7029,9 @@ function readAnswer({ text, fields, rows = [], match = [], linked = {} }) {
       }
       values[f.name] = v.value;
       if (f.type === "link" && linked[f.to] && v.value !== "") {
-        const same2 = linked[f.to].find((k) => low(k) === low(v.value));
-        if (same2 === void 0) out.problems.push(`${where}, ${f.name}: there\u2019s no "${v.value}" in ${f.to}.`);
-        else values[f.name] = same2;
+        const same3 = linked[f.to].find((k) => low(k) === low(v.value));
+        if (same3 === void 0) out.problems.push(`${where}, ${f.name}: there\u2019s no "${v.value}" in ${f.to}.`);
+        else values[f.name] = same3;
       }
     });
     if (!match.length) {
@@ -6777,6 +7053,109 @@ function readAnswer({ text, fields, rows = [], match = [], linked = {} }) {
     else out.add.push(values);
   });
   return out;
+}
+
+// src/core/calendar.js
+var VIEWS = ["month", "week", "list"];
+var two2 = (n) => String(n).padStart(2, "0");
+var ms = (day) => Date.parse(day + "T00:00:00Z");
+var dayOf = (time) => new Date(time).toISOString().slice(0, 10);
+function whenOf(v) {
+  const m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s]+(\d{1,2}):(\d\d)(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:?\d\d)?)?$/.exec(String(v ?? "").trim());
+  if (!m) return null;
+  const day = `${m[1]}-${two2(m[2])}-${two2(m[3])}`, at = new Date(ms(day));
+  if (Number.isNaN(at.getTime()) || dayOf(at) !== day) return null;
+  return { day, time: m[4] !== void 0 && +m[4] < 24 ? `${two2(m[4])}:${m[5]}` : "" };
+}
+var dayNow = (d = /* @__PURE__ */ new Date()) => `${d.getFullYear()}-${two2(d.getMonth() + 1)}-${two2(d.getDate())}`;
+
+// src/core/form-answers.js
+var WHEN = "timestamp";
+function readCsv(text) {
+  const lines2 = [], s = String(text).replace(/^\uFEFF/, "");
+  let line = [], cell4 = "", quoted2 = false;
+  const endCell = () => {
+    line.push(cell4);
+    cell4 = "";
+  }, endLine = () => {
+    endCell();
+    lines2.push(line);
+    line = [];
+  };
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (quoted2) {
+      if (c !== '"') cell4 += c;
+      else if (s[i + 1] === '"') {
+        cell4 += '"';
+        i++;
+      } else quoted2 = false;
+    } else if (c === '"') quoted2 = true;
+    else if (c === ",") endCell();
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && s[i + 1] === "\n") i++;
+      endLine();
+    } else cell4 += c;
+  }
+  if (cell4 || line.length) endLine();
+  return lines2.filter((l) => l.some((x) => x.trim()));
+}
+var plain2 = (s) => String(s).toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+var same = (a, b) => plain2(a) === plain2(b);
+var A_TIME = /\d\D+\d.*\d[:.]\d\d/;
+var isWhen = (f) => same(f.name, WHEN) && f.type !== "number" && f.type !== "list";
+function formProblem(table, fields, extra = "") {
+  if (!fields.some(isWhen)) return `${table} needs a text column called ${WHEN}, so the app can tell which answers it already has`;
+  if (!extra) return "";
+  const f = fields.find((x) => x.name === extra);
+  if (!f) return `${table} has no column called "${extra}". It has: ${fields.map((x) => x.name).join(", ")}`;
+  return !f.type || f.type === "text" ? "" : `extra needs a text column, and ${extra} isn't one`;
+}
+function newAnswers({ text, fields, rows, extra = "", seen = {} }) {
+  const [head, ...lines2] = readCsv(text);
+  if (!head) return { problem: "That sheet is empty. Did you pick the one your form fills in?" };
+  const mine = fields.filter((f) => f.type !== "picture" && f.type !== "sound");
+  const at = head.map((q2) => mine.find((f) => same(f.name, q2)) ?? null), whenField = fields.find(isWhen);
+  let when = head.findIndex((q2) => same(q2, WHEN));
+  if (when < 0 && lines2.length && lines2.every((l) => !l[0]?.trim() || A_TIME.test(l[0])) && lines2.some((l) => l[0]?.trim())) when = 0;
+  if (when < 0) return { problem: "That sheet doesn\u2019t look like answers from a form, because it has no Timestamp column on its first tab. Try picking a different one." };
+  at[when] = whenField;
+  const asks = head.filter((q2, i) => i !== when && q2.trim());
+  if (!extra && asks.length && !at.some((f, i) => f && i !== when)) return { problem: `None of the form\u2019s questions match this app\u2019s columns. The form asks \u201C${asks.slice(0, 3).join("\u201D, \u201C")}\u201D, and the app has ${mine.filter((f) => f !== whenField).map((f) => f.name).join(", ")}.` };
+  const have = /* @__PURE__ */ new Map(), inSheet = {}, left = /* @__PURE__ */ new Set(), all2 = [];
+  for (const r of rows) {
+    const t = String(r[whenField.name] ?? "").trim();
+    have.set(t, (have.get(t) || 0) + 1);
+  }
+  for (const [t, n] of Object.entries(seen)) have.set(t, Math.max(have.get(t) || 0, Number(n) || 0));
+  for (const line of lines2) {
+    const time = (line[when] ?? "").trim();
+    if (!time) continue;
+    inSheet[time] = (inSheet[time] || 0) + 1;
+    const said3 = {}, more = [], lost = [];
+    head.forEach((q2, i) => {
+      const a = (line[i] ?? "").trim(), f = at[i];
+      if (!a || !q2.trim()) return;
+      if (f && fieldValue(f.type, a).error === void 0) (said3[f.name] ??= []).push(a);
+      else if (extra) more.push(`${q2.trim()} ${a}`);
+      else lost.push(q2.trim());
+    });
+    const values = Object.fromEntries(Object.entries(said3).map(([n, a]) => {
+      const { type } = mine.find((f) => f.name === n);
+      return [n, fieldValue(type, type === "number" ? a.at(-1) : a.join(", ")).value];
+    }));
+    if (more.length) values[extra] = [values[extra], ...more].filter(Boolean).join("\n");
+    all2.push({ time, values, lost });
+  }
+  const has = (x) => {
+    if (!have.get(x.time)) return false;
+    have.set(x.time, have.get(x.time) - 1);
+    return true;
+  };
+  const words2 = (v) => String(v ?? ""), rest = all2.filter((x) => !(inSheet[x.time] > 1 && rows.some((r) => Object.entries(x.values).every(([k, v]) => words2(r[k]) === words2(v))) && has(x)));
+  const fresh = rest.filter((x) => !has(x)), add = fresh.map((x) => x.values);
+  for (const x of fresh) for (const q2 of x.lost) left.add(q2);
+  return { add, left: [...left], seen: inSheet };
 }
 
 // src/core/form-check.js
@@ -6976,6 +7355,15 @@ var Runtime = class extends EventRuntime {
     if (!url) throw new ExprError(`${name2} has no form. Choose Set up beside the table to add one.`);
     this.hooks.openForm?.({ url, prototype: !!v.source.prototype });
   }
+  openSheet(name2) {
+    const v = this.#online(name2);
+    if (!v || !isSheet(v)) throw new ExprError(`${name2} doesn't read a Google Sheet, so there's no sheet to open`);
+    if (!isConnected(v)) {
+      this.toast(`${name2} isn't connected to a Google Sheet yet`);
+      return;
+    }
+    this.hooks.openLink?.(sheetPage(v.source));
+  }
   tableChange(name2, fn) {
     const v = this.#online(name2), own = isOwn(v);
     if (v && !own) throw new ExprError(`${name2} reads a Google Sheet, so the app can't change its rows. Change them in the sheet.`);
@@ -7026,9 +7414,9 @@ var Runtime = class extends EventRuntime {
   get hasTimers() {
     return super.hasTimers || this.gridHighlights.size > 0 || this.keysDown.size > 0 || this.having("countsDown").some((i) => this.#counts(i));
   }
-  clockMoved(ms) {
-    this.#moveWithKeys(ms);
-    this.#countDown(ms);
+  clockMoved(ms2) {
+    this.#moveWithKeys(ms2);
+    this.#countDown(ms2);
     for (const [id2, due] of this.gridHighlights) {
       if (due > this.time) continue;
       this.gridHighlights.delete(id2);
@@ -7110,6 +7498,9 @@ var Runtime = class extends EventRuntime {
     if (od.kind === "recorder") Object.assign(props, { file: "", length: 0, start: 0, end: 0, recording: false });
     if (od.kind === "piano") Object.assign(props, { note: "", noteName: "", keysDown: [], marked: [] });
     if (od.kind === "codebox") Object.assign(props, BOX_START, { starter: props.text, shown: props.text });
+    if (od.kind === "calendar") Object.assign(props, { clickedDate: "", clickedRow: "" });
+    if (SENSORS[od.kind]) Object.assign(props, { ...Object.fromEntries(SENSORS[od.kind].reads.map((r) => [r, 0])), ready: false, ...od.kind === "microbit" ? { button: "", sentName: "", sentValue: "", icon: "" } : {} });
+    if (od.kind === "scanner") Object.assign(props, { code: "", ready: false });
     if (od.kind === "photo") {
       props.ready = false;
       props.picture = "";
@@ -7157,7 +7548,7 @@ var Runtime = class extends EventRuntime {
     return NOT_SYSTEM;
   }
   readObject(o, p, inst, kind, ctx) {
-    if ((kind === "list" || kind === "table" || kind === "repeater" || kind === "gallery" || kind === "map" || kind === "grid") && (p === "clickedItem" || p === "clickedIndex" || p === "clickedRow" || p === "clickedCol")) {
+    if ((kind === "list" || kind === "table" || kind === "repeater" || kind === "gallery" || kind === "map" || kind === "calendar" || kind === "grid") && (p === "clickedItem" || p === "clickedIndex" || p === "clickedRow" && kind !== "calendar" || p === "clickedCol")) {
       const clickedMatch = ctx.clicked?.object === o || this.groups.get(o)?.has(ctx.clicked?.object);
       if (!clickedMatch) throw new ExprError(`${o}.${p} only works in a "${o}.item clicked" event`);
       if (p === "clickedRow") return ctx.clicked.row ?? ctx.clicked.index;
@@ -7177,6 +7568,7 @@ var Runtime = class extends EventRuntime {
       throw new ExprError(`${o} only has a value when it takes numbers. Use ${o}.text`);
     }
     if (p === "value" && inst.kind === "dropdown" && !(p in inst.vars)) return this.choiceOf(inst);
+    if (p === "date" && inst.kind === "calendar" && !(p in inst.vars)) return inst.props.date || dayNow();
     p = storedProp(kind, p);
     if (p in inst.vars) return inst.vars[p];
     if (p === "picture" && (inst.kind === "drawing" || inst.kind === "photo")) return this.pictureOf(inst);
@@ -7226,10 +7618,20 @@ var Runtime = class extends EventRuntime {
     for (const o of this.objects.values()) o.instances = o.instances.filter((i) => !gone.has(i));
     for (const i of gone) this.byId.delete(i.id);
   }
+  // A card's formula can call a function that changes a variable. While the cards are being worked out, that doesn't start them
+  // again, and once they're done it doesn't count as a change since: otherwise it would never end.
   #dealCards() {
+    if (this.dealing) return;
+    this.dealing = true;
+    try {
+      this.#deal();
+    } finally {
+      this.dealing = false;
+    }
+  }
+  #deal() {
     if (this.dealtFor !== this.objects) this.#findPatterns();
     if (!this.decks.size || this.dealtAt === this.version) return;
-    this.dealtAt = this.version;
     for (const [id2, deck] of this.decks) {
       const cards = this.byId.get(id2);
       if (!cards) {
@@ -7259,6 +7661,7 @@ var Runtime = class extends EventRuntime {
       }
       for (const h of hands) for (const inst of h.parts) this.#fromRow(inst);
     }
+    this.dealtAt = this.version;
   }
   #newHand(cards, deck, of) {
     const ids = /* @__PURE__ */ new Map([[cards.id, cards.id]]), key = `c${this.cardCount = (this.cardCount || 0) + 1}`;
@@ -7348,14 +7751,14 @@ var Runtime = class extends EventRuntime {
   #counts(inst) {
     return this.behaviourValue(inst, "countsDown", "secondsRemaining") > 0 && !!this.working(inst, "countsDown");
   }
-  #countDown(ms) {
-    while (ms > 0) {
+  #countDown(ms2) {
+    while (ms2 > 0) {
       const going = this.having("countsDown").filter((i) => this.#counts(i));
       if (!going.length) return;
-      const step = Math.min(ms, ...going.map((i) => i.untilNext ?? 1e3)), screen = this.screen;
-      ms -= step;
+      const step = Math.min(ms2, ...going.map((i) => i.untilNext ?? 1e3)), screen = this.screen;
+      ms2 -= step;
       for (const inst of going) inst.untilNext = (inst.untilNext ?? 1e3) - step;
-      this.at = this.time - ms;
+      this.at = this.time - ms2;
       try {
         for (const inst of going) {
           if (inst.untilNext > 1e-6 || !this.byId.has(inst.id) || !this.#counts(inst)) continue;
@@ -7475,7 +7878,7 @@ var Runtime = class extends EventRuntime {
     }
     super.key(name2, down);
   }
-  #moveWithKeys(ms) {
+  #moveWithKeys(ms2) {
     if (!this.keysDown.size) return;
     for (const inst of this.movers()) {
       if (this.dragging?.id === inst.id) continue;
@@ -7483,14 +7886,14 @@ var Runtime = class extends EventRuntime {
       if (!dx && !dy) continue;
       const grid = this.working(inst, "snapsToGrid");
       if (grid) {
-        inst.wait = (inst.wait ?? HELD) - ms;
+        inst.wait = (inst.wait ?? HELD) - ms2;
         for (let n = 0; inst.wait <= 0 && n < 20; n++) {
           this.#stepOne(inst, { dx, dy });
           inst.wait += Math.max(80, 1e3 * (dx ? grid.width : grid.height) / speed);
         }
         continue;
       }
-      const far = speed * ms / 1e3 / Math.hypot(dx, dy), { x, y } = inst.props;
+      const far = speed * ms2 / 1e3 / Math.hypot(dx, dy), { x, y } = inst.props;
       const from = (at, now) => inst.exact && Math.round(inst.exact[at]) === now ? inst.exact[at] : now;
       inst.exact = { x: from("x", x) + dx * far, y: from("y", y) + dy * far };
       this.setProp(inst, "x", Math.round(inst.exact.x));
@@ -7697,8 +8100,9 @@ var Runtime = class extends EventRuntime {
     if (card && this.byId.has(card.id)) this.click(card.id);
   }
   press(id2) {
-    if (!this.isOff(id2)) super.press(id2);
+    if (!this.isOff(id2) && this.byId.get(id2)?.kind !== "microbit") super.press(id2);
   }
+  // a micro:bit is pressed on its own buttons, not here
   submit(id2) {
     if (!this.isOff(id2)) super.submit(id2);
   }
@@ -7783,6 +8187,43 @@ var Runtime = class extends EventRuntime {
       inst.props.length = Math.round((Number(value.length) || 0) * 10) / 10;
       inst.props.start = 0;
       inst.props.end = inst.props.length;
+    } else if (inst.kind === "calendar") {
+      if (value?.show) {
+        Object.assign(inst.props, value.show);
+        this.changed();
+      } else if (value?.day) {
+        Object.assign(inst.props, { clickedDate: value.day, clickedRow: String(value.row ?? "") });
+        this.changed();
+        this.fire("dayClicked", { object: inst.object, instance: inst });
+      }
+      return;
+    } else if (inst.kind === "scanner") {
+      if (typeof value?.ready === "boolean") {
+        inst.props.ready = value.ready;
+        this.changed();
+      }
+      const code = typeof value?.code === "string" ? value.code.trim() : "";
+      if (code) {
+        inst.props.code = code;
+        this.changed();
+        this.fire("scanned", { object: inst.object, instance: inst });
+      }
+      return;
+    } else if (SENSORS[inst.kind]) {
+      const { reads, buttons } = SENSORS[inst.kind], about = { object: inst.object, instance: inst };
+      for (const r of reads) if (Number.isFinite(value?.set?.[r])) inst.props[r] = value.set[r];
+      if (typeof value?.ready === "boolean") inst.props.ready = value.ready;
+      if (buttons.includes(value?.press)) inst.props.button = value.press;
+      if (value?.sent) Object.assign(inst.props, { sentName: String(value.sent.name ?? ""), sentValue: value.sent.value ?? "" });
+      this.changed();
+      if (buttons.includes(value?.press)) this.fire("pressed", about);
+      if (value?.shake) this.fire("shaken", about);
+      if (value?.sent) this.fire("sent", about);
+      return;
+    } else if (inst.kind === "formatted") {
+      const to = this.project.screens.find((s) => s.name === value?.go);
+      if (!to || to.id === this.screen.id) return;
+      this.goTo(to.id);
     } else if (inst.kind === "map") {
       const { at, view } = value || {};
       if (at) Object.assign(inst.props, { clickedLat: at.lat, clickedLon: at.lon });
@@ -7938,7 +8379,10 @@ var Runtime = class extends EventRuntime {
       const slot = isRange ? `${key}\0${normOp}` : key;
       const empty = value === "" || value == null || Array.isArray(value) && value.length === 0;
       inst.filters ||= {};
-      if (empty) delete inst.filters[slot];
+      if (empty && normOp === "=") for (const k of Object.keys(inst.filters)) {
+        if (inst.filters[k].field === key) delete inst.filters[k];
+      }
+      else if (empty) delete inst.filters[slot];
       else inst.filters[slot] = { field: key, op: normOp, value: Array.isArray(value) ? [...value] : value };
     }
     inst.selected = null;
@@ -7949,15 +8393,16 @@ var Runtime = class extends EventRuntime {
     if (!Array.isArray(items)) return items;
     const entries = inst?.filters ? Object.entries(inst.filters) : [];
     if (!entries.length) return items;
-    const matchOne = (cell3, op, target) => {
-      if (Array.isArray(cell3)) return cell3.some((x) => matchOne(x, op, target));
-      if (op === "contains" || op === "containsAll") return fmt(cell3).toLowerCase().includes(fmt(target).toLowerCase());
-      if (op === "=" || op === "\u2260") return compare(cell3, op, target);
-      if (typeof cell3 === "number" && typeof target === "string" && target.trim() !== "" && Number.isFinite(Number(target))) {
-        return compare(cell3, op, Number(target));
+    const matchOne = (cell4, op, target) => {
+      if (Array.isArray(cell4)) return cell4.some((x) => matchOne(x, op, target));
+      if (op === "contains" || op === "containsAll") return fmt(cell4).toLowerCase().includes(fmt(target).toLowerCase());
+      if (op === "=" || op === "\u2260") return compare(cell4, op, target);
+      if (typeof cell4 === "string" && cell4.trim() === "") return false;
+      if (typeof cell4 === "number" && typeof target === "string" && target.trim() !== "" && Number.isFinite(Number(target))) {
+        return compare(cell4, op, Number(target));
       }
-      if (typeof cell3 === "string" && typeof target === "number") return compare(cell3, op, fmt(target));
-      return compare(cell3, op, target);
+      if (typeof cell4 === "string" && typeof target === "number") return compare(cell4, op, fmt(target));
+      return compare(cell4, op, target);
     };
     const matchEntry = (row, [slot, { field: f, op, value }]) => {
       const field = f ?? slot;
@@ -8059,12 +8504,19 @@ var Runtime = class extends EventRuntime {
     this.fire("backupRestored", {});
     return res;
   }
-  printTable(tableName) {
-    const rows = this.tableOf(tableName);
-    const fields = this.fieldsOf(tableName).map((f) => f.name);
-    const html = tableToPrintHtml(`${this.project.name || "App"} \u2014 ${tableName}`, fields, rows);
+  // settings: from the line, already worked out (print-page.js). None: the plain table
+  printTable(tableName, settings = {}, rows = this.tableOf(tableName)) {
+    const all2 = this.fieldsOf(tableName), { columns, money, ...rest } = settings;
+    const picked = columnsFor(all2, columns, "columns"), fields = picked.length ? picked : all2, styled = Object.keys(settings).some((k) => k !== "columns");
+    const html = styled ? printPage({ ...rest, app: this.project.name, fields, rows, money: columnsFor(all2, money, "money").map((f) => f.name), pictureUrl: (v) => String(this.hooks.pictureUrl?.(v) ?? v) }) : tableToPrintHtml(`${this.project.name || "App"} \u2014 ${tableName}`, fields.map((f) => f.name), rows);
     this.lastPrint = { table: tableName, html };
     this.hooks.print?.(html);
+  }
+  printShown(inst, settings = {}) {
+    const { source } = inst.props;
+    if (!this.tables.has(source)) throw new ExprError(`${inst.object} isn't showing a table, so there are no rows to print`);
+    const shown = inst.kind === "table" ? String(inst.props.columns || "").split(",").map((c) => c.trim()).filter((c) => this.fieldsOf(source).some((f) => f.name === c)).join(", ") : "";
+    this.printTable(source, { ...settings, ...settings.columns || !shown ? {} : { columns: shown } }, this.viewItems(inst));
   }
   // ---------- the person's own AI chat (ai-chat.js) ----------
   // the values a column that links to another table can have: { pages: ['S01', …] }
@@ -8120,6 +8572,29 @@ var Runtime = class extends EventRuntime {
   importText(inst) {
     this.hooks.pickText?.(inst.id);
   }
+  // ---------- a Google Form's answers (form-answers.js) ----------
+  importAnswers(name2, { extra = "" } = {}) {
+    const problem = formProblem(name2, this.fieldsOf(name2), extra);
+    if (problem) throw new ExprError(problem);
+    if (isSheet(this.#online(name2))) this.tableChange(name2, () => {
+    });
+    this.hooks.formAnswers?.({ table: name2, extra });
+  }
+  // the sheet arrived: its new answers go at the end. seen only counts for a table that keeps its rows. -> what newAnswers says
+  putAnswers(name2, { text, extra, seen }) {
+    const got = newAnswers({ text, extra, fields: this.fieldsOf(name2), rows: this.tableOf(name2), seen: this.remembered?.has(name2) ? seen : {} });
+    if (got.problem || !got.add.length) return got;
+    try {
+      this.tableChange(name2, (rows) => {
+        rows.push(...got.add.map((values) => this.#blankRow(name2, values)));
+      });
+    } catch (e) {
+      this.reportError(null, e.message);
+      return { problem: e.message };
+    }
+    this.fire("imported", { table: name2 });
+    return got;
+  }
   // ---------- data from websites (web-data.js) ----------
   importData(name2, asked2) {
     const fields = this.fieldsOf(name2), problem = webProblem(asked2, fields);
@@ -8158,6 +8633,23 @@ var Runtime = class extends EventRuntime {
     else inst.props.zoom = close;
     inst.props.viewSeq = (inst.props.viewSeq || 0) + 1;
     this.changed();
+  }
+  // ---------- calendars (calendar.js) ----------
+  showDay(inst, value) {
+    const at = whenOf(fmt(value));
+    if (!at) throw new ExprError(`${inst.object}.date needs a date like today() or "2027-02-13", not "${fmt(value)}"`);
+    this.setProp(inst, "date", at.day);
+  }
+  showIcon(inst, name2) {
+    const v = name2.trim().toLowerCase();
+    if (v && !ICONS.includes(v)) throw new ExprError(`There's no icon called "${name2}". ${inst.object}.icon can be ${ICONS.join(", ")}.`);
+    this.setProp(inst, "icon", v);
+    inst.props.text = "";
+  }
+  showAs(inst, view) {
+    const v = view.trim().toLowerCase();
+    if (!VIEWS.includes(v)) throw new ExprError(`${inst.object}.view is "month", "week" or "list", not "${view}"`);
+    this.setProp(inst, "view", v);
   }
   // ---------- speech ----------
   sayAloud(words2, { language, speed, controls = false }) {
@@ -8425,7 +8917,7 @@ function sheetText(project) {
       const i = o.instances[0] || {};
       const parentObj = i.parent ? (s.objects || []).find((x) => x.instances.some((inst) => inst.id === i.parent)) : null;
       const inNote = parentObj ? ` in ${parentObj.name}${i.tab ? ` tab ${val(i.tab)}` : ""}${i.side ? ` side ${i.side}` : ""}` : "";
-      out.push(`object ${o.name} (${COMPONENTS[o.kind]?.label.toLowerCase() ?? o.kind}) text ${val(i.text ?? "")}${(o.kind === "list" || o.kind === "table" || o.kind === "dropdown" || o.kind === "ticklist" || o.kind === "repeater" || o.kind === "gallery" || o.kind === "map" || o.kind === "grid" || o.kind === "chart") && i.source ? ` shows ${i.source}` : ""}${o.everyScreen ? " on every screen" : ""}${o.kind === "progress" ? i.steps ? ` steps ${val(i.steps)}` : ` out of ${val(i.max)}` : ""}${o.kind === "menu" && i.screens ? ` screens ${val(i.screens)}` : ""}${o.kind === "container" && i.layout ? ` layout ${i.layout}` : ""}${o.kind === "tabs" && i.tabs ? ` tabs ${val(i.tabs)}` : ""}${o.kind === "chart" && i.chartType ? ` chart ${i.chartType}` : ""}${o.kind === "sound" ? ` sound ${i.sound ?? ""}${i.player === false ? " (no player)" : ""}` : ""}${o.kind === "input" ? INPUT_SETTINGS.filter((k) => i[k] !== void 0).map((k) => ` ${k} ${val(i[k])}`).join("") : ""}${o.kind === "toggle" && i.look === "tick" ? " (tick box)" : ""}${o.kind === "video" && i.link ? ` link ${val(i.link)}` : ""}${o.kind === "embed" && i.page ? ` page ${val(i.page)}` : ""}${o.kind === "embed" && i.showBox === false ? " (no box)" : ""}${o.kind === "embed" && messageNames(i.sends).length ? ` sends ${messageNames(i.sends).join(", ")}` : ""}${o.kind === "embed" && messageNames(i.listens).length ? ` listens ${messageNames(i.listens).join(", ")}` : ""}${inNote}${o.instances.length > 1 ? ` copies ${o.instances.length}` : ""}`);
+      out.push(`object ${o.name} (${COMPONENTS[o.kind]?.label.toLowerCase() ?? o.kind}) text ${val(i.text ?? "")}${(o.kind === "list" || o.kind === "table" || o.kind === "dropdown" || o.kind === "ticklist" || o.kind === "repeater" || o.kind === "gallery" || o.kind === "map" || o.kind === "calendar" || o.kind === "grid" || o.kind === "chart") && i.source ? ` shows ${i.source}` : ""}${o.everyScreen ? " on every screen" : ""}${o.kind === "progress" ? i.steps ? ` steps ${val(i.steps)}` : ` out of ${val(i.max)}` : ""}${o.kind === "menu" && i.screens ? ` screens ${val(i.screens)}` : ""}${o.kind === "container" && i.layout ? ` layout ${i.layout}` : ""}${o.kind === "tabs" && i.tabs ? ` tabs ${val(i.tabs)}` : ""}${o.kind === "chart" && i.chartType ? ` chart ${i.chartType}` : ""}${o.kind === "sound" ? ` sound ${i.sound ?? ""}${i.player === false ? " (no player)" : ""}` : ""}${o.kind === "input" ? INPUT_SETTINGS.filter((k) => i[k] !== void 0).map((k) => ` ${k} ${val(i[k])}`).join("") : ""}${o.kind === "toggle" && i.look === "tick" ? " (tick box)" : ""}${o.kind === "video" && i.link ? ` link ${val(i.link)}` : ""}${o.kind === "embed" && i.page ? ` page ${val(i.page)}` : ""}${o.kind === "embed" && i.showBox === false ? " (no box)" : ""}${o.kind === "embed" && messageNames(i.sends).length ? ` sends ${messageNames(i.sends).join(", ")}` : ""}${o.kind === "embed" && messageNames(i.listens).length ? ` listens ${messageNames(i.listens).join(", ")}` : ""}${inNote}${o.instances.length > 1 ? ` copies ${o.instances.length}` : ""}`);
       for (const b of o.behaviours || []) out.push(`object ${o.name} ${behaviourText(b)}`);
       for (const iv of o.instanceVars || []) out.push(`object variable ${o.name}.${iv.name} = ${val(iv.value)}`);
     }
@@ -8509,9 +9001,10 @@ var SETTINGS = [
   ["allowMic", "mic", (v) => v ? "on" : null],
   ["allowYoutube", "YouTube", (v) => v ? "on" : null],
   ["allowAnyEmbed", "any embed", (v) => v ? "on" : null],
+  ["phones", "rearrange on phones", (v) => v ? "on" : null],
   ["fit", "fit", (v) => Number.isInteger(v) ? String(v) : null]
 ];
-var KNOWN_TOP = /* @__PURE__ */ new Set(["supabase", "webPage", "version", "name", "features", "variables", "screens", "allScreens", "functions", "codes", "groups", "assets", "sounds", "pages", "extensions", "model", ...SETTINGS.map((s) => s[0])]);
+var KNOWN_TOP = /* @__PURE__ */ new Set(["plan", "supabase", "webPage", "version", "name", "features", "variables", "screens", "allScreens", "functions", "codes", "groups", "assets", "sounds", "pages", "extensions", "model", ...SETTINGS.map((s) => s[0])]);
 var KIND_WORD = Object.fromEntries(Object.values(COMPONENTS).map((c) => [c.id, c.label.toLowerCase()]));
 
 // src/core/event-text-read.js
@@ -8778,12 +9271,12 @@ var clashes = (a, b) => {
   return !!p && !!q2 && p.type !== q2.type && a.item[p.name] === b.item[q2.name];
 };
 function matchLine(kind, line, names) {
-  const plain2 = matchPlain(kind, line, names);
-  if (kind !== "cond" || !plain2.error) return plain2;
+  const plain3 = matchPlain(kind, line, names);
+  if (kind !== "cond" || !plain3.error) return plain3;
   const text = line.trim(), late = text.match(/^(\S+)\s+not\s+(contains\s.+)$/i);
   if (late) return { error: `Put not in front of the condition: not ${late[1]} ${late[2]}` };
   const m = text.match(/^not(?:\s+|(?=\())(.+)$/i);
-  if (!m) return plain2;
+  if (!m) return plain3;
   if (/^\(.*\)$/.test(m[1])) return { error: "Leave the brackets out: not goes in front of one condition, like not score > 3. For more than one, put not in front of each." };
   const r = matchPlain(kind, m[1], names);
   if (r.error) return r;
@@ -8984,12 +9477,12 @@ function eventLabels(project, roots = /* @__PURE__ */ new Map()) {
   return labels;
 }
 var show = (v) => Array.isArray(v) ? `${v.length} ${v.length === 1 ? "item" : "items"}` : typeof v === "string" ? JSON.stringify(v) : v === void 0 ? "nothing" : JSON.stringify(v);
-var same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+var same2 = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 function changes(before, after) {
   const out = [];
   for (const [k, b] of Object.entries(after)) {
     const a = before[k];
-    if (same(a, b)) continue;
+    if (same2(a, b)) continue;
     if (Array.isArray(b) && Array.isArray(a) && b.length !== a.length) {
       const d = b.length - a.length;
       out.push(`${k}: ${d > 0 ? `${d} added` : b.length ? `${-d} removed` : "emptied"} (${show(a)} \u2192 ${show(b)})`);
@@ -9109,13 +9602,13 @@ function runTest(project, test, { budgetMs = 2e3, seed = 1, inspect = null } = {
     };
     return rt2;
   };
-  const frame = (rt2, ms = FRAME) => {
+  const frame = (rt2, ms2 = FRAME) => {
     if (Date.now() - t0 > budgetMs) throw new TooLong();
     const got = [], was = sink;
     sink = got;
     try {
       recording(() => {
-        if (rt2.hasTimers) rt2.advance(ms);
+        if (rt2.hasTimers) rt2.advance(ms2);
         if (rt2.needsTick) rt2.tick();
       });
     } finally {
@@ -9200,7 +9693,7 @@ function runTest(project, test, { budgetMs = 2e3, seed = 1, inspect = null } = {
       const after = { ...rt.watch().vars, ...texts(rt) };
       const appErrors = rt.errors.slice(errs).map((e) => e.message);
       const vars = new Set(Object.keys(rt.watch().vars));
-      const diff = Object.keys(after).filter((k) => !same(before[k], after[k])).map((k) => ({ name: k, from: before[k], to: after[k] }));
+      const diff = Object.keys(after).filter((k) => !same2(before[k], after[k])).map((k) => ({ name: k, from: before[k], to: after[k] }));
       const played = Object.keys(plays).filter((k) => plays[k] > (playsBefore[k] || 0));
       const shownNow = diff.filter((d) => !vars.has(d.name)).map((d) => ({ ...d, name: d.name.replace(/ text$/, "") }));
       for (const o of stepWrites) if (!shownNow.some((d) => d.name === o)) {
@@ -9306,27 +9799,27 @@ function check2(rt, e, plays) {
 var runTests = (project, tests, opts) => tests.map((t) => runTest(project, t, opts));
 var allPass = (results) => results.length > 0 && results.every((r) => r.pass);
 function explain(result) {
-  const lines = [];
+  const lines2 = [];
   if (result.error) return [result.error];
   for (const s of result.steps) {
     if (s.error) {
-      lines.push(`${s.text}: ${s.error}`);
+      lines2.push(`${s.text}: ${s.error}`);
       continue;
     }
     if (s.op === "do") {
-      lines.push(`First the test changed the data: ${s.text.replace(/^do:\s*/i, "")}${s.changes.length ? ` (${s.changes.join(", ")})` : ""}`);
+      lines2.push(`First the test changed the data: ${s.text.replace(/^do:\s*/i, "")}${s.changes.length ? ` (${s.changes.join(", ")})` : ""}`);
       continue;
     }
     if (s.op === "wait" || s.op === "reopen") {
-      if (s.changes.length) lines.push(`${s.text}: ${s.changes.join(", ")}`);
+      if (s.changes.length) lines2.push(`${s.text}: ${s.changes.join(", ")}`);
       continue;
     }
     if (s.op === "type" && !s.ran.length && !s.changes.length) continue;
     const where = s.ran.length ? `ran ${s.ran.map((r) => `"${r}"`).join(", ")}` : "no event ran";
-    lines.push(`${s.text}: ${where}${s.changes.length ? `. Changed ${s.changes.join(", ")}` : ". Nothing changed"}${s.goes ? `. Went to ${s.goes}` : ""}`);
+    lines2.push(`${s.text}: ${where}${s.changes.length ? `. Changed ${s.changes.join(", ")}` : ". Nothing changed"}${s.goes ? `. Went to ${s.goes}` : ""}`);
   }
-  for (const x of result.expect) if (!x.pass) lines.push(x.message);
-  return lines;
+  for (const x of result.expect) if (!x.pass) lines2.push(x.message);
+  return lines2;
 }
 var TEST_RE = /^```test[ \t]*\n([\s\S]*?)\n```[ \t]*$/gm;
 var stripTests = (text) => String(text).replace(/^```test[ \t]*\n[\s\S]*?\n```[ \t]*$\n?/gm, "");
@@ -9366,8 +9859,8 @@ function checkText(project) {
   } catch {
     results = tests.map((t) => ({ name: t.name, pass: false }));
   }
-  const lines = [...results.map((r) => `test: ${r.name} (${r.pass ? "passes" : "fails"})`), ...sketches.map((k) => `test: ${k.name} (planned)`)];
-  return lines.length ? text + "\n" + lines.join("\n") : text;
+  const lines2 = [...results.map((r) => `test: ${r.name} (${r.pass ? "passes" : "fails"})`), ...sketches.map((k) => `test: ${k.name} (planned)`)];
+  return lines2.length ? text + "\n" + lines2.join("\n") : text;
 }
 export {
   allPass,
