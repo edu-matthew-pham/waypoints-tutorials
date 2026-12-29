@@ -2,9 +2,11 @@
 
 Things more than one subject depends on: the build, publishing, the home and plain pages, and shared tools (`tools/*.mjs`, `tools/lesson-view.mjs`, `playground-shared/`, `playground-board/core.js`). Before changing one of these, check this file and `git log` for work in progress, and note here what you are changing.
 
-## Built (22 Dec 2026, Matthew said go; on main, whole-site publish needed): lands on the Code world view and trail pages
+**What's live (29 Dec 2026):** a full publish put everything on `main` up to `0432f33` on the site. An older note that says something "needs a publish" is history. To check what's waiting, compare `main` with the last "Site build from …" commit on `gh-pages`.
 
-Plan: Project doc claude/world-view-and-trails-plan.md (names, both views, icons, fog rule decided by Matthew 22 Dec). Both steps built and merged to main (22 Dec, Matthew said yes); live after the next whole-site publish (W1: Matthew starts it).
+## Built (22 Dec 2026, Matthew said go; live): lands on the Code world view and trail pages
+
+Plan: Project doc claude/world-view-and-trails-plan.md (names, both views, icons, fog rule decided by Matthew 22 Dec). Both steps built and merged to main (22 Dec, Matthew said yes); live since.
 
 - **Data:** `land: { name, scene, props }` on a pathway in a subject's index.md (Code: Python's Landing, Browser Bay, Maker's Isle drawn as twin isles, Builder's Harbour). Opt-in per pathway: pathways without it look as before (all 14 subjects have trails now).
 - **Art:** new `tools/lands.mjs`: four scenes (coast, forest, harbour, isles), props (hut, turtle, boat, microbit, controller), flat SVG coloured only by `--wl-*` variables with a dark set, `aria-hidden`; `landOf` throws on an unknown scene or prop at build.

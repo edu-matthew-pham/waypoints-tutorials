@@ -1,6 +1,6 @@
 # Subject pages: one consistent pass (plan, 1 Nov 2026)
 
-Raised by Matthew from the maths chat after the maths split (Project doc `claude/handoff-navigation-review.md`). **Built 1 Nov 2026 (Matthew said go); needs a whole-site publish.** See Built, at the end.
+Raised by Matthew from the maths chat after the maths split (Project doc `claude/handoff-navigation-review.md`). **Finished: built 1 Nov 2026 (Matthew said go), and live.** See Built, at the end.
 
 Touches shared builders (`tools/build-site.mjs`, `site/trail.js`, a little of `tools/trail.mjs`), so this file is linked from ROADMAP.md and `roadmap/shared.md`. Checked `git log` on those files on 1 Nov: the last changes are History's unit label (185b317), HASS catch-up links (a907c7f) and Civics planned items (506cf89); none touch the List for teachers or the stage words, so no clash.
 

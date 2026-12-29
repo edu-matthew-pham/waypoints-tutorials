@@ -197,7 +197,7 @@ In order of value, all suggestions:
 - Course index (`content/code/site-builder/index.md`) has no remaining `planned:` items, and all new misconceptions are in `misconceptions.json`.
 
 ## What's left
-- **Publish Lesson 4** (merged to `main` after the Lessons 1–3 publish was queued; nothing was published from this chat).
+- ~~Publish Lesson 4~~: live since 23 Dec 2026, and all seven lessons went out again on 29 Dec.
 - **Classroom & device testing:** none of Lessons 1–4 have been tried with real students, tablets/trackpads, Safari, Firefox, or a real text editor for Lesson 4 Step 5.
 - **Lesson 5 (later):** multi-page navigation / linking pages together (the Navbar component is already live in Site Builder).
 
