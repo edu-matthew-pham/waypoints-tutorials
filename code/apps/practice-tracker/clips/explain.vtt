@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:03.750
+The Save event changes the variable, then sets the text.
+
+2
+00:00:04.576 --> 00:00:07.551
+minutes is a variable. It starts at zero.
+
+3
+00:00:08.430 --> 00:00:13.455
+Clicking Save runs one event. It adds fifteen to minutes, then sets the text.
+
+4
+00:00:17.126 --> 00:00:22.401
+Three saves make forty-five. The screen changes because the event sets the text.

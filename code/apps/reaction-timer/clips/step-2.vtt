@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.100
+After a random wait, NOW!
+
+2
+00:00:02.825 --> 00:00:06.725
+On the Wait screen, a new event. System, After seconds.
+
+3
+00:00:11.255 --> 00:00:15.855
+Two plus random four. Two to five seconds, so nobody can guess it.
+
+4
+00:00:16.530 --> 00:00:19.380
+Then it shows NOW, and sets ready to true.
+
+5
+00:00:30.219 --> 00:00:34.894
+The preview shows the Wait screen, so its timer starts again. Wait for it.

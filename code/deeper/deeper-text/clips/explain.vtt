@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:03.725
+First tidy what was typed, then cut it into words.
+
+2
+00:00:04.428 --> 00:00:09.153
+strip takes off spaces at the ends, and lower makes every letter small.
+
+3
+00:00:09.854 --> 00:00:12.704
+split cuts the text into a list of words.
+
+4
+00:00:18.526 --> 00:00:22.751
+words, place zero, is the first word, however it was typed.

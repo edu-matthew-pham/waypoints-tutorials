@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:01.975
+Show a picture the app made
+
+2
+00:00:02.826 --> 00:00:06.051
+On the Journal screen, add an Image, under the list.
+
+3
+00:00:08.664 --> 00:00:11.814
+Rename it LastImage, and place it under the list.
+
+4
+00:00:22.146 --> 00:00:26.796
+On start of screen, set LastImage's picture to the one in lastDrawing.

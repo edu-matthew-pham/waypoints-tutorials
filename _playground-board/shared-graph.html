@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linear graph component pilot</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; padding:20px; font:16px system-ui; color:#172235; background:#f6f7fa; }
+  main { max-width:900px; margin:auto; }
+  h1 { font-size:24px; margin:0 0 8px; }
+  .wpt-graphs { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 300px),1fr)); gap:16px; }
+  wp-linear-graph { height:320px; }
+  button { font:inherit; padding:8px 12px; }
+</style>
+<script src="vendor/jsxgraphcore.js?v=3cf23bc7e1"></script>
+</head>
+<body><main>
+<h1>Explore the slope of a line</h1>
+<p>Move the slope of either line. The other graph stays the same.</p>
+<div class="wpt-graphs">
+  <wp-linear-graph id="first" slope="1" intercept="1"></wp-linear-graph>
+  <wp-linear-graph id="second" slope="-1" intercept="2"></wp-linear-graph>
+</div>
+<p id="report" aria-live="polite">Change a slope to see its value.</p>
+<button type="button" id="reset">Reset both slopes</button>
+</main>
+<script type="module" src="shared-graph.js?v=3cf23bc7e1"></script>
+</body></html>

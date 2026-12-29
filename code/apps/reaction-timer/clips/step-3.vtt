@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:03.175
+Every 0.1 seconds, while ready
+
+2
+00:00:03.775 --> 00:00:05.675
+Every seconds repeats.
+
+3
+00:00:12.274 --> 00:00:14.874
+Only after NOW. ready is true.
+
+4
+00:00:22.398 --> 00:00:24.698
+Add point one to reactionTime.
+
+5
+00:00:31.958 --> 00:00:34.483
+reactionTime now counts in tenths.

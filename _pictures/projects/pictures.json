@@ -1,0 +1,218 @@
+{
+ "code/bootstrap/business": {
+  "hash": "9ec1b3f26a5710a3",
+  "w": 1040,
+  "h": 1400,
+  "div": 2
+ },
+ "code/bootstrap/yours": {
+  "hash": "936d624caa163a5f",
+  "w": 1040,
+  "h": 1400,
+  "div": 2
+ },
+ "code/console/quiz": {
+  "hash": "ec0882e8e42e2e8a",
+  "w": 852,
+  "h": 448,
+  "div": 2
+ },
+ "code/console/fortune": {
+  "hash": "5ad944671b67438b",
+  "w": 852,
+  "h": 448,
+  "div": 2
+ },
+ "code/css/recipe-card": {
+  "hash": "253a5852ccd61cbe",
+  "w": 1040,
+  "h": 776,
+  "div": 2
+ },
+ "code/css/event-page": {
+  "hash": "1b4fdf396a7fe8f8",
+  "w": 1040,
+  "h": 728,
+  "div": 2
+ },
+ "code/dom/looks": {
+  "hash": "597035053b880a07",
+  "w": 1040,
+  "h": 362,
+  "div": 2
+ },
+ "code/dom/flashcards": {
+  "hash": "2dc1d6f232f2c552",
+  "w": 1040,
+  "h": 274,
+  "div": 2
+ },
+ "code/dom/story": {
+  "hash": "14742fdea41ebdc4",
+  "w": 1040,
+  "h": 406,
+  "div": 2
+ },
+ "code/dom/habits": {
+  "hash": "bccb2adaece944e2",
+  "w": 1040,
+  "h": 438,
+  "div": 2
+ },
+ "code/dom/synth": {
+  "hash": "7ce8e939dbe8e71e",
+  "w": 1040,
+  "h": 982,
+  "div": 2
+ },
+ "code/html/about-me": {
+  "hash": "2ed01f0d2805222d",
+  "w": 1040,
+  "h": 1016,
+  "div": 2
+ },
+ "code/html/order-form": {
+  "hash": "bb88cf2f24193234",
+  "w": 1040,
+  "h": 614,
+  "div": 2
+ },
+ "code/microbit-computer/live-dashboard-2": {
+  "hash": "5d75ebb95f21d22b",
+  "w": 1040,
+  "h": 356,
+  "div": 2
+ },
+ "code/microbit-computer/press-counter-2": {
+  "hash": "411bba3782a3cbfd",
+  "w": 1040,
+  "h": 410,
+  "div": 2
+ },
+ "code/microbit-computer/radio-packets-2": {
+  "hash": "9da877ff6e076d33",
+  "w": 1040,
+  "h": 294,
+  "div": 2
+ },
+ "code/microbit-computer/data-logger-2": {
+  "hash": "67378b2ae7aab2e5",
+  "w": 1040,
+  "h": 418,
+  "div": 2
+ },
+ "code/microbit-computer/press-counter-bench-1": {
+  "hash": "13c0bbc2c366f1aa",
+  "w": 1040,
+  "h": 410,
+  "div": 2
+ },
+ "code/microbit-computer/press-counter-bench-2": {
+  "hash": "740b918811a6b773",
+  "w": 1040,
+  "h": 478,
+  "div": 2
+ },
+ "code/microbit-computer/radio-packets-bench-1": {
+  "hash": "f164da1b0d853c4c",
+  "w": 1040,
+  "h": 476,
+  "div": 2
+ },
+ "code/microbit-computer/radio-packets-bench-2": {
+  "hash": "82856e6a8cf9077e",
+  "w": 1040,
+  "h": 476,
+  "div": 2
+ },
+ "code/microbit-computer/data-logger-bench-1": {
+  "hash": "43f6d77c34615c22",
+  "w": 1040,
+  "h": 418,
+  "div": 2
+ },
+ "code/microbit-computer/data-logger-bench-2": {
+  "hash": "91207fe4e0868553",
+  "w": 1040,
+  "h": 546,
+  "div": 2
+ },
+ "code/objects/race": {
+  "hash": "b5191db2fdc23ca1",
+  "w": 1166,
+  "h": 708,
+  "div": 2
+ },
+ "code/objects/aquarium": {
+  "hash": "dbccef3533fb534c",
+  "w": 1023,
+  "h": 866,
+  "div": 2
+ },
+ "code/p5/sky": {
+  "hash": "b375eb0c7094e838",
+  "w": 800,
+  "h": 600,
+  "div": 2
+ },
+ "code/p5/bounce": {
+  "hash": "36c3f22f82bea4f3",
+  "w": 800,
+  "h": 600,
+  "div": 2
+ },
+ "code/p5/pattern": {
+  "hash": "ccb091f9798371f2",
+  "w": 800,
+  "h": 600,
+  "div": 2
+ },
+ "code/python-foundations/pattern-maker": {
+  "hash": "7c08e557474f0654",
+  "w": 1237,
+  "h": 205,
+  "div": 2
+ },
+ "code/python-functions/street": {
+  "hash": "b2d4a7071855207e",
+  "w": 1015,
+  "h": 357,
+  "div": 2
+ },
+ "code/python-functions/bar-chart": {
+  "hash": "38f41e0442005d0f",
+  "w": 787,
+  "h": 552,
+  "div": 2
+ },
+ "code/python-functions/stamp-art": {
+  "hash": "6b6c4e46885023ef",
+  "w": 938,
+  "h": 156,
+  "div": 2
+ },
+ "code/python-functions/my-game": {
+  "hash": "273b571ca3740260",
+  "w": 566,
+  "h": 296,
+  "div": 2
+ },
+ "code/vue/poll": {
+  "hash": "d7658cdb55dfecf2",
+  "w": 1040,
+  "h": 368,
+  "div": 2
+ },
+ "code/vue/reading-log": {
+  "hash": "1a0e3bf0aef8394d",
+  "w": 1040,
+  "h": 508,
+  "div": 2
+ },
+ "code/vue/gallery": {
+  "hash": "02f35bea185d84ed",
+  "w": 1040,
+  "h": 942,
+  "div": 2
+ }
+}

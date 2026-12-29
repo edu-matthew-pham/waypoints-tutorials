@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:04.150
+A variable belongs to the whole app, so the next screen can read it.
+
+2
+00:00:04.801 --> 00:00:09.051
+On screen one, the event sets chosen, then goes to screen two.
+
+3
+00:00:10.685 --> 00:00:14.385
+Screen two reads chosen, so it knows you picked Courage.
+
+4
+00:00:16.303 --> 00:00:20.278
+Screen three's List shows the journal list, one row per entry.
