@@ -48,7 +48,7 @@ import { PRACTICE_JS } from './practice-core.mjs';
 import { PRACTICE_CSS, PRACTICE_UI_JS, practiceBody } from './practice-view.mjs';
 import { MATH_JS } from './math-expr.mjs';
 import { forwardRules, forwardPage, notFoundScript } from './moved.mjs';
-import { loadProgressions } from './progressions.mjs';
+import { loadProgressions, parseRef } from './progressions.mjs';
 import { priorLessons, challengeTest, crossLinks, lessonYearFn } from './prior-links.mjs';
 import { markedMath, textWithMath, workedHtml } from './maths.mjs';
 import { FORMS_JS, NUMBAS_VERSION } from './maths-forms.mjs';
@@ -234,6 +234,40 @@ function conceptLinks(lesson) {
   return on.length || used.length || catchUp.length || leads.length || prior.length || cross.length ? { on, in: used, catchUp, leads, prior, cross } : null;
 }
 
+let PROGS = null;
+function checkInFor(lesson, parentTitle, course, cl) {
+  const parts = lesson.slug.split('/');
+  if (parts[0] === 'teachers' || dirNode(parts[0])?.meta?.audience === 'teachers') return null;
+  const parentPath = parts.slice(0, -1).join('/');
+  const unitMeta = lesson.unit ? (dirNode(parentPath)?.meta?.units || []).find((u) => u.id === lesson.unit) : null;
+  const unitKey = `unit:tutorials/${parentPath}${lesson.unit ? `/${lesson.unit}` : ''}`;
+  const unitTitle = unitMeta ? `${parentTitle}: ${unitMeta.title}` : parentTitle;
+  const goals = (lesson.teacher?.goals || []).map((g) => String(g).trim()).filter(Boolean);
+  const refs = (Array.isArray(lesson.node) ? lesson.node : lesson.node ? [lesson.node] : []).map(parseRef).filter(Boolean);
+  PROGS ||= loadProgressions();
+  const aims = refs.length
+    ? refs.slice(0, 4).map((r, idx) => {
+        const d = PROGS.get(r.code);
+        const n = r.n ? d?.nodes?.find((x) => x.n === r.n) : null;
+        return {
+          key: `node:${r.code}${r.n ? `.${r.n}` : ''}`,
+          text: n?.title || d?.title || lesson.title,
+          ican: idx === 0 && goals.length ? goals : (n?.criteria || []),
+        };
+      })
+    : [{ key: `lesson:tutorials/${lesson.slug}#1`, text: lesson.title, ican: goals }];
+  const firstKnow = cl ? [...(cl.catchUp || []), ...(cl.on || []), ...(cl.prior || []), ...(cl.cross || [])][0] : null;
+  return {
+    fromName: `Waypoints tutorials › ${parentTitle}`,
+    unit: { key: unitKey, title: unitTitle },
+    lessonKey: `lesson:tutorials/${lesson.slug}`,
+    lessonTitle: lesson.title,
+    aims,
+    check: course?.practice || '',
+    buildup: firstKnow?.href || '',
+  };
+}
+
 function buildLesson(lesson, parentTitle, course) {
   const dir = join(OUT, lesson.slug);
   mkdirSync(dir, { recursive: true });
@@ -251,6 +285,7 @@ function buildLesson(lesson, parentTitle, course) {
   writeFileSync(join(dir, 'source.json'), JSON.stringify(lessonSource(lesson))); // Make your own version (opens in Create)
   const pageHtml = (h) => shareMetadata(/^code\/(construct|apps\/)/.test(lesson.slug) ? highlightConstructPage(h) : h,
     { path: lesson.slug, title: lesson.title, summary: lesson.summary });   // Construct expressions coloured (tools/construct-highlight.mjs)
+  const cl = conceptLinks(lesson);
   writeFileSync(join(dir, 'index.html'), pageHtml(lessonPageHtml(lesson, {
     Marked, highlightCode,
     snippet: (ref) => getSnippet(lesson.dir, ref),
@@ -264,7 +299,8 @@ function buildLesson(lesson, parentTitle, course) {
     crumb: { href: '../', title: parentTitle },
     course,
     siteRoot: '../'.repeat(lesson.depth),
-    conceptLinks: conceptLinks(lesson),
+    conceptLinks: cl,
+    checkIn: checkInFor(lesson, parentTitle, course, cl),
     refreshers: REFRESHERS,
     year: lessonYear(lesson),
     source: `content/${lesson.slug}/lesson.md`,

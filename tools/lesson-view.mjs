@@ -158,6 +158,7 @@ section.step{scroll-margin-top:calc(var(--nav,0px) + var(--cb,0px) + 64px)}
 .nextcard small{display:block;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}.nextcard b{display:block;font-size:1.15rem}.nextcard span{color:var(--muted);font-size:15px}
 .nextcard:hover{border-color:var(--accent)}
 .nowcan{margin:34px 0 0;padding:16px 22px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 14px 14px 0}.nowcan small{display:block;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}.nowcan ul{margin:6px 0 0;padding-left:20px}.nowcan+.nextcard{margin-top:14px}.practicecard+.nextcard{margin-top:14px}.practicecard{border-left:4px solid var(--accent)}
+.wpt-ci{margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}.wpt-ci-only .wpt-ci{margin:0;padding:0;border-top:0}.wpt-ci-link{color:var(--accent);font-weight:600;text-decoration:none}.wpt-ci-link:hover{text-decoration:underline}@media print{.wpt-ci,.wpt-ci-only{display:none}}
 .wpt-checkwork{margin:8px 0 0;font:inherit;font-size:13px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card,#fff);color:inherit;cursor:pointer}.wpt-gaps:not(:empty){margin:6px 0 0;padding:6px 10px;border-radius:8px;background:rgba(245,158,11,.12);font-size:14px}.wpt-gaps p{margin:0 0 4px;font-weight:600}.wpt-gaps ul{margin:0;padding-left:18px}.wpt-gaps ul ul{margin:2px 0 6px;font-size:13px;opacity:.85}.rules{list-style:none;margin:6px 0 0;padding:0}.rules li{display:flex;gap:8px;align-items:center;margin:3px 0}.rules li::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none}.rules li.ok::before{background:var(--run);border-color:var(--run)}
 
 nav.steps a{font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);padding:5px 11px;border-radius:99px}
@@ -815,7 +816,7 @@ export function promptHtml(p, id = '') {
     + `<p class="aip-row"><button type="button" class="aip-copy">Copy prompt</button> <span class="aip-note">Use an AI tool your school allows, and only if your teacher says you can. Check its reply with what you practised here.</span></p></div>`;
 }
 export function lessonPageHtml(lesson, deps) {
-  const { Marked, highlightCode, snippet, clipHtml, tryHtml, crumb, source, createHref = '', snippetNames, course = null, siteRoot = '', siteNavHtml = '', teacherGuide = '', conceptLinks = null, expectedHtml = () => '', pictureHtml = () => '', diagramHtml = () => '', maths = null, blocksPicture = () => null, refreshers = null, year = undefined } = deps;
+  const { Marked, highlightCode, snippet, clipHtml, tryHtml, crumb, source, createHref = '', snippetNames, course = null, siteRoot = '', siteNavHtml = '', teacherGuide = '', conceptLinks = null, expectedHtml = () => '', pictureHtml = () => '', diagramHtml = () => '', maths = null, blocksPicture = () => null, refreshers = null, year = undefined, checkIn = null } = deps;
   // Maths lessons: $...$ is rendered at build time (deps.maths, from tools/maths.mjs). Without it (the create page) it stays text.
   const isMaths = lesson.language === 'maths' && !!maths;
   // Answer checks with form: are marked by Numbas, loaded only on lessons that have one (tools/maths-forms.mjs).
@@ -949,8 +950,14 @@ export function lessonPageHtml(lesson, deps) {
     `<div class="cb-tools"><a href="${esc(course.pathHref)}">All ${esc(course.pathTitle)} lessons and my progress</a>${course.playground ? `<a href="${esc(course.playground)}">Playground</a>` : ''}</div></div></div>` +
     (course.next ? `<a class="cb-next" href="${esc(course.next.href)}" title="${esc(lab(course.next))}"><span>${esc(lab(course.next))}</span> ›</a>` : '<span class="cb-next"></span>') + `</div>`;
   // Now you can: the lesson's goals, said to the student, so the effort ends in something they can name.
+  // My progress Check in (Stage 2, 31 Dec 2026): quiet line tucked into the bottom of Now you can on every student lesson.
   const nowCan = (lesson.teacher?.goals || []).map((g) => g.replace(/^I can\s+/, '')).map((g) => g[0].toUpperCase() + g.slice(1));
-  const recapHtml = nowCan.length ? `<section class="nowcan" aria-label="Now you can"><small>Now you can</small><ul>${nowCan.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></section>` : '';
+  const ciLine = checkIn && siteRoot
+    ? `<p class="wpt-ci" data-ci="${esc(JSON.stringify({ ...checkIn, root: siteRoot }))}"><span class="wpt-ci-q">How did this go?</span> <a class="wpt-ci-link" href="https://tools.learningwaypoints.com/progress/" target="_blank" rel="noopener">Check in ↗</a> <span class="wpt-ci-note">— private, in your browser.</span></p>`
+    : '';
+  const recapHtml = nowCan.length
+    ? `<section class="nowcan" aria-label="Now you can"><small>Now you can</small><ul>${nowCan.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>${ciLine}</section>`
+    : ciLine ? `<section class="nowcan wpt-ci-only" aria-label="Check in">${ciLine}</section>` : '';
   const practiceCard = course?.practice ? `<a class="nextcard practicecard" href="${esc(course.practice)}"><small>Practise this skill</small><b>New questions, new numbers each time</b><span>Get 3 right in a row to mark it practised.</span></a>` : '';
   const nextCard = !course ? '' : course.next
     ? `<a class="nextcard" href="${esc(course.next.href)}"><small>Next lesson</small><b>${esc(lab(course.next))}</b>${course.next.summary ? `<span>${esc(course.next.summary)}</span>` : ''}</a>`
@@ -1010,7 +1017,7 @@ ${widthBar}
 ${explainHtml}
 ${steps}${tiered ? `<script>${WIDTH_JS}</script>` : ''}${extraHead}
 <script>${ROUTE_JS}</script><p class="wpt-ldone" hidden role="status"><b>Lesson done.</b> You've finished every step you need.</p><script>${DONE_JS}</script>
-${recapHtml}${practiceCard}${recapCard}${nextCard}
+${recapHtml}${ciLine ? `<script>${CHECKIN_JS}</script>` : ''}${practiceCard}${recapCard}${nextCard}
 ${teachersHtml.replace(/<\/details>$/, mineHtml('wpt-s-only') + '</details>')}${createHref ? mineHtml(teachersHtml ? 'wpt-t-only' : '') : ''}${createHref ? `<style>.wpt-mine{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:2rem 0 .5rem;padding:.7rem 1rem;border:1px solid var(--line,#ddd);border-radius:10px;font-size:.9rem}.wpt-mine-btn{font-weight:600;padding:.4rem .8rem;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:8px;text-decoration:none;color:var(--accent)}.wpt-mine-btn:hover{background:var(--bg)}.wpt-mine span{color:var(--muted)}.teachers .wpt-mine{margin:1rem 0 0}.wpt-ldone{margin:34px 0 0;padding:12px 18px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:12px;background:var(--card)}.wpt-ldone b{color:var(--accent)}@media print{.wpt-mine{display:none}}</style>` : ''}${source && !siteNavHtml ? `<footer>Source: <code>${esc(source)}</code></footer>` : ''}${mk ? `<style>${MAKECODE_CSS}</style>` : ''}`, (siteRoot ? `<script src="${esc(siteRoot)}progress.js" data-root="${esc(siteRoot)}" defer></script>` : '') + (mk ? `<script>${MAKECODE_JS}</script>` : '') + (hasForms && maths.forms ? `<script src="${esc(siteRoot)}${esc(maths.forms.src)}" defer></script><script>${maths.forms.js}</script>` : ''), siteNavHtml);
 }
 
@@ -1078,6 +1085,22 @@ const DONE_JS = `(function(){var el=document.querySelector('.wpt-ldone');if(!el)
 var ks=[].filter.call(document.querySelectorAll('.check[data-key]'),function(c){return !c.closest('[data-tier]')&&!c.closest('[data-route-off]')&&c.dataset.key.indexOf('~')<0}).map(function(c){return c.dataset.key});
 function chk(){if(!ks.length)return;var d={};try{d=(JSON.parse(localStorage.getItem('wp-progress'))||{}).done||{}}catch(e){}el.hidden=!ks.every(function(k){return d[k]})}
 chk();['click','input','change','keyup'].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(chk,300)},true)});window.addEventListener('storage',chk)})();`;
+/** My progress Check in link (Stage 2, 31 Dec 2026): builds the #c= link using site/progress-link.js with current finished steps. */
+const CHECKIN_JS = `(function(){var el=document.querySelector('.wpt-ci[data-ci]');if(!el)return;var a=el.querySelector('.wpt-ci-link');if(!a)return;
+var d;try{d=JSON.parse(el.dataset.ci)}catch(e){return}
+var mod=null,tm=0;
+function abs(u){try{return u?new URL(u,location.href).href:''}catch(e){return ''}}
+function doneSteps(){var done={};try{done=(JSON.parse(localStorage.getItem('wp-progress'))||{}).done||{}}catch(e){}
+var out=[];[].forEach.call(document.querySelectorAll('section.step:not([data-route-off])'),function(s){
+var ks=[].filter.call(s.querySelectorAll('.check[data-key]'),function(c){return c.dataset.key.indexOf('~')<0}).map(function(c){return c.dataset.key});
+if(ks.length&&ks.every(function(k){return done[k]})){var h=s.querySelector('h2');if(h&&h.textContent.trim())out.push(h.textContent.trim())}});return out}
+function update(){var here=location.href.split('#')[0];
+var aims=(d.aims||[]).map(function(x,i){var o={key:x.key,text:x.text,ican:x.ican||[]};if(i===0&&d.check)o.check=abs(d.check);if(i===0&&d.buildup)o.buildup=abs(d.buildup);return o});
+var ctx={from:{name:d.fromName,url:here},unit:d.unit,lesson:{key:d.lessonKey,title:d.lessonTitle,url:here},aims:aims,finished:doneSteps()};
+(mod=mod||import(abs(d.root+'progress-link.js'))).then(function(m){return m.checkInLink(ctx)}).then(function(r){a.href=r.href}).catch(function(){})}
+function soon(){clearTimeout(tm);tm=setTimeout(update,350)}
+update();a.addEventListener('pointerenter',update);a.addEventListener('focus',update);
+['click','input','change','keyup'].forEach(function(ev){document.addEventListener(ev,soon,true)});window.addEventListener('storage',update)})();`;
 /** Short view (14 Dec 2026): a teacher's link ?route=modify,make (stage names, step numbers, step ids or words from
  *  step titles) shows only those steps, folds the intro behind "Read the idea", and keeps the choice per lesson in this
  *  browser (localStorage wp-routes: { path: route }; ?route=full clears it). The checks in the shown steps are saved
