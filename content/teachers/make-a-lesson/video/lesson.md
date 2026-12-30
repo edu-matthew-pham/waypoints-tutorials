@@ -67,7 +67,7 @@ tasks:
       type: question
       q: "Why do videos on this site put captions first?"
       options:
-        - "Headphones aren't guaranteed in class, so a video must work with the sound off"
+        - "A video must still work with the sound turned off"
         - "Captions make the video shorter"
         - "Students aren't allowed to listen to videos"
         - "Captions replace the lesson text"

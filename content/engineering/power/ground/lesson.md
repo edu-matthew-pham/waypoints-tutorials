@@ -90,7 +90,7 @@ tasks:
 ```worked
 \text{Uno (USB)} :: Runs the code and makes the signals: pins at 0 V or 5 V above the Uno's GND.
 \text{battery} \to \text{driver} \to \text{motor} :: The big current. Never through the Uno.
-\text{GND} \leftrightarrow \text{battery −} :: One shared 0 V, so the driver reads 5 V on pin 9 as HIGH.
+\text{GND} \leftrightarrow \text{battery }- :: One shared 0 V, so the driver reads 5 V on pin 9 as HIGH.
 \text{5V} \not\leftrightarrow \text{battery +} :: The + sides stay separate.
 ```
 

@@ -51,7 +51,7 @@ check:
   type: question
   q: "The Year 10 persuasive essay: \"Should our school start later? About 800 words.\" Which sentence best names the thinking it's for?"
   options:
-    - "Building an argument from reasons and evidence, and answering the strongest objection, in your own voice."
+    - "Building an argument with evidence and answering a strong objection."
     - "Writing an 800-word persuasive essay."
     - "Knowing the arguments for and against later school start times."
     - "Using persuasive language features correctly."

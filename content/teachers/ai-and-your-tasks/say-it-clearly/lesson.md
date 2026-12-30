@@ -56,7 +56,7 @@ check:
   type: question
   q: "Which line should the design folio's card say about acknowledging AI?"
   options:
-    - "\"If AI helped with your research or ideas, add a note to that page: what you asked it and what you kept. Saying so never in itself lowers your mark.\""
+    - "\"Note what you asked AI and what you kept; saying so doesn't lower your mark.\""
     - "\"Any use of AI must be declared. Undeclared use is academic misconduct.\""
     - "\"Don't use AI.\""
     - "\"Use AI responsibly and cite it where appropriate.\""

@@ -1,15 +1,6 @@
 {
  "about": "Known questions whose right answer is much longer than the wrong ones (tools/option-length.mjs). validate skips these; the list only shrinks. Regenerate with npm run check-options -- --update.",
  "keys": [
-  "teachers/ai-and-your-tasks/could-ai-do-it#step-3",
-  "teachers/ai-and-your-tasks/make-it-visible#step-3",
-  "teachers/ai-and-your-tasks/say-it-clearly#step-3",
-  "teachers/ai-and-your-tasks/thinking-for#step-3",
-  "teachers/ai-and-your-tasks/your-own-use#step-3",
-  "teachers/make-a-lesson/example-seasons#step-3#t1",
-  "teachers/make-a-lesson/first-primer#step-5#t2",
-  "teachers/make-a-lesson/misconception#step-3",
-  "teachers/make-a-lesson/one-idea#step-3",
-  "teachers/make-a-lesson/video#step-3#t2"
+  "teachers/make-a-lesson/example-seasons#step-3#t1"
  ]
 }

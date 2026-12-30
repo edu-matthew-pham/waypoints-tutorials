@@ -84,7 +84,7 @@ tasks:
 ```worked
 \text{pin 13} \to \text{a3} :: The wire puts pin 13 into column 3's strip (a3–e3).
 \text{resistor: b3} \to \text{b7} :: One leg in column 3, one in column 7: it joins the two strips.
-\text{LED: c7 (+)} \to \text{c8 (−)} :: Long leg in column 7, short leg in column 8.
+\text{LED: c7 (+)} \to \text{c8 }(-) :: Long leg in column 7, short leg in column 8.
 \text{d8} \to \text{GND} :: The GND wire takes column 8 back to the Uno.
 \text{one loop, four strips} :: Every part bridges two strips; no part has both legs in one.
 ```

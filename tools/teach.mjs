@@ -28,7 +28,7 @@ function workedSlide(md) {
   // Speaker notes are plain text: TeX becomes readable maths (3x/3 → 3x ÷ 3, \\checkmark → ✓).
   const tex = (t) => String(t).replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1 ÷ $2').replace(/\\text\{([^{}]*)\}/g, '$1')
     .replace(/\\times/g, '×').replace(/\\div/g, '÷').replace(/\\checkmark/g, '✓').replace(/\\[,;:! ]/g, '').replace(/\\[a-zA-Z]+/g, '').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
-  const plain = (t) => tex(String(t).replace(/\$([^$]+)\$/g, '$1').replace(/\*\*/g, ''));
+  const plain = (t) => String(t).replace(/(?<![\\$\w*=])\$(?=[^\s$])([^$\n]*?\S)\$(?![\d$])/g, (_, m) => tex(m)).replace(/\\\$/g, '$').replace(/\*\*/g, '');
   const slide = `${intro ? prose(intro) + '\n\n' : ''}$$${steps[0]?.m || ''}$$\n\n` + steps.slice(1).map((st, i) => `${i + 1}) $${st.m}$${st.why ? ` — ${st.why}` : ''}`).join('\n');
   const said = (w) => { const t = plain(w); return /[.?!]$/.test(t) ? t : `${t}.`; };
   const script = steps.map((st, i) => `${i ? `Line ${i}` : 'Start'}: write ${tex(st.m)}${st.why ? ` and say "${said(st.why)}"` : '.'}`).join(' ');

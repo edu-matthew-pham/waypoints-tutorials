@@ -49,9 +49,9 @@ check:
   type: question
   q: "Which opening question would bring out the distance misconception best?"
   options:
-    - "In early January the Earth is at its closest to the Sun. What season is it in London then?"
+    - "Earth is closest to the Sun in January. What season is it in London?"
     - "What causes the seasons?"
-    - "How many degrees is the Earth's axis tilted?"
+    - "How many degrees is the Earth's axis tilted from vertical?"
     - "Draw the Earth going around the Sun."
   answer: 0
   feedback:

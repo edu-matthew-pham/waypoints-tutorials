@@ -115,7 +115,7 @@ tasks:
       type: question
       q: "A colleague asks: \"Why not just put these questions on a worksheet?\" Which is the best answer?"
       options:
-        - "Students commit to an answer before they're told, and each check answers straight back, with feedback aimed at the mistake."
+        - "Students commit before they're told, and each check answers back."
         - "It marks students' work and sends you the results."
         - "Students can't get anything wrong."
         - "It looks more modern than a worksheet."

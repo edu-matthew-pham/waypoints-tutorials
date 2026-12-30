@@ -85,7 +85,7 @@ tasks:
 ```worked
 \text{pin 9} \to 1\text{ k}\Omega \to \text{transistor} :: The pin gives about 4 mA, only to switch the transistor on.
 \text{battery +} \to \text{motor} \to \text{transistor} :: The motor's 150–700 mA comes from the battery.
-\text{transistor} \to \text{battery −}, \text{GND} :: Both currents return to the same ground.
+\text{transistor} \to \text{battery }-, \text{GND} :: Both currents return to the same ground.
 \text{pin: } 4\text{ mA} \ll 20\text{ mA} \;\checkmark :: The pin is safe; the motor has all it needs.
 ```
 

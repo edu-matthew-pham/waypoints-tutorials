@@ -48,7 +48,7 @@ check:
   type: question
   q: "A teacher wants help writing 60 report comments. Which way follows all four lines?"
   options:
-    - "In the school-checked tool, give each student's strengths and next step in your own words (no names), ask for a draft, then edit each one, check it's true and fair, and add the name yourself"
+    - "Draft from your own notes (no names) in a school-checked tool, then edit and check each one"
     - "In any AI tool, paste last year's comments with names and ask it to write this year's"
     - "Ask a free AI app to write 60 different comments, then assign them at random"
     - "Don't use AI for reports at all"

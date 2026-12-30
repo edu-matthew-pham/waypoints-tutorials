@@ -4,6 +4,13 @@ Things more than one subject depends on: the build, publishing, the home and pla
 
 **What's live (29 Dec 2026):** a full publish put everything on `main` up to `0432f33` on the site. An older note that says something "needs a publish" is history. To check what's waiting, compare `main` with the last "Site build from …" commit on `gh-pages`.
 
+## Done (31 Dec 2026, Matthew: "loose ends first"): deck speaker notes `$`, Engineering KaTeX minus warnings, last teacher option-length questions
+
+- **Deck speaker notes (`tools/teach.mjs`):** `workedSlide`'s `plain()` now uses the same `$...$` rule as `tools/lesson-view.mjs` (a `$` followed by a digit never closes maths, `\$` unescapes to `$`), so prices such as `$25 + $15 + $40 = $80` stay intact in worked-example speaker notes. Verified in built `dist/teach/economics/` decks. Decks only; no clips re-record.
+- **Engineering KaTeX warnings:** replaced Unicode `−` inside `\text{...}` with math-mode `-` in `content/engineering/arduino/breadboard/lesson.md`, `power/ground/lesson.md` and `power/pin-limit/lesson.md`. Zero Unicode minus warnings in `npm run build`, zero `.katex-error` in built HTML.
+- **Option-length baseline (`data/option-length-baseline.json`):** trimmed the right answers in all 9 real remaining teacher questions (`teachers/ai-and-your-tasks` 5, `teachers/make-a-lesson` 4). Left `teachers/make-a-lesson/example-seasons#step-3#t1` in the baseline on purpose: that lesson is deliberately weak as the teaching example for *Make a lesson*.
+- **Publish:** `tools/teach.mjs` is a shared tool (needs a whole-site or quick publish, ask Matthew first). Not tested in a headless browser (`playwright` not installed locally).
+
 ## Built (22 Dec 2026, Matthew said go; live): lands on the Code world view and trail pages
 
 Plan: Project doc claude/world-view-and-trails-plan.md (names, both views, icons, fog rule decided by Matthew 22 Dec). Both steps built and merged to main (22 Dec, Matthew said yes); live since.

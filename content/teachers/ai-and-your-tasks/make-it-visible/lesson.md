@@ -56,7 +56,7 @@ check:
   type: question
   q: "The science report's at-risk parts are the plan and the explanation of results. Which redesign shows that thinking best, for the least extra work?"
   options:
-    - "Plans are approved in class before the practical; then each student explains one result to you in two minutes while others write up"
+    - "Approve plans in class, then hear each student explain one result"
     - "Every report goes through an AI detector"
     - "Students also write a 500-word reflection on their process"
     - "Reports are handwritten instead of typed"

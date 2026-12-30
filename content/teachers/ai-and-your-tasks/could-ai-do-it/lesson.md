@@ -49,7 +49,7 @@ check:
   type: question
   q: "The history source task (a 1916 cartoon) was set as homework because \"AI can't analyse a picture\". It can now. Which change passes the next-year test?"
   options:
-    - "Students annotate the cartoon in class, then explain their judgement of its usefulness to a partner, who asks one question"
+    - "Students annotate the cartoon in class and explain it to a partner"
     - "Use a blurrier scan of the cartoon so AI can't read it"
     - "Choose a more obscure cartoon AI won't have seen"
     - "Ask for 2,000 words instead of 800, so it takes longer to fake"

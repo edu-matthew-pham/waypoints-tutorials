@@ -49,7 +49,7 @@ check:
   type: question
   q: "Which is the best one idea for a primer narrowed from the example lesson?"
   options:
-    - "The half of the Earth tilted towards the Sun has summer, because its sunlight is more concentrated and its days are longer."
+    - "The half of the Earth tilted towards the Sun has summer."
     - "Seasons and the phases of the Moon."
     - "The Earth's axis is tilted by 23.5 degrees."
     - "Students will learn about seasons."
