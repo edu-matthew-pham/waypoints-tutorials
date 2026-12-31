@@ -16,11 +16,15 @@
   // The student's own "I've done this" stamps (22 Dec 2026): a private mark for work done in class or on the site,
   // kept in this browser only (wp-stamps), never counted as lesson progress. Keyed by course path, or path#unit.
   var STAMPS = 'wp-stamps', stamps = {};
-  try { stamps = JSON.parse(localStorage.getItem(STAMPS)) || {}; } catch (e) { /* storage unavailable */ }
+  function readStamps() {
+    try { stamps = JSON.parse(localStorage.getItem(STAMPS)) || {}; } catch (e) { /* storage unavailable */ }
+  }
+  readStamps();
   function skey(n) { return n.path ? n.path + (n.unit ? '#' + n.unit : '') : ''; }
   function stamped(n) { var k = skey(n); return !!(k && stamps[k]); }
   function setStamp(n, on) {
     var k = skey(n); if (!k) return;
+    readStamps();
     if (on) stamps[k] = new Date().toLocaleDateString('en-CA'); else delete stamps[k];
     try { localStorage.setItem(STAMPS, JSON.stringify(stamps)); } catch (e) { /* storage unavailable */ }
   }
@@ -269,6 +273,9 @@
   }
   if (window.ResizeObserver) new ResizeObserver(draw).observe(map); else window.addEventListener('resize', draw);
 
+  function refreshStamps() { readStamps(); fogAll(); stops.forEach(mark); rest(); }
+  window.addEventListener('storage', function (e) { if (e.key === STAMPS || e.key === null) refreshStamps(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) refreshStamps(); });
   rest();
   draw();
   if (window.wpProgressSummary) window.wpProgressSummary().then(apply).catch(function () { apply(null); });

@@ -9,7 +9,9 @@
 
   // Student view (trails) or teacher view (list) is the site-wide teacher view switch (TV_JS in tools/lesson-view.mjs).
 
+  var latest;
   function apply(sum) {
+    latest = sum;
     var last = null; try { last = JSON.parse(localStorage.getItem('wp-last-lesson')); } catch (e) { /* ignore */ }
     var lastPath = last && last.href ? String(last.href) : '';
     var st = {}, here = null, going = null;
@@ -60,6 +62,7 @@
         if (s.kind === 'done') [].forEach.call(card.querySelectorAll('path[data-from="' + n.id + '"]'), function (p) { p.classList.add('walked'); });
       });
       var prog = card.querySelector('.wpt-prog');
+      prog.hidden = true;
       if (done || started) {
         prog.hidden = false;
         prog.textContent = done + ' of ' + built.length + (built.some(function (n) { return n.unit; }) ? ' topics done' : ' courses done') + (started ? ' · ' + started + ' in progress' : '');
@@ -75,7 +78,7 @@
           prog.textContent = (explored > done ? explored + ' of ' + built.length + ' explored' : done + ' of ' + built.length + ' courses done') + (started ? ' · ' + started + ' in progress' : '') + (topics ? ' · ' + topics + (topics === 1 ? ' topic' : ' topics') + ' marked by you' : '');
         }
         var line = here && here.pw === pw ? 'You are here · ' + here.n.title : built.length && done === built.length ? 'Every stop done' : !visited && anywhere && fogOn ? 'Not visited yet · take a look' : '';
-        if (line) { status.textContent = line; status.hidden = false; }
+        status.textContent = line; status.hidden = !line;
         card.classList.toggle('wl-fog', fogOn && !visited && anywhere);
       }
     });
@@ -92,4 +95,7 @@
     }
   }
   if (window.wpProgressSummary) window.wpProgressSummary().then(apply).catch(function () { /* cards stay as built */ });
+  function refreshStamps() { if (latest) apply(latest); }
+  window.addEventListener('storage', function (e) { if (e.key === 'wp-stamps' || e.key === null) refreshStamps(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) refreshStamps(); });
 })();

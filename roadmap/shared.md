@@ -4,6 +4,14 @@ Things more than one subject depends on: the build, publishing, the home and pla
 
 **What's live (29 Dec 2026):** a full publish put everything on `main` up to `0432f33` on the site. An older note that says something "needs a publish" is history. To check what's waiting, compare `main` with the last "Site build from …" commit on `gh-pages`.
 
+## Built (31 Dec 2026, Matthew said go): course-page stamps
+
+- All student courses, not just subjects with lands (everything outside `teachers/`): a quiet **I've done this** button by the unit status, with the dashed-circle tick and **Your own mark** when pressed. The wording stays useful without a trail; the reason is to let touch and keyboard users mark work done in class without hover.
+- `wp-stamps` uses the existing `coursePath#unitId` and `coursePath` keys. No lesson checks, badges or student writing are changed. Course-level stops (including courses with fewer than two required units, since the trail does not expand those) have a course-header stamp; units with lessons or labelled class work have their own. Project-only courses also get a course stamp. Purely future units do not.
+- Hide the stamp if all its required checked lessons are complete; keep optional lessons out of that calculation. Use a real toggle button with `aria-pressed`, contextual accessible name, visible focus, 44px touch target and `wpt-` classes; hide in print. The course, trail and world views read the same private record and refresh on stamp changes in other tabs and on return from browser history.
+- Tested: `npm run validate` (no errors, existing lesson warnings), `npm run build` (1,088 tracked lessons; existing local clip placeholders), `node experiments/course-stamps-smoke.mjs` in headless Chromium (touch and keyboard toggle, persisted reload, live sync in both directions with a trail and world tab, lesson progress unchanged, hide on required completion and in print, 390px dark view, non-land course, teacher exclusion, no page errors). Real touch devices not tried.
+- Publish together with My progress Stage 2: whole-site or quick publish, no clips to re-record for these changes. Await Matthew's approval.
+
 ## Built (31 Dec 2026, Matthew said go): My progress check-ins — Stage 2 (Check in links on tutorial lessons)
 
 - **Where it sits (`tools/lesson-view.mjs`, `tools/build-site.mjs`):** tucked into the bottom of **Now you can** as one quiet line with a subtle top divider on every student lesson (everything outside `teachers/`, and never in Create's preview): *"How did this go? Check in ↗ — private, in your browser."* Uses `wpt-` class names (`.wpt-ci`, `.wpt-ci-q`, `.wpt-ci-link`, `.wpt-ci-note`, `.wpt-ci-only`) and hides in `@media print`.
@@ -38,7 +46,7 @@ Plan: Project doc claude/world-view-and-trails-plan.md (names, both views, icons
 - **Maths lands (22 Dec, roadmap/maths.md):** seven lands and six props. Two shared changes in `tools/lands.mjs`: the isles scene shows the MakeCode blocks sign only for Maker's Isle (its first prop is `microbit`); on phones the tile's strip starts where each scene says (`PHONE_Y`), so the prop is in view (it was cut off in most scenes, Code too). The forest scene still always draws the `forward(50)` sign, so tie it to the `turtle` prop before another subject uses forest. Merged with the Science lands the same morning and rechecked together.
 - **Seen while testing Maths (not changed):** opening or stamping anything in one subject counts as "been somewhere" for all, so a student who has only done Maths sees every Code land in fog.
 - **Fixed after review (22 Dec):** only stamps in the subject's own pathways count as "been somewhere" on its world view (progress and "You are here" were already per subject; stamps were not), so a Maths stamp no longer fogs Code's lands. The forest scene draws the `forward(50)` sign only with the `turtle` prop.
-- **Known gap:** on touch screens (no hover) and by keyboard, the card shows the current stop, not one you tap or tab to (tapping a stop opens it), so a student can stamp only the current stop from the map. A stamp on the course page's units would close the gap (proposed, not built).
+- **Known gap:** on touch screens (no hover) and by keyboard, the card shows the current stop, not one you tap or tab to (tapping a stop opens it), so a student can stamp only the current stop from the map. Closed by the course-page stamps below (31 Dec 2026; awaiting publish).
 
 ## Parked (22 Dec 2026, Matthew; to follow up in a shared chat, nothing to build now): a subtle link from the trail to the ACARA standard
 

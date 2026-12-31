@@ -43,10 +43,42 @@
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
+  // A private self-mark, independent of wp-progress; same keys and date as the land cards.
+  function loadStamps() {
+    try {
+      var value = JSON.parse(localStorage.getItem('wp-stamps'));
+      return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+    } catch (e) { return {}; }
+  }
+  function refreshStamps(info) {
+    var stamps = loadStamps();
+    [].forEach.call(document.querySelectorAll('[data-stamp]'), function (line) {
+      var unit = line.closest('.unit');
+      var need = info.filter(function (x) { return (!unit || unit.contains(x.row)) && x.keys.length && !x.optional; });
+      line.hidden = !!(need.length && need.every(function (x) { return x.all; }));
+      var on = !!stamps[line.dataset.stamp];
+      line.querySelector('button').setAttribute('aria-pressed', String(on));
+      line.querySelector('.wpt-stamp-note').hidden = !on;
+    });
+  }
+  var stampInfo = [];
+  document.addEventListener('click', function (e) {
+    var button = e.target.closest('[data-stamp] button');
+    if (!button) return;
+    var key = button.closest('[data-stamp]').dataset.stamp, stamps = loadStamps();
+    if (stamps[key]) delete stamps[key]; else stamps[key] = new Date().toLocaleDateString('en-CA');
+    try { localStorage.setItem('wp-stamps', JSON.stringify(stamps)); } catch (e) { /* storage unavailable */ }
+    refreshStamps(stampInfo);
+  });
+  window.addEventListener('storage', function (e) {
+    if (e.key === 'wp-stamps' || e.key === null) refreshStamps(stampInfo);
+    if (e.key === 'wp-progress') course();
+  });
+
   // Course page: fill each lesson row from this browser's progress, pick what to continue, mark units and the challenge.
   function course() {
     var list = document.getElementById('course');
-    if (!list) return;
+    if (!list) { refreshStamps([]); return; }
     var p = load(), done = p.done || {}, rows = [].slice.call(list.querySelectorAll('.crow')), any = false;
     var routeKeys = {}; try { routeKeys = JSON.parse(localStorage.getItem('wp-route-keys') || '{}') || {}; } catch (e) { /* storage unavailable */ }
     var info = rows.map(function (r) {
@@ -71,6 +103,8 @@
       var a = document.createElement('a'); a.href = r.dataset.href;
       return { row: r, keys: keys, all: all, optional: r.dataset.optional === '1', path: a.pathname, started: n > 0, next: first >= 0 ? { href: hrefs[first], label: labels[first] } : null };
     });
+    stampInfo = info;
+    refreshStamps(info);
     // Units: how many of their required lessons are done.
     [].forEach.call(list.querySelectorAll('.unit'), function (u) {
       var mine = info.filter(function (x) { return u.contains(x.row) && x.keys.length && !x.optional; });

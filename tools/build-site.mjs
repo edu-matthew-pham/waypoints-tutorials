@@ -70,6 +70,21 @@ const strategyGuide = (coursePath) => {
 const OUT = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : 'dist';
 // Only the public navigation/content pages get sharing tags; Create previews and playgrounds are unchanged.
 const sharedPage = (path, summary, title, ...args) => shareMetadata(page(title, ...args), { path, title, summary });
+// Course stamps share the trail's wp-stamps keys, but never count as lesson checks.
+const stampCss = `<style>
+.wpt-stamp-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0}
+.wpt-stamp-line[hidden],.wpt-stamp-note[hidden]{display:none}
+.wpt-stamp-line button{font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:2px dashed color-mix(in srgb,var(--accent) 70%,var(--line));border-radius:99px;background:var(--card);color:var(--ink);cursor:pointer}
+.wpt-stamp-line button[aria-pressed=true]{border-style:solid;background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.wpt-stamp-line button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wpt-stamp-line svg{width:20px;height:20px;flex-shrink:0}.wpt-stamp-note{font-size:13px;color:var(--muted)}
+.wpt-unit-status{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0 10px}.wpt-unit-status .wpt-stamp-line{margin:0}
+@media(max-width:500px){.unit .uhead:has(.wpt-unit-status){grid-template-columns:1fr}.wpt-unit-status{justify-content:flex-start}}
+@media print{.wpt-stamp-line{display:none!important}}
+</style>`;
+const studentCourse = (path) => path !== 'teachers' && !path.startsWith('teachers/');
+const stampLine = (key, title) => `<span class="wpt-stamp-line" data-stamp="${esc(key)}" hidden><button type="button" aria-pressed="false" aria-label="I've done this: ${esc(title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>I've done this</button><small class="wpt-stamp-note" hidden>Your own mark</small></span>`;
+
 
 // Never build a site whose clips speak with the flite test voice (render.mjs records each voiced clip's engine in
 // clips/<id>.json; that covers its other voices' clips/<id>.<voice>.m4a files too, and an audio file with no record
@@ -1032,10 +1047,19 @@ for (const node of dirs.values()) {
     const loose = courseLessons.filter((l) => !units.some((u) => u.id === l.unit));
     if (loose.length) groups.push({ id: '', title: units.length ? 'More lessons' : '', lessons: loose, planned: [] });
     const norm = (t) => String(t).toLowerCase().replace(/^optional:\s*/, '').replace(/[^a-z0-9]+/g, ' ').trim();
-    const rows = groups.map((g) => `<section class="unit"${g.id ? ` id="unit-${esc(g.id)}" data-unit="${esc(g.id)}"` : ''}>` +
-      // A one-lesson unit named like its lesson shows no heading of its own (20 Nov 2026: it only repeated the title).
-      (g.title && !(g.lessons.length === 1 && !g.planned.length && norm(g.title) === norm(g.lessons[0].title)) ? `<div class="uhead"><h2>${esc(g.title)}</h2><span class="ustat">${!g.lessons.length && g.planned.length ? (g.planned.every((p) => p.label && p.label === g.planned[0].label) ? esc(g.planned[0].label) : 'Coming later') : ''}</span>${g.summary ? `<p>${esc(g.summary)}</p>` : ''}</div>` : '') +
-      `<div class="urows">${g.lessons.map(row).join('')}${(g.planned || []).map(plannedRow).join('')}</div></section>`).join('');
+    const showStamps = studentCourse(node.path);
+    // The trail stays at course level if fewer than two required units can be opened.
+    const courseStamp = showStamps && groups.filter((g) => g.id && g.lessons.some((l) => !l.optional)).length < 2
+      ? stampLine(node.path, node.title) : '';
+    const rows = groups.map((g) => {
+      const stamp = showStamps && g.id && (g.lessons.length || g.planned.some((p) => p.label)) ? stampLine(node.path + '#' + g.id, g.title) : '';
+      const heading = g.title && !(g.lessons.length === 1 && !g.planned.length && norm(g.title) === norm(g.lessons[0].title));
+      const status = `<span class="ustat">${!g.lessons.length && g.planned.length ? (g.planned.every((p) => p.label && p.label === g.planned[0].label) ? esc(g.planned[0].label) : 'Coming later') : ''}</span>`;
+      return `<section class="unit"${g.id ? ` id="unit-${esc(g.id)}" data-unit="${esc(g.id)}"` : ''}>` +
+        // Keep the existing suppressed heading for a one-lesson unit, without hiding its stamp.
+        (heading ? `<div class="uhead"><h2>${esc(g.title)}</h2>${stamp ? `<div class="wpt-unit-status">${status}${stamp}</div>` : status}${g.summary ? `<p>${esc(g.summary)}</p>` : ''}</div>` : stamp) +
+        `<div class="urows">${g.lessons.map(row).join('')}${(g.planned || []).map(plannedRow).join('')}</div></section>`;
+    }).join('');
     const challenge = node.meta?.challenge ? `<span class="badge" id="badge" data-unit="${esc(node.meta.challenge)}" hidden>★ Challenge complete</span>` : '';
     const hasChecks = courseLessons.some((l) => segmentsOf(l).length);
     // The teacher strip (25 Oct 2026): what a teacher needs to choose this course, and a link to give students.
@@ -1064,7 +1088,7 @@ for (const node of dirs.values()) {
     })();
     const COPY_JS = `<script>(function(){var t=document.querySelector('.wpt-tline');function o(){if(t)t.open=!!(window.wptView&&window.wptView())}o();document.addEventListener('wpt-view',o)})();(function(){var b=document.querySelector('.copylink');if(!b)return;b.hidden=false;var m=document.querySelector('.copymsg');b.addEventListener('click',function(){var u=location.origin+location.pathname;function ok(){m.textContent='Link copied';setTimeout(function(){m.textContent=''},2000)}function fb(){var t=document.createElement('textarea');t.value=u;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){m.textContent=u}document.body.removeChild(t)}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,fb);else fb()})})();</script>`;
     writeFileSync(join(outDir, 'index.html'), sharedPage(node.path, node.summary, node.title,
-      `<header class="top">${crumb}<div class="ctop"><h1>${esc(node.title)}</h1>${tools ? `<nav class="chips" aria-label="Tools">${tools}</nav>` : ''}</div>${taglineOf(node.path) || node.summary ? `<p class="lede">${esc(taglineOf(node.path) || node.summary)}</p>` : ''}${challenge}</header>` +
+      (showStamps ? stampCss : '') + `<header class="top">${crumb}<div class="ctop"><h1>${esc(node.title)}</h1>${tools ? `<nav class="chips" aria-label="Tools">${tools}</nav>` : ''}</div>${taglineOf(node.path) || node.summary ? `<p class="lede">${esc(taglineOf(node.path) || node.summary)}</p>` : ''}${challenge}${courseStamp}</header>` +
       (hasChecks ? `<a class="continue" id="continue" href="${esc(courseLessons[0].slug.split('/').pop())}/"><span class="ck">Start</span><b>${esc(`${courseLessons[0].order != null ? `${courseLessons[0].order}. ` : ''}${courseLessons[0].title}`)}</b><span class="cstep"></span></a>` : '') + strip +
       `<div class="course" id="course" data-kind="${play?.kind || ''}">${rows}</div>` + courseHowtos(HOWTOS, node.path, up, esc) +
       (hasChecks ? `<p class="cfoot" id="cfoot">Progress is saved in this browser only. Nothing is sent anywhere.</p>` : '') +
@@ -1077,10 +1101,10 @@ for (const node of dirs.values()) {
     writeProjects(node, PROJECTS.get(node.path));
     const pset = PROJECTS.get(node.path);
     writeFileSync(join(outDir, 'index.html'), sharedPage(node.path, node.summary, node.title,
-      `<header class="top">${crumb}<div class="ctop"><h1>${esc(node.title)}</h1><nav class="chips" aria-label="Tools"><a class="chip" href="projects/" data-projects="${esc(node.path)}">Projects</a></nav></div>${node.summary ? `<p class="lede">${esc(node.summary)}</p>` : ''}</header>` +
+      (studentCourse(node.path) ? stampCss : '') + `<header class="top">${crumb}<div class="ctop"><h1>${esc(node.title)}</h1><nav class="chips" aria-label="Tools"><a class="chip" href="projects/" data-projects="${esc(node.path)}">Projects</a></nav></div>${node.summary ? `<p class="lede">${esc(node.summary)}</p>` : ''}${studentCourse(node.path) ? stampLine(node.path, node.title) : ''}</header>` +
       `<ul class="lessons">${pset.projects.map((p) => `<li><a href="projects/${esc(p.id)}/"><b>${esc(p.title)}</b><span>${esc(firstSentence(String(p.goal || '').replace(/[*_`#]/g, '').split('\n')[0]))}</span></a></li>`).join('')}</ul>` +
       `<p class="cfoot">Badges are saved in this browser only. Nothing is sent anywhere.</p><p class="ptools">For teachers: <a href="${up}teach/${node.path}/">Teacher guide</a> (adapting the projects, marking points, the example solutions)</p>`,
-      `<script type="module" src="${up}project.js"></script>`, navFor(node.path, 'course', node.path)));
+      `<script src="${up}progress.js" data-root="${up}" defer></script><script type="module" src="${up}project.js"></script>`, navFor(node.path, 'course', node.path)));
     continue;
   }
   // A folder with pathways (code/index.md): each pathway lists its courses in order, foundations then

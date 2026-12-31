@@ -80,6 +80,8 @@ Do every step in the tool, as a student would. These come from Matthew's feedbac
 | W5 | Quote YAML values with colons; site-specific `wpt-` class names. | YAML parsing; ad blockers hide generic names (25 Oct). | All page code. | Technical (CLAUDE.md › Gotchas) | Default |
 | W6 | When Matthew decides something, write its reason and scope beside it in the same commit. | This proposal's point. | All chats. | Matthew 30 Oct (`shared.md` › Proposed: rules carry their reason) | Default (`checklist.md` › Before every push 7) |
 
+**Course-page self-marks (Matthew, 31 Dec 2026, default):** offer the plain "I've done this" / "Your own mark" stamp on student courses outside `teachers/`, not only land subjects, so touch and keyboard users can mark work done in class and the wording still makes sense without a map. Private browser-only marks stay separate from lesson progress; see `shared.md` › course-page stamps.
+
 ### Subject rules lists
 
 Shared rules are not copied into subject roadmaps. The humanities lists (`civics.md`, `history.md`, `geography.md`, `humanities-inquiry.md`, `economics.md`) open with "Shared rules: `roadmap/rules.md`" and keep only their subject rules (all Matthew, 30 Oct, default): one course per standard and one lesson per waypoint; inquiry skills in the shared course; examples from Year 7 content; Preview label and "Coming later"; Before Year 7 catch-ups; History's China worked example and the deep-time pointer page; Geography's Kit gap.
